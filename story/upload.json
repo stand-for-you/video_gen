@@ -1,48 +1,97 @@
 {
- "title": "Gateway of the Mind",
- "question": "Would you have kept listening to the voices?",
- "titles": {
-  "A": {"angle": "the legend hook: the experiment and the voices", "text": "Gateway of the Mind | The Experiment That Heard the Dead"},
-  "B": {"angle": "a place and time fact", "text": "1983: A Sealed Room, Four Days, and the Voice of a Dead Wife"},
-  "C": {"angle": "a short warning", "text": "Don't Listen to the Voices | A Gateway of the Mind Story"}
- },
- "hindi_title": "गेटवे ऑफ़ द माइंड | जिसने मरे हुए लोगों की आवाज़ सुनी",
- "thumbs": {
-  "A": "Main: giant ghost face (the Long-Hair Woman, hollow black eyes, dark tear tracks) on the right, title \"GATEWAY OF THE MIND\" on the left, tiny back-view figure, big red moon",
-  "B": "Much closer face crop (eyes and open mouth huge), 2-word title \"HER VOICE\", smaller red moon",
-  "C": "Key story object big and glowing (the lit doorway), the Grinner smaller behind it, title \"NO HEAVEN\" on top"
- },
- "description": [
-  "A man lay in a sealed room for four days. He could not see, hear, taste, smell, or feel anything. Then he began to hear his dead wife.",
-  "In 1983, a group of deeply religious scientists tried to cut off the five senses, so a human mind could reach God. The volunteer was an elderly man who said he had nothing left to live for. Soon he was hearing the dead, and they knew private things only the scientists' own families could have known.",
-  "A Scroll Kaos paper-cutout horror story, told in our own words. Watch until the very end."
- ],
- "credit_long": "Inspired by the story \"Gateway of the Mind\" (author not verified), as published on an online horror story page (source and date not verified). This is a non-graphic retelling in our own words, with original artwork. No existing image is copied.",
- "hashtags_long": "#horrorstories #gatewayofthemind #scarystories #creepypasta",
- "tags_story": "gateway of the mind, sensory deprivation horror, experiment horror story, dead wife voices, creepypasta experiment, 1983 experiment, horror voices, ghost story, paper cutout horror, scary legend",
- "short_title": "Don't Listen to the Voices #shorts",
- "short_hook": "1983. A sealed room. A man with no senses. And the voice of his dead wife, speaking back to him.",
- "short_credit": "Inspired by the story \"Gateway of the Mind\" (author not verified). AI narration, original animation.",
- "short_hashtags": "#shorts #horrorstories #gatewayofthemind #scarystories",
- "ig_caption": ["Four days in a sealed room. No sight, no sound, no touch. Then the voice of his dead wife began to answer him. 🕯️", "The scientists kept listening."],
- "ig_credit": "Inspired by the story \"Gateway of the Mind\" (author not verified). AI narration, original paper-cutout animation by Scroll Kaos.",
- "ig_hashtags": "#horrorstories #scarystories #creepypasta #gatewayofthemind #horrorreels #scaryreels #animation #paperanimation #storytime #latenightstories #scrollkaos",
- "hindi_caption": ["चार दिन सील किए हुए कमरे में। न रोशनी, न आवाज़, न स्पर्श। फिर उसकी मरी हुई पत्नी की आवाज़ उससे बात करने लगी। 🕯️", "", "क्या आप उन आवाज़ों को सुनते रहते?"],
- "facebook": ["In 1983, scientists sealed a volunteer in a room with no senses. Then he began to hear the dead. Our new paper-cutout horror story is up now."],
- "facebook_credit": "Our new paper-cutout horror story, inspired by the story \"Gateway of the Mind\" (author not verified). AI narration, original animation.",
- "threads": ["No sight. No sound. No touch.", "Then the voice of his dead wife starts talking back.", "New Scroll Kaos story, inspired by \"Gateway of the Mind\"."],
- "pinterest_title": "Gateway of the Mind - Paper-Cutout Horror Story",
- "pinterest_description": "A sealed room, a volunteer with no senses, and the dead who start to speak. Original paper-cutout horror animation by Scroll Kaos, inspired by the story \"Gateway of the Mind\" (author not verified). AI narration.",
- "community": {
-  "teaser": ["1983. A sealed room. A man who cannot see, hear, or feel anything.", "Then he says his dead wife is talking to him.", "Tomorrow's story is about what the scientists heard next."],
-  "long_first_line": "New story is live: \"Gateway of the Mind\" 🕯️",
-  "long_second_line": "A sealed room, a volunteer with no senses, and voices that will not stop.",
-  "short_line": "The voices are still talking. Watch the full story now.",
-  "poll_options": ["The voice of his dead wife", "The Grinner behind the glass", "The Drenched Child at the door", "The line: No heaven, no forgiveness"]
- },
- "flags": {
-  "top": ["- **Story rights (important):** the source page and the author could not be verified, so the credit line says \"author not verified\" and \"an online horror story page\". **Before you monetise, find the original author and page, and ask for written permission.** Whether permission is needed is UNVERIFIED.", "- The story is presented as a real 1983 experiment; it is a legend. The video is fiction, retold in our own words."],
-  "age_restriction": "- Age-restriction risk: horror voices, a man restrained on a bed, and a death with no cause shown. No wounds, no blood, no gore on screen. YouTube may still age-restrict it (UNVERIFIED).",
-  "bottom": ["- Non-graphic changes: the self-harm in the source (biting his own flesh) is only described as losing control and being restrained; no wound or method is shown. The death has no method and no gore.", "- Photosensitive safety: no flashing or strobe anywhere; the lab light is steady and the red lamp does not blink.", "- Reel shortening: the Reel keeps every main beat, the twist and the ending, and removes the small details (the sedation lead-in, one scientist leaving, the tears detail)."]
- }
+  "title": "Ickbarr Bigelsteine",
+  "slug": "ickbarr-bigelsteine",
+  "question": "Would you have fed him?",
+  "titles": {
+    "A": {
+      "angle": "question + creature name",
+      "text": "Why Did Mr. Ickbarr Need Real Teeth?"
+    },
+    "B": {
+      "angle": "childhood setup fact",
+      "text": "My Mom Sewed a Sock Monster to Guard My Bed"
+    },
+    "C": {
+      "angle": "short warning",
+      "text": "Never Stop Feeding Mr. Ickbarr Bigelsteine"
+    }
+  },
+  "hindi_title": "मिस्टर इकबार बिगेलस्टाइन: दांतों की भूख (हॉरर कहानी)",
+  "thumbs": {
+    "A": "Giant Ickbarr head on the right with button eyes and zigzag teeth, title 'ICKBARR FEED ME' on the left, tiny hero from behind.",
+    "B": "Extreme close-up crop on Ickbarr's button eyes and razor grin, 2-word title 'BUTTON EYES', smaller blood moon.",
+    "C": "Glowing glass teeth jar big on the left, full-body Ickbarr standing smaller in the distance, 'HE NEEDS YOUR TEETH' title on top."
+  },
+  "description": [
+    "Every night at bedtime, a stitched-up sock monster sat beside his pillow to scare away the dark.",
+    "When a six-year-old boy couldn't sleep without seeing shadows in his room, his mother sewed Mr. Ickbarr Bigelsteine out of striped socks, white buttons, and a zigzag grin. At first he guarded the closet and window—until he started talking in dreams and asking for baby teeth.",
+    "A Scroll Kaos paper-cutout horror story, told in five parts in the first person. Watch until the very end."
+  ],
+  "credit_long": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (original site and publication date UNVERIFIED). This is a non-graphic retelling in our own words, with original 2D paper-cutout artwork.",
+  "hashtags_long": "#horrorstories #ickbarrbigelsteine #scarystories #creepypasta",
+  "tags_story": "Ickbarr Bigelsteine, Mr Ickbarr, sock monster horror, tooth monster creepypasta, Stephan D Harris, childhood bedroom horror, monster under the bed",
+  "short_title": "The Sock Monster Wanted My Teeth #shorts",
+  "short_hook": "My mom sewed a creepy sock doll to scare away the dark... until it started asking for my baby teeth.",
+  "short_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. AI narration, original animation.",
+  "short_hashtags": "#shorts #horrorstories #ickbarrbigelsteine #scarystories",
+  "reel_hooks": {
+    "1": "Part 1: Terrified of the dark at age six, my mom sewed me a creepy sock monster named Ickbarr.",
+    "2": "Part 2: Inside my dreams, Ickbarr asked for my very first baby tooth to fight the monsters.",
+    "3": "Part 3: When I ran out of baby teeth and left him on a shelf, Ickbarr stood up on my bed.",
+    "4": "Part 4: After showing me a nightmare forest, I had to hunt for teeth just to keep him full.",
+    "5": "Part 5 (Finale): At twenty-two, with dentures and a hammer in a dark garage, he's still waiting on my ceiling."
+  },
+  "ig_caption": [
+    "My mom stitched him out of striped socks and white buttons to guard my bed. 🪡",
+    "I never should've stopped feeding him."
+  ],
+  "ig_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. AI narration, original paper-cutout animation by Scroll Kaos.",
+  "ig_hashtags": "#horrorstories #creepypasta #scarystories #horrorstory #darkstories #horroranimation #papercutout #nightmarefuel #spookystories #horrorreels #scaryreels #ickbarrbigelsteine #scrollkaos",
+  "hindi_caption": [
+    "अंधेरे से बचाने के लिए माँ ने जो मोज़े वाला गुड्डा सिला था... वो असली दाँत माँगने लगा। 🪡",
+    "",
+    "स्टीफन डी. हैरिस की कहानी 'इकबार बिगेलस्टाइन' से प्रेरित। AI आवाज़ और मूल पेपर-कटआउट एनीमेशन।",
+    "",
+    "क्या आप उसे दाँत देते?"
+  ],
+  "facebook": [
+    "She stitched together a sock monster with button eyes and zigzag teeth to keep the dark away.",
+    "Years later, it was still waiting in the ceiling corner."
+  ],
+  "facebook_credit": "Our new 5-part paper-cutout horror story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. AI narration, original animation.",
+  "threads": [
+    "A handmade sock monster with button eyes.",
+    "One missing tooth under a pillow.",
+    "New Scroll Kaos story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris."
+  ],
+  "pinterest_title": "Ickbarr Bigelsteine — Paper-Cutout Horror Story",
+  "pinterest_description": "A five-part dark paper-cutout horror retelling inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris, featuring original 2D animation and AI narration.",
+  "community": {
+    "teaser": [
+      "He had big white button eyes, floppy cat ears, and a grin sewn in a zigzag of sharp teeth.",
+      "Tomorrow's 5-part story asks what happens when a childhood toy demands to be fed.",
+      "Would you have kept him in your room?"
+    ],
+    "long_first_line": "New 5-part story is live: \"Ickbarr Bigelsteine\" 🪡",
+    "long_second_line": "A handmade sock doll keeps a six-year-old safe from the dark... until he runs out of baby teeth.",
+    "short_line": "Watch all 5 serialized parts roll out in 9:16 vertical.",
+    "poll_options": [
+      "Mom sewing Ickbarr at midnight",
+      "Ickbarr asking for the first tooth in a dream",
+      "Standing upright on the bed when the switch fails",
+      "Clinging to the apartment ceiling corner at age 22"
+    ]
+  },
+  "flags": {
+    "top": [
+      "- Story rights: Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. Original website, publication date, and narration/monetisation permission are UNVERIFIED; obtain written permission from the author before monetising.",
+      "- Reference images: User-uploaded reference photos of Ickbarr were used as shape and palette inspiration only to build an original 2D paper-cutout SVG creature (`ickbarr`) per the One-Creature Law."
+    ],
+    "age_restriction": "- Age restriction risk: Story deals with childhood terror, stolen teeth, and a dark parking garage confrontation. Nothing graphic is shown (no open wounds or on-screen violence); age-restriction status is UNVERIFIED.",
+    "bottom": [
+      "- Non-graphic content softening applied: Nightmare canopy imagery softened to twisted pale root-sacs; animal strangling removed and replaced with finding stray alley teeth and old necklaces; parking garage assault moved off-screen (shows dropped keys, hammer, loose molars, and bright red concrete stain).",
+      "- Blood depiction: Bright red stains and pools are shown clearly where the story involves blood, with zero open wounds or cutting on screen.",
+      "- Look kit used: Kit m (Patchwork Nursery & Midnight Suburbia: plum-indigo/ochre/sock-green + crimson red accent, 'rise' camera habit, stitched sock-tag chapter card), distinct from kits l, k, j, and i."
+    ]
+  }
 }

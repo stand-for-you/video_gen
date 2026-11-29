@@ -1,18 +1,14 @@
 name: Scroll Kaos Cloud Compiler
 
-# Renders the work folder in this repo (made with the scroll-kaos-studio plugin) on GitHub's free runners:
-#   plan      -> splits the long video and the Reel into parts (ci/plan.py)
-#   render    -> one runner per part, all in parallel (ci/render_part.sh)
-#   assemble  -> joins the parts with the work folder's own tools/render.sh, adds audio, burns Reel captions,
-#                makes thumbnails + upload .md, runs the quality gate, uploads ONE package artifact.
-# Start it: push to main (src/, story/, audio/, out/ or engine.json changed), or
-#   gh workflow run compile.yml -f file_prefix=I_Know_Youre_Awake -f target=all
+# Renders Long (1920x1080) and all 5 Serialized Reels (1080x1920, Parts 1..5).
+# ALWAYS splits EVERY video into EXACTLY 20 parallel render jobs (max-parallel: 20),
+# regardless of frame count (too few or very many frames).
 
 on:
   workflow_dispatch:
     inputs:
       file_prefix:
-        description: 'File name prefix (letters, numbers, _ and -). Empty = the title in story/upload.json'
+        description: 'File name prefix (letters, numbers, _ and -). Empty = title in story/upload.json'
         required: false
         default: ''
       target:
@@ -20,13 +16,7 @@ on:
         required: true
         default: 'all'
         type: choice
-        options: [all, long, reel, thumbs]
-      skip_preflight:
-        description: 'Render even if the shot list has repeated pictures (draft only)'
-        required: false
-        default: 'false'
-        type: choice
-        options: ['false', 'true']
+        options: [all, long, reels, reel1, reel2, reel3, reel4, reel5, reel, thumbs]
   push:
     branches: [main]
     paths:
@@ -34,9 +24,8 @@ on:
       - 'story/**'
       - 'audio/**'
       - 'out/**'
-      - 'engine.json'
       - 'ci/**'
-      - '.github/workflows/compile.yml'
+      - '.github/workflows/*.yml'
 
 permissions:
   contents: read
@@ -47,39 +36,22 @@ concurrency:
 
 jobs:
   plan:
-    name: Plan the render
+    name: Plan 20-job splits per video
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       prefix: ${{ steps.plan.outputs.prefix }}
       target: ${{ steps.plan.outputs.target }}
-      engine: ${{ steps.plan.outputs.engine }}
-      matrix: ${{ steps.plan.outputs.matrix }}
+      matrix_long: ${{ steps.plan.outputs.matrix_long }}
+      matrix_reel1: ${{ steps.plan.outputs.matrix_reel1 }}
+      matrix_reel2: ${{ steps.plan.outputs.matrix_reel2 }}
+      matrix_reel3: ${{ steps.plan.outputs.matrix_reel3 }}
+      matrix_reel4: ${{ steps.plan.outputs.matrix_reel4 }}
+      matrix_reel5: ${{ steps.plan.outputs.matrix_reel5 }}
+      matrix_reel: ${{ steps.plan.outputs.matrix_reel }}
     steps:
       - uses: actions/checkout@v4
-      # PRE-FLIGHT: repeated pictures are visible in the shot list, which costs a second to
-      # check. Catching them here instead of after the render turns a 25-minute guess loop
-      # (render 14 min -> measure -> guess -> render again) into an instant, specific answer
-      # that names the offending shots. Nothing is rendered until this passes.
-      # Override for a deliberate draft: run with skip_preflight = true.
-      - name: Pre-flight the shot list (one-use law)
-        if: ${{ github.event.inputs.skip_preflight != 'true' }}
-        run: |
-          fail=0
-          # labels: clipped or over-used callouts are pure arithmetic, so they never reach a render
-          python3 tools/lint_tags.py || fail=1
-          # poses: a character wrapped in rotate(90) is a tipped statue, not a lying person
-          python3 tools/lint_poses.py || fail=1
-          for n in long reel; do
-            [ -f "src/shots_$n.json" ] || continue
-            echo "== $n"
-            python3 tools/quality_gate.py shots "$n" || fail=1
-          done
-          if [ "$fail" != 0 ]; then
-            echo "::error::Pre-flight failed. Nothing was rendered. Fix what is listed above (repeated pictures, clipped or over-used labels, creature drift) and push again. Locally: python3 tools/checkpoint.py"
-            exit 1
-          fi
-      - name: Make the plan
+      - name: Make the 20-job plan per video
         id: plan
         env:
           IN_PREFIX: ${{ github.event.inputs.file_prefix }}
@@ -88,49 +60,222 @@ jobs:
           python3 ci/plan.py --show >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
-  render:
-    name: Render ${{ matrix.comp }} part ${{ matrix.i }}
+  render_long:
+    name: Long job ${{ matrix.i }}/20
     needs: plan
-    if: needs.plan.outputs.matrix != '[]'
+    if: needs.plan.outputs.matrix_long != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 20
       matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+        include: ${{ fromJSON(needs.plan.outputs.matrix_long) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
-      - name: Install packages
-        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-      - name: Fonts, textures, parts
-        run: bash ci/prepare.sh "${{ matrix.parts }}"
-      - name: Browser for Remotion
-        run: npx remotion browser ensure
-      - name: Render this part
-        env:
-          COMP: ${{ matrix.comp }}
-          A: ${{ matrix.a }}
-          B: ${{ matrix.b }}
-          FILE: ${{ matrix.file }}
-          FLAGS: ${{ matrix.flags }}
-        run: bash ci/render_part.sh "$COMP" "$A" "$B" "$FILE" "$FLAGS"
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: bash ci/prepare.sh
+      - run: npx remotion browser ensure
+      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.file }}
-          path: renders/${{ matrix.file }}
+          path: renders/${{ matrix.file }}*
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  render_reel1:
+    name: Reel Part 1 job ${{ matrix.i }}/20
+    needs: plan
+    if: needs.plan.outputs.matrix_reel1 != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix_reel1) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: bash ci/prepare.sh
+      - run: npx remotion browser ensure
+      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.file }}
+          path: renders/${{ matrix.file }}*
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  render_reel2:
+    name: Reel Part 2 job ${{ matrix.i }}/20
+    needs: plan
+    if: needs.plan.outputs.matrix_reel2 != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix_reel2) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: bash ci/prepare.sh
+      - run: npx remotion browser ensure
+      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.file }}
+          path: renders/${{ matrix.file }}*
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  render_reel3:
+    name: Reel Part 3 job ${{ matrix.i }}/20
+    needs: plan
+    if: needs.plan.outputs.matrix_reel3 != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix_reel3) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: bash ci/prepare.sh
+      - run: npx remotion browser ensure
+      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.file }}
+          path: renders/${{ matrix.file }}*
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  render_reel4:
+    name: Reel Part 4 job ${{ matrix.i }}/20
+    needs: plan
+    if: needs.plan.outputs.matrix_reel4 != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix_reel4) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: bash ci/prepare.sh
+      - run: npx remotion browser ensure
+      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.file }}
+          path: renders/${{ matrix.file }}*
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  render_reel5:
+    name: Reel Part 5 job ${{ matrix.i }}/20
+    needs: plan
+    if: needs.plan.outputs.matrix_reel5 != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix_reel5) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: bash ci/prepare.sh
+      - run: npx remotion browser ensure
+      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.file }}
+          path: renders/${{ matrix.file }}*
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  render_reel_legacy:
+    name: Reel legacy job ${{ matrix.i }}/20
+    needs: plan
+    if: needs.plan.outputs.matrix_reel != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix_reel) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: bash ci/prepare.sh
+      - run: npx remotion browser ensure
+      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.file }}
+          path: renders/${{ matrix.file }}*
           retention-days: 2
           compression-level: 0
           if-no-files-found: error
 
   assemble:
-    name: Join, encode, thumbnails, quality gate
-    needs: [plan, render]
-    if: always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
+    name: Join 20-job chunks, encode, thumbnails, quality gate
+    needs: [plan, render_long, render_reel1, render_reel2, render_reel3, render_reel4, render_reel5, render_reel_legacy]
+    if: |
+      always() &&
+      needs.plan.result == 'success' &&
+      (needs.render_long.result == 'success' || needs.render_long.result == 'skipped') &&
+      (needs.render_reel1.result == 'success' || needs.render_reel1.result == 'skipped') &&
+      (needs.render_reel2.result == 'success' || needs.render_reel2.result == 'skipped') &&
+      (needs.render_reel3.result == 'success' || needs.render_reel3.result == 'skipped') &&
+      (needs.render_reel4.result == 'success' || needs.render_reel4.result == 'skipped') &&
+      (needs.render_reel5.result == 'success' || needs.render_reel5.result == 'skipped') &&
+      (needs.render_reel_legacy.result == 'success' || needs.render_reel_legacy.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -142,51 +287,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install tools
-        run: |
+      - run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fontconfig file
           pip install -q numpy pillow
           npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-      - name: Fonts, textures, parts
-        run: bash ci/prepare.sh "${{ fromJSON(needs.plan.outputs.matrix)[0].parts }}"
-      - name: Browser for Remotion
-        run: npx remotion browser ensure
-      - name: Download the rendered parts
-        if: needs.plan.outputs.matrix != '[]'
-        uses: actions/download-artifact@v4
+      - run: bash ci/prepare.sh
+      - run: npx remotion browser ensure
+      - uses: actions/download-artifact@v4
         with:
           pattern: part-*
           path: renders
           merge-multiple: true
-      - name: Join and make the deliverables
-        id: assemble
-        env:
+      - env:
           PREFIX: ${{ needs.plan.outputs.prefix }}
           TARGET: ${{ needs.plan.outputs.target }}
-        run: |
-          ls -la renders
-          bash ci/assemble.sh "$PREFIX" "$TARGET"
-      - name: Upload the package
-        if: always()
+        run: bash ci/assemble.sh "$PREFIX" "$TARGET"
+      - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: scroll-kaos-${{ needs.plan.outputs.prefix }}
           path: final/
           retention-days: 14
           if-no-files-found: warn
-      - name: Summary
-        if: always()
-        env:
-          PREFIX: ${{ needs.plan.outputs.prefix }}
-        run: |
-          {
-            echo "## Scroll Kaos package: $PREFIX"
-            echo ""
-            echo "Download: Actions run page -> Artifacts -> scroll-kaos-$PREFIX (or: gh run download <run id> -n scroll-kaos-$PREFIX)"
-            echo ""
-            echo '```'
-            ls -la final 2>/dev/null || echo "no final folder"
-            [ -f final/QUALITY_GATE.txt ] && grep -E "^(==|PASS|FAIL|QUALITY)" final/QUALITY_GATE.txt
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"

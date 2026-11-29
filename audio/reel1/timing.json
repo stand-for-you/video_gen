@@ -1,0 +1,122 @@
+{
+ "duration": 60.39841666666667,
+ "units": [
+  {
+   "i": 0,
+   "beat": 0,
+   "chapter": "Intro",
+   "text": "Every night at bedtime, a creepy sock monster sat beside my pillow.",
+   "who": "nar",
+   "start": 0.0,
+   "end": 5.637
+  },
+  {
+   "i": 1,
+   "beat": 0,
+   "chapter": null,
+   "text": "Two huge white button eyes.",
+   "who": "nar",
+   "start": 5.937,
+   "end": 8.127
+  },
+  {
+   "i": 2,
+   "beat": 0,
+   "chapter": null,
+   "text": "Floppy cat ears.",
+   "who": "nar",
+   "start": 8.427,
+   "end": 9.742
+  },
+  {
+   "i": 3,
+   "beat": 0,
+   "chapter": null,
+   "text": "And a jagged grin of sharp white teeth.",
+   "who": "nar",
+   "start": 10.042,
+   "end": 13.246
+  },
+  {
+   "i": 4,
+   "beat": 1,
+   "chapter": null,
+   "text": "When I was six, I couldn't sleep in the dark.",
+   "who": "nar",
+   "start": 13.696,
+   "end": 17.042
+  },
+  {
+   "i": 5,
+   "beat": 1,
+   "chapter": null,
+   "text": "Shadows shifted in every corner, and pale faces stared through my window.",
+   "who": "nar",
+   "start": 17.342,
+   "end": 23.59
+  },
+  {
+   "i": 6,
+   "beat": 2,
+   "chapter": null,
+   "text": "So my mom pulled out her sewing machine and stitched together Mr.",
+   "who": "nar",
+   "start": 24.04,
+   "end": 28.857
+  },
+  {
+   "i": 7,
+   "beat": 2,
+   "chapter": null,
+   "text": "Ickbarr Bigelsteine from old fabric scraps, striped socks, and a green football sock.",
+   "who": "nar",
+   "start": 29.157,
+   "end": 36.497
+  },
+  {
+   "i": 8,
+   "beat": 3,
+   "chapter": null,
+   "text": "Ick hated the sun, so he stayed hidden till dusk.",
+   "who": "nar",
+   "start": 36.947,
+   "end": 40.895
+  },
+  {
+   "i": 9,
+   "beat": 3,
+   "chapter": null,
+   "text": "Every night he guarded my closet, pressed against my window, or crawled under my bed.",
+   "who": "nar",
+   "start": 41.195,
+   "end": 48.485
+  },
+  {
+   "i": 10,
+   "beat": 4,
+   "chapter": null,
+   "text": "He wasn't just keeping the bedroom monsters away.",
+   "who": "nar",
+   "start": 48.935,
+   "end": 52.002
+  },
+  {
+   "i": 11,
+   "beat": 4,
+   "chapter": null,
+   "text": "Soon, he started following me into my dreams...",
+   "who": "nar",
+   "start": 52.302,
+   "end": 55.827
+  },
+  {
+   "i": 12,
+   "beat": 4,
+   "chapter": null,
+   "text": "and asking for something terrible in return.",
+   "who": "nar",
+   "start": 56.127,
+   "end": 59.198
+  }
+ ]
+}

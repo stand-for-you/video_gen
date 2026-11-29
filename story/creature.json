@@ -1,0 +1,13 @@
+{
+ "id": "ickbarr",
+ "variants": [
+  "ickbarr_toy",
+  "ickbarr_dream",
+  "ickbarr_awakened",
+  "ickbarr_ceiling"
+ ],
+ "min_shots": 12,
+ "angles": 3,
+ "height_m": 0.45,
+ "note": "Bulbous split black/green stitched sock-monster head, floppy cat ears, big white X-stitched button eyes, wide white fabric mouth with black zigzag sharp teeth, black stitched torso, black-and-white striped sock arms and legs."
+}

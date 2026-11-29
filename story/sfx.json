@@ -1,1 +1,9 @@
-[{"match": "A scream woke me up", "kind": "hiss", "at": "start", "db": -26}, {"match": "I heard its teeth click", "kind": "click", "at": "end", "db": -14}]
+[
+  {"match": "Click.", "kind": "click", "at": "start", "db": -12},
+  {"match": "slammed shut", "kind": "thud", "at": "start", "db": -10},
+  {"match": "slammed itself shut", "kind": "thud", "at": "start", "db": -10},
+  {"match": "thundered", "kind": "rumble", "at": "start", "db": -14},
+  {"match": "lightning", "kind": "sting", "at": "start", "db": -16},
+  {"match": "button eyes", "kind": "creak", "at": "end", "db": -22},
+  {"match": "glisten", "kind": "hiss", "at": "end", "db": -24}
+]

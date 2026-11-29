@@ -1,0 +1,92 @@
+name: Render 5 Serialized Reels (20 Jobs Per Reel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      file_prefix:
+        description: 'File name prefix'
+        required: false
+        default: ''
+      target:
+        description: 'Reels to render (reels = all 5 parts, or a specific reel1..reel5)'
+        required: true
+        default: 'reels'
+        type: choice
+        options: [reels, reel1, reel2, reel3, reel4, reel5, reel]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      prefix: ${{ steps.p.outputs.prefix }}
+      target: ${{ steps.p.outputs.target }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          IN_PREFIX: ${{ github.event.inputs.file_prefix }}
+          IN_TARGET: ${{ github.event.inputs.target }}
+        run: python3 ci/plan.py --show >> "$GITHUB_OUTPUT"
+
+  render:
+    name: ${{ matrix.comp }} job ${{ matrix.i }}/20
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: bash ci/prepare.sh
+      - run: npx remotion browser ensure
+      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.file }}
+          path: renders/${{ matrix.file }}*
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fontconfig file && pip install -q numpy pillow
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: bash ci/prepare.sh && npx remotion browser ensure
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: renders
+          merge-multiple: true
+      - env:
+          PREFIX: ${{ needs.plan.outputs.prefix }}
+          TARGET: ${{ needs.plan.outputs.target }}
+        run: bash ci/assemble.sh "$PREFIX" "$TARGET"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scroll-kaos-reels-${{ needs.plan.outputs.prefix }}
+          path: final/
+          retention-days: 14

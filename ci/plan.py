@@ -1,76 +1,127 @@
-"""Cloud compile PLAN (runs first in GitHub Actions; also works on your own computer).
-Reads the work folder in this repo and prints the GitHub Actions outputs:
-  prefix=<file prefix>   target=<all|long|reel|thumbs>   matrix=<JSON list of render parts>   engine=<v04|legacy>
-Each matrix entry = one runner that renders one frame range of one composition into renders/<file>.
-The part names and ranges match tools/render.sh exactly, so the assemble job's render.sh finds every part and only joins + encodes.
-  v0.4 work folder (has engine.json): long = P parts (P = engine.json "parts", raised for long videos up to 16; written back by
-       ci/prepare.sh in every job so render.sh uses the same P), reel = ceil(P / 2) parts.
-  legacy work folder (no engine.json, 10 fps engine): long = 4 parts, reel = 1 part (renders/reel_raw.mp4).
-Inputs (environment): IN_PREFIX (optional), IN_TARGET (optional, default all).
-File prefix when IN_PREFIX is empty: the title in story/upload.json with spaces as _ (same rule as before),
-then story/prefix.txt, then Scroll_Kaos_Video."""
-import json, math, os, re, sys
+"""Cloud & Local 20-Job Render Planner.
+
+ALWAYS splits EVERY target video into EXACTLY 20 render jobs (JOBS_PER_VIDEO = 20),
+whether total frames are very small or very large.
+
+Supports: long, reel1..reel5, reels, all, legacy reel, thumbs.
+Outputs (GITHUB_OUTPUT format):
+  prefix, target, engine, jobs_per_video, matrix (all jobs), matrix_long, matrix_reel1..matrix_reel5, matrix_reel
+"""
+from __future__ import annotations
+import json
+import os
+import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+sys.path[:0] = [os.path.join(ROOT, 'tools')]
+import targets  # noqa: E402
 
-def frames(name):
-    d = json.load(open(f'src/shots_{name}.json'))
+JOBS_PER_VIDEO = 20
+FLAGS = '--scale=0.6 --crf=22 --muted --gl=swiftshader --timeout=240000 --log=error'
+
+
+def frames(name: str) -> int:
+    if os.path.exists('src/film.json'):
+        film = json.load(open('src/film.json', encoding='utf-8'))
+        ff = (film.get(name) or {}).get('filmFrames')
+        if ff:
+            return int(ff)
+    d = json.load(open(f'src/shots_{name}.json', encoding='utf-8'))
     return int(d.get('frames') or d.get('total_frames'))
 
-def prefix():
+
+def partition_20(n_frames: int) -> list[tuple[int, int, int]]:
+    """Return exact 20 entries of (a, b, skip): always 20 jobs even when n_frames < 20 or > 30000."""
+    n = max(0, int(n_frames))
+    q, r = divmod(n, JOBS_PER_VIDEO)
+    ranges: list[tuple[int, int, int]] = []
+    cur = 0
+    for i in range(JOBS_PER_VIDEO):
+        cnt = q + (1 if i < r else 0)
+        if cnt > 0:
+            a, b = cur, cur + cnt - 1
+            cur += cnt
+            ranges.append((a, b, 0))
+        else:
+            ranges.append((0, 0, 1))
+    return ranges
+
+
+def prefix() -> str:
     p = (os.environ.get('IN_PREFIX') or '').strip()
     if not p and os.path.exists('story/upload.json'):
         title = str(json.load(open('story/upload.json', encoding='utf-8')).get('title') or '')
         p = re.sub(r'[^A-Za-z0-9_-]', '', title.strip().replace(' ', '_'))[:80]
     if not p and os.path.exists('story/prefix.txt'):
-        p = open('story/prefix.txt').read().strip()
+        p = open('story/prefix.txt', encoding='utf-8').read().strip()
     if not p:
         p = 'Scroll_Kaos_Video'
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', p):
-        sys.exit(f'bad file prefix {p!r}: use only letters, numbers, _ and - (example: I_Know_Youre_Awake)')
+        sys.exit(f'bad file prefix {p!r}: use only letters, numbers, _ and - (example: Night_Visitor)')
     return p
+
+
+def jobs_for(name: str) -> list[dict]:
+    if not os.path.exists(f'src/shots_{name}.json'):
+        return []
+    n = frames(name)
+    comp = targets.comp_name(name)
+    out = []
+    for i, (a, b, skip) in enumerate(partition_20(n)):
+        out.append({
+            'key': name,
+            'comp': comp,
+            'i': i,
+            'a': a,
+            'b': b,
+            'skip': skip,
+            'file': f'{name}_part{i}.mp4',
+            'parts': JOBS_PER_VIDEO,
+            'flags': FLAGS,
+        })
+    return out
+
 
 def plan():
     target = (os.environ.get('IN_TARGET') or 'all').strip() or 'all'
-    if target not in ('all', 'long', 'reel', 'thumbs'):
-        sys.exit(f'bad target {target!r}')
-    v04 = os.path.exists('engine.json')
-    m = []
-    if v04:
-        cfg = json.load(open('engine.json'))
-        fps = int(cfg.get('fps', 30))
-        nl = frames('long')
-        # about 45 s of video per runner, at least the engine's own value, at most 16 (free plan = 20 jobs at once)
-        P = max(int(cfg.get('parts', 10)), min(16, math.ceil(nl / (45 * fps))))
-        flags = f"--scale={cfg.get('scale', 1.0)} --crf=14 --muted --gl=swiftshader --log=error"
-        if target in ('all', 'long'):
-            step = (nl + P - 1) // P
-            for i in range(P):
-                a, b = i * step, min(nl - 1, (i + 1) * step - 1)
-                if a < nl: m.append(dict(comp='Long', i=i, a=a, b=b, file=f'long_part{i}.mp4', parts=P, flags=flags))
-        if target in ('all', 'reel'):
-            nr = frames('reel'); RP = (P + 1) // 2; step = (nr + RP - 1) // RP
-            for i in range(RP):
-                a, b = i * step, min(nr - 1, (i + 1) * step - 1)
-                if a < nr: m.append(dict(comp='Reel', i=i, a=a, b=b, file=f'reel_part{i}.mp4', parts=P, flags=flags))
-    else:
-        flags = '--scale=0.6 --crf=22 --muted --gl=swiftshader --log=error'
-        if target in ('all', 'long'):
-            nl = frames('long'); step = (nl + 3) // 4
-            for i in range(4):
-                a, b = i * step, min(nl - 1, (i + 1) * step - 1)
-                m.append(dict(comp='Long', i=i, a=a, b=b, file=f'long_part{i}.mp4', parts=4, flags=flags))
-        if target in ('all', 'reel'):
-            nr = frames('reel')
-            m.append(dict(comp='Reel', i=0, a=0, b=nr - 1, file='reel_raw.mp4', parts=1, flags=flags))
-    return target, ('v04' if v04 else 'legacy'), m
+    valid = ('all', 'long', 'reels', 'reel', 'reel1', 'reel2', 'reel3', 'reel4', 'reel5', 'thumbs')
+    if target not in valid:
+        sys.exit(f'bad target {target!r} (expected one of {", ".join(valid)})')
+
+    per_video: dict[str, list[dict]] = {
+        'long': [], 'reel1': [], 'reel2': [], 'reel3': [], 'reel4': [], 'reel5': [], 'reel': []
+    }
+    combined: list[dict] = []
+
+    if target in ('all', 'long'):
+        per_video['long'] = jobs_for('long')
+        combined.extend(per_video['long'])
+
+    reel_list = (
+        targets.active_reels(kind='shots')
+        if target in ('all', 'reels')
+        else ([target] if target not in ('long', 'thumbs') else [])
+    )
+    for r in reel_list:
+        if r in per_video:
+            per_video[r] = jobs_for(r)
+            combined.extend(per_video[r])
+
+    return target, 'scroll-kaos-2d', combined, per_video
+
 
 if __name__ == '__main__':
-    t, eng, m = plan()
+    t, eng, combined, per_video = plan()
     print(f'prefix={prefix()}')
     print(f'target={t}')
     print(f'engine={eng}')
-    print(f'matrix={json.dumps(m, separators=(",", ":"))}')
+    print(f'jobs_per_video={JOBS_PER_VIDEO}')
+    print(f'matrix={json.dumps(combined, separators=(",", ":"))}')
+    for k, jobs in per_video.items():
+        print(f'matrix_{k}={json.dumps(jobs, separators=(",", ":"))}')
     if '--show' in sys.argv:
-        for x in m: print(f"  {x['comp']:4} part {x['i']:2}: frames {x['a']}-{x['b']} -> renders/{x['file']}", file=sys.stderr)
+        for x in combined:
+            rng = 'SKIP' if x['skip'] else f"frames {x['a']}-{x['b']}"
+            print(f"  {x['comp']:5} part {x['i']:2d}/{JOBS_PER_VIDEO}: {rng:16} -> renders/{x['file']}", file=sys.stderr)

@@ -1,1 +1,18 @@
-[["glass",{"ghost":"woman"},60,90],["glass",{"ghost":"grin","close":true},60,90],["glass",{"ghost":"child"},60,90],["recorder",{},60,90],["recorder",{"rev":true},60,90],["corridor",{},60,90],["corridor",{"leave":true},60,90],["chamber",{"expr":"sleepy"},60,90],["chamber",{"expr":"fear"},60,90],["chambercu",{"expr":"fear","tag":true},60,90],["chambercu",{"expr":"sad"},60,90],["wallhit",{},60,90],["ghostbed",{},60,90],["relatives",{},60,90],["child",{},60,90],["lastlook",{},60,90],["flatline",{},60,90],["credit",{},60,90],["end",{},90,600],["rglass",{"ghost":"woman"},60,90],["rglass",{"close":true},60,90],["rchamber",{},60,90],["rwall",{},60,90],["rghost",{},60,90],["rlast",{},60,90],["rflat",{},60,90],["rqcard",{},60,90],["rqend",{},60,90]]
+[
+  ["ickstill", {"state": "awakened", "angle": "front"}],
+  ["kidbed", {"who": "child", "ick": "pillow", "faceOut": true}],
+  ["sewing", {"mom": true, "ick": true}],
+  ["closet", {"ick": "guard", "open": 0.25, "shadow": true, "who": "child"}],
+  ["bedroomwin", {"ick": true, "faceOut": true}],
+  ["dreamworld", {"ick": true, "talk": true, "tooth": true}],
+  ["bookshelf", {"ick": "shelf", "dusty": true, "who": "noah"}],
+  ["bikeroad", {"dogs": true, "bike": true}],
+  ["darkroom", {"doorShut": true, "hand": true, "ick": true}],
+  ["hellforest", {"husks": true, "insects": true, "lightning": true, "beast": true}],
+  ["teethstash", {"mode": "jar", "blood": true}],
+  ["bathroom", {"dentures": true, "ickMirror": true}],
+  ["garage", {"mode": "aftermath", "blood": true}],
+  ["apartment", {"mode": "ceiling", "ick": true, "state": "ceiling", "talk": true}],
+  ["faces", {"who": "noah", "bg": "bedroom", "expr": "fear", "tears": true}],
+  ["end", {}]
+]

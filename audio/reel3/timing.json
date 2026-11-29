@@ -1,0 +1,131 @@
+{
+ "duration": 61.27725,
+ "units": [
+  {
+   "i": 0,
+   "beat": 0,
+   "chapter": "Part 2 Recap",
+   "text": "In my dreams, Ickbarr asked for every baby tooth I lost.",
+   "who": "nar",
+   "start": 0.0,
+   "end": 4.731
+  },
+  {
+   "i": 1,
+   "beat": 0,
+   "chapter": null,
+   "text": "Everything stayed calm until I ran out of teeth and left him gathering dust.",
+   "who": "nar",
+   "start": 5.031,
+   "end": 11.517
+  },
+  {
+   "i": 2,
+   "beat": 1,
+   "chapter": "Part 3",
+   "text": "Once I stopped feeding him, the nightmares bled into my waking life.",
+   "who": "nar",
+   "start": 12.117,
+   "end": 17.31
+  },
+  {
+   "i": 3,
+   "beat": 1,
+   "chapter": null,
+   "text": "Every dark bush and shadow seemed alive.",
+   "who": "nar",
+   "start": 17.61,
+   "end": 20.7
+  },
+  {
+   "i": 4,
+   "beat": 2,
+   "chapter": null,
+   "text": "One night, biking home, a pack of rabid shadow dogs chased me up my driveway.",
+   "who": "nar",
+   "start": 21.15,
+   "end": 27.583
+  },
+  {
+   "i": 5,
+   "beat": 2,
+   "chapter": null,
+   "text": "I burst into my bedroom...",
+   "who": "nar",
+   "start": 27.883,
+   "end": 29.544
+  },
+  {
+   "i": 6,
+   "beat": 2,
+   "chapter": null,
+   "text": "and froze.",
+   "who": "nar",
+   "start": 29.844,
+   "end": 30.699
+  },
+  {
+   "i": 7,
+   "beat": 3,
+   "chapter": null,
+   "text": "Standing upright on my bed in the pale moonlight was Ickbarr.",
+   "who": "nar",
+   "start": 31.149,
+   "end": 36.2
+  },
+  {
+   "i": 8,
+   "beat": 3,
+   "chapter": null,
+   "text": "I slapped the light switch again and again.",
+   "who": "nar",
+   "start": 36.5,
+   "end": 39.597
+  },
+  {
+   "i": 9,
+   "beat": 3,
+   "chapter": null,
+   "text": "Nothing worked.",
+   "who": "nar",
+   "start": 39.897,
+   "end": 40.893
+  },
+  {
+   "i": 10,
+   "beat": 4,
+   "chapter": null,
+   "text": "As I reached behind me for the doorknob, the heavy door slammed itself shut, locking me inside the pitch-black room.",
+   "who": "nar",
+   "start": 41.343,
+   "end": 50.876
+  },
+  {
+   "i": 11,
+   "beat": 5,
+   "chapter": null,
+   "text": "Out of the dark came his shrill whisper.",
+   "who": "nar",
+   "start": 51.326,
+   "end": 54.151
+  },
+  {
+   "i": 12,
+   "beat": 5,
+   "chapter": null,
+   "text": "You stopped feeding me, so why should I protect you?",
+   "who": "nar",
+   "start": 54.451,
+   "end": 57.889
+  },
+  {
+   "i": 13,
+   "beat": 5,
+   "chapter": null,
+   "text": "Let me show you what's waiting.",
+   "who": "nar",
+   "start": 58.189,
+   "end": 60.077
+  }
+ ]
+}

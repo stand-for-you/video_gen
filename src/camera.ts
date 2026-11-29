@@ -1,3 +1,4 @@
-// STORY SLOT: the main camera habit for this video's look kit ("lab"). Not the habit of kits n, m, l, l2 (sink, still, rise, orbit).
-// 'truck' = a slow sideways move, continuous and eased (Player.camOf). A scene may override with cm.
-export const CAMERA: 'push' | 'pull' | 'truck' | 'rise' | 'still' | 'orbit' = 'truck';
+// Main camera habit for Kit (m) "Ickbarr Bigelsteine": 'rise' (slow stepped crane upward).
+// Different from recent kits: l=push, k=pull, j=push, i=truck.
+export type CameraHabit = 'push' | 'pull' | 'truck' | 'rise' | 'still';
+export const CAMERA: CameraHabit = 'rise';

@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Lora,70,&H00FFFFFF,&H00FFFFFF,&H00120E18,&H64000000,-1,0,0,0,100,100,1,0,1,6,2,2,70,70,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.65,Cap,,0,0,0,,In my dreams, Ickbarr\Nasked for
+Dialogue: 0,0:00:02.67,0:00:05.01,Cap,,0,0,0,,every baby tooth I\Nlost.
+Dialogue: 0,0:00:05.03,0:00:08.30,Cap,,0,0,0,,Everything stayed calm\Nuntil I ran out
+Dialogue: 0,0:00:08.32,0:00:11.52,Cap,,0,0,0,,of teeth and left him\Ngathering dust.
+Dialogue: 0,0:00:12.12,0:00:15.35,Cap,,0,0,0,,Once I stopped feeding\Nhim, the nightmares
+Dialogue: 0,0:00:15.37,0:00:17.59,Cap,,0,0,0,,bled into my waking\Nlife.
+Dialogue: 0,0:00:17.61,0:00:21.13,Cap,,0,0,0,,Every dark bush and\Nshadow seemed alive.
+Dialogue: 0,0:00:21.15,0:00:24.43,Cap,,0,0,0,,One night, biking\Nhome, a pack of rabid
+Dialogue: 0,0:00:24.45,0:00:27.86,Cap,,0,0,0,,shadow dogs chased me\Nup my driveway.
+Dialogue: 0,0:00:27.88,0:00:29.82,Cap,,0,0,0,,I burst into my\Nbedroom...
+Dialogue: 0,0:00:29.84,0:00:31.13,Cap,,0,0,0,,and froze.
+Dialogue: 0,0:00:31.15,0:00:33.91,Cap,,0,0,0,,Standing upright on my\Nbed in the
+Dialogue: 0,0:00:33.93,0:00:36.48,Cap,,0,0,0,,pale moonlight was\NIckbarr.
+Dialogue: 0,0:00:36.50,0:00:38.40,Cap,,0,0,0,,I slapped the light\Nswitch
+Dialogue: 0,0:00:38.42,0:00:39.88,Cap,,0,0,0,,again and again.
+Dialogue: 0,0:00:39.90,0:00:41.32,Cap,,0,0,0,,Nothing worked.
+Dialogue: 0,0:00:41.34,0:00:44.67,Cap,,0,0,0,,As I reached behind me\Nfor the doorknob,
+Dialogue: 0,0:00:44.69,0:00:48.26,Cap,,0,0,0,,the heavy door slammed\Nitself shut, locking
+Dialogue: 0,0:00:48.28,0:00:51.31,Cap,,0,0,0,,me inside the\Npitch-black room.
+Dialogue: 0,0:00:51.33,0:00:54.43,Cap,,0,0,0,,Out of the dark came\Nhis shrill whisper.
+Dialogue: 0,0:00:54.45,0:00:56.18,Cap,,0,0,0,,You stopped feeding\Nme, so
+Dialogue: 0,0:00:56.20,0:00:58.17,Cap,,0,0,0,,why should I protect\Nyou?
+Dialogue: 0,0:00:58.19,0:01:00.08,Cap,,0,0,0,,Let me show you what's\Nwaiting.
