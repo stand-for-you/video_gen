@@ -1,0 +1,47 @@
+# Reel retelling of "Ickbarr Bigelsteine" (9:16 vertical, ONE speaker only, target 160-175 s).
+# Structured with 1 spoken sentence per beat so every shot cut aligns cleanly with 0 sentence spill.
+
+BEATS = [
+    ("Intro", "Something is clinging to my ceiling corner right now."),
+    (None, "Big white button eyes stare down without blinking."),
+    (None, "Its stitched grin is packed with glistening razors."),
+    (None, "Let us go back to the beginning."),
+    (None, "At six, the dark terrified me, so my mother sewed a strange sock monster at her machine: Mister Ickbarr Bigelsteine."),
+    (None, "He had floppy cat ears and black-and-white striped sock limbs."),
+    (None, "Half his bulbous face was green football sock."),
+    (None, "Across his mouth sat zigzag white cloth shaped like sharp teeth."),
+    (None, "I loved him instantly, though he hated sunlight."),
+    (None, "Every night I propped Ick near the closet, window, or bed."),
+    (None, "Inside dreams, he spoke."),
+    (None, "How much do you love me?"),
+    (None, "More than anything."),
+    (None, "When I lost my first baby tooth, Ick asked for it to kill bad things."),
+    (None, "Every baby tooth I lost went straight to Ick."),
+    (None, "Soon I ran out of teeth and left him dusty on my shelf."),
+    (None, "That was when the nightmares spilled into real life."),
+    (None, "One night after running from shadows in the street, I stepped inside my room."),
+    (None, "Standing upright on my bed in the moonlight was Ickbarr."),
+    (None, "The light switch would not work."),
+    (None, "My bedroom door slammed itself shut in the pitch dark."),
+    (None, "Then his shrill voice whispered: you stopped feeding me, why should I protect you?"),
+    (None, "Let me show you."),
+    (None, "My room vanished into a nightmare forest under sickly green lightning."),
+    (None, "Twisted pale shapes hung from dead branches."),
+    (None, "Insects swarmed the earth, while heavy footsteps rushed behind my back."),
+    (None, "Bring me what I need, he hissed, and I woke up shaking."),
+    (None, "That day I fed him my brother's saved baby teeth."),
+    (None, "Later I raided my sister's pillow and dark alleys."),
+    (None, "Each month Ick grew warmer while his teeth glistened."),
+    (None, "I fed him through high school and college as my fears grew."),
+    (None, "At twenty-two, I own an apartment and wear dentures."),
+    (None, "Tonight in a dim garage, a man dropped his car keys, and my coat pocket grew heavy."),
+    (None, "Waiting in my ceiling corner were two white eyes and a mouth of razors."),
+    (None, "How much do you love me?"),
+    (None, "I slipped off my coat."),
+    (None, "More than anything in the world."),
+    (None, "Inspired by Ickbarr Bigelsteine by Stephan D. Harris, on Creepypasta.com."),
+    (None, "Would you have kept feeding Ickbarr?"),
+]
+
+TEASER_LAST_BEAT = 3
+QUESTION = "Would you have kept feeding Ickbarr?"

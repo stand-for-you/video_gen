@@ -1,181 +1,137 @@
 """CHECKPOINTS - prove the work is going the right way at every stage, not only at the end.
 
-Supports 1 Long video (5 Parts) + 5 Serialized Reels (reel1..reel5) or legacy single reel.
 Usage (work folder):
-    python3 tools/checkpoint.py            # run every stage that is ready; show the board
-    python3 tools/checkpoint.py <stage>    # one stage
-    python3 tools/checkpoint.py --list
+    python3 tools/checkpoint.py --list        # the stages, in order
+    python3 tools/checkpoint.py               # run every stage this folder is ready for
+    python3 tools/checkpoint.py shots         # run one stage
+
+Each stage is a gate from references/video-template.md section 7. A stage that cannot run yet
+(because the step before it has not been done) is reported as "not ready", not as a failure, so this
+is safe to run at any point.
+
+Exit code 1 if any stage that WAS ready failed. Run it before a cloud compile: 20 runners per video
+is a lot to spend on a story whose pictures do not match its words.
 """
-import sys, os, subprocess, json, glob
+from __future__ import annotations
+import os
+import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-sys.path[:0] = [os.path.join(ROOT, 'tools')]
-import targets  # noqa: E402
-
 PY = sys.executable or 'python3'
 
-
-def run(cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    return r.returncode, ((r.stdout or '') + (r.stderr or '')).strip()
-
-
-def have(p):
-    return os.path.exists(p)
-
-
-def tool(name):
-    return have(f'tools/{name}')
-
-
-def st_story():
-    if not tool('lint_story.py'):
-        return True, ['tools/lint_story.py missing (skipped)']
-    c, out = run([PY, 'tools/lint_story.py'])
-    msgs = out.splitlines()
-    for n in ['long', *targets.active_reels('script')]:
-        if not have(f'audio/{n}/timing.json'):
-            msgs.append(f'audio/{n}/timing.json missing - run: python3 tools/tts.py {n}')
-            c = 1
-    return c == 0, msgs
-
-
-def st_cast():
-    if have('story/creature.json'):
-        try:
-            d = json.load(open('story/creature.json', encoding='utf-8'))
-        except ValueError as e:
-            return False, [f'story/creature.json is not valid JSON: {e}']
-        if not d.get('id'):
-            return False, ['story/creature.json has no "id" - declare the antagonist']
-        v = d.get('variants') or []
-        return True, [f'antagonist locked: "{d["id"]}"' + (f' + states {v}' if v else ''),
-                      'one design, every shot. States are not new designs.']
-    return True, ['no story/creature.json - correct ONLY if this story has no monster or antagonist.',
-                  'If it has one, fill story/creature.json or the design will drift between shots.']
-
-
-def st_scenes():
-    ok, msgs = True, []
-    for n in ['long', *targets.active_reels('scenes')]:
-        if not have(f'story/scenes_{n}.py'):
-            continue
-        c, out = run([PY, 'tools/build_shots.py', n])
-        msgs += [f'--- {n}'] + out.splitlines()[:14]
-        if c:
-            ok = False
-    return ok, msgs
-
-
-def st_look_static():
-    ok, msgs = True, []
-    for t in ('lint_poses.py',):
-        if not tool(t):
-            msgs.append(f'tools/{t} missing (skipped)'); continue
-        c, out = run([PY, f'tools/{t}'])
-        msgs += out.splitlines()
-        if c:
-            ok = False
-    return ok, msgs
-
-
-def st_shots():
-    if not tool('gate_shots.py'):
-        return True, ['tools/gate_shots.py missing (skipped)']
-    ok, msgs = True, []
-    for n in ['long', *targets.active_reels('shots')]:
-        if not have(f'src/shots_{n}.json'):
-            continue
-        c, out = run([PY, 'tools/gate_shots.py', n])
-        msgs += [f'--- {n}'] + out.splitlines()[:26]
-        if c:
-            ok = False
-    return ok, msgs
-
-
-def st_sheets():
-    sheets = glob.glob('qa/*sheet*.jpg') + glob.glob('qa/*sheet*.png') + glob.glob('qa/*S/*.jpg')
-    if not sheets:
-        return False, ['no contact sheets built yet.',
-                       'run: bash tools/qa_sheets.sh gal && bash tools/qa_sheets.sh long && bash tools/qa_sheets.sh reels',
-                       'then LOOK at every sheet. This stage cannot be automated.']
-    return True, ['sheets built: ' + ', '.join(os.path.basename(s) for s in sheets[:8]),
-                  'LOOK at each one. Check: heads cut off at the top, empty frames, near-black',
-                  'frames, rooms that look alike, a figure not actually sitting on the chair it',
-                  'is meant to sit on, props that render as plain rectangles, labels running off',
-                  'the frame, and anything from an older story.',
-                  'Any fault here is an instruction to redraw and rebuild - not to ask.']
-
-
-def st_deliver():
-    fin = sorted(glob.glob('final/*.mp4'))
-    if not fin:
-        return True, ['nothing rendered yet - this stage runs after tools/render.sh or cloud_compile.sh']
-    ok, msgs = True, []
-    for f in fin:
-        kind = 'reel' if '1080x1920' in f else 'long'
-        c, out = run([PY, 'tools/quality_gate.py', f, '--kind', kind])
-        msgs += [f'--- {os.path.basename(f)}'] + [l for l in out.splitlines()
-                                                  if l.startswith(('PASS', 'FAIL', 'HARD', 'WARN'))][:14]
-        if c:
-            ok = False
-        if tool('frame_ledger.py') and have('ledger/frames.json'):
-            slug = os.path.splitext(os.path.basename(f))[0]
-            c2, out2 = run([PY, 'tools/frame_ledger.py', 'check', f, slug])
-            msgs += [l for l in out2.splitlines() if l.startswith(('PASS', 'FAIL'))]
-            if c2:
-                ok = False
-    return ok, msgs
-
-
+# (name, what it proves, files it needs, command)
 STAGES = [
-    ('story', 'script (Long 5 Parts + 5 Reels with 10s recaps) & audio exist', st_story),
-    ('cast', 'the antagonist is declared and locked', st_cast),
-    ('scenes', 'enough DIFFERENT scenes; nothing recycled', st_scenes),
-    ('poses', 'no character rotated in place of a drawn pose', st_look_static),
-    ('shots', 'shot lists pass gate & recap timings', st_shots),
-    ('sheets', 'contact sheets built AND read by eye', st_sheets),
-    ('deliver', 'rendered files pass the video gate + frame ledger', st_deliver),
+    ('engine',  'the engine rules agree with each other',
+     [], [PY, 'tools/selftest.py']),
+    ('voices',  'every voice in the cast is installed',
+     ['story/voices.py'], [PY, 'tools/voices_list.py', '--check']),
+    ('narration', 'the narration exists and has measured times',
+     ['audio/long/timing.json'], None),
+    ('shots',   'variety, framing mix, re-shows and shot length are in range',
+     ['src/shots_long.json'], [PY, 'tools/quality_gate.py', 'shots', 'long']),
+    ('shots_reel', 'same, for the vertical video',
+     ['src/shots_reel.json'], [PY, 'tools/quality_gate.py', 'shots', 'reel']),
+    ('oneuse',  'no picture is shown twice (the one-use law) and the teaser keeps moving',
+     ['src/shots_long.json'], [PY, 'tools/gate_shots.py', 'all']),
+    ('sync',    'every sentence has its own picture, and no shot spills over',
+     ['src/shots_long.json', 'audio/long/timing.json'], [PY, 'tools/sync_check.py', 'all']),
+    ('parts',   'no delivered video is longer than 3 minutes',
+     ['audio/long/timing.json'], [PY, 'tools/split_plan.py', 'long', '--show']),
+    ('jobs',    'every video gets exactly 20 cloud jobs',
+     ['src/shots_long.json'], [PY, 'ci/plan.py', '--show']),
+    ('subs',    'the subtitle files are well formed',
+     ['out/en.srt'], None),
 ]
 
 
-def main():
-    args = [a for a in sys.argv[1:] if not a.startswith('-')]
-    if '--list' in sys.argv:
-        for i, (k, d, _) in enumerate(STAGES, 1):
-            print(f'{i}. {k:<8} {d}')
-        return 0
-    want = args[0] if args else None
-    board, failed = [], None
-    for i, (key, desc, fn) in enumerate(STAGES, 1):
-        if want and key != want:
+def ready(files) -> bool:
+    return all(os.path.exists(f) for f in files)
+
+
+def check_narration() -> int:
+    import json
+    bad = 0
+    for name, lo, hi in (('long', 1.0, 1e9), ('reel', 160.0, 175.0)):
+        p = 'audio/%s/timing.json' % name
+        if not os.path.exists(p):
             continue
-        if failed and not want:
-            board.append((i, key, 'SKIP', desc, ['not run: fix the stage above first'])); continue
-        try:
-            ok, msgs = fn()
-        except Exception as e:
-            ok, msgs = False, [f'checkpoint crashed: {type(e).__name__}: {e}']
-        board.append((i, key, 'PASS' if ok else 'FAIL', desc, msgs))
-        if not ok and failed is None:
-            failed = key
-    print('=' * 74)
-    print('CHECKPOINTS')
-    print('=' * 74)
-    for i, key, state, desc, msgs in board:
-        print(f'{state:<5} {i}. {key:<8} {desc}')
-        for m in msgs:
-            print(f'          {m}')
-        print()
-    if failed:
-        print(f'STOP at stage "{failed}". FIX IT and run this again.')
-        print('Do not render past a failing stage, and do not ask whether to continue - fix it.')
+        d = json.load(open(p, encoding='utf-8'))
+        s = float(d['duration'])
+        ok = lo <= s <= hi
+        bad += 0 if ok else 1
+        extra = '' if name != 'reel' else '  (the vertical window is 2:40-2:55)'
+        print('  %-5s %6.1fs = %d:%02d  %s%s' % (name, s, int(s) // 60, int(s) % 60,
+                                                 'OK' if ok else 'OUT OF RANGE', extra))
+    return bad
+
+
+def check_subs() -> int:
+    bad = 0
+    for f in sorted(os.listdir('out')) if os.path.isdir('out') else []:
+        if not f.endswith('.srt'):
+            continue
+        raw = open('out/' + f, 'rb').read()
+        cues = raw.count(b'-->')
+        bom = raw[:3] == b'\xef\xbb\xbf'
+        crlf = b'\r\n' in raw
+        ok = cues > 0 and not bom and crlf
+        bad += 0 if ok else 1
+        print('  %-24s %4d cues  %s  %s  %s' % (f, cues,
+                                                'no BOM' if not bom else '** BOM **',
+                                                'CRLF' if crlf else '** no CRLF **',
+                                                'OK' if ok else 'FAIL'))
+    counts = {}
+    for f in sorted(os.listdir('out')) if os.path.isdir('out') else []:
+        if f.endswith('.srt'):
+            key = f.rsplit('.', 2)[0] if f.count('.') > 1 else ''
+            counts.setdefault(key, []).append(open('out/' + f, 'rb').read().count(b'-->'))
+    for key, c in counts.items():
+        if len(set(c)) > 1:
+            print('  ** %s: the languages have different cue counts %s **' % (key or 'out/', c))
+            bad += 1
+    return bad
+
+
+EXTRA = {'narration': check_narration, 'subs': check_subs}
+
+
+def run(name, why, files, cmd) -> str:
+    if not ready(files):
+        print('-- %-11s not ready (needs %s)' % (name, ', '.join(files)))
+        return 'skip'
+    print('== %-11s %s' % (name, why))
+    if cmd is None:
+        bad = EXTRA[name]()
     else:
-        print('All checkpoints that can run right now PASS.')
-        print('Stage 6 (sheets) is not automatic: the sheets must actually be looked at.')
-    return 1 if failed else 0
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        out = (r.stdout or '') + (r.stderr or '')
+        tail = [l for l in out.strip().split('\n') if l.strip()][-14:]
+        for l in tail:
+            # one of these lines is the whole render matrix (tens of kilobytes); show the shape, not the JSON
+            print('   ' + (l if len(l) <= 180 else l[:180] + ' ... [%d chars]' % len(l)))
+        bad = r.returncode
+    print('   %s\n' % ('PASS' if not bad else 'FAIL'))
+    return 'pass' if not bad else 'fail'
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    args = [a for a in sys.argv[1:] if not a.startswith('-')]
+    if '--list' in sys.argv:
+        for n, why, files, _ in STAGES:
+            print('  %-11s %s' % (n, why))
+        sys.exit(0)
+    todo = [s for s in STAGES if not args or s[0] in args]
+    if args and not todo:
+        sys.exit('unknown stage %r (use --list)' % args[0])
+    res = {}
+    for s in todo:
+        res[s[0]] = run(*s)
+    fails = [k for k, v in res.items() if v == 'fail']
+    skips = [k for k, v in res.items() if v == 'skip']
+    print('CHECKPOINTS: %d passed, %d failed, %d not ready'
+          % (sum(1 for v in res.values() if v == 'pass'), len(fails), len(skips)))
+    if fails:
+        print('  failed: ' + ', '.join(fails))
+    sys.exit(1 if fails else 0)

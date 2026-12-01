@@ -1,0 +1,57 @@
+{
+ "name": "long",
+ "fps": 30,
+ "total_s": 610.524,
+ "n": 4,
+ "max_part_s": 180.0,
+ "parts": [
+  {
+   "i": 1,
+   "of": 4,
+   "s": 0.0,
+   "e": 171.592,
+   "secs": 171.592,
+   "cut_reason": "start",
+   "score": 0.0,
+   "unit": 0,
+   "a": 0,
+   "b": 5148
+  },
+  {
+   "i": 2,
+   "of": 4,
+   "s": 171.592,
+   "e": 309.776,
+   "secs": 138.184,
+   "cut_reason": "chapter 'The Night Watch' starts, 0.50s pause, suspense word at the end, the place changes",
+   "score": 9.6,
+   "unit": 39,
+   "a": 5148,
+   "b": 9293
+  },
+  {
+   "i": 3,
+   "of": 4,
+   "s": 309.776,
+   "e": 437.973,
+   "secs": 128.197,
+   "cut_reason": "new beat, next line opens a new time, the place changes",
+   "score": 6.74,
+   "unit": 73,
+   "a": 9293,
+   "b": 13139
+  },
+  {
+   "i": 4,
+   "of": 4,
+   "s": 437.973,
+   "e": 610.524,
+   "secs": 172.551,
+   "cut_reason": "chapter 'The Price of Safety' starts, 0.50s pause, next line opens a new time, the place changes",
+   "score": 9.8,
+   "unit": 106,
+   "a": 13139,
+   "b": 18316
+  }
+ ]
+}

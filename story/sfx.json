@@ -1,9 +1,9 @@
 [
-  {"match": "Click.", "kind": "click", "at": "start", "db": -12},
-  {"match": "slammed shut", "kind": "thud", "at": "start", "db": -10},
-  {"match": "slammed itself shut", "kind": "thud", "at": "start", "db": -10},
-  {"match": "thundered", "kind": "rumble", "at": "start", "db": -14},
-  {"match": "lightning", "kind": "sting", "at": "start", "db": -16},
-  {"match": "button eyes", "kind": "creak", "at": "end", "db": -22},
-  {"match": "glisten", "kind": "hiss", "at": "end", "db": -24}
+  {"match": "razor teeth", "kind": "hiss", "at": "end", "db": -26},
+  {"match": "slammed itself shut", "kind": "thud", "at": "end", "db": -12},
+  {"match": "flicked the switch", "kind": "click", "at": "end", "db": -14},
+  {"match": "green lightning", "kind": "rumble", "at": "start", "db": -18},
+  {"match": "earth-shaking footsteps", "kind": "thud", "at": "end", "db": -12},
+  {"match": "car keys", "kind": "click", "at": "end", "db": -16},
+  {"match": "mouth of razors", "kind": "hiss", "at": "end", "db": -24}
 ]

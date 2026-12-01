@@ -1,21 +1,28 @@
-# Character voices for the LONG video only (every Reel is strictly narrator alone).
+# VOICE CAST for Ickbarr Bigelsteine (Kit o). Keep the standard tags; all voices verified installed.
+
 VOICES = {
-    'nar':      ('af_nicole',   1.08),  # Female Nicole - Classic horror & creepypasta narrator
-    'you':      ('af_bella',    1.04),  # Female Bella - Intimate, terrified whispered protagonist
-    'creature': ('am_puck',     0.95),  # Puck - Sinister calm entity / Ickbarr
-    'child':    ('af_sky',      1.15),  # Sky - Young 6-year-old protagonist dialogue
-    'ally':     ('am_adam',     1.12),  # Adam - Panicked friend / ally
-    'family':   ('af_heart',    1.06),  # Heart - Mother
-    'stranger': ('bm_george',   1.02),  # George - Mature eerie warning voice
+    'nar':      ('af_nicole',  1.10),  # channel narrator (also sole voice in the Reel)
+    'you':      ('am_michael', 1.04),  # the protagonist at teen / 22 years old
+    'creature': ('am_puck',    0.94),  # Ickbarr Bigelsteine: shrill-calm, uncanny and low
+    'child':    ('af_sky',     1.12),  # protagonist at age six
+    'ally':     ('am_adam',    1.10),  # reserved tag
+    'family':   ('af_heart',   1.06),  # mother
+    'stranger': ('bm_george',  1.02),  # reserved tag
 }
-PITCH = {'creature': 0.88, 'child': 1.08}
-SAY = [('Ickbarr', 'Ick-bar'), ('Bigelsteine', 'By-gull-stine')]
-GAP, BEAT_GAP, CHAP_GAP = 0.30, 0.45, 0.60
-ROLE = {
-    'nar': 'you', 'you': 'you', 'creature': 'creature',
-    'ally': 'ally', 'family': 'family', 'child': 'child', 'stranger': 'stranger',
+
+PITCH = {
+    'creature': 0.86,
+    'child':    1.08,
 }
+
+SAY = [
+    ('Creepypasta.com', 'Creepypasta dot com'),
+    ('Ickbarr Bigelsteine', 'Ickbarr Biggle-stine'),
+]
+
+GAP, BEAT_GAP, CHAP_GAP = 0.30, 0.36, 0.50
+
 SPEAKER_NAMES = {
     'nar': '', 'you': '', 'creature': 'ICKBARR',
-    'ally': 'ALLY', 'family': 'MOM', 'child': 'CHILD', 'stranger': 'VOICE',
+    'ally': 'ALLY', 'family': 'MOTHER', 'child': 'BOY', 'stranger': 'STRANGER',
 }

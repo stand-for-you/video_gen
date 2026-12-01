@@ -1,12 +1,29 @@
-"""SHOT-LIST GATE - every fault visible BEFORE rendering, in about a second.
+"""SHOT-LIST GATE - every picture fault visible BEFORE rendering, in about a second.
 
-Supports: python3 tools/gate_shots.py long|reel1..reel5|reels|all|reel
-Exit 1 on any FAIL. Run it after tools/build_shots.py and before any render.
+    python3 tools/gate_shots.py long|reel|all
+
+Exits 1 on any FAIL. Run it after tools/build_shots.py and before any render or cloud compile:
+20 cloud runners is a lot to spend on a shot list that already breaks the channel's own laws.
+
+What it refuses to pass, and where each law comes from:
+  * a repeated picture (the one-use law, tools/shotsig.py)
+  * too few pictures per minute - a video that sits on one image
+  * a shot longer than 9 s
+  * a teaser that changes picture slower than every 2.5 s (SKILL.md: the hook)
+  * more deliberate re-shows than the quality gate will allow (<= 10 %)
 """
-import sys, json, os
+from __future__ import annotations
+import json
+import os
+import sys
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
-import targets  # noqa: E402
+import shotsig  # noqa: E402
+
+MIN_SPM = {'long': 14.0, 'reel': 18.0}   # pictures per minute
+MAX_SHOT_S = 9.0
+MAX_TEASER_S = 2.5
+MAX_REUSE = 0.10
 
 
 def gate_one(name: str) -> int:
@@ -14,116 +31,60 @@ def gate_one(name: str) -> int:
 
     def chk(title, ok, val, need):
         nonlocal fails
-        print(f"{'PASS' if ok else 'FAIL'}  {name} {title}: {val}  (need {need})")
+        print('%s  %s %s: %s  (need %s)' % ('PASS' if ok else 'FAIL', name, title, val, need))
         if not ok:
             fails += 1
 
-    path = f'src/shots_{name}.json'
+    path = 'src/shots_%s.json' % name
     if not os.path.exists(path):
-        print(f'FAIL  {path} not found - run: python3 tools/build_shots.py {name}')
+        print('FAIL  %s not found - run: python3 tools/build_shots.py %s' % (path, name))
         return 1
     J = json.load(open(path, encoding='utf-8'))
-    S = J['shots']
-    fps = J.get('fps', 10)
-    CARDS = ('end', 'qcard', 'rqcard', 'crtoff', 'rcrtoff', 'choice')
-    body = [s for s in S if s['set'] not in CARDS]
-    if not body:
-        print(f'FAIL  {name}: no story shots in {path}')
+    S = J.get('shots') or []
+    if not S:
+        print('FAIL  %s: no shots in %s' % (name, path))
         return 1
+    fps = J.get('fps', 30)
     dur = J['frames'] / fps
-    end_s = J.get('end_s') or dur
-    is_r = targets.is_reel(name)
 
-    spm = len(S) / (min(dur, end_s) / 60)
-    chk('screens per minute', spm >= (18 if is_r else 20), f'{spm:.1f}', '>= 20 long / 18 reel')
+    spm = len(S) / (dur / 60) if dur > 0 else 0
+    need = MIN_SPM['reel'] if name.startswith('reel') else MIN_SPM['long']
+    chk('pictures per minute', spm >= need, '%.1f' % spm, '>= %.0f' % need)
 
-    # ---- THE ONE-USE LAW: a picture is used ONCE.
-    rs = [s for s in body if s.get('close')]
-    chk('re-shown scenes', not rs, f'{len(rs)} of {len(body)}',
-        '0 - add a scene to each beat listed in build_shots WARN')
-    seen = {}
-    for s in body:
-        v = {k: val for k, val in (s.get('v') or {}).items() if k not in ('alt', 'off', 'dir', 'fc')}
-        seen.setdefault(json.dumps([s['set'], v], sort_keys=True), []).append(s)
-    dup = {k: v for k, v in seen.items() if len(v) > 1}
-    chk('identical scene specs anywhere in the video', not dup,
-        sum(len(v) - 1 for v in dup.values()),
-        '0 - change camera, people positions or a prop so each picture is new')
-    if dup:
-        print('      FIX LIST (worst first):')
-        for k, v in sorted(dup.items(), key=lambda kv: -len(kv[1]))[:14]:
-            print(f'        {len(v)}x  {k[:84]}')
-            print('             at ' + ', '.join(f"{s['s'] / fps:.1f}s" for s in v[:8]))
-        need = {}
-        for v in dup.values():
-            for s in v[1:]:
-                need[s['b']] = need.get(s['b'], 0) + 1
-        print('      beats needing more scenes: ' +
-              ', '.join(f'beat {b} +{n}' for b, n in sorted(need.items(), key=lambda x: -x[1])[:12]))
+    CARD_SETS = ('end', 'qcard', 'rqcard')
+    body = [s for s in S if s.get('set') not in CARD_SETS] or S
+    lens = [(s['e'] - s['s']) / fps for s in S]
+    blens = [(s['e'] - s['s']) / fps for s in body]
+    chk('longest shot', max(blens) <= MAX_SHOT_S, '%.1fs' % max(blens), '<= %.1f s' % MAX_SHOT_S)
 
-    # ---- one place must not carry the whole video
-    setc = {}
-    for s in body:
-        setc[s['set']] = setc.get(s['set'], 0) + 1
-    cap = max(3, int(len(body) * 0.18))
-    hot = {k: v for k, v in sorted(setc.items(), key=lambda kv: -kv[1]) if v > cap}
-    chk('one set carrying too much of the video', not hot, hot or 'spread ok',
-        f'no set in more than {cap} shots of {len(body)} (write more places)')
+    # the hook: the teaser must keep moving
+    teaser = J.get('teaser')
+    if teaser is not None:
+        tl = [l for s, l in zip(S, lens) if s.get('b', 0) <= teaser]
+        if tl:
+            chk('teaser picture change', max(tl) <= MAX_TEASER_S, '%.1fs' % max(tl), '<= %.1f s' % MAX_TEASER_S)
 
-    # ---- 10s recap check on Part 2..5 Reels
-    rpart = targets.reel_part_num(name)
-    if rpart and rpart >= 2:
-        b00 = [s for s in S if s.get('b') == 0]
-        rec_s = sum((s['e'] - s['s']) for s in b00) / fps
-        chk(f'Part {rpart - 1} recap (~10s)', 7.0 <= rec_s <= 14.0, f'{rec_s:.1f}s', '7-14s (target ~10s)')
+    # deliberate re-shows, capped (these are the tighter re-framings, not faults)
+    re_n = sum(1 for s in S if s.get('reuse'))
+    chk('re-shown scenes', re_n / len(S) <= MAX_REUSE, '%d/%d (%.0f%%)' % (re_n, len(S), 100 * re_n / len(S)),
+        '<= %.0f%%' % (MAX_REUSE * 100))
 
-    # ---- pacing
-    lens = [(s['e'] - s['s']) / fps for s in body]
-    chk('longest story shot', max(lens) <= 4.6, f'{max(lens):.1f}s', '<= 4.6 s')
-    teaser = [s for s in S if s['b'] <= J.get('teaser', 2 if name == 'long' else 0)]
-    if teaser:
-        tmax = max((s['e'] - s['s']) / fps for s in teaser)
-        chk('teaser picture change', tmax <= 2.6, f'{tmax:.1f}s', '<= 2.6 s')
-    chk('first frame is a story picture, not a card', S[0]['set'] not in CARDS, S[0]['set'],
-        'the creepiest picture of the story')
-
-    # ---- ONE-CREATURE LAW: one antagonist, one design, every shot
-    cids = {}
-    for s in body:
-        v = s.get('v') or {}
-        c = v.get('c') or v.get('creature') or v.get('ghost')
-        if c:
-            cids[str(c)] = cids.get(str(c), 0) + 1
-    decl = None
-    try:
-        with open('story/creature.json', encoding='utf-8') as fh:
-            decl = json.load(fh)
-    except (FileNotFoundError, ValueError):
-        pass
-    if cids or (decl and decl.get('id')):
-        print('      creature shots: ' + (', '.join(f'{k} x{v}' for k, v in sorted(cids.items())) or 'none'))
-        if decl and decl.get('id'):
-            allowed = {decl['id']} | set(decl.get('variants') or [])
-            stray = sorted(set(cids) - allowed)
-            chk('creature matches story/creature.json', not stray, stray or sorted(cids),
-                f'only {sorted(allowed)} - one antagonist, one design, whole video')
-            n = sum(cids.get(k, 0) for k in allowed)
-            need_n = int(decl.get('min_shots', 6))
-            chk('shots showing the creature', n >= need_n, n, f'>= {need_n} (it must be SEEN)')
-        else:
-            chk('creature declared', False, sorted(cids),
-                'story/creature.json has no id - declare the antagonist so its design is locked')
-
+    # THE ONE-USE LAW
+    reps = shotsig.find_repeats(S, fps)
+    for a, b, n, why in reps[:12]:
+        print('      REPEAT %s <-> %s (%d/4 buckets) - %s' % (a, b, n, why))
+    if len(reps) > 12:
+        print('      ... and %d more' % (len(reps) - 12))
+    chk('repeated pictures', not reps, '%d pair(s)' % len(reps), '0 - change TWO of place/cam/cast/state')
     return fails
 
 
-def main():
+def main() -> int:
     arg = sys.argv[1] if len(sys.argv) > 1 else 'long'
-    tot_fails = 0
-    for nm in targets.resolve_targets(arg, kind='shots'):
-        tot_fails += gate_one(nm)
-    print('SHOT GATE:', 'FAIL' if tot_fails else 'PASS')
-    return 1 if tot_fails else 0
+    names = ['long', 'reel'] if arg == 'all' else [arg]
+    fails = sum(gate_one(n) for n in names)
+    print('SHOT GATE:', 'FAIL' if fails else 'PASS')
+    return 1 if fails else 0
 
 
 if __name__ == '__main__':

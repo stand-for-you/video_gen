@@ -1,11 +1,27 @@
-"""Cloud & Local 20-Job Render Planner.
+"""CLOUD RENDER PLAN - every video gets EXACTLY 20 GitHub Actions jobs.
 
-ALWAYS splits EVERY target video into EXACTLY 20 render jobs (JOBS_PER_VIDEO = 20),
-whether total frames are very small or very large.
+Runs first in the workflow (and on your own computer, to see the plan before you push).
 
-Supports: long, reel1..reel5, reels, all, legacy reel, thumbs.
-Outputs (GITHUB_OUTPUT format):
-  prefix, target, engine, jobs_per_video, matrix (all jobs), matrix_long, matrix_reel1..matrix_reel5, matrix_reel
+WHAT IT DOES
+  1. Asks tools/targets.py which videos this work folder makes. That list is decided by the
+     story, not by this file: a master over 3 minutes has already been cut into part videos by
+     tools/split_plan.py, and each part counts as its own video.
+  2. Gives EVERY video exactly JOBS_PER_VIDEO = 20 render jobs, whatever its length. A job is one
+     frame range of one composition. When a video has fewer than 20 frames the extra jobs are
+     marked skip=1 so the count stays exactly 20 and the matrix never collapses.
+  3. Prints the GitHub Actions outputs:
+        prefix     the file-name prefix
+        target     what was asked for (all | long | reel | long_pN | reel_pN)
+        videos     JSON list of the video names, in delivery order
+        matrix     JSON list of EVERY job (videos x 20), used by one dynamic matrix in the workflow
+
+WHY ONE MATRIX AND NOT ONE JOB BLOCK PER VIDEO
+  The number of part videos changes with every story, and a GitHub workflow cannot grow new job
+  blocks at run time. One matrix with max-parallel: 20 keeps the "20 jobs per video" rule exactly
+  while staying correct for 1 part or 14, and it also respects the free plan's 20-concurrent-job
+  limit instead of trying to start 280 runners at once.
+
+Inputs (environment): IN_PREFIX (optional), IN_TARGET (optional, default all).
 """
 from __future__ import annotations
 import json
@@ -19,34 +35,38 @@ sys.path[:0] = [os.path.join(ROOT, 'tools')]
 import targets  # noqa: E402
 
 JOBS_PER_VIDEO = 20
-FLAGS = '--scale=0.6 --crf=22 --muted --gl=swiftshader --timeout=240000 --log=error'
 
 
-def frames(name: str) -> int:
-    if os.path.exists('src/film.json'):
-        film = json.load(open('src/film.json', encoding='utf-8'))
-        ff = (film.get(name) or {}).get('filmFrames')
-        if ff:
-            return int(ff)
-    d = json.load(open(f'src/shots_{name}.json', encoding='utf-8'))
-    return int(d.get('frames') or d.get('total_frames'))
+def flags() -> str:
+    """Render flags. Quality first: full scale and a low CRF, as the engine is configured."""
+    cfg = json.load(open('engine.json', encoding='utf-8')) if os.path.exists('engine.json') else {}
+    scale = cfg.get('scale', 1.0)
+    return ('--scale=%s --crf=14 --muted --gl=swiftshader --timeout=240000 --log=error' % scale)
 
 
-def partition_20(n_frames: int) -> list[tuple[int, int, int]]:
-    """Return exact 20 entries of (a, b, skip): always 20 jobs even when n_frames < 20 or > 30000."""
-    n = max(0, int(n_frames))
+def frames_of(name: str) -> tuple[int, int]:
+    """(first frame, last frame + 1) for one video. A part is a frame range of its master."""
+    r = targets.part_range(name)
+    if r:
+        return r[0], r[1]
+    d = json.load(open('src/shots_%s.json' % targets.base_of(name), encoding='utf-8'))
+    return 0, int(d.get('frames') or d.get('total_frames'))
+
+
+def partition_20(a: int, b: int) -> list[tuple[int, int, int]]:
+    """Split frames [a, b) into EXACTLY 20 (start, end, skip) jobs, as evenly as possible.
+    Fewer than 20 frames: the leftover jobs come back with skip=1 so there are still exactly 20."""
+    n = max(0, int(b) - int(a))
     q, r = divmod(n, JOBS_PER_VIDEO)
-    ranges: list[tuple[int, int, int]] = []
-    cur = 0
+    out, cur = [], int(a)
     for i in range(JOBS_PER_VIDEO):
         cnt = q + (1 if i < r else 0)
         if cnt > 0:
-            a, b = cur, cur + cnt - 1
+            out.append((cur, cur + cnt - 1, 0))
             cur += cnt
-            ranges.append((a, b, 0))
         else:
-            ranges.append((0, 0, 1))
-    return ranges
+            out.append((0, 0, 1))
+    return out
 
 
 def prefix() -> str:
@@ -59,69 +79,53 @@ def prefix() -> str:
     if not p:
         p = 'Scroll_Kaos_Video'
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', p):
-        sys.exit(f'bad file prefix {p!r}: use only letters, numbers, _ and - (example: Night_Visitor)')
+        sys.exit('bad file prefix %r: use only letters, numbers, _ and - (example: Night_Visitor)' % p)
     return p
 
 
 def jobs_for(name: str) -> list[dict]:
-    if not os.path.exists(f'src/shots_{name}.json'):
-        return []
-    n = frames(name)
+    a, b = frames_of(name)
     comp = targets.comp_name(name)
+    f = flags()
     out = []
-    for i, (a, b, skip) in enumerate(partition_20(n)):
+    for i, (x, y, skip) in enumerate(partition_20(a, b)):
         out.append({
-            'key': name,
+            'video': name,
             'comp': comp,
             'i': i,
-            'a': a,
-            'b': b,
+            'a': x,
+            'b': y,
             'skip': skip,
-            'file': f'{name}_part{i}.mp4',
+            'file': '%s_part%02d.mp4' % (name, i),
             'parts': JOBS_PER_VIDEO,
-            'flags': FLAGS,
+            'flags': f,
         })
     return out
 
 
 def plan():
     target = (os.environ.get('IN_TARGET') or 'all').strip() or 'all'
-    valid = ('all', 'long', 'reels', 'reel', 'reel1', 'reel2', 'reel3', 'reel4', 'reel5', 'thumbs')
-    if target not in valid:
-        sys.exit(f'bad target {target!r} (expected one of {", ".join(valid)})')
-
-    per_video: dict[str, list[dict]] = {
-        'long': [], 'reel1': [], 'reel2': [], 'reel3': [], 'reel4': [], 'reel5': [], 'reel': []
-    }
-    combined: list[dict] = []
-
-    if target in ('all', 'long'):
-        per_video['long'] = jobs_for('long')
-        combined.extend(per_video['long'])
-
-    reel_list = (
-        targets.active_reels(kind='shots')
-        if target in ('all', 'reels')
-        else ([target] if target not in ('long', 'thumbs') else [])
-    )
-    for r in reel_list:
-        if r in per_video:
-            per_video[r] = jobs_for(r)
-            combined.extend(per_video[r])
-
-    return target, 'scroll-kaos-2d', combined, per_video
+    if target == 'thumbs':
+        return target, [], []
+    videos = targets.resolve(target)
+    matrix = []
+    for v in videos:
+        matrix.extend(jobs_for(v))
+    return target, videos, matrix
 
 
 if __name__ == '__main__':
-    t, eng, combined, per_video = plan()
-    print(f'prefix={prefix()}')
-    print(f'target={t}')
-    print(f'engine={eng}')
-    print(f'jobs_per_video={JOBS_PER_VIDEO}')
-    print(f'matrix={json.dumps(combined, separators=(",", ":"))}')
-    for k, jobs in per_video.items():
-        print(f'matrix_{k}={json.dumps(jobs, separators=(",", ":"))}')
+    t, videos, matrix = plan()
+    print('prefix=%s' % prefix())
+    print('target=%s' % t)
+    print('jobs_per_video=%d' % JOBS_PER_VIDEO)
+    print('videos=%s' % json.dumps(videos, separators=(',', ':')))
+    print('matrix=%s' % json.dumps(matrix, separators=(',', ':')))
     if '--show' in sys.argv:
-        for x in combined:
-            rng = 'SKIP' if x['skip'] else f"frames {x['a']}-{x['b']}"
-            print(f"  {x['comp']:5} part {x['i']:2d}/{JOBS_PER_VIDEO}: {rng:16} -> renders/{x['file']}", file=sys.stderr)
+        print('%d video(s) x %d jobs = %d GitHub Actions render jobs'
+              % (len(videos), JOBS_PER_VIDEO, len(matrix)), file=sys.stderr)
+        for v in videos:
+            a, b = frames_of(v)
+            r = targets.part_range(v)
+            extra = ('  %.1fs  cut: %s' % (r[2]['secs'], r[2]['cut_reason'])) if r else '  (whole video)'
+            print('  %-10s %-5s frames %6d-%-6d%s' % (v, targets.comp_name(v), a, b, extra), file=sys.stderr)

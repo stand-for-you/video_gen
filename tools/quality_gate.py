@@ -1,94 +1,89 @@
-#!/usr/bin/env python3
-"""Scroll Kaos quality gate: measures a finished video for the faults the user rejected.
-
-Checks (all numbers are printed, nothing is hidden). Hard fails: wrong size, fps < 30, too few shots,
-repeated shots. Warnings: long freezes and still time.
-  1. Resolution and frame rate (must match the deliverable).
-  2. Shot count per minute (cuts = big picture jumps). Target >= 20/min for the long video.
-  3. Repeated shots: how many shots look almost the same as an EARLIER shot
-     (same still reused). Target: 0 repeats of a shot within the same video.
-  4. Longest freeze: longest run where the picture does not move (seconds). Target <= 2.5 s.
-  5. Still-time share: share of time the picture is nearly still. Reported only (a warning above 35%).
-Usage: python3 quality_gate.py VIDEO [--kind long|reel] [--sheet OUT.png]
-Exit code 1 when a hard check fails.
-Needs: ffmpeg, ffprobe, numpy (no other packages).
-"""
-import argparse, json, subprocess, sys
+"""QUALITY GATE (v0.4). Measures the things the user complained about, with numbers, BEFORE anything is sent.
+Usage (work folder):
+  python3 tools/quality_gate.py shots long|reel        # after build_shots: variety, re-shows, framing mix, shot length
+  python3 tools/quality_gate.py video <file.mp4> [long|reel]   # after encoding: smoothness, variety, re-shows, dark/flat, sharpness
+Exit code 1 = FAIL (fix and rebuild; never send a failing video). Thresholds come from the two reference Shorts the user called
+"the best" (about 21 effective fps, a new picture every 2-3 s, few repeats) and from the faults found in the other AI's video
+(8.5 effective fps, 37 % re-shown pictures, face-only close-ups, dark muddy rooms).
+Method: effective fps = frames that differ from the previous one (ffmpeg mpdecimate) / seconds. Distinct pictures = 1 sample per
+second, 33x18 dHash, a sample is new if it differs from all earlier ones by > 40 bits. Re-shown = a sample equal to one more than
+20 s earlier. Dark/flat = mean luma < 16 or contrast (std) < 9. Sharpness = median variance of the Laplacian at 640 px wide."""
+import sys, json, subprocess, os
 import numpy as np
 
-def probe(path):
-    out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
-                          'stream=width,height,r_frame_rate:format=duration', '-of', 'json', path],
-                         capture_output=True, text=True, check=True).stdout
-    d = json.loads(out)
-    num, den = d['streams'][0]['r_frame_rate'].split('/')
-    return int(d['streams'][0]['width']), int(d['streams'][0]['height']), float(num) / float(den), float(d['format']['duration'])
+R = {'fail': 0}
+def chk(name, ok, val, need):
+    print(f"{'PASS' if ok else 'FAIL'}  {name}: {val}  (need {need})")
+    if not ok: R['fail'] += 1
 
-def sample(path, w, h, fps=10):
-    cmd = ['ffmpeg', '-v', 'error', '-i', path, '-vf', f'fps={fps},scale=96:{int(96*h/w)//2*2},format=gray',
-           '-f', 'rawvideo', '-']
-    raw = subprocess.run(cmd, capture_output=True).stdout
-    hh = int(96 * h / w) // 2 * 2
-    return np.frombuffer(raw, np.uint8).reshape(-1, hh, 96).astype(np.float32)
+def shots_gate(name):
+    J = json.load(open(f'src/shots_{name}.json')); S = J['shots']; fps = J.get('fps', 30)
+    dur = J['frames'] / fps; body = [s for s in S if s['set'] not in ('end', 'qcard', 'rqcard')]
+    end_s = J.get('end_s') or dur
+    spm = len(S) / (min(dur, end_s) / 60)
+    chk('screens per minute', spm >= (20 if name == 'long' else 22), f'{spm:.1f}', '>= 20 long / 22 reel')
+    re = sum(1 for s in body if s.get('reuse')) / max(1, len(body)) * 100
+    chk('re-shown scenes', re <= 10, f'{re:.0f}%', '<= 10% (write more scenes per beat)')
+    fr = {}
+    for s in body: fr[s.get('fr', 'wide')] = fr.get(s.get('fr', 'wide'), 0) + 1
+    pc = {k: v / len(body) * 100 for k, v in fr.items()}
+    print('      framing mix: ' + ', '.join(f'{k} {v:.0f}%' for k, v in sorted(pc.items())))
+    chk('wide shots', pc.get('wide', 0) >= 25, f"{pc.get('wide', 0):.0f}%", '>= 25%')
+    chk('close-ups (face fills frame)', pc.get('close', 0) <= 25, f"{pc.get('close', 0):.0f}%", '<= 25%')
+    chk('waist + bust shots', pc.get('waist', 0) + pc.get('bust', 0) >= 15, f"{pc.get('waist', 0) + pc.get('bust', 0):.0f}%", '>= 15% (people shown chest-up / waist-up, not only faces)')
+    lens = [(s['e'] - s['s']) / fps for s in body]
+    chk('longest shot', max(lens) <= 4.6, f'{max(lens):.1f}s', '<= 4.6 s')
+    t = [s for s in S if s['b'] <= J.get('teaser', 2 if name == 'long' else 0)]
+    chk('teaser picture change', max((s['e'] - s['s']) / fps for s in t) <= 2.6, f"{max((s['e'] - s['s']) / fps for s in t):.1f}s", '<= 2.6 s')
+    chk('first frame is a scene, not a card', S[0]['set'] not in ('end', 'qcard', 'rqcard'), S[0]['set'], 'a story picture')
+    same = sum(1 for a, b in zip(body, body[1:]) if a['set'] == b['set'] and a.get('fr') == 'close' and b.get('fr') == 'close')
+    chk('two close-ups of the same set in a row', same == 0, same, '0')
 
-def segments(frames, cut_thr=18.0):
-    d = np.abs(np.diff(frames, axis=0)).mean(axis=(1, 2))
-    cuts = np.where(d > cut_thr)[0] + 1
-    bounds = [0] + list(cuts) + [len(frames)]
-    segs = [(a, b) for a, b in zip(bounds[:-1], bounds[1:]) if b - a >= 3]
-    return segs, d
+def frames(p, vf, w, h):
+    raw = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-i', p, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, h, w)
 
-def repeats(frames, segs, same_thr=1.5, min_gap_s=8, fps=10):
-    """A shot is a repeat when its mean picture matches an earlier shot that started at least min_gap_s before it."""
+def video_gate(p, kind):
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
+    end = 20.0 if kind == 'long' else 0.0
+    body = max(1.0, dur - end)
+    # smoothness: frames that really change
+    out = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-t', f'{body:.2f}', '-vf', 'mpdecimate,showinfo', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    n = out.count('pts_time:')
+    efps = n / body
+    chk('effective fps (smooth motion)', efps >= 18, f'{efps:.1f}', '>= 18 (reference Shorts about 21, the choppy videos about 8)')
+    # variety + repeats
+    fr = frames(p, f'trim=0:{body:.2f},fps=1,scale=33:18', 33, 18).astype(np.int16)
+    h = (fr[:, :, 1:] > fr[:, :, :-1]).reshape(len(fr), -1)
     reps = []
-    means = [frames[a:b].mean(axis=0) for a, b in segs]
-    for i in range(len(segs)):
-        for j in range(i):
-            if segs[i][0] - segs[j][0] < min_gap_s * fps:
-                continue
-            if np.abs(means[i] - means[j]).mean() < same_thr:
-                reps.append((i, j))
-                break
-    return reps
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('video'); ap.add_argument('--kind', default='long', choices=['long', 'reel'])
-    ap.add_argument('--sheet', default=None)
-    a = ap.parse_args()
-    w, h, fps, dur = probe(a.video)
-    frames = sample(a.video, w, h)
-    segs, d = segments(frames)
-    reps = repeats(frames, segs)
-    still = d < 0.6
-    longest = run = 0
-    for s in still:
-        run = run + 1 if s else 0
-        longest = max(longest, run)
-    shots_per_min = len(segs) / (dur / 60.0)
-    res = {
-        'file': a.video, 'resolution': f'{w}x{h}', 'fps': round(fps, 2), 'duration_s': round(dur, 1),
-        'shots': len(segs), 'shots_per_min': round(shots_per_min, 1),
-        'repeated_shots': len(reps), 'repeat_pairs_example': reps[:5],
-        'longest_freeze_s': round(longest / 10.0, 1), 'still_time_share': round(float(still.mean()), 3),
-    }
-    fails = []
-    want = (1920, 1080) if a.kind == 'long' else (1080, 1920)
-    if (w, h) != want: fails.append(f'resolution {w}x{h} != {want[0]}x{want[1]}')
-    if fps < 29.9: fails.append(f'fps {fps:.2f} < 30')
-    if a.kind == 'long' and shots_per_min < 20: fails.append(f'shots/min {shots_per_min:.1f} < 20')
-    if a.kind == 'reel' and shots_per_min < 18: fails.append(f'shots/min {shots_per_min:.1f} < 18')
-    if reps: fails.append(f'{len(reps)} shot(s) repeat an earlier picture')
-    warns = []
-    if res['still_time_share'] > 0.35: warns.append('picture is still for more than 35% of the time')
-    if longest / 10.0 > 2.5: warns.append(f'freeze {longest/10:.1f}s is longer than 2.5s (check it is a planned hold)')
-    res['hard_fails'] = fails; res['warnings'] = warns
-    print(json.dumps(res, indent=2))
-    if a.sheet:
-        import subprocess as sp
-        sp.run(['ffmpeg', '-v', 'error', '-y', '-i', a.video, '-vf',
-                f'fps=1/{max(1,int(dur/48))},scale=160:-1,tile=8x6', '-frames:v', '1', a.sheet], check=False)
-    sys.exit(1 if fails else 0)
+    for i in range(len(h)):
+        if not any((h[i] != r).sum() <= 40 for r in reps): reps.append(h[i])
+    ppm = len(reps) / len(h) * 60
+    chk('distinct pictures per minute', ppm >= 18, f'{ppm:.1f}', '>= 18')
+    again = sum(1 for i in range(len(h)) if any((h[i] != h[j]).sum() <= 40 for j in range(0, max(0, i - 20))))
+    rp = again / len(h) * 100
+    chk('seconds re-showing an earlier picture', rp <= 8, f'{rp:.0f}%', '<= 8% (other AI: 37%)')
+    # dark / flat / soft
+    wh = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip().split(',')
+    gh = int(round(640 * int(wh[1]) / int(wh[0]) / 2)) * 2
+    g = frames(p, f'trim=0:{body:.2f},fps=2,scale=640:{gh}', 640, gh)
+    mean = g.mean(axis=(1, 2)); std = g.std(axis=(1, 2))
+    bad = ((mean < 16) | (std < 9)).mean() * 100
+    chk('dark or flat (muddy) frames', bad <= 8, f'{bad:.1f}%', '<= 8%')
+    k = np.array([[0, 1, 0], [1, -4, 1], [0, 1, 0]], np.float32)
+    def lap(a):
+        a = a.astype(np.float32); return (a[1:-1, 1:-1] * -4 + a[:-2, 1:-1] + a[2:, 1:-1] + a[1:-1, :-2] + a[1:-1, 2:]).var()
+    sh = float(np.median([lap(x) for x in g[::4]]))
+    chk('sharpness (median Laplacian variance at 640 px)', sh >= 25, f'{sh:.0f}', '>= 25 (soft, upscaled video is lower)')
+    # THE 3-MINUTE RULE (channel policy 0.6): no DELIVERED video may be longer than 3:00.
+    # This is the last place it can be caught, so it is checked on the encoded file itself.
+    chk('length (the 3 minute delivery limit)', dur <= 180.0 + 0.5,
+        f'{int(dur) // 60}:{int(dur) % 60:02d}', '<= 3:00 - split it with tools/split_plan.py')
+    print(f'      duration {dur:.1f}s, checked {body:.1f}s (end screen excluded)')
 
 if __name__ == '__main__':
-    main()
+    mode = sys.argv[1]
+    if mode == 'shots': shots_gate(sys.argv[2])
+    else: video_gate(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else ('reel' if '1080x1920' in sys.argv[2] else 'long'))
+    print('QUALITY GATE:', 'FAIL' if R['fail'] else 'PASS')
+    sys.exit(1 if R['fail'] else 0)

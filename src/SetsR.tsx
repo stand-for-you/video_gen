@@ -1,536 +1,301 @@
 import React from 'react';
-import { INK, Hand, rng } from './Kit';
-import { sf } from './Beast';
-import { Walls, Planks, Door, Blinds, Bed, Nightstand, Frame, Vanity, Mirror, LightBar, Curtain, Sedan, Concrete, StreetLamp, Keys, R, Glow } from './IH';
-import { P, ChildNoah, AdultNoah, Person, FaceClose, Ickbarr, IckbarrHead, SewingMachine, Bookshelf, TeethJar, BloodPool, HammerProp, NOAH, MOM, GARAGE_MAN } from './IK';
-import { CAST } from './Cast';
-const QUESTION = 'Would you have fed him?';
+import { AbsoluteFill } from 'remotion';
+import { Set3, SetP } from './Stage3';
+import { CamSpec } from './k3/Cam';
+import { V3, M, ss } from './k3/core';
+import { Night, Ground, Mist } from './k3/World';
+import { Forest, DeadTree } from './k3/Nature';
+import { Table } from './k3/Interior';
+import { Person } from './k3/Person';
+import { introCam, CreatureLight, IntroBeat, flashK } from './k3/Intro';
+import {
+  KIT, BOY, BOY_DAY, TEEN, ADULT, ADULT_HOME, MOM, SIS, MAN, sleepY,
+  ICK_SPEC, Ickbarr, IckbarrIntro, ToothPile, DentureGlass, CarKeys,
+  ChildBedroom, SewingKitchen, NightmareForest, SuburbanStreet, ParkingGarage, Apartment22, d,
+} from './ICK';
 
-// ===== 9:16 NATIVE scene sets (1080x1920) for Kit (m) "Ickbarr Bigelsteine". Must NEVER import SetsL.tsx.
-export const W = 1080, H = 1920;
-type SP = { f: number; v: any };
-const FY = 1360;
-const Dark: React.FC<{ op?: number }> = ({ op = 0.22 }) => <R c="#06040a" op={op} />;
+// =============================================================================================================
+//  9:16 REEL 3D SETS (src/SetsR.tsx) — DRAWN AGAIN FOR VERTICAL PORTRAIT (no import from SetsL.tsx!).
+//  Subjects & tags sit in upper-middle (y ~ 220..1380) so burned-in captions at y ~ 1490 never cover faces.
+// =============================================================================================================
 
-// 1. Ickbarr character spotlight (vertical composition, centered in y 420..1360 safe zone)
-const ickstill: React.FC<SP> = ({ f, v }) => {
-  const st = v.state || 'awakened';
-  const ang = v.angle || 'front';
-  return (
-    <g>
-      <Walls W={W} fy={FY} c={P.dk2} d={P.dk} />
-      <Blinds x={660} y={240} w={320} h={420} f={f} seed={4} open={0.45} />
-      <Frame x={90} y={310} w={210} h={160} kind={1} />
-      <Planks W={W} H={H} fy={FY} c={P.floor} d={P.floorD} />
-      <Glow x={820} y={450} r={460} ry={420} c={P.moon} op={0.22} />
-      <Glow x={v.x ?? 540} y={v.y ?? 880} r={440} ry={420} c={st === 'awakened' ? '#92b89a' : P.amber} op={0.2} />
-      {v.headOnly ? (
-        <Ickbarr x={v.x ?? 540} y={(v.y ?? 780) + 1150 * (v.k ?? 1.2)} s={v.k ?? 1.2} f={f} state={st === 'ceiling' ? 'awakened' : st} angle={ang} talk={!!v.talk} />
-      ) : (
-        <Ickbarr x={v.x ?? 540} y={v.y ?? FY + 20} s={v.k ?? 0.62} f={f} state={st} angle={ang} talk={!!v.talk} />
-      )}
-      {v.blood && <BloodPool x={540} y={FY + 40} rx={130} ry={28} />}
-      <Dark op={v.dark ?? 0.16} />
-    </g>
-  );
+export const rapt_ceiling: Set3 = ({ t, v, tag }: SetP) => {
+  if (v?.tag === 'eyes') tag({ at: [1.7, 2.48, -2.0], text: 'WHITE BUTTON EYES', side: -1, at2: 0.25 });
+  if (v?.tag === 'teeth') tag({ at: [1.75, 2.32, -1.92], text: 'RAZOR TEETH', side: -1, at2: 0.45 });
+  return (<>
+    <Night t={t} indoor density={0.03} amb={0.55} moonI={0.95} rim={0.55} fill={0.42} disc={null} stars={false} fog={KIT.fog} />
+    <Apartment22 t={t} lamp={v?.lamp ?? 0.55} dentures />
+    {v?.hero !== false && <Person s={v?.coat ? ADULT : ADULT_HOME} at={[-0.1, 0, 0.45]} rot={2.5} t={t} pose={v?.pose || 'look'} expr={v?.expr || 'fear'} seed={14} />}
+    <Ickbarr at={[1.78, 2.48, -2.05]} rot={-0.65} rx={0.55} rz={0.2} t={t} form="elder" ceiling jaw={0.6} seed={15} />
+    <CreatureLight at={[1.78, 1.85, -2.05]} h={1.8} keyL={3.4} fillL={1.8} c={KIT.cold} c2="#3b6e44" />
+  </>);
+};
+rapt_ceiling.cam = (v): CamSpec => ({
+  p: v?.fr === 'close' ? [0.05, 2.32, 0.48] : [-0.85, 1.38, d(v, 3.0) + 0.3],
+  l: v?.fr === 'close' ? [1.55, 2.66, -1.75] : [0.75, 1.55, -1.3],
+  fov: v?.fr === 'close' ? 54 : 62,
+  move: v?.cm || 'arc',
+  amt: 0.3,
+  dir: v?.dir ?? 1,
+});
+
+export const rapt_room: Set3 = ({ t, v, tag }: SetP) => {
+  if (v?.tag === 'dentures') tag({ at: [-0.2, 0.85, -2.2], text: 'DENTURES', side: 1, at2: 0.3 });
+  return (<>
+    <Night t={t} indoor density={0.028} amb={0.6} moonI={0.95} rim={0.55} fill={0.42} disc={null} stars={false} fog={KIT.fog} />
+    <Apartment22 t={t} lamp={0.75} dentures />
+    <Person s={v?.coat ? ADULT : ADULT_HOME} at={[0.5, 0, -0.5]} rot={-0.35} t={t} pose={v?.pose || 'idle'} expr={v?.expr || 'fear'} seed={17} />
+  </>);
+};
+rapt_room.cam = (v): CamSpec => ({
+  p: v?.fr === 'detail' ? [0.3, 1.15, -1.25] : [-1.05, 1.5, d(v, 3.2)],
+  l: v?.fr === 'detail' ? [-0.2, 0.72, -2.2] : [0.25, 0.9, -0.9],
+  fov: v?.fr === 'detail' ? 50 : 60,
+  move: v?.cm || 'push',
+  amt: 0.28,
+  dir: v?.dir ?? 1,
+});
+
+export const rkid_bed: Set3 = ({ t, v, tag }: SetP) => {
+  if (v?.tag === 'sleep') tag({ at: [-1.65, 0.75, 0.1], text: 'AGE SIX', side: 1, at2: 0.3 });
+  const sleeping = !v?.pose || v?.pose === 'sleep';
+  return (<>
+    <Night t={t} indoor density={0.03} amb={0.6} moonI={0.95} rim={0.5} fill={0.42} disc={null} stars={false} fog={KIT.fog} />
+    <ChildBedroom t={t} nightlight={1} closet={0.18} windowFace={v?.windowFace} bump={sleeping ? 0 : 1} />
+    {sleeping
+      ? <Person s={BOY} at={[-1.65, sleepY(BOY), 0.55]} rot={0} t={t} pose="sleep" expr={v?.expr || 'fear'} seed={3} />
+      : <Person s={BOY} at={[-0.6, 0, 0.7]} rot={0.4} t={t} pose={v?.pose} expr={v?.expr || 'fear'} seed={4} />}
+    {v?.doll && <Ickbarr at={[-1.18, 0.56, 0.38]} rot={0.25} t={t} form="doll" pose="sit" seed={6} />}
+  </>);
+};
+rkid_bed.cam = (v): CamSpec => ({
+  p: [1.05, 1.52, d(v, 3.2) + 0.2],
+  l: [-1.05, 0.72, 0.0],
+  fov: 58,
+  move: v?.cm || 'arc',
+  amt: 0.28,
+  dir: v?.dir ?? 1,
+});
+
+export const rsewing: Set3 = ({ t, v, tag }: SetP) => {
+  if (v?.tag === 'sew') tag({ at: [-0.45, 0.96, 0.2], text: 'SOCK MONSTER', side: 1, at2: 0.3 });
+  return (<>
+    <Night t={t} indoor density={0.018} amb={0.78} moonI={0.7} rim={0.55} fill={0.45} disc={null} stars={false} fog={KIT.fog} />
+    <SewingKitchen t={t} morning={v?.morning ?? true} />
+    <Person s={MOM} at={[0.0, 0.08, -0.55]} rot={0} t={t} pose="sit" expr="calm" seed={4} />
+    {v?.boy && <Person s={BOY_DAY} at={[-0.7, 0.08, 0.95]} rot={Math.PI} t={t} pose="sit" expr="calm" seed={5} />}
+    <Ickbarr at={[0.32, 0.82, 0.12]} rot={-0.3} t={t} form="doll" pose="sit" jaw={0.25} seed={9} />
+  </>);
+};
+rsewing.cam = (v): CamSpec => ({
+  p: [1.15, 1.52, d(v, 2.8)],
+  l: [0.0, 0.88, 0.05],
+  fov: 58,
+  move: v?.cm || 'push',
+  amt: 0.24,
+  dir: v?.dir ?? 1,
+});
+
+export const rick_explain: Set3 = ({ t, v, tag }: SetP) => {
+  const form = v?.form || 'doll';
+  const sc = form === 'doll' ? 1.85 : 1.0;
+  const h = (form === 'doll' ? 0.56 : 1.98) * sc;
+  if (v?.part === 'face') {
+    tag({ at: [0.16, h * 0.85, 0.15], text: 'GREEN SOCK CHEEK', side: 1, at2: 0.25 });
+    tag({ at: [-0.14, h * 0.77, 0.18], text: 'ZIGZAG TEETH', side: -1, at2: 0.75 });
+  } else {
+    tag({ at: [-0.25, h * 0.5, 0.1], text: 'STRIPED SOCKS', side: -1, at2: 0.25 });
+    tag({ at: [0.18, h * 0.95, 0.05], text: 'CAT EARS', side: 1, at2: 0.75 });
+  }
+  return (<>
+    <Night t={t} density={0.025} amb={0.78} moonI={2.1} rim={0.85} fill={0.65} disc={null} stars={false} fog={KIT.fog} />
+    <Ground flat={16} c="#1a221d" />
+    <Mist t={t} n={5} area={[-4, 4, -4, 4]} y={0.25} o={0.12} c={KIT.fog} size={5} />
+    <Ickbarr at={[0, 0.18, 0]} rot={v?.rot ?? 0.2} t={t} form={form} scale={sc} pose={v?.pose || 'stand'} jaw={v?.jaw ?? 0.45} seed={7} />
+    <CreatureLight at={[0, 0.18, 0]} h={h} keyL={3.8} fillL={2.0} c={KIT.cold} c2={KIT.warm} />
+  </>);
+};
+rick_explain.cam = (v): CamSpec => {
+  const form = v?.form || 'doll';
+  const yTop = form === 'doll' ? 1.04 : 1.98;
+  const fr = v?.fr || 'wide';
+  const isClose = fr === 'close' || fr === 'detail';
+  const isBust = fr === 'bust';
+  const isWaist = fr === 'waist';
+  const bend = v?.pose === 'bend' || v?.pose === 'loom' || v?.pose === 'crouch';
+  const stalk = v?.pose === 'stalk';
+  const y = 0.18 + (bend ? (isClose ? yTop * 0.54 : yTop * 0.50) : (isClose ? yTop * 0.78 : isBust ? yTop * 0.74 : isWaist ? yTop * 0.66 : yTop * 0.48));
+  const dist = isClose ? (form === 'doll' ? 1.45 : 1.85) : isBust ? (form === 'doll' ? 1.75 : 2.35) : isWaist ? (form === 'doll' ? 2.15 : 2.95) : (form === 'doll' ? 2.55 : 3.25);
+  return { p: [0.25, y + 0.12, dist + (bend ? 0.55 : stalk ? 0.35 : 0)], l: [0, y - 0.10, bend ? 0.35 : 0], fov: isClose ? 48 : 54, move: v?.cm || 'orbit', amt: 0.32, dir: v?.dir ?? 1 };
 };
 
-// 2. Childhood bedroom (tall walls, window above bed, nightstand + lamp, folded blankets)
-const kidbed: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={FY} c={P.wall} d={P.wallD} />
-    <Blinds x={560} y={240} w={400} h={400} f={f} seed={2} open={v.openWin ? 0.65 : 0.35} />
-    {v.faceOut && (
-      <g opacity={0.72}>
-        <ellipse cx={760} cy={430} rx={58} ry={76} fill="#cbd4de" stroke={INK} strokeWidth={5} />
-        <circle cx={738} cy={415} r={10} fill="#0a070d" />
-        <circle cx={782} cy={415} r={10} fill="#0a070d" />
-      </g>
-    )}
-    <Frame x={110} y={320} w={210} h={160} kind={0} />
-    <Planks W={W} H={H} fy={FY} c={P.floor} d={P.floorD} />
-    <ellipse cx={540} cy={FY + 120} rx={420} ry={58} fill={P.carpet} stroke={INK} strokeWidth={6} />
-    <Nightstand x={150} y={FY + 15} s={0.85} t="11:42" />
-    {v.lamp !== false && <Glow x={150} y={FY - 300} r={420} ry={340} c={P.amber} op={0.34} />}
-    <Glow x={760} y={440} r={440} ry={400} c={P.moon} op={0.22} />
-    <Bed x={670} y={FY + 20} s={0.84} state={v.bedState || 'slept'} f={f} />
-    {v.who === 'child' && <ChildNoah x={v.nx ?? 890} y={FY + 45} k={0.25} f={f} expr={v.expr || 'fear'} mode={v.mode || 'idle'} />}
-    {v.who === 'adult' && <AdultNoah x={v.nx ?? 890} y={FY + 45} s={0.24} f={f} view={v.view || 'three'} expr={v.expr || 'fear'} mode={v.mode || 'idle'} />}
-    {v.ick === 'pillow' && <Ickbarr x={470} y={FY - 220} s={0.24} f={f} state="toy" angle="three" />}
-    {v.ick === 'under' && <Ickbarr x={670} y={FY + 30} s={0.22} f={f} state="toy" angle="front" />}
-    {v.ick === 'standing' && <Ickbarr x={670} y={FY - 210} s={0.35} f={f} state="awakened" angle={v.angle || 'front'} talk={!!v.talk} />}
-    {v.blood && <BloodPool x={470} y={FY - 215} rx={52} ry={14} />}
-    <Dark op={v.dark ?? 0.22} />
-  </g>
-);
-
-// 3. Sewing corner (vertical framing: Mom + sewing table + sock basket)
-const sewing: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={FY} c="#5a473a" d="#3b2d23" />
-    <Blinds x={100} y={240} w={300} h={360} f={f} seed={9} open={0.4} />
-    <Frame x={680} y={280} w={230} h={170} kind={2} />
-    <Planks W={W} H={H} fy={FY} c={P.floor} d={P.floorD} />
-    <rect x={340} y={FY - 280} width={640} height={36} fill="#4c3829" stroke={INK} strokeWidth={8} />
-    <rect x={370} y={FY - 244} width={36} height={244} fill="#36261a" stroke={INK} strokeWidth={6} />
-    <rect x={920} y={FY - 244} width={36} height={244} fill="#36261a" stroke={INK} strokeWidth={6} />
-    <Glow x={580} y={640} r={540} ry={480} c={P.amber} op={0.36} />
-    <SewingMachine x={600} y={FY - 280} s={0.82} f={f} />
-    <path d="M890,1360 L865,1235 H1015 L990,1360Z" fill="#6b543a" stroke={INK} strokeWidth={7} />
-    <ellipse cx={915} cy={1230} rx={36} ry={18} fill={P.sockGrn} stroke={INK} strokeWidth={5} />
-    <ellipse cx={965} cy={1232} rx={36} ry={18} fill={P.cream} stroke={INK} strokeWidth={5} />
-    {v.mom !== false && <Person s={MOM} x={200} y={FY + 35} k={0.24} f={f} expr={v.expr || 'neutral'} />}
-    {v.ick && <Ickbarr x={840} y={FY - 275} s={0.23} f={f} state="toy" angle={v.angle || 'three'} />}
-    <Dark op={v.dark ?? 0.16} />
-  </g>
-);
-
-// 4. Closet door
-const closet: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={FY} c={P.wall} d={P.wallD} />
-    <Frame x={110} y={290} w={210} h={160} kind={1} />
-    <Planks W={W} H={H} fy={FY} c={P.floor} d={P.floorD} />
-    <Glow x={220} y={420} r={420} ry={340} c={P.amber} op={0.25} />
-    <Glow x={820} y={560} r={420} ry={360} c={P.moon} op={0.18} />
-    <Door x={580} y={FY + 15} s={1.18} open={v.open ?? 0.18} c="#6d5d4d" frame={P.trim}
-      inner={v.shadow ? (
-        <g>
-          <ellipse cx={580} cy={FY - 300} rx={86} ry={210} fill="#040308" />
-          <circle cx={555} cy={FY - 395} r={9} fill="#e8edf2" />
-          <circle cx={605} cy={FY - 395} r={9} fill="#e8edf2" />
-        </g>
-      ) : undefined}
-    />
-    <Nightstand x={910} y={FY + 15} s={0.85} t="12:14" />
-    {v.who === 'child' && <ChildNoah x={250} y={FY + 40} k={0.26} f={f} expr={v.expr || 'fear'} />}
-    {v.ick !== 'none' && <Ickbarr x={v.ix ?? 580} y={FY + 25} s={0.34} f={f} state={v.state || 'toy'} angle={v.angle || 'front'} />}
-    <Dark op={v.dark ?? 0.22} />
-  </g>
-);
-
-// 5. Bedroom window
-const bedroomwin: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={FY} c={P.wallD} d={P.dk2} />
-    <Planks W={W} H={H} fy={FY} c={P.floor} d={P.floorD} />
-    <Glow x={540} y={640} r={540} ry={480} c={P.moon} op={0.28} />
-    <Blinds x={220} y={320} w={640} h={580} f={f} seed={7} open={0.75}
-      outside={
-        <g>
-          <rect x={200} y={300} width={680} height={620} fill="#0e1424" />
-          <circle cx={720} cy={430} r={62} fill={P.moon} opacity={0.85} />
-          {v.faceOut && (
-            <g opacity={0.72}>
-              <ellipse cx={420} cy={590} rx={68} ry={88} fill="#a6b2c2" stroke={INK} strokeWidth={5} />
-              <circle cx={398} cy={574} r={12} fill="#07050a" />
-              <circle cx={442} cy={574} r={12} fill="#07050a" />
-            </g>
-          )}
-        </g>
-      }
-    />
-    <Curtain x={175} y={300} h={640} f={f} side={1} c="#4b3540" wind={0.4} />
-    <Curtain x={735} y={300} h={640} f={f} side={1} c="#4b3540" wind={0.4} />
-    {v.extraCurtain && <Curtain x={450} y={300} h={640} f={f} side={1} c="#241c28" wind={0.2} />}
-    <rect x={200} y={FY - 220} width={680} height={220} fill="#443226" stroke={INK} strokeWidth={8} />
-    {v.ick && <Ickbarr x={540} y={FY - 215} s={0.34} f={f} state={v.state || 'toy'} angle={v.angle || 'three'} />}
-    {v.who === 'child' && <ChildNoah x={220} y={FY + 40} k={0.26} f={f} expr="fear" />}
-    <Dark op={v.dark ?? 0.2} />
-  </g>
-);
-
-// 6. Dream world
-const dreamworld: React.FC<SP> = ({ f, v }) => {
-  const t = sf(f, 3);
-  return (
-    <g>
-      <R c="#0d0816" />
-      <Glow x={540} y={760} r={640} ry={580} c="#502a68" op={0.45} />
-      <Glow x={540} y={1240} r={620} ry={340} c="#264a3a" op={0.28} />
-      {[160, 910].map((dx, i) => (
-        <g key={i} transform={`translate(${dx},${560 + Math.sin(t / 14 + i) * 24}) rotate(${i === 0 ? -9 : 11})`}>
-          <rect x={-95} y={-200} width={190} height={380} fill="#181022" stroke={INK} strokeWidth={8} />
-          <rect x={-70} y={-170} width={140} height={140} fill="none" stroke="#4a365e" strokeWidth={5} />
-        </g>
-      ))}
-      {Array.from({ length: 4 }).map((_, i) => (
-        <ellipse key={i} cx={220 + i * 220 + Math.sin(t / 18 + i) * 35} cy={FY - 20 + (i % 2) * 40}
-          rx={260} ry={58} fill="#8b7ba6" opacity={0.18} />
-      ))}
-      {v.ghouls !== false && [820, 950].map((gx, i) => (
-        <g key={i} transform={`translate(${gx},${FY - 40 + Math.sin(t / 10 + i) * 14})`}>
-          <path d="M-75,0 C-85,-240 -52,-420 0,-450 C52,-420 85,-240 75,0Z" fill="#07050a" stroke="#2c1d3d" strokeWidth={5} />
-          <circle cx={-20} cy={-350} r={9} fill="#e8e2d0" />
-          <circle cx={20} cy={-350} r={9} fill="#e8e2d0" />
-        </g>
-      ))}
-      {v.who !== 'none' && <ChildNoah x={v.nx ?? 300} y={FY + 20} k={0.27} f={f} expr={v.expr || 'neutral'} />}
-      {v.ick !== false && <Ickbarr x={v.ix ?? 640} y={FY + 20} s={v.k ?? 0.45} f={f} state="dream" angle={v.angle || 'three'} talk={!!v.talk} />}
-      {v.tooth && (
-        <g transform={`translate(490,${780 + Math.sin(t / 8) * 10}) scale(1.7)`}>
-          <Glow x={0} y={0} r={80} c={P.amber} op={0.45} />
-          <path d="M-18,-20 Q0,-30 18,-20 L13,22 L3,8 L-3,22 L-13,22Z" fill="#f3eee2" stroke={INK} strokeWidth={4} />
-        </g>
-      )}
-      <Dark op={v.dark ?? 0.14} />
-    </g>
-  );
+export const rkid_guard: Set3 = ({ t, v, tag }: SetP) => {
+  const spot = v?.spot || 'closet';
+  if (v?.tag === 'guard') tag({ at: [-1.8, 0.8, -1.6], text: spot === 'window' ? 'WINDOW WATCH' : 'CLOSET GUARD', side: 1, at2: 0.25 });
+  return (<>
+    <Night t={t} indoor density={0.03} amb={0.58} moonI={0.95} rim={0.5} fill={0.42} disc={null} stars={false} fog={KIT.fog} />
+    <ChildBedroom t={t} nightlight={1} closet={spot === 'closet' ? 0.4 : 0.05} windowFace={spot === 'window'} shelfDoll={spot === 'shelf'} />
+    {spot === 'closet' && <>
+      <Person s={BOY} at={[-1.4, 0, -1.25]} rot={-1.0} t={t} pose="cower" expr="fear" seed={7} />
+      <Ickbarr at={[-2.35, 0, -1.9]} rot={1.1} t={t} form="doll" pose="stand" seed={9} />
+    </>}
+    {spot === 'window' && <>
+      <Person s={BOY} at={[-1.08, 0, -2.18]} rot={Math.PI + 0.35} t={t} pose="hold" expr="fear" seed={8} />
+      <Ickbarr at={[-1.6, 0.82, -2.7]} rot={Math.PI} t={t} form="doll" pose="stand" seed={10} />
+    </>}
+    {spot === 'shelf' && v?.teen !== false && <Person s={TEEN} at={[1.35, 0, -1.35]} rot={-1.9} t={t} pose={v?.pose || 'walk'} travel={false} expr={v?.expr || 'calm'} seed={11} />}
+  </>);
+};
+rkid_guard.cam = (v): CamSpec => {
+  const spot = v?.spot || 'closet';
+  if (spot === 'shelf') return { p: [1.15, 1.55, d(v, 2.0) - 0.35], l: [2.85, 1.28, -0.6], fov: 54, move: v?.cm || 'push', amt: 0.25, dir: v?.dir ?? 1 };
+  if (spot === 'window') return { p: [-0.7, 1.48, -0.2], l: [-1.55, 1.2, -2.9], fov: 58, move: v?.cm || 'arc', amt: 0.26, dir: v?.dir ?? 1 };
+  return { p: [-0.35, 1.38, -0.35], l: [-2.25, 0.78, -1.85], fov: 58, move: v?.cm || 'arc', amt: 0.28, dir: v?.dir ?? 1 };
 };
 
-// 7. Bookshelf
-const bookshelf: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={FY} c="#4e4640" d="#352f2b" />
-    <Planks W={W} H={H} fy={FY} c={P.floor} d={P.floorD} />
-    <Blinds x={110} y={240} w={290} h={360} f={f} seed={11} open={0.35} />
-    {v.extraCurtains && <Curtain x={90} y={220} h={460} f={f} side={1} c="#251d2a" wind={0.15} />}
-    <Glow x={760} y={640} r={420} ry={340} c={P.amber} op={0.28} />
-    <Glow x={255} y={420} r={420} ry={360} c={P.moon} op={0.2} />
-    <Bookshelf x={600} y={FY + 15} s={1.04} dusty={v.dusty !== false}>
-      {v.ick !== 'none' && <Ickbarr x={0} y={-498} s={0.2} f={f} state={v.state || 'toy'} angle={v.angle || 'front'} />}
-    </Bookshelf>
-    {v.who === 'noah' && <AdultNoah x={250} y={FY + 40} s={0.25} f={f} view="three" expr={v.expr || 'neutral'} />}
-    <Dark op={v.dark ?? 0.2} />
-  </g>
-);
+export const rdream: Set3 = ({ t, v, tag }: SetP) => {
+  if (v?.tag === 'tooth') tag({ at: [0.35, 0.75, 0.1], text: 'FIRST BABY TOOTH', side: 1, at2: 0.3 });
+  return (<>
+    <Night t={t} sky="#0f1d1f" fog="#18302c" density={0.048} amb={0.68} moonI={1.8} moonC={KIT.cold} disc={[-10, 12, -36]} stars />
+    <Ground flat={14} c="#14201c" />
+    <DeadTree at={[-2.6, 0, -4.4]} s={1.2} t={t} seed={2} c="#101816" />
+    <Person s={BOY} at={[-0.55, 0, 0.3]} rot={0.45} t={t} pose={v?.pose || 'idle'} expr={v?.expr || 'calm'} seed={4} />
+    <Ickbarr at={[0.35, 0, 0.1]} rot={-0.35} t={t} form="doll" scale={1.35} pose="reach" jaw={v?.jaw ?? 0.45} seed={9} />
+    <Mist t={t} n={6} area={[-6, 6, -6, 4]} y={0.4} o={0.2} c="#3e6a5c" size={6} />
+  </>);
+};
+rdream.cam = (v): CamSpec => ({ p: [0.0, 1.15, d(v, 3.3)], l: [-0.05, 0.68, 0.1], fov: 58, move: v?.cm || 'arc', amt: 0.3, dir: v?.dir ?? 1 });
 
-// 8. Suburban night street
-const bikeroad: React.FC<SP> = ({ f, v }) => {
-  const t = sf(f, 3);
-  return (
-    <g>
-      <R c="#0c0f1b" />
-      <circle cx={820} cy={340} r={74} fill={P.moon} opacity={0.82} />
-      <Glow x={820} y={340} r={340} c={P.moon} op={0.2} />
-      {[80, 560].map((hx, i) => (
-        <g key={i} transform={`translate(${hx},1160)`}>
-          <rect x={0} y={-240} width={340} height={240} fill="#1d1828" stroke={INK} strokeWidth={7} />
-          <path d="M-24,-240 L170,-370 L364,-240Z" fill="#130f1a" stroke={INK} strokeWidth={7} />
-          <rect x={60} y={-170} width={75} height={85} fill={i === 1 ? '#d4a652' : '#0f0c14'} stroke={INK} strokeWidth={5} />
-        </g>
-      ))}
-      <rect x={-200} y={1160} width={1480} height={860} fill="#20222b" stroke={INK} strokeWidth={6} />
-      {[140, 940].map((bx, i) => (
-        <ellipse key={i} cx={bx} cy={1160} rx={150} ry={95} fill="#16221b" stroke={INK} strokeWidth={7} />
-      ))}
-      <StreetLamp x={220} y={1180} s={0.82} />
-      {v.dogs !== false && [0, 1].map((i) => (
-        <g key={i} transform={`translate(${760 + i * 165 + Math.sin(t / 4 + i) * 16},${1275 + i * 28})`}>
-          <path d="M-75,0 L-50,-38 L52,-40 L84,-8 L104,-26 L92,6 L68,10 L65,38 L46,38 L42,8 L-38,10 L-44,40 L-62,40 L-58,6 Z" fill="#08060c" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-          <path d="M-100,-30 L-72,-52 L-66,-76 L-48,-48 L-36,-70 L-30,-40 L-42,-14 L-110,-10 Z" fill="#08060c" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-          <circle cx={-70} cy={-34} r={6} fill={P.red} />
-          <circle cx={-52} cy={-34} r={6} fill={P.red} />
-        </g>
-      ))}
-      {v.bike !== false && (
-        <g transform="translate(420,1310)">
-          <circle cx={-95} cy={-50} r={50} fill="none" stroke="#8a929e" strokeWidth={8} />
-          <circle cx={95} cy={-50} r={50} fill="none" stroke="#8a929e" strokeWidth={8} />
-          <path d="M-95,-50 L0,-50 L60,-125 L-40,-125 Z M60,-125 L95,-50" stroke={P.red} strokeWidth={10} fill="none" />
-        </g>
-      )}
-      {v.who !== 'none' && <AdultNoah x={250} y={1340} s={0.24} f={f} view="three" expr="fear" mode="walk" />}
-      <Dark op={v.dark ?? 0.22} />
-    </g>
-  );
+export const rteen_street: Set3 = ({ t, v, tag }: SetP) => {
+  if (v?.tag === 'dogs') tag({ at: [-3.2, 0.62, -3.1], text: 'SHADOWS IN STREET', side: 1, at2: 0.25 });
+  return (<>
+    <SuburbanStreet t={t} dogs={v?.dogs ?? true} bike={v?.bike ?? true} />
+    <Person s={TEEN} at={[-0.2, 0, 0.2]} rot={0.25} t={t} pose={v?.pose || 'run'} travel={false} expr={v?.expr || 'fear'} seed={8} />
+  </>);
+};
+rteen_street.cam = (v): CamSpec => ({ p: [1.2, 1.45, d(v, 3.6)], l: [-0.25, 0.85, -0.4], fov: 60, move: v?.cm || 'truck', amt: 0.65, dir: v?.dir ?? 1 });
+
+const RINTRO_AT: V3 = [-0.2, 0, -0.35];
+const RINTRO_ROT = 0.25;
+export const rteen_reveal: Set3 = ({ t, len, v }: SetP) => {
+  const beat: IntroBeat = v?.beat || 'loom';
+  const hit = beat === 'lunge' ? flashK(t, len * 0.78, 0.9) : 0;
+  return (<>
+    <Night t={t} indoor density={0.032} amb={0.55} moonI={0.95} rim={0.52} fill={0.38} disc={null} stars={false} fog={KIT.fog} />
+    <ChildBedroom t={t} nightlight={0} lamp={0} bump={0} />
+    <Person s={TEEN} at={[-1.6, 0, 0.6]} rot={0.9} t={t} pose={beat === 'lunge' ? 'recoil' : 'cower'} expr="fear" seed={6} />
+    <IckbarrIntro beat={beat} t={t} len={len} at={RINTRO_AT} rot={RINTRO_ROT} />
+    {hit > 0 && <pointLight position={[0.0, 1.3, 1.4]} intensity={14 * hit} distance={9} decay={1.2} color="#ffffff" />}
+  </>);
+};
+rteen_reveal.camR = (v): CamSpec => {
+  const base = introCam(v?.beat || 'loom', RINTRO_AT, ICK_SPEC.height, RINTRO_ROT);
+  return { ...base, fov: Math.min(72, (base.fov ?? 44) * 1.45) };
 };
 
-// 9. Dark bedroom switch & door
-const darkroom: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={FY} c="#1b1522" d="#110d17" />
-    <Planks W={W} H={H} fy={FY} c="#221914" d="#140f0c" />
-    <Door x={250} y={FY + 15} s={1.1} open={v.doorShut ? 0 : 0.22} c="#3e3128" />
-    <g transform="translate(460,820)">
-      <rect x={-32} y={-54} width={64} height={108} rx={6} fill="#cfc6b4" stroke={INK} strokeWidth={5} />
-      <rect x={-10} y={-16} width={20} height={32} fill="#8c8374" stroke={INK} strokeWidth={3} />
-    </g>
-    <Glow x={820} y={500} r={460} ry={420} c={P.moon} op={0.24} />
-    <Blinds x={680} y={260} w={300} h={420} f={f} seed={3} open={0.45} />
-    {v.hand && <Hand x={395} y={825} s={1.0} rot={74} skin={NOAH.skin} shade={NOAH.shade} sleeve={NOAH.robe} sleeveLen={1100} />}
-    {v.who === 'noah' && <AdultNoah x={v.nx ?? 300} y={FY + 40} s={0.25} f={f} view="three" expr="fear" mode="shake" />}
-    {v.ick && <Ickbarr x={v.ix ?? 740} y={FY + 20} s={v.k ?? 0.44} f={f} state="awakened" angle={v.angle || 'three'} talk={!!v.talk} />}
-    <Dark op={v.dark ?? 0.28} />
-  </g>
-);
-
-// 10. Nightmare forest
-const hellforest: React.FC<SP> = ({ f, v }) => {
-  const t = sf(f, 3);
-  const q = rng(13);
-  return (
-    <g>
-      <R c="#0b090e" />
-      <Glow x={540} y={360} r={740} ry={460} c={v.lightning !== false ? P.chart : '#6d9424'} op={0.28} />
-      <Glow x={540} y={1320} r={640} ry={320} c="#5a1414" op={0.34} />
-      {v.lightning !== false && (
-        <path d="M740,120 L670,340 L735,385 L645,620" stroke={P.chart} strokeWidth={11} fill="none" strokeLinejoin="round" opacity={0.82} />
-      )}
-      {[120, 540, 960].map((tx, i) => (
-        <g key={i}>
-          <path d={`M${tx - 42},1400 L${tx - 18},220 L${tx + 22},220 L${tx + 46},1400Z`} fill="#140f14" stroke={INK} strokeWidth={7} />
-          <path d={`M${tx},360 Q${tx - 150},240 ${tx - 240},280 M${tx},340 Q${tx + 150},220 ${tx + 240},270`} stroke="#140f14" strokeWidth={22} fill="none" />
-        </g>
-      ))}
-      {v.husks !== false && [260, 540, 820].map((hx, i) => (
-        <g key={i} transform={`translate(${hx},${390 + (i % 2) * 50}) rotate(${Math.sin(t / 16 + i) * 3})`}>
-          <path d="M0,-120 V40" stroke="#2d2428" strokeWidth={8} />
-          <path d="M-38,40 C-54,120 -34,210 0,245 C34,210 54,120 38,40Z" fill="#70625d" stroke={INK} strokeWidth={6} />
-        </g>
-      ))}
-      <rect x={-200} y={1280} width={1480} height={760} fill="#191014" stroke={INK} strokeWidth={6} />
-      {v.insects !== false && Array.from({ length: 18 }).map((_, i) => {
-        const ix = 40 + q() * 1000 + Math.sin(t / 4 + i) * 22;
-        const iy = 1240 + q() * 240 + Math.cos(t / 5 + i) * 10;
-        return <ellipse key={i} cx={ix} cy={iy} rx={12} ry={6} fill="#080608" stroke="#3c2618" strokeWidth={2} />;
-      })}
-      {v.beast && (
-        <g transform="translate(760,1360)" opacity={0.9}>
-          <path d="M-190,0 C-220,-420 -160,-760 0,-820 C160,-760 220,-420 190,0Z" fill="#050307" />
-          <circle cx={-54} cy={-640} r={17} fill={P.red} />
-          <circle cx={54} cy={-640} r={17} fill={P.red} />
-        </g>
-      )}
-      {v.who !== 'none' && <AdultNoah x={v.nx ?? 380} y={1360} s={0.25} f={f} view="back" expr="fear" mode="shake" />}
-      <Dark op={v.dark ?? 0.16} />
-    </g>
-  );
+export const rteen_door: Set3 = ({ t, v, tag }: SetP) => {
+  if (v?.tag === 'slam') tag({ at: [1.4, 1.15, -3.08], text: 'DOOR SLAMMED', side: -1, at2: 0.3 });
+  return (<>
+    <Night t={t} indoor density={0.036} amb={0.48} moonI={0.85} rim={0.48} fill={0.34} disc={null} stars={false} fog={KIT.fog} />
+    <ChildBedroom t={t} nightlight={0} lamp={0} door={0.0} />
+    <Person s={TEEN} at={[1.2, 0, -2.1]} rot={0.15} t={t} pose="reach" expr="shock" seed={10} tremble={1.2} />
+  </>);
+};
+rteen_door.cam = (v): CamSpec => {
+  if (v?.fr === 'detail') return { p: [0.35, 1.35, -0.75], l: [1.18, 1.12, -2.75], fov: 50, move: v?.cm || 'push', amt: 0.25, dir: v?.dir ?? 1 };
+  return { p: [0.35, 1.45, Math.max(-0.5, d(v, 2.2) - 1.1)], l: [1.2, 1.0, -2.6], fov: 58, move: v?.cm || 'push', amt: 0.3, dir: v?.dir ?? 1 };
 };
 
-// 11. Teeth collection
-const teethstash: React.FC<SP> = ({ f, v }) => {
-  const mode = v.mode || 'jar';
+export const rforest_hell: Set3 = ({ t, len, v, tag }: SetP) => {
+  if (v?.tag === 'sky') tag({ at: [0.8, 3.0, -4.5], text: 'CHARTREUSE SKY', side: -1, at2: 0.25 });
+  if (v?.tag === 'steps') tag({ at: [0.0, 1.4, 1.9], text: 'FOOTSTEPS BEHIND', side: 1, at2: 0.35 });
+  return (<>
+    <NightmareForest t={t} len={len} lightning={v?.lightning ?? true} insects />
+    <Person s={TEEN} at={[0.0, 0, 0.5]} rot={Math.PI} t={t} pose="recoil" expr="fear" seed={8} tremble={1.2} />
+    {v?.behind && <Ickbarr at={[-0.78, 0, 1.2]} rot={Math.PI - 0.35} t={t} form="elder" scale={1.18} pose="loom" jaw={0.65} seed={19} />}
+  </>);
+};
+rforest_hell.cam = (v): CamSpec => {
+  if (v?.fr === 'detail') return { p: [0.65, 0.65, -0.25], l: [0.0, 0.12, -1.6], fov: 54, move: v?.cm || 'push', amt: 0.25, dir: v?.dir ?? 1, shake: v?.shake ?? 0 };
+  return { p: [0.65, 1.62, Math.max(2.8, d(v, 3.8)) + 0.4], l: [-0.15, 1.15, -1.4], fov: v?.fr === 'close' ? 46 : v?.fr === 'bust' ? 50 : 62, move: v?.cm || 'arc', amt: 0.32, dir: v?.dir ?? 1, shake: v?.shake ?? 0 };
+};
+
+export const rteeth_hunt: Set3 = ({ t, v, tag }: SetP) => {
+  if (v?.tag === 'brother') tag({ at: [0.0, 0.84, 0.2], text: "BROTHER'S TEETH", side: 1, at2: 0.3 });
+  if (v?.tag === 'warmer') tag({ at: [0.3, 1.35, -0.3], text: 'GROWING WARMER', side: -1, at2: 0.3 });
+  const mode = v?.mode || 'box';
+  return (<>
+    <Night t={t} indoor density={0.03} amb={0.58} moonI={0.95} rim={0.55} fill={0.42} disc={null} stars={false} fog={KIT.fog} />
+    <ChildBedroom t={t} nightlight={0.7} extraCurtains={mode === 'rearrange'} bump={0} />
+    {mode === 'box' ? <>
+      <Table at={[0, 0, 0]} w={0.9} d={0.6} h={0.75} c="#4e4032" />
+      <ToothPile at={[0, 0.78, 0]} n={10} box />
+      <Person s={TEEN} at={[-0.7, 0, 0.45]} rot={1.2} t={t} pose="hold" expr="determined" seed={12} />
+      <Ickbarr at={[0.7, 0, -0.25]} rot={-0.8} t={t} form="awakened" pose="bend" jaw={0.55} seed={14} />
+    </> : <>
+      <Ickbarr at={[0.25, 0, -0.3]} rot={0.25} t={t} form="elder" pose="stalk" travel={false} jaw={0.48} seed={17} />
+      <Person s={TEEN} at={[-0.9, 0, 1.0]} rot={0.6} t={t} pose="idle" expr="fear" seed={18} />
+    </>}
+  </>);
+};
+rteeth_hunt.cam = (v): CamSpec => ({ p: v?.fr === 'detail' ? [-0.15, 1.32, 1.15] : [-0.25, 1.52, Math.max(2.5, d(v, 3.0))], l: v?.fr === 'detail' ? [0.0, 0.78, 0.0] : [0.0, 1.05, -0.15], fov: v?.fr === 'detail' ? 48 : 56, move: v?.cm || 'arc', amt: 0.3, dir: v?.dir ?? 1 });
+
+export const rgarage: Set3 = ({ t, v, tag }: SetP) => {
+  if (v?.tag === 'keys') tag({ at: [0.05, 0.08, 0.35], text: 'CAR KEYS', side: 1, at2: 0.25 });
+  const keysOnly = v?.fr === 'detail' || v?.keysOnly;
+  return (<>
+    <ParkingGarage t={t} carLights={1} keysFloor />
+    {!keysOnly && <>
+      <Person s={MAN} at={[0.35, 0, 0.1]} rot={-0.55} t={t} pose="idle" expr="calm" seed={20} />
+      <Person s={ADULT} at={[-1.3, 0, 0.75]} rot={1.1} t={t} pose="walk" travel={false} expr="determined" seed={21} />
+    </>}
+    {keysOnly && <CarKeys at={[0.05, 0.05, 0.35]} />}
+  </>);
+};
+rgarage.cam = (v): CamSpec => {
+  if (v?.fr === 'detail' || v?.keysOnly) return { p: [0.45, 0.52, 1.15], l: [0.05, 0.05, 0.35], fov: 48, move: v?.cm || 'push', amt: 0.24, dir: v?.dir ?? 1 };
+  return { p: [-1.85, 1.48, d(v, 3.4)], l: [0.15, 0.85, -0.3], fov: 60, move: v?.cm || 'arc', amt: 0.3, dir: v?.dir ?? 1 };
+};
+
+// Closing question card for the Reel (9:16): closing question centered above, Ickbarr looming in dark mist below
+const RQOverlay: React.FC<SetP> = ({ t, v }) => {
+  const a = ss(t / 0.6);
+  const q: string = v?.q || 'Would you have kept feeding Ickbarr?';
+  const words = q.split(' ');
+  const lines: string[] = [];
+  let cur = '';
+  words.forEach((w) => {
+    if ((cur + ' ' + w).trim().length > 16) { lines.push(cur.trim()); cur = w; }
+    else cur = (cur + ' ' + w).trim();
+  });
+  if (cur) lines.push(cur);
   return (
-    <g>
-      <Walls W={W} fy={1140} c="#3e3330" d="#28201e" />
-      <rect x={-200} y={1140} width={1480} height={900} fill="#463224" stroke={INK} strokeWidth={8} />
-      <Glow x={540} y={840} r={540} ry={480} c={P.amber} op={0.3} />
-      {mode === 'pillow' && (
-        <g transform="translate(540,1040)">
-          <path d="M-360,40 Q-340,-140 0,-130 Q340,-140 360,40 Q0,85 -360,40Z" fill="#dad5c8" stroke={INK} strokeWidth={8} />
-          <BloodPool x={20} y={55} rx={65} ry={18} />
-          <path d="M-22,-10 Q0,-22 22,-10 L16,32 L4,12 L-4,32 L-16,32Z" fill="#f3eee2" stroke={INK} strokeWidth={4} />
-        </g>
-      )}
-      {mode === 'closetbox' && (
-        <g transform="translate(540,1060)">
-          <rect x={-240} y={-210} width={480} height={220} fill="#5c4230" stroke={INK} strokeWidth={8} />
-          <rect x={-260} y={-270} width={520} height={60} fill="#6e503a" stroke={INK} strokeWidth={8} />
-          <TeethJar x={0} y={-20} s={1.05} blood={v.blood !== false} />
-        </g>
-      )}
-      {mode === 'jar' && <TeethJar x={540} y={1140} s={1.55} blood={v.blood !== false} />}
-      {mode === 'necklace' && (
-        <g transform="translate(540,960)">
-          <rect x={-320} y={-220} width={640} height={340} rx={18} fill="#2a1e24" stroke={INK} strokeWidth={8} />
-          <rect x={-295} y={-195} width={590} height={290} rx={12} fill="#181116" stroke="#4a3842" strokeWidth={4} />
-          <path d="M-220,-150 C-180,120 180,120 220,-150" fill="none" stroke="#8a7a68" strokeWidth={12} />
-          {[-85, 0, 85].map((nx, i) => (
-            <path key={i} transform={`translate(${nx},${52 - Math.abs(nx) * 0.24})`} d="M-24,0 L0,95 L24,0Z" fill="#e8e2d2" stroke={INK} strokeWidth={6} />
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <g opacity={a} transform={`translate(0,${(1 - a) * 30})`}>
+          {lines.map((l, i) => (
+            <text key={i} x={540} y={420 + i * 108} textAnchor="middle" fill="#f2e6cf" fontFamily="Lora, Georgia, serif" fontWeight={700} fontSize={82}>{l}</text>
           ))}
+          <rect x={470} y={420 + lines.length * 108 - 36} width={140} height={6} fill={KIT.red} />
         </g>
-      )}
-      {mode === 'alley' && (
-        <g>
-          <R c="#120f18" />
-          <rect x={-60} y={0} width={360} height={1340} fill="#25212c" stroke={INK} strokeWidth={8} />
-          <rect x={780} y={0} width={360} height={1340} fill="#25212c" stroke={INK} strokeWidth={8} />
-          <rect x={-200} y={1280} width={1480} height={740} fill="#2c2d34" stroke={INK} strokeWidth={7} />
-          <Glow x={540} y={420} r={420} ry={400} c={P.moon} op={0.22} />
-          <AdultNoah x={540} y={1340} s={0.25} f={f} view="three" expr="fear" />
-        </g>
-      )}
-      {v.hand && <Hand x={790} y={960 + Math.sin(sf(f, 3) / 10) * 16} s={1.35} rot={-40} skin={NOAH.skin} shade={NOAH.shade} sleeve={NOAH.robe} sleeveLen={1100} />}
-      <Dark op={v.dark ?? 0.16} />
-    </g>
+      </svg>
+    </AbsoluteFill>
   );
 };
 
-// 12. Bathroom
-const bathroom: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={FY} c="#455052" d="#2d3537" />
-    <Planks W={W} H={H} fy={FY} c="#3b3c40" d="#25262a" />
-    <LightBar x={340} y={320} w={400} on />
-    <Mirror x={300} y={400} w={480} h={340}>
-      <rect x={300} y={400} width={480} height={340} fill="#2a3236" />
-      {v.ickMirror && (
-        <g transform="translate(540,610) scale(0.45)">
-          <IckbarrHead f={f} state="ceiling" />
-        </g>
-      )}
-    </Mirror>
-    <Vanity x={540} y={FY + 15} s={1.02} f={f} />
-    {v.dentures !== false && <TeethJar x={770} y={FY - 430} s={0.62} dentures />}
-    {v.who !== 'none' && <AdultNoah x={v.nx ?? 300} y={FY + 40} s={0.25} f={f} view="three" expr={v.expr || 'fear'} />}
-    <Dark op={v.dark ?? 0.16} />
-  </g>
-);
+export const rqcard: Set3 = ({ t }: SetP) => (<>
+  <Night t={t} sky={KIT.night} fog={KIT.fog} density={0.045} amb={0.48} moonI={1.4} moonC={KIT.cold} disc={null} stars={false} />
+  <Ground flat={12} c="#18201b" />
+  <Forest t={t} n={12} area={[-10, 10, -16, -6]} dead={0.6} />
+  <Ickbarr at={[0, -0.1, -1.2]} rot={0.08} t={t} form="elder" pose="loom" jaw={0.5} seed={9} />
+  <CreatureLight at={[0, 0, -1.2]} h={2.0} keyL={2.8} fillL={1.6} c={KIT.cold} c2="#3b6e44" />
+  <Mist t={t} n={6} area={[-6, 6, -6, 4]} y={0.35} o={0.18} c={KIT.fog} size={6} />
+</>);
+rqcard.cam = (): CamSpec => ({ p: [0, 1.55, 4.4], l: [0, 1.35, -1.2], fov: 56, move: 'hold', breath: 0.8 });
+rqcard.overlay = RQOverlay;
 
-// 13. Concrete parking garage
-const garage: React.FC<SP> = ({ f, v }) => {
-  const mode = v.mode || 'sedan';
-  return (
-    <g>
-      <Concrete W={W} H={H} fy={FY} />
-      <LightBar x={160} y={240} w={340} on />
-      <LightBar x={580} y={240} w={340} on />
-      <rect x={800} y={320} width={150} height={68} rx={8} fill="#180a0c" stroke={P.red} strokeWidth={5} />
-      <text x={875} y={367} textAnchor="middle" fontFamily="Inter" fontWeight={700} fontSize={36} fill={P.red}>EXIT</text>
-      <Glow x={875} y={355} r={240} c={P.red} op={0.28} />
-      <rect x={80} y={260} width={140} height={FY - 260} fill="#363940" stroke={INK} strokeWidth={8} />
-      <rect x={80} y={600} width={140} height={80} fill="#a88e3a" stroke={INK} strokeWidth={4} />
-      <text x={150} y={656} textAnchor="middle" fontFamily="Inter" fontWeight={700} fontSize={42} fill={INK}>B2</text>
-      <Sedan x={580} y={FY + 15} s={0.72} lights={mode === 'sedan' ? 1 : 0} tail={1} f={f} />
-      {mode === 'keys' && (
-        <g>
-          <Keys x={540} y={FY + 55} s={1.15} glow />
-          <Person s={GARAGE_MAN} x={790} y={FY + 35} k={0.24} f={f} expr="fear" />
-          <AdultNoah x={300} y={FY + 40} s={0.25} f={f} view="three" expr="neutral" mode="walk" />
-        </g>
-      )}
-      {mode === 'walk' && (
-        <g>
-          <Person s={GARAGE_MAN} x={780} y={FY + 35} k={0.24} f={f} expr="neutral" />
-          <AdultNoah x={280} y={FY + 40} s={0.25} f={f} view="three" expr="neutral" mode="walk" />
-        </g>
-      )}
-      {mode === 'aftermath' && (
-        <g>
-          <BloodPool x={540} y={FY + 55} rx={190} ry={42} drips />
-          <HammerProp x={330} y={FY + 30} s={0.72} rot={68} blood />
-          <Keys x={740} y={FY + 60} s={0.85} />
-          {[490, 545, 600].map((tx, i) => (
-            <path key={i} transform={`translate(${tx},${FY + 52 + (i % 2) * 14}) scale(1.25)`}
-              d="M-10,-12 Q0,-18 10,-12 L8,12 L2,3 L-2,12 L-8,12Z" fill="#dfd29a" stroke={INK} strokeWidth={3} />
-          ))}
-        </g>
-      )}
-      <Dark op={v.dark ?? 0.18} />
-    </g>
-  );
+export const SETS: Record<string, Set3> = {
+  rapt_ceiling, rapt_room, rkid_bed, rsewing, rick_explain, rkid_guard, rdream,
+  rteen_street, rteen_reveal, rteen_door, rforest_hell, rteeth_hunt, rgarage, rqcard,
 };
-
-// 14. Adult apartment & ceiling corner climax
-const apartment: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={FY} c="#3d353e" d="#262028" />
-    <Planks W={W} H={H} fy={FY} c={P.floor} d={P.floorD} />
-    <path d="M0,260 H1080 M790,0 V1360" stroke="#221b24" strokeWidth={12} opacity={0.65} />
-    <Door x={230} y={FY + 15} s={1.05} open={v.open ?? 0.2} c="#544236" />
-    <Blinds x={780} y={400} w={250} h={420} f={f} seed={6} open={0.4} />
-    <Glow x={440} y={700} r={420} ry={340} c={P.amber} op={0.28} />
-    <Glow x={760} y={420} r={420} ry={360} c={P.moon} op={0.24} />
-    <path d="M440,1360 V780 M390,1360 L440,1310 L490,1360 M400,830 L440,870 L480,830" stroke="#30221a" strokeWidth={14} fill="none" />
-    {v.who !== 'none' && <AdultNoah x={v.nx ?? 480} y={FY + 40} s={0.25} f={f} view={v.view || 'three'} expr={v.expr || 'fear'} />}
-    {v.ick !== false && (
-      <Ickbarr x={v.ix ?? 750} y={v.iy ?? 440} s={v.k ?? 0.44} f={f} state={v.state || 'ceiling'} angle={v.angle || 'three'} talk={!!v.talk} />
-    )}
-    <Dark op={v.dark ?? 0.18} />
-  </g>
-);
-
-// 15. Close-up face (centered at y ~760 so never behind top recap banner or bottom captions!)
-const faces: React.FC<SP> = ({ f, v }) => {
-  const bg = v.bg || 'bedroom';
-  return (
-    <g>
-      {bg === 'bedroom' && <g><Walls W={W} fy={1580} c={P.wall} d={P.wallD} /><Glow x={220} y={640} r={540} c={P.amber} op={0.3} /></g>}
-      {bg === 'sewing' && <g><Walls W={W} fy={1580} c="#5a473a" d="#3b2d23" /><Glow x={860} y={600} r={540} c={P.amber} op={0.32} /></g>}
-      {bg === 'forest' && <g><R c="#120d16" /><Glow x={760} y={420} r={560} c={P.chart} op={0.28} /></g>}
-      {bg === 'garage' && <g><Concrete W={W} H={H} fy={1580} /><Glow x={820} y={420} r={420} c={P.red} op={0.26} /></g>}
-      {bg === 'apartment' && <g><Walls W={W} fy={1580} c="#3d353e" d="#262028" /><Glow x={280} y={620} r={500} c={P.moon} op={0.26} /></g>}
-      {bg === 'dark' && <R c="#0b0810" />}
-      <FaceClose who={v.who || 'noah'} x={v.x ?? 540} y={v.y ?? 760} k={v.k ?? 1.45} f={f}
-        expr={v.expr || 'neutral'} rot={v.rot ?? 0} tears={!!v.tears} turn={v.turn ?? 0} glow={v.glow} />
-      <Dark op={v.dark ?? 0.14} />
-    </g>
-  );
-};
-
-// 16. Breakfast table
-const breakfast: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={FY} c="#6a5844" d="#473a2c" />
-    <Blinds x={620} y={240} w={340} h={340} f={f} seed={15} open={0.85} />
-    <Frame x={100} y={320} w={200} h={150} kind={2} />
-    <Planks W={W} H={H} fy={FY} c="#4b3828" d="#312318" />
-    <Glow x={790} y={410} r={440} ry={380} c="#f6e7bd" op={0.28} />
-    <rect x={220} y={FY - 250} width={640} height={36} fill="#5c422c" stroke={INK} strokeWidth={8} />
-    <rect x={250} y={FY - 214} width={36} height={214} fill="#3c2a1b" stroke={INK} strokeWidth={6} />
-    <rect x={790} y={FY - 214} width={36} height={214} fill="#3c2a1b" stroke={INK} strokeWidth={6} />
-    <ellipse cx={390} cy={FY - 258} rx={68} ry={15} fill="#e6e1d4" stroke={INK} strokeWidth={5} />
-    <ellipse cx={680} cy={FY - 258} rx={64} ry={14} fill="#e6e1d4" stroke={INK} strokeWidth={5} />
-    <Person s={MOM} x={720} y={FY + 35} k={0.24} f={f} expr={v.mexpr || 'speak'} />
-    <Person s={CAST.lily} x={910} y={FY + 40} k={0.23} f={f} expr="neutral" />
-    {v.who !== 'none' && <ChildNoah x={250} y={FY + 40} k={0.25} f={f} expr={v.expr || 'neutral'} />}
-    <Dark op={v.dark ?? 0.12} />
-  </g>
-);
-
-// 17. House hallway
-const hallway: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={FY} c="#3e3338" d="#271f24" />
-    <Frame x={110} y={300} w={190} h={160} kind={1} />
-    <Frame x={780} y={300} w={190} h={160} kind={0} />
-    <Planks W={W} H={H} fy={FY} c={P.floor} d={P.floorD} />
-    <rect x={340} y={FY + 10} width={400} height={220} fill={P.carpet} stroke={INK} strokeWidth={6} />
-    <Door x={580} y={FY + 15} s={1.15} open={v.open ?? 0.35} c="#4c382c" />
-    <Glow x={540} y={480} r={420} ry={360} c={P.amber} op={0.24} />
-    {v.ick && <Ickbarr x={v.ix ?? 580} y={FY + 25} s={0.32} f={f} state={v.state || 'awakened'} angle="three" />}
-    {v.who !== 'none' && <AdultNoah x={v.nx ?? 300} y={FY + 40} s={0.25} f={f} view="three" expr={v.expr || 'fear'} mode="walk" />}
-    <Dark op={v.dark ?? 0.22} />
-  </g>
-);
-
-// 18. Ceiling corner upward shot
-const ceilingcorner: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <Walls W={W} fy={1580} c="#251d2a" d="#18121c" />
-    <path d="M0,430 L540,260 L1080,430" stroke="#120c16" strokeWidth={18} fill="none" />
-    <path d="M540,260 V1920" stroke="#120c16" strokeWidth={14} />
-    <Glow x={540} y={640} r={480} ry={400} c={P.moon} op={0.22} />
-    <Ickbarr x={v.ix ?? 540} y={v.iy ?? 620} s={v.k ?? 0.56} f={f} state="ceiling" angle={v.angle || 'front'} talk={!!v.talk} />
-    <Dark op={v.dark ?? 0.18} />
-  </g>
-);
-
-// Reel credit / closing question card
-const rqcard: React.FC<SP> = ({ f, v }) => (
-  <g>
-    <R c="#08060d" />
-    <Glow x={540} y={760} r={580} ry={480} c="#361c2e" op={0.48} />
-    <rect x={90} y={440} width={900} height={820} rx={24} fill="#14101b" stroke={P.cream} strokeWidth={5} strokeDasharray="18 14" />
-    {v.question ? (
-      <>
-        <text x={540} y={630} textAnchor="middle" fontFamily="Lora, Georgia, serif" fontWeight={700} fontSize={62} fill={P.cream}>
-          {QUESTION}
-        </text>
-        <text x={540} y={715} textAnchor="middle" fontFamily="Inter, Arial, sans-serif" fontWeight={700} fontSize={28} letterSpacing={8} fill={P.red}>
-          SCROLL KAOS
-        </text>
-        <Ickbarr x={540} y={1195} s={0.28} f={f} state="awakened" angle="three" />
-      </>
-    ) : (
-      <>
-        <text x={540} y={760} textAnchor="middle" fontFamily="Lora, Georgia, serif" fontWeight={700} fontSize={44} fill={P.cream}>
-          Inspired by "Ickbarr Bigelsteine"
-        </text>
-        <text x={540} y={845} textAnchor="middle" fontFamily="Lora, Georgia, serif" fontWeight={700} fontSize={36} fill={P.red}>
-          Written by Stephan D. Harris
-        </text>
-        <text x={540} y={945} textAnchor="middle" fontFamily="Inter, Arial, sans-serif" fontWeight={600} fontSize={24} fill="#9f98a6">
-          Non-graphic 2D paper-cutout adaptation
-        </text>
-      </>
-    )}
-  </g>
-);
-
-export const SETS: Record<string, React.FC<SP>> = {
-  ickstill, kidbed, sewing, closet, bedroomwin, dreamworld, bookshelf,
-  bikeroad, darkroom, hellforest, teethstash, bathroom, garage, apartment,
-  faces, breakfast, hallway, ceilingcorner, rqcard,
-};
+void DentureGlass; void SIS; void ToothPile;

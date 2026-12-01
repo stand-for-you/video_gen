@@ -1,22 +1,33 @@
 name: Scroll Kaos Cloud Compiler
 
-# Renders Long (1920x1080) and all 5 Serialized Reels (1080x1920, Parts 1..5).
-# ALWAYS splits EVERY video into EXACTLY 20 parallel render jobs (max-parallel: 20),
-# regardless of frame count (too few or very many frames).
+# THE ONLY PLACE VIDEO IS RENDERED. Local rendering is switched off on purpose
+# (tools/render.sh refuses to run and points here), so every delivered video is made the same way.
+#
+#   plan      -> ci/plan.py asks tools/targets.py which videos this story makes. A master longer than
+#                3 minutes has already been cut into part videos by tools/split_plan.py, and every
+#                video - master or part - is given EXACTLY 20 render jobs.
+#   render    -> ONE dynamic matrix over all of those jobs, max-parallel 20.
+#                One matrix (not one job block per video) is what lets the number of part videos
+#                change with every story: a workflow cannot grow new job blocks at run time.
+#   assemble  -> joins each video's 20 chunks, cuts the sound and the captions at the same instants,
+#                encodes, makes thumbnails + upload .md, runs the quality gate, uploads ONE package.
+#
+# Start it: push to main (src/, story/, audio/, out/ or engine.json changed), or
+#   gh workflow run compile.yml -f file_prefix=Night_Visitor -f target=all
 
 on:
   workflow_dispatch:
     inputs:
       file_prefix:
-        description: 'File name prefix (letters, numbers, _ and -). Empty = title in story/upload.json'
+        description: 'File name prefix (letters, numbers, _ and -). Empty = the title in story/upload.json'
         required: false
         default: ''
       target:
-        description: 'What to compile'
+        description: 'What to compile (all = every video this story makes)'
         required: true
         default: 'all'
         type: choice
-        options: [all, long, reels, reel1, reel2, reel3, reel4, reel5, reel, thumbs]
+        options: [all, long, reel, thumbs]
   push:
     branches: [main]
     paths:
@@ -24,8 +35,9 @@ on:
       - 'story/**'
       - 'audio/**'
       - 'out/**'
+      - 'engine.json'
       - 'ci/**'
-      - '.github/workflows/*.yml'
+      - '.github/workflows/compile.yml'
 
 permissions:
   contents: read
@@ -36,215 +48,41 @@ concurrency:
 
 jobs:
   plan:
-    name: Plan 20-job splits per video
+    name: Plan 20 jobs per video
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       prefix: ${{ steps.plan.outputs.prefix }}
       target: ${{ steps.plan.outputs.target }}
-      matrix_long: ${{ steps.plan.outputs.matrix_long }}
-      matrix_reel1: ${{ steps.plan.outputs.matrix_reel1 }}
-      matrix_reel2: ${{ steps.plan.outputs.matrix_reel2 }}
-      matrix_reel3: ${{ steps.plan.outputs.matrix_reel3 }}
-      matrix_reel4: ${{ steps.plan.outputs.matrix_reel4 }}
-      matrix_reel5: ${{ steps.plan.outputs.matrix_reel5 }}
-      matrix_reel: ${{ steps.plan.outputs.matrix_reel }}
+      videos: ${{ steps.plan.outputs.videos }}
+      matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
-      - name: Make the 20-job plan per video
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Make the plan
         id: plan
         env:
           IN_PREFIX: ${{ github.event.inputs.file_prefix }}
           IN_TARGET: ${{ github.event.inputs.target }}
         run: |
           python3 ci/plan.py --show >> "$GITHUB_OUTPUT"
-          cat "$GITHUB_OUTPUT"
+          echo "----- plan -----"
+          cut -c1-200 "$GITHUB_OUTPUT" | grep -E '^(prefix|target|jobs_per_video|videos)='
 
-  render_long:
-    name: Long job ${{ matrix.i }}/20
+  render:
+    name: ${{ matrix.video }} job ${{ matrix.i }}/20
     needs: plan
-    if: needs.plan.outputs.matrix_long != '[]'
+    if: needs.plan.outputs.matrix != '[]' && needs.plan.outputs.matrix != ''
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
       fail-fast: false
+      # exactly 20 jobs per video; 20 at a time is also the free plan's concurrent-job limit
       max-parallel: 20
       matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix_long) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
-      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-      - run: bash ci/prepare.sh
-      - run: npx remotion browser ensure
-      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: part-${{ matrix.file }}
-          path: renders/${{ matrix.file }}*
-          retention-days: 2
-          compression-level: 0
-          if-no-files-found: error
-
-  render_reel1:
-    name: Reel Part 1 job ${{ matrix.i }}/20
-    needs: plan
-    if: needs.plan.outputs.matrix_reel1 != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix_reel1) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
-      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-      - run: bash ci/prepare.sh
-      - run: npx remotion browser ensure
-      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: part-${{ matrix.file }}
-          path: renders/${{ matrix.file }}*
-          retention-days: 2
-          compression-level: 0
-          if-no-files-found: error
-
-  render_reel2:
-    name: Reel Part 2 job ${{ matrix.i }}/20
-    needs: plan
-    if: needs.plan.outputs.matrix_reel2 != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix_reel2) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
-      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-      - run: bash ci/prepare.sh
-      - run: npx remotion browser ensure
-      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: part-${{ matrix.file }}
-          path: renders/${{ matrix.file }}*
-          retention-days: 2
-          compression-level: 0
-          if-no-files-found: error
-
-  render_reel3:
-    name: Reel Part 3 job ${{ matrix.i }}/20
-    needs: plan
-    if: needs.plan.outputs.matrix_reel3 != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix_reel3) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
-      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-      - run: bash ci/prepare.sh
-      - run: npx remotion browser ensure
-      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: part-${{ matrix.file }}
-          path: renders/${{ matrix.file }}*
-          retention-days: 2
-          compression-level: 0
-          if-no-files-found: error
-
-  render_reel4:
-    name: Reel Part 4 job ${{ matrix.i }}/20
-    needs: plan
-    if: needs.plan.outputs.matrix_reel4 != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix_reel4) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
-      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-      - run: bash ci/prepare.sh
-      - run: npx remotion browser ensure
-      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: part-${{ matrix.file }}
-          path: renders/${{ matrix.file }}*
-          retention-days: 2
-          compression-level: 0
-          if-no-files-found: error
-
-  render_reel5:
-    name: Reel Part 5 job ${{ matrix.i }}/20
-    needs: plan
-    if: needs.plan.outputs.matrix_reel5 != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix_reel5) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
-      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-      - run: bash ci/prepare.sh
-      - run: npx remotion browser ensure
-      - run: bash ci/render_part.sh "${{ matrix.comp }}" "${{ matrix.a }}" "${{ matrix.b }}" "${{ matrix.file }}" "${{ matrix.flags }}" "${{ matrix.skip }}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: part-${{ matrix.file }}
-          path: renders/${{ matrix.file }}*
-          retention-days: 2
-          compression-level: 0
-          if-no-files-found: error
-
-  render_reel_legacy:
-    name: Reel legacy job ${{ matrix.i }}/20
-    needs: plan
-    if: needs.plan.outputs.matrix_reel != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix:
-        include: ${{ fromJSON(needs.plan.outputs.matrix_reel) }}
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -264,18 +102,9 @@ jobs:
           if-no-files-found: error
 
   assemble:
-    name: Join 20-job chunks, encode, thumbnails, quality gate
-    needs: [plan, render_long, render_reel1, render_reel2, render_reel3, render_reel4, render_reel5, render_reel_legacy]
-    if: |
-      always() &&
-      needs.plan.result == 'success' &&
-      (needs.render_long.result == 'success' || needs.render_long.result == 'skipped') &&
-      (needs.render_reel1.result == 'success' || needs.render_reel1.result == 'skipped') &&
-      (needs.render_reel2.result == 'success' || needs.render_reel2.result == 'skipped') &&
-      (needs.render_reel3.result == 'success' || needs.render_reel3.result == 'skipped') &&
-      (needs.render_reel4.result == 'success' || needs.render_reel4.result == 'skipped') &&
-      (needs.render_reel5.result == 'success' || needs.render_reel5.result == 'skipped') &&
-      (needs.render_reel_legacy.result == 'success' || needs.render_reel_legacy.result == 'skipped')
+    name: Join chunks, encode, thumbnails, quality gate
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
