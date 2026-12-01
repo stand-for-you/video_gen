@@ -1,14 +1,7 @@
-"""Subtitles.
-long  -> out/en.srt + out/hi.srt (UTF-8, CRLF, no BOM)
-reel1..5 / reel -> audio/<name>/captions.ass (burned-in consistent clean horror captions)
-Usage: python3 tools/subs.py long|reel1..reel5|reels|all|reel
-"""
-import sys, json, os
-
-sys.path[:0] = ['story', os.path.dirname(os.path.abspath(__file__)), '.']
-import targets  # noqa: E402
-
-
+"""Subtitles. long -> out/en.srt + out/hi.srt (UTF-8, CRLF, no BOM). reel -> audio/reel/captions.ass (burned-in)."""
+import sys, json, re, os
+NAME = sys.argv[1]
+tm = json.load(open(f'audio/{NAME}/timing.json')); units = tm['units']
 def wrap(text, width):
     words = text.split(); lines, cur = [], ''
     for w in words:
@@ -16,8 +9,6 @@ def wrap(text, width):
         else: cur = (cur + ' ' + w).strip()
     if cur: lines.append(cur)
     return lines
-
-
 def balanced(words, k):
     """split a word list into k groups of similar character length"""
     tot = sum(len(w) + 1 for w in words); out, cur, acc, j = [], [], 0, 1
@@ -28,64 +19,52 @@ def balanced(words, k):
             out.append(cur); cur = []; j += 1
     if cur: out.append(cur)
     return out
-
-
 def chunks(text, maxc, width):
     words = text.split(); k = 1
     while True:
         parts = [' '.join(g) for g in balanced(words, k)]
         if all(len(wrap(p, width)) <= 2 for p in parts) or k >= len(words): return parts
         k += 1
-
-
 def fmt(t, ass=False):
     if ass:
         cs = int(round(t * 100)); h, cs = divmod(cs, 360000); m, cs = divmod(cs, 6000); s, cs = divmod(cs, 100); return f'{h}:{m:02d}:{s:02d}.{cs:02d}'
     ms = int(round(t * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000); return f'{h:02d}:{m:02d}:{s:02d},{ms:03d}'
-
-
-def timed(units, maxc, width):
+def timed(maxc, width):
     cues = []
     for i, u in enumerate(units):
-        parts = chunks(u['text'], maxc, width)
-        if not parts:
-            continue
-        tot = max(1, sum(len(p) for p in parts))
-        t = u['start']; d = u['end'] - u['start']
+        parts = chunks(u['text'], maxc, width); tot = sum(len(p) for p in parts); t = u['start']; d = u['end'] - u['start']
         for p in parts:
             dd = d * len(p) / tot; cues.append(dict(u=i, s=t, e=t + dd, text=p)); t += dd
+    # hold each cue until the next one starts (max +0.25s gap closing), min 0.9s
     for k in range(len(cues) - 1):
         nxt = cues[k + 1]['s']
         if nxt - cues[k]['e'] < 0.5: cues[k]['e'] = nxt - 0.02
     return cues
-
-
-def subs_one(NAME: str) -> None:
-    tm = json.load(open(f'audio/{NAME}/timing.json', encoding='utf-8'))
-    units = tm['units']
-    if NAME == 'long':
-        hi = [l.strip() for l in open('story/hindi_long.txt', encoding='utf-8') if l.strip()]
-        assert len(hi) == len(units), (len(hi), len(units))
-        cues = timed(units, 84, 42)
-        os.makedirs('out', exist_ok=True)
-        en_lines, hi_lines, by_u = [], [], {}
-        for c in cues: by_u.setdefault(c['u'], []).append(c)
-        n = 0
-        for i in range(len(units)):
-            cs = by_u[i]; H = hi[i].split(); k = len(cs)
-            parts = [' '.join(g) for g in balanced(H, k)] if k > 1 else [' '.join(H)]
-            while len(parts) < k: parts.append(parts[-1])
-            for c, hp in zip(cs, parts):
-                n += 1
-                en_lines += [str(n), f"{fmt(c['s'])} --> {fmt(c['e'])}", *wrap(c['text'], 42), '']
-                hw = hp.split(); hl = [' '.join(g) for g in balanced(hw, 2)] if len(hp) > 44 and len(hw) > 1 else [hp]
-                hi_lines += [str(n), f"{fmt(c['s'])} --> {fmt(c['e'])}", *hl, '']
-        for fn, L in (('out/en.srt', en_lines), ('out/hi.srt', hi_lines)):
-            with open(fn, 'wb') as fh: fh.write(('\r\n'.join(L) + '\r\n').encode('utf-8'))
-        print('long srt cues', n)
-    else:
-        cues = timed(units, 44, 22)
-        head = """[Script Info]
+if NAME == 'long':
+    hi = [l.strip() for l in open('story/hindi_long.txt', encoding='utf-8') if l.strip()]
+    assert len(hi) == len(units), (len(hi), len(units))
+    cues = timed(84, 42)
+    os.makedirs('out', exist_ok=True)
+    en_lines, hi_lines = [], []
+    by_u = {}
+    for c in cues: by_u.setdefault(c['u'], []).append(c)
+    n = 0
+    for i in range(len(units)):
+        cs = by_u[i]; H = hi[i].split(); k = len(cs)
+        # split Hindi sentence into k parts by the same share of characters
+        parts = [' '.join(g) for g in balanced(H, k)] if k > 1 else [' '.join(H)]
+        while len(parts) < k: parts.append(parts[-1])
+        for c, hp in zip(cs, parts):
+            n += 1
+            en_lines += [str(n), f"{fmt(c['s'])} --> {fmt(c['e'])}", *wrap(c['text'], 42), '']
+            hw = hp.split(); hl = [' '.join(g) for g in balanced(hw, 2)] if len(hp) > 44 and len(hw) > 1 else [hp]
+            hi_lines += [str(n), f"{fmt(c['s'])} --> {fmt(c['e'])}", *hl, '']
+    for fn, L in (('out/en.srt', en_lines), ('out/hi.srt', hi_lines)):
+        with open(fn, 'wb') as fh: fh.write(('\r\n'.join(L) + '\r\n').encode('utf-8'))
+    print('cues', n)
+else:
+    cues = timed(44, 22)
+    head = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -93,22 +72,14 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Lora,70,&H00FFFFFF,&H00FFFFFF,&H00120E18,&H64000000,-1,0,0,0,100,100,1,0,1,6,2,2,70,70,430,1
+Style: Cap,Lora,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,6,2,2,70,70,430,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-        ev = []
-        for c in cues:
-            txt = '\\N'.join(wrap(c['text'], 22))
-            ev.append(f"Dialogue: 0,{fmt(c['s'], True)},{fmt(c['e'], True)},Cap,,0,0,0,,{txt}")
-        open(f'audio/{NAME}/captions.ass', 'w', encoding='utf-8').write(head + '\n'.join(ev) + '\n')
-        maxl = max((len(l) for c in cues for l in wrap(c['text'], 22)), default=0)
-        print(f'{NAME} captions: {len(cues)} cues | max line {maxl}')
-
-
-if __name__ == '__main__':
-    arg = sys.argv[1] if len(sys.argv) > 1 else 'long'
-    for nm in targets.resolve_targets(arg, kind='audio'):
-        if os.path.exists(f'audio/{nm}/timing.json'):
-            subs_one(nm)
+    ev = []
+    for c in cues:
+        txt = '\\N'.join(wrap(c['text'], 22))
+        ev.append(f"Dialogue: 0,{fmt(c['s'], True)},{fmt(c['e'], True)},Cap,,0,0,0,,{txt}")
+    open('audio/reel/captions.ass', 'w', encoding='utf-8').write(head + '\n'.join(ev) + '\n')
+    print('reel captions', len(cues), 'max line', max(len(l) for c in cues for l in wrap(c['text'], 22)))

@@ -1,9 +1,5 @@
-[
-  {"match": "Click.", "kind": "click", "at": "start", "db": -12},
-  {"match": "slammed shut", "kind": "thud", "at": "start", "db": -10},
-  {"match": "slammed itself shut", "kind": "thud", "at": "start", "db": -10},
-  {"match": "thundered", "kind": "rumble", "at": "start", "db": -14},
-  {"match": "lightning", "kind": "sting", "at": "start", "db": -16},
-  {"match": "button eyes", "kind": "creak", "at": "end", "db": -22},
-  {"match": "glisten", "kind": "hiss", "at": "end", "db": -24}
-]
+[{"match": "Walt slams the gate and throws the bolt.", "kind": "thud", "at": "start", "db": -10},
+ {"match": "And the far door bangs open onto the dark zoo.", "kind": "thud", "at": "start", "db": -12},
+ {"match": "As she reaches the bars, the lions roar.", "kind": "rumble", "at": "end", "db": -16},
+ {"match": "At five o'clock, the closing horn blows across the zoo.", "kind": "rumble", "at": "start", "db": -22},
+ {"match": "The second horn blows.", "kind": "rumble", "at": "start", "db": -22}]

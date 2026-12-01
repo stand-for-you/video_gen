@@ -1,97 +1,64 @@
 {
-  "title": "Ickbarr Bigelsteine",
-  "slug": "ickbarr-bigelsteine",
-  "question": "Would you have fed him?",
-  "titles": {
-    "A": {
-      "angle": "question + creature name",
-      "text": "Why Did Mr. Ickbarr Need Real Teeth?"
-    },
-    "B": {
-      "angle": "childhood setup fact",
-      "text": "My Mom Sewed a Sock Monster to Guard My Bed"
-    },
-    "C": {
-      "angle": "short warning",
-      "text": "Never Stop Feeding Mr. Ickbarr Bigelsteine"
-    }
-  },
-  "hindi_title": "मिस्टर इकबार बिगेलस्टाइन: दांतों की भूख (हॉरर कहानी)",
-  "thumbs": {
-    "A": "Giant Ickbarr head on the right with button eyes and zigzag teeth, title 'ICKBARR FEED ME' on the left, tiny hero from behind.",
-    "B": "Extreme close-up crop on Ickbarr's button eyes and razor grin, 2-word title 'BUTTON EYES', smaller blood moon.",
-    "C": "Glowing glass teeth jar big on the left, full-body Ickbarr standing smaller in the distance, 'HE NEEDS YOUR TEETH' title on top."
-  },
-  "description": [
-    "Every night at bedtime, a stitched-up sock monster sat beside his pillow to scare away the dark.",
-    "When a six-year-old boy couldn't sleep without seeing shadows in his room, his mother sewed Mr. Ickbarr Bigelsteine out of striped socks, white buttons, and a zigzag grin. At first he guarded the closet and window—until he started talking in dreams and asking for baby teeth.",
-    "A Scroll Kaos paper-cutout horror story, told in five parts in the first person. Watch until the very end."
-  ],
-  "credit_long": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (original site and publication date UNVERIFIED). This is a non-graphic retelling in our own words, with original 2D paper-cutout artwork.",
-  "hashtags_long": "#horrorstories #ickbarrbigelsteine #scarystories #creepypasta",
-  "tags_story": "Ickbarr Bigelsteine, Mr Ickbarr, sock monster horror, tooth monster creepypasta, Stephan D Harris, childhood bedroom horror, monster under the bed",
-  "short_title": "The Sock Monster Wanted My Teeth #shorts",
-  "short_hook": "My mom sewed a creepy sock doll to scare away the dark... until it started asking for my baby teeth.",
-  "short_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. AI narration, original animation.",
-  "short_hashtags": "#shorts #horrorstories #ickbarrbigelsteine #scarystories",
-  "reel_hooks": {
-    "1": "Part 1: Terrified of the dark at age six, my mom sewed me a creepy sock monster named Ickbarr.",
-    "2": "Part 2: Inside my dreams, Ickbarr asked for my very first baby tooth to fight the monsters.",
-    "3": "Part 3: When I ran out of baby teeth and left him on a shelf, Ickbarr stood up on my bed.",
-    "4": "Part 4: After showing me a nightmare forest, I had to hunt for teeth just to keep him full.",
-    "5": "Part 5 (Finale): At twenty-two, with dentures and a hammer in a dark garage, he's still waiting on my ceiling."
-  },
-  "ig_caption": [
-    "My mom stitched him out of striped socks and white buttons to guard my bed. 🪡",
-    "I never should've stopped feeding him."
-  ],
-  "ig_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. AI narration, original paper-cutout animation by Scroll Kaos.",
-  "ig_hashtags": "#horrorstories #creepypasta #scarystories #horrorstory #darkstories #horroranimation #papercutout #nightmarefuel #spookystories #horrorreels #scaryreels #ickbarrbigelsteine #scrollkaos",
-  "hindi_caption": [
-    "अंधेरे से बचाने के लिए माँ ने जो मोज़े वाला गुड्डा सिला था... वो असली दाँत माँगने लगा। 🪡",
-    "",
-    "स्टीफन डी. हैरिस की कहानी 'इकबार बिगेलस्टाइन' से प्रेरित। AI आवाज़ और मूल पेपर-कटआउट एनीमेशन।",
-    "",
-    "क्या आप उसे दाँत देते?"
-  ],
-  "facebook": [
-    "She stitched together a sock monster with button eyes and zigzag teeth to keep the dark away.",
-    "Years later, it was still waiting in the ceiling corner."
-  ],
-  "facebook_credit": "Our new 5-part paper-cutout horror story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. AI narration, original animation.",
-  "threads": [
-    "A handmade sock monster with button eyes.",
-    "One missing tooth under a pillow.",
-    "New Scroll Kaos story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris."
-  ],
-  "pinterest_title": "Ickbarr Bigelsteine — Paper-Cutout Horror Story",
-  "pinterest_description": "A five-part dark paper-cutout horror retelling inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris, featuring original 2D animation and AI narration.",
-  "community": {
-    "teaser": [
-      "He had big white button eyes, floppy cat ears, and a grin sewn in a zigzag of sharp teeth.",
-      "Tomorrow's 5-part story asks what happens when a childhood toy demands to be fed.",
-      "Would you have kept him in your room?"
-    ],
-    "long_first_line": "New 5-part story is live: \"Ickbarr Bigelsteine\" 🪡",
-    "long_second_line": "A handmade sock doll keeps a six-year-old safe from the dark... until he runs out of baby teeth.",
-    "short_line": "Watch all 5 serialized parts roll out in 9:16 vertical.",
-    "poll_options": [
-      "Mom sewing Ickbarr at midnight",
-      "Ickbarr asking for the first tooth in a dream",
-      "Standing upright on the bed when the switch fails",
-      "Clinging to the apartment ceiling corner at age 22"
-    ]
-  },
-  "flags": {
-    "top": [
-      "- Story rights: Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. Original website, publication date, and narration/monetisation permission are UNVERIFIED; obtain written permission from the author before monetising.",
-      "- Reference images: User-uploaded reference photos of Ickbarr were used as shape and palette inspiration only to build an original 2D paper-cutout SVG creature (`ickbarr`) per the One-Creature Law."
-    ],
-    "age_restriction": "- Age restriction risk: Story deals with childhood terror, stolen teeth, and a dark parking garage confrontation. Nothing graphic is shown (no open wounds or on-screen violence); age-restriction status is UNVERIFIED.",
-    "bottom": [
-      "- Non-graphic content softening applied: Nightmare canopy imagery softened to twisted pale root-sacs; animal strangling removed and replaced with finding stray alley teeth and old necklaces; parking garage assault moved off-screen (shows dropped keys, hammer, loose molars, and bright red concrete stain).",
-      "- Blood depiction: Bright red stains and pools are shown clearly where the story involves blood, with zero open wounds or cutting on screen.",
-      "- Look kit used: Kit m (Patchwork Nursery & Midnight Suburbia: plum-indigo/ochre/sock-green + crimson red accent, 'rise' camera habit, stitched sock-tag chapter card), distinct from kits l, k, j, and i."
-    ]
-  }
+ "title": "The Lion Cage",
+ "question": "Would you let your sister go on that trip?",
+ "titles": {
+  "A": {"angle": "the story's hook as a short statement", "text": "The Zookeeper Locked Himself In With the Lions"},
+  "B": {"angle": "a time fact and a command", "text": "8 Minutes to Closing: Get in the Lion Cage"},
+  "C": {"angle": "a short warning (one of the seven rules)", "text": "Never Be the Last Kid in Line | Zoo Horror Rules"}
+ },
+ "hindi_title": "शेरों का पिंजरा | चिड़ियाघर के सात नियम",
+ "thumbs": {
+  "A": "Main: the grey thing big on the right behind the cage bars, its ribs open like legs, title \"GET IN / FAST\" on the left, the child tiny from behind, big red moon",
+  "B": "Much closer crop: only the skull grin and the shoulders fill the frame, short 2-word title \"DON'T ANSWER\", smaller red moon",
+  "C": "Key story object big and glowing: her grey hand with the glove gone and the umbrella fingers opening, the thing small and far behind, title \"SEVEN RULES\" on top"
+ },
+ "description": [
+  "Every year, the fourth grade of Ashbury Elementary goes on a trip to Ashbury Zoo. And every year, the bus home has one empty seat that nobody remembers.",
+  "This year you are watching. At eight minutes to five, Ranger Walt locks himself inside the lion cage, holds up four fingers, and points at you. There are seven rules. Follow every one of them until that gate opens.",
+  "A Scroll Kaos 3D horror story. Watch until the very end."
+ ],
+ "credit_long": "Inspired by the YouTube video \"If The Zookeeper Locks Himself In The Lion Cage GET IN FAST\" (the channel name was not given to us; please add it here before you publish). This is a non-graphic retelling in our own words, with new names and places and original 3D animation.",
+ "hashtags_long": "#horrorstories #scarystories #zoohorror #rulesofhorror",
+ "tags_story": "zoo horror story, lion cage story, zookeeper rules, zoo rules horror, school trip horror, field trip horror story, rules horror story, the seven rules, chaperone horror, get in fast, animated horror story, 3d horror animation, second person horror, what would you do horror",
+ "short_title": "Get In the Lion Cage, Fast | Part 1 of 3",
+ "short_hook": "At eight minutes to five, the zookeeper locked himself in with the lions... and held the gate open for you.",
+ "short_credit": "Inspired by the YouTube video \"If The Zookeeper Locks Himself In The Lion Cage GET IN FAST\" (channel name to be added). Retold in our own words. AI narration, original 3D animation.",
+ "short_hashtags": "#horrorstories #scarystories #zoohorror",
+ "ig_caption": ["Every year the fourth grade goes to Ashbury Zoo. Every year the bus home has one empty seat. 🦁", "This year, the zookeeper locked himself in the lion cage and pointed at you."],
+ "ig_credit": "Inspired by the YouTube video \"If The Zookeeper Locks Himself In The Lion Cage GET IN FAST\" (channel name to be added). Retold in our own words. AI narration, original 3D animation by Scroll Kaos.",
+ "ig_hashtags": "#horrorstories #scarystories #zoohorror #horrorreels #scaryreels #3danimation #animation #storytime #latenightstories #rulesofhorror #scrollkaos",
+ "hindi_caption": ["हर साल चौथी क्लास ऐशबरी ज़ू जाती है। हर साल घर लौटने वाली बस में एक सीट ख़ाली होती है। 🦁", "इस साल, ज़ूकीपर ने ख़ुद को शेरों के पिंजरे में बंद किया और आपकी ओर इशारा किया।", "", "YouTube वीडियो \"If The Zookeeper Locks Himself In The Lion Cage GET IN FAST\" से प्रेरित, अपने शब्दों में। AI आवाज़, ओरिजिनल 3D एनिमेशन।", "", "क्या आप अपनी बहन को उस ट्रिप पर जाने देंगे?"],
+ "facebook": ["Every year, one kid from the fourth-grade zoo trip never comes home, and nobody remembers them. This year you are watching. At eight minutes to five, the zookeeper locks himself in the lion cage and holds the gate open for you. There are seven rules."],
+ "facebook_credit": "Our new 3D horror story, inspired by the YouTube video \"If The Zookeeper Locks Himself In The Lion Cage GET IN FAST\" (channel name to be added), retold in our own words. AI narration, original animation.",
+ "threads": ["A school trip. A new chaperone with no photo on her badge.", "Seven rules, and one empty seat on the bus home.", "New Scroll Kaos story: The Lion Cage."],
+ "pinterest_title": "The Lion Cage - Zoo Rules 3D Horror Story",
+ "pinterest_description": "A fourth-grade zoo trip, a chaperone who is not what she seems, and seven rules to survive until the lion-cage gate opens. Original 3D horror animation by Scroll Kaos, inspired by the YouTube video \"If The Zookeeper Locks Himself In The Lion Cage GET IN FAST\" (channel name to be added). AI narration.",
+ "parts": [
+  {"title": "Get In the Lion Cage, Fast | Part 1 of 3", "hook": "At eight minutes to five, the zookeeper locked himself in with the lions... and held the gate open for you.",
+   "ig_caption": ["Every year the fourth grade goes to Ashbury Zoo. Every year the bus home has one empty seat. 🦁", "This year, the zookeeper locked himself in the lion cage and pointed at you. Part 1 of 3."],
+   "question": "Would you have hummed, or covered your ears?"},
+  {"title": "Never Be the Last Kid in Line | Part 2 of 3", "hook": "The last kid in the line belongs to her. And tonight, the last kid is Lily.",
+   "ig_caption": ["The lamps are going out one by one. The class walks in a silent line. 🌑", "And the grey hand at the back is holding Lily's. Part 2 of 3."],
+   "question": "Would you have looked at the glass?"},
+  {"title": "When She Counts Heads, Don't Answer | Part 3 of 3", "hook": "She counts every child. Every time one answers, her shadow grows taller. Then she points at you.",
+   "ig_caption": ["Behind the night house, an enclosure that never opened. A head count in the dark. 🦁", "Then the lions roar. Part 3 of 3."],
+   "question": "Would you let your sister go on that trip?"}
+ ],
+ "community": {
+  "teaser": ["A school trip. A new chaperone. A visitor badge with no photo on it.", "Every year, the bus home has one empty seat.", "Tomorrow's story is about the seven rules that keep you alive until the gate opens."],
+  "long_first_line": "New story is live: \"The Lion Cage\" 🦁",
+  "long_second_line": "A zoo trip, a smiling chaperone, and a zookeeper who locks himself in with the lions to save one child.",
+  "short_line": "Seven rules. One cage. Get in fast.",
+  "poll_options": ["The closing horn", "The reflection in the glass", "The touch in the night house", "The head count"]
+ },
+ "flags": {
+  "top": ["- **Story rights (important):** this story comes from another creator's YouTube video (\"If The Zookeeper Locks Himself In The Lion Cage GET IN FAST\"), not from a public creepypasta. We retold it in our own words and changed every name (zoo, school, ranger, chaperone, children), but the plot and the seven rules are theirs. A remake of someone's original story can get a copyright claim or a \"reused content\" review. **Ask the original channel for permission (or credit them by name) before you publish or monetise.** Whether permission is needed is UNVERIFIED.",
+          "- The original video's pictures, script and voice are not used: every frame is our own 3D animation and every line is newly written."],
+  "age_restriction": "- Age-restriction risk: children in danger, a creature that hunts children, a goat that \"lies very still\"; no injuries, no blood and no violence are shown. YouTube may still age-restrict it (UNVERIFIED).",
+  "voice_translation": "- Instagram Voice translation with AI voices is UNVERIFIED. All three vertical parts have ONE speaker (the narrator).",
+  "bottom": ["- Photosensitive safety: no flashing or strobe; the night-house lights dim slowly and softly instead.",
+             "- Length of the vertical parts (checked 30 Nov 2026): YouTube Help says only vertical videos up to 3 minutes count as Shorts, so at about 3:47 each part will publish on YouTube as a normal vertical video, not a Short. Instagram allows longer Reels, but Reels over 3 minutes are not recommended to new audiences (Buffer, Nov 2026; Instagram's own wording is UNVERIFIED). You asked for 11 minutes / 3, so the parts are this length on purpose.",
+             "- Narrator pace: to match the 11:07 source video with the whole story, the narrator speaks a little faster than our usual voice (Kokoro speed 1.25 instead of 1.1) with slightly shorter pauses.",
+             "- Word subtitles: the word times are measured by speech recognition (faster-whisper) where it heard the word, and estimated between those words otherwise; small offsets are possible."]
+ }
 }

@@ -1,0 +1,358 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Lora,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,6,2,2,70,70,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.49,Cap,,0,0,0,,If a zookeeper ever\Nshuts himself
+Dialogue: 0,0:00:02.51,0:00:04.77,Cap,,0,0,0,,inside the lion cage\Nand holds
+Dialogue: 0,0:00:04.79,0:00:07.26,Cap,,0,0,0,,the gate open for you,\Nget in.
+Dialogue: 0,0:00:07.28,0:00:08.16,Cap,,0,0,0,,Fast.
+Dialogue: 0,0:00:08.18,0:00:10.64,Cap,,0,0,0,,The thing that walks\Nthis zoo after
+Dialogue: 0,0:00:10.66,0:00:13.37,Cap,,0,0,0,,closing time scares\Nthe lions too.
+Dialogue: 0,0:00:13.39,0:00:15.95,Cap,,0,0,0,,At the back of your\Nclass, a long grey
+Dialogue: 0,0:00:15.97,0:00:18.68,Cap,,0,0,0,,hand is holding a\Nlittle girl's hand.
+Dialogue: 0,0:00:18.70,0:00:21.22,Cap,,0,0,0,,Its fingers wrap\Naround hers twice.
+Dialogue: 0,0:00:21.24,0:00:22.67,Cap,,0,0,0,,Eight minutes to five.
+Dialogue: 0,0:00:22.69,0:00:25.36,Cap,,0,0,0,,Ranger Walt steps\Nbackwards into the
+Dialogue: 0,0:00:25.38,0:00:27.76,Cap,,0,0,0,,lion cage, pulls the\Ngate almost
+Dialogue: 0,0:00:27.78,0:00:30.48,Cap,,0,0,0,,shut, and looks\Nstraight at you.
+Dialogue: 0,0:00:30.50,0:00:32.41,Cap,,0,0,0,,Let us go back to the\Nbeginning.
+Dialogue: 0,0:00:32.43,0:00:34.49,Cap,,0,0,0,,That morning, your bus\Npulled up
+Dialogue: 0,0:00:34.51,0:00:36.63,Cap,,0,0,0,,at the gates of\NAshbury Zoo.
+Dialogue: 0,0:00:36.65,0:00:38.84,Cap,,0,0,0,,Ranger Walt was\Nwaiting there.
+Dialogue: 0,0:00:38.86,0:00:41.20,Cap,,0,0,0,,He has worked here for\Nthirty years.
+Dialogue: 0,0:00:41.22,0:00:43.62,Cap,,0,0,0,,He had a box of animal\Ncrackers,
+Dialogue: 0,0:00:43.64,0:00:45.31,Cap,,0,0,0,,one for every kid.
+Dialogue: 0,0:00:45.33,0:00:46.80,Cap,,0,0,0,,And to every one of\Nyou,
+Dialogue: 0,0:00:46.82,0:00:48.55,Cap,,0,0,0,,he said the same\Nthing.
+Dialogue: 0,0:00:48.57,0:00:50.37,Cap,,0,0,0,,"Stay with your group,\Nbuddy."
+Dialogue: 0,0:00:50.39,0:00:52.18,Cap,,0,0,0,,Every animal you\Nwalked past
+Dialogue: 0,0:00:52.20,0:00:54.24,Cap,,0,0,0,,moved away from your\Nclass.
+Dialogue: 0,0:00:54.26,0:00:55.84,Cap,,0,0,0,,The giraffes backed\Naway.
+Dialogue: 0,0:00:55.86,0:00:56.93,Cap,,0,0,0,,The goats hid.
+Dialogue: 0,0:00:56.95,0:00:58.92,Cap,,0,0,0,,Even the parrots\Nstopped talking.
+Dialogue: 0,0:00:58.94,0:01:01.55,Cap,,0,0,0,,And there was the new\Nchaperone, Ms. Pell.
+Dialogue: 0,0:01:01.57,0:01:04.34,Cap,,0,0,0,,Grey coat, a neat grey\Nbun, a kind
+Dialogue: 0,0:01:04.36,0:01:07.04,Cap,,0,0,0,,smile, and a visitor\Nbadge with a
+Dialogue: 0,0:01:07.06,0:01:10.06,Cap,,0,0,0,,blank space where the\Nphoto goes.
+Dialogue: 0,0:01:10.08,0:01:13.06,Cap,,0,0,0,,She walked at the back\Nof the line, holding
+Dialogue: 0,0:01:13.08,0:01:15.82,Cap,,0,0,0,,the hand of whichever\Nkid was last.
+Dialogue: 0,0:01:15.84,0:01:18.55,Cap,,0,0,0,,Every year, the fourth\Ngrade comes here.
+Dialogue: 0,0:01:18.57,0:01:20.61,Cap,,0,0,0,,And every year, the\Nbus home
+Dialogue: 0,0:01:20.63,0:01:22.33,Cap,,0,0,0,,has one empty seat.
+Dialogue: 0,0:01:22.35,0:01:24.48,Cap,,0,0,0,,Nobody remembers who\Nsat there.
+Dialogue: 0,0:01:24.50,0:01:26.11,Cap,,0,0,0,,Not even the parents.
+Dialogue: 0,0:01:26.13,0:01:28.03,Cap,,0,0,0,,Last year, it was\NDanny.
+Dialogue: 0,0:01:28.05,0:01:30.10,Cap,,0,0,0,,On the way here, he\Ndrew you a
+Dialogue: 0,0:01:30.12,0:01:32.35,Cap,,0,0,0,,lion on the back of\Nhis map.
+Dialogue: 0,0:01:32.37,0:01:34.43,Cap,,0,0,0,,On the way home his\Nseat was
+Dialogue: 0,0:01:34.45,0:01:36.51,Cap,,0,0,0,,empty, and when you\Nsaid his
+Dialogue: 0,0:01:36.53,0:01:38.84,Cap,,0,0,0,,name, everyone just\Nstared.
+Dialogue: 0,0:01:38.86,0:01:40.21,Cap,,0,0,0,,You still have the\Ndrawing
+Dialogue: 0,0:01:40.23,0:01:41.32,Cap,,0,0,0,,in your pocket.
+Dialogue: 0,0:01:41.34,0:01:44.34,Cap,,0,0,0,,This story is inspired\Nby the video If
+Dialogue: 0,0:01:44.36,0:01:47.04,Cap,,0,0,0,,the Zookeeper Locks\NHimself in the
+Dialogue: 0,0:01:47.06,0:01:50.14,Cap,,0,0,0,,Lion Cage, retold in\Nour own words.
+Dialogue: 0,0:01:50.16,0:01:52.49,Cap,,0,0,0,,So this year, you are\Nwatching,
+Dialogue: 0,0:01:52.51,0:01:54.61,Cap,,0,0,0,,and you saw Ranger\NWalt lock
+Dialogue: 0,0:01:54.63,0:01:56.90,Cap,,0,0,0,,himself in with the\Nlions.
+Dialogue: 0,0:01:56.92,0:01:58.66,Cap,,0,0,0,,He holds up four\Nfingers.
+Dialogue: 0,0:01:58.68,0:02:01.70,Cap,,0,0,0,,Then he points at you,\Nand he taps the gate.
+Dialogue: 0,0:02:01.72,0:02:03.12,Cap,,0,0,0,,There are seven rules.
+Dialogue: 0,0:02:03.14,0:02:06.30,Cap,,0,0,0,,Follow every one until\Nthat gate opens.
+Dialogue: 0,0:02:06.32,0:02:08.82,Cap,,0,0,0,,When the last light\Ngoes out at Ashbury
+Dialogue: 0,0:02:08.84,0:02:11.03,Cap,,0,0,0,,Zoo, there is one more\Nexhibit.
+Dialogue: 0,0:02:11.05,0:02:12.69,Cap,,0,0,0,,It is not on the map.
+Dialogue: 0,0:02:12.71,0:02:13.66,Cap,,0,0,0,,Rule one.
+Dialogue: 0,0:02:13.68,0:02:15.53,Cap,,0,0,0,,When the closing horn\Nsounds,
+Dialogue: 0,0:02:15.55,0:02:17.21,Cap,,0,0,0,,do not let it finish.
+Dialogue: 0,0:02:17.23,0:02:19.15,Cap,,0,0,0,,At five o'clock, the\Nclosing
+Dialogue: 0,0:02:19.17,0:02:21.28,Cap,,0,0,0,,horn blows across the\Nzoo.
+Dialogue: 0,0:02:21.30,0:02:23.92,Cap,,0,0,0,,One long, low note,\Nfrom a speaker
+Dialogue: 0,0:02:23.94,0:02:25.72,Cap,,0,0,0,,on every lamp post.
+Dialogue: 0,0:02:25.74,0:02:28.73,Cap,,0,0,0,,Anyone who hears that\Nnote to the end stops
+Dialogue: 0,0:02:28.75,0:02:31.78,Cap,,0,0,0,,being afraid, and\Nstarts to follow her.
+Dialogue: 0,0:02:31.80,0:02:34.26,Cap,,0,0,0,,Covering your ears is\Nnot enough.
+Dialogue: 0,0:02:34.28,0:02:36.47,Cap,,0,0,0,,The note comes up\Nthrough your shoes.
+Dialogue: 0,0:02:36.49,0:02:38.88,Cap,,0,0,0,,So you hum as loud as\Nyou dare, tongue
+Dialogue: 0,0:02:38.90,0:02:41.35,Cap,,0,0,0,,pressed to the roof of\Nyour mouth.
+Dialogue: 0,0:02:41.38,0:02:43.59,Cap,,0,0,0,,Keep humming until it\Nstops.
+Dialogue: 0,0:02:43.61,0:02:45.20,Cap,,0,0,0,,Your best friend Jonah\Nis
+Dialogue: 0,0:02:45.22,0:02:46.87,Cap,,0,0,0,,standing next to you.
+Dialogue: 0,0:02:46.89,0:02:48.84,Cap,,0,0,0,,He is laughing at the\Ngorilla,
+Dialogue: 0,0:02:48.86,0:02:50.47,Cap,,0,0,0,,and he does not hum.
+Dialogue: 0,0:02:50.49,0:02:51.60,Cap,,0,0,0,,The horn ends.
+Dialogue: 0,0:02:51.62,0:02:53.22,Cap,,0,0,0,,Jonah stops laughing.
+Dialogue: 0,0:02:53.24,0:02:54.97,Cap,,0,0,0,,His face goes smooth\Nand
+Dialogue: 0,0:02:54.99,0:02:56.94,Cap,,0,0,0,,empty, like somebody\Nasleep
+Dialogue: 0,0:02:56.96,0:02:58.79,Cap,,0,0,0,,with their eyes open.
+Dialogue: 0,0:02:58.81,0:03:00.64,Cap,,0,0,0,,He walks to the back\Nof the line.
+Dialogue: 0,0:03:00.66,0:03:02.39,Cap,,0,0,0,,So does everyone else.
+Dialogue: 0,0:03:02.41,0:03:04.26,Cap,,0,0,0,,Twenty-one kids,\Nsilent,
+Dialogue: 0,0:03:04.28,0:03:05.98,Cap,,0,0,0,,in a perfect line.
+Dialogue: 0,0:03:06.00,0:03:08.11,Cap,,0,0,0,,At the very end,\Nholding the
+Dialogue: 0,0:03:08.13,0:03:10.49,Cap,,0,0,0,,last hand, Ms. Pell\Nsmiles.
+Dialogue: 0,0:03:10.51,0:03:11.50,Cap,,0,0,0,,Rule two.
+Dialogue: 0,0:03:11.52,0:03:13.18,Cap,,0,0,0,,Stay near the back of\Nthe
+Dialogue: 0,0:03:13.20,0:03:15.11,Cap,,0,0,0,,line, but never be\Nlast.
+Dialogue: 0,0:03:15.13,0:03:16.82,Cap,,0,0,0,,The line starts to\Nwalk.
+Dialogue: 0,0:03:16.84,0:03:18.16,Cap,,0,0,0,,Not to the exit.
+Dialogue: 0,0:03:18.18,0:03:19.68,Cap,,0,0,0,,Deeper into the zoo.
+Dialogue: 0,0:03:19.70,0:03:22.22,Cap,,0,0,0,,You step in near the\Nback, arms loose,
+Dialogue: 0,0:03:22.24,0:03:24.82,Cap,,0,0,0,,eyes on the shoes in\Nfront of you.
+Dialogue: 0,0:03:24.84,0:03:26.63,Cap,,0,0,0,,But count the kids\Nbehind you.
+Dialogue: 0,0:03:26.65,0:03:28.38,Cap,,0,0,0,,There must always be\None.
+Dialogue: 0,0:03:28.40,0:03:30.05,Cap,,0,0,0,,Because the last kid\Nin the
+Dialogue: 0,0:03:30.07,0:03:31.61,Cap,,0,0,0,,line belongs to her.
+Dialogue: 0,0:03:31.63,0:03:32.92,Cap,,0,0,0,,Lily is last.
+Dialogue: 0,0:03:32.94,0:03:34.89,Cap,,0,0,0,,Lily, who sits in\Nfront of you
+Dialogue: 0,0:03:34.91,0:03:37.17,Cap,,0,0,0,,and always has\Nstrawberry gum.
+Dialogue: 0,0:03:37.19,0:03:38.79,Cap,,0,0,0,,Ms. Pell's fingers\Nclose
+Dialogue: 0,0:03:38.81,0:03:40.39,Cap,,0,0,0,,around Lily's hand.
+Dialogue: 0,0:03:40.41,0:03:41.75,Cap,,0,0,0,,They are far too long.
+Dialogue: 0,0:03:41.77,0:03:43.95,Cap,,0,0,0,,They wrap around her\Nhand twice.
+Dialogue: 0,0:03:43.97,0:03:45.69,Cap,,0,0,0,,Lily does not pull\Naway.
+Dialogue: 0,0:03:45.71,0:03:46.84,Cap,,0,0,0,,She smiles.
+Dialogue: 0,0:03:46.86,0:03:48.63,Cap,,0,0,0,,Part two is next.
+Dialogue: 0,0:03:48.65,0:03:49.62,Cap,,0,0,0,,Part two.
+Dialogue: 0,0:03:49.64,0:03:51.96,Cap,,0,0,0,,Your class is walking\Nin a silent
+Dialogue: 0,0:03:51.98,0:03:53.80,Cap,,0,0,0,,line, and the grey\Nhand at
+Dialogue: 0,0:03:53.82,0:03:56.02,Cap,,0,0,0,,the back is holding\NLily's.
+Dialogue: 0,0:03:56.04,0:03:58.74,Cap,,0,0,0,,Behind them, the lamp\Nposts switch
+Dialogue: 0,0:03:58.76,0:04:00.89,Cap,,0,0,0,,off, one after\Nanother.
+Dialogue: 0,0:04:00.91,0:04:02.41,Cap,,0,0,0,,Then the line stops.
+Dialogue: 0,0:04:02.43,0:04:05.19,Cap,,0,0,0,,Ms. Pell lets go and\Nwalks slowly up
+Dialogue: 0,0:04:05.21,0:04:08.14,Cap,,0,0,0,,the line, looking into\Nevery face.
+Dialogue: 0,0:04:08.16,0:04:09.79,Cap,,0,0,0,,She stops in front of\Nyou.
+Dialogue: 0,0:04:09.81,0:04:12.72,Cap,,0,0,0,,Keep your face smooth\Nand your eyes down.
+Dialogue: 0,0:04:12.74,0:04:14.57,Cap,,0,0,0,,She leans in so close\Nyou
+Dialogue: 0,0:04:14.59,0:04:16.19,Cap,,0,0,0,,can smell her coat.
+Dialogue: 0,0:04:16.21,0:04:18.51,Cap,,0,0,0,,It smells like a cage\Nnobody
+Dialogue: 0,0:04:18.53,0:04:20.57,Cap,,0,0,0,,has cleaned in years.
+Dialogue: 0,0:04:20.59,0:04:22.36,Cap,,0,0,0,,Then she walks back\Nand takes
+Dialogue: 0,0:04:22.38,0:04:23.79,Cap,,0,0,0,,Lily's hand again.
+Dialogue: 0,0:04:23.81,0:04:24.78,Cap,,0,0,0,,Rule three.
+Dialogue: 0,0:04:24.80,0:04:26.33,Cap,,0,0,0,,In the reptile house,\Ndo
+Dialogue: 0,0:04:26.35,0:04:28.06,Cap,,0,0,0,,not look at the glass.
+Dialogue: 0,0:04:28.08,0:04:30.47,Cap,,0,0,0,,The line walks into\Nthe reptile house.
+Dialogue: 0,0:04:30.49,0:04:32.37,Cap,,0,0,0,,It is warm and dark,\Nand
+Dialogue: 0,0:04:32.39,0:04:34.28,Cap,,0,0,0,,every wall is glass.
+Dialogue: 0,0:04:34.30,0:04:36.66,Cap,,0,0,0,,Snakes, lizards, and a\Ncrocodile
+Dialogue: 0,0:04:36.68,0:04:38.25,Cap,,0,0,0,,as long as a car.
+Dialogue: 0,0:04:38.27,0:04:40.53,Cap,,0,0,0,,Every one of them is\Npressed into
+Dialogue: 0,0:04:40.55,0:04:42.72,Cap,,0,0,0,,the far corner of its\Ntank.
+Dialogue: 0,0:04:42.74,0:04:44.38,Cap,,0,0,0,,The glass shows\Neverything.
+Dialogue: 0,0:04:44.40,0:04:45.30,Cap,,0,0,0,,The kids.
+Dialogue: 0,0:04:45.32,0:04:46.26,Cap,,0,0,0,,You.
+Dialogue: 0,0:04:46.28,0:04:47.17,Cap,,0,0,0,,And her.
+Dialogue: 0,0:04:47.19,0:04:49.30,Cap,,0,0,0,,Do not look at her\Nreflection.
+Dialogue: 0,0:04:49.32,0:04:51.00,Cap,,0,0,0,,In the glass, Ms. Pell\Nis
+Dialogue: 0,0:04:51.02,0:04:52.85,Cap,,0,0,0,,not wearing a grey\Ncoat.
+Dialogue: 0,0:04:52.87,0:04:55.26,Cap,,0,0,0,,She does not look like\Na person at all.
+Dialogue: 0,0:04:55.27,0:04:57.08,Cap,,0,0,0,,If you look at the\Nreflection,
+Dialogue: 0,0:04:57.10,0:04:58.25,Cap,,0,0,0,,it looks back.
+Dialogue: 0,0:04:58.27,0:04:59.94,Cap,,0,0,0,,So you count the floor\Ntiles.
+Dialogue: 0,0:04:59.96,0:05:01.67,Cap,,0,0,0,,Blue, white, blue,\Nwhite.
+Dialogue: 0,0:05:01.68,0:05:03.70,Cap,,0,0,0,,From the corner of\Nyour eye, you
+Dialogue: 0,0:05:03.72,0:05:05.48,Cap,,0,0,0,,see the crocodile's\Neye roll
+Dialogue: 0,0:05:05.50,0:05:07.58,Cap,,0,0,0,,towards the end of the\Nline.
+Dialogue: 0,0:05:07.60,0:05:08.96,Cap,,0,0,0,,Then it shuts tight.
+Dialogue: 0,0:05:08.98,0:05:09.94,Cap,,0,0,0,,Rule four.
+Dialogue: 0,0:05:09.96,0:05:12.71,Cap,,0,0,0,,After the horn, never\Nfeed anything.
+Dialogue: 0,0:05:12.73,0:05:14.81,Cap,,0,0,0,,The line walks past\Nthe cafe.
+Dialogue: 0,0:05:14.83,0:05:17.82,Cap,,0,0,0,,Behind its big window,\Nyour teacher Mrs.
+Dialogue: 0,0:05:17.84,0:05:20.61,Cap,,0,0,0,,Hale and the other\Ngrown-ups sit with
+Dialogue: 0,0:05:20.63,0:05:23.79,Cap,,0,0,0,,their coffee, watching\Nthe line go by.
+Dialogue: 0,0:05:23.81,0:05:25.89,Cap,,0,0,0,,Mrs. Hale looks\Nstraight at you.
+Dialogue: 0,0:05:25.91,0:05:29.02,Cap,,0,0,0,,You are the only kid\Nwhose eyes are moving.
+Dialogue: 0,0:05:29.04,0:05:30.05,Cap,,0,0,0,,She sees you.
+Dialogue: 0,0:05:30.07,0:05:31.62,Cap,,0,0,0,,She puts down her cup.
+Dialogue: 0,0:05:31.64,0:05:34.41,Cap,,0,0,0,,She stands up and\Npulls down the blind.
+Dialogue: 0,0:05:34.43,0:05:35.47,Cap,,0,0,0,,Then the next.
+Dialogue: 0,0:05:35.49,0:05:36.56,Cap,,0,0,0,,And the next.
+Dialogue: 0,0:05:36.58,0:05:37.48,Cap,,0,0,0,,They know.
+Dialogue: 0,0:05:37.50,0:05:38.92,Cap,,0,0,0,,Of course they know.
+Dialogue: 0,0:05:38.94,0:05:41.16,Cap,,0,0,0,,Every grown-up in this\Ntown went
+Dialogue: 0,0:05:41.18,0:05:43.40,Cap,,0,0,0,,on this trip in fourth\Ngrade.
+Dialogue: 0,0:05:43.42,0:05:45.04,Cap,,0,0,0,,Mrs. Hale did too.
+Dialogue: 0,0:05:45.06,0:05:47.82,Cap,,0,0,0,,Ask her on Monday, and\Nshe will smile and
+Dialogue: 0,0:05:47.84,0:05:50.58,Cap,,0,0,0,,say it was the best\Nday of her life.
+Dialogue: 0,0:05:50.60,0:05:52.28,Cap,,0,0,0,,She will never tell\Nyou who
+Dialogue: 0,0:05:52.30,0:05:53.99,Cap,,0,0,0,,sat in the empty seat.
+Dialogue: 0,0:05:54.01,0:05:56.20,Cap,,0,0,0,,The line passes the\Npetting barn.
+Dialogue: 0,0:05:56.22,0:05:57.98,Cap,,0,0,0,,A little brown goat\Npushes its
+Dialogue: 0,0:05:58.00,0:05:59.57,Cap,,0,0,0,,face through the\Nfence.
+Dialogue: 0,0:05:59.59,0:06:00.79,Cap,,0,0,0,,It is shaking.
+Dialogue: 0,0:06:00.81,0:06:02.71,Cap,,0,0,0,,You have never felt so\Nalone.
+Dialogue: 0,0:06:02.73,0:06:04.74,Cap,,0,0,0,,In your pocket, you\Nstill have
+Dialogue: 0,0:06:04.76,0:06:07.03,Cap,,0,0,0,,Ranger Walt's animal\Ncracker.
+Dialogue: 0,0:06:07.05,0:06:09.76,Cap,,0,0,0,,You hold it out, and\Nthe goat takes it.
+Dialogue: 0,0:06:09.78,0:06:11.05,Cap,,0,0,0,,You should not have.
+Dialogue: 0,0:06:11.07,0:06:12.77,Cap,,0,0,0,,Anything you feed\Nafter the
+Dialogue: 0,0:06:12.79,0:06:14.37,Cap,,0,0,0,,horn belongs to her.
+Dialogue: 0,0:06:14.39,0:06:15.57,Cap,,0,0,0,,The goat chews.
+Dialogue: 0,0:06:15.59,0:06:16.95,Cap,,0,0,0,,It stops shaking.
+Dialogue: 0,0:06:16.97,0:06:19.63,Cap,,0,0,0,,Then it opens its\Nmouth and screams.
+Dialogue: 0,0:06:19.65,0:06:21.12,Cap,,0,0,0,,And every animal in\Nthe
+Dialogue: 0,0:06:21.14,0:06:22.74,Cap,,0,0,0,,zoo screams with it.
+Dialogue: 0,0:06:22.76,0:06:25.56,Cap,,0,0,0,,Monkeys, birds,\Nwolves, all at once.
+Dialogue: 0,0:06:25.58,0:06:26.78,Cap,,0,0,0,,The line stops.
+Dialogue: 0,0:06:26.80,0:06:28.83,Cap,,0,0,0,,Twenty-one heads turn\Nto you
+Dialogue: 0,0:06:28.85,0:06:30.60,Cap,,0,0,0,,at once, eyes glassy.
+Dialogue: 0,0:06:30.62,0:06:31.78,Cap,,0,0,0,,Even Jonah.
+Dialogue: 0,0:06:31.80,0:06:33.96,Cap,,0,0,0,,And at the end of the\Nline, Ms.
+Dialogue: 0,0:06:33.98,0:06:36.25,Cap,,0,0,0,,Pell lets go of Lily's\Nhand.
+Dialogue: 0,0:06:36.27,0:06:37.34,Cap,,0,0,0,,Rule five.
+Dialogue: 0,0:06:37.36,0:06:39.26,Cap,,0,0,0,,In the night house, if\Nsomething
+Dialogue: 0,0:06:39.28,0:06:40.79,Cap,,0,0,0,,touches you, freeze.
+Dialogue: 0,0:06:40.81,0:06:43.13,Cap,,0,0,0,,The line goes into the\Nnight house.
+Dialogue: 0,0:06:43.15,0:06:45.95,Cap,,0,0,0,,It is pitch black,\Nexcept for a row of
+Dialogue: 0,0:06:45.97,0:06:48.72,Cap,,0,0,0,,small red lights along\Nthe floor.
+Dialogue: 0,0:06:48.74,0:06:50.87,Cap,,0,0,0,,Bats live here, and\Nowls.
+Dialogue: 0,0:06:50.89,0:06:52.95,Cap,,0,0,0,,In the dark, you lose\Nthe line.
+Dialogue: 0,0:06:52.97,0:06:54.62,Cap,,0,0,0,,Ahead, shoes are\Nshuffling.
+Dialogue: 0,0:06:54.64,0:06:56.32,Cap,,0,0,0,,Behind you is\Nsomething
+Dialogue: 0,0:06:56.34,0:06:57.97,Cap,,0,0,0,,that is not shoes.
+Dialogue: 0,0:06:57.99,0:07:00.40,Cap,,0,0,0,,Something soft and\Nslow, dragging
+Dialogue: 0,0:07:00.42,0:07:01.97,Cap,,0,0,0,,across the floor.
+Dialogue: 0,0:07:01.99,0:07:03.04,Cap,,0,0,0,,Do not run.
+Dialogue: 0,0:07:03.06,0:07:04.94,Cap,,0,0,0,,Running is how prey\Nmoves.
+Dialogue: 0,0:07:04.96,0:07:08.15,Cap,,0,0,0,,Stand still, arms\Ndown, chin tucked in.
+Dialogue: 0,0:07:08.17,0:07:09.78,Cap,,0,0,0,,Something brushes your\Ncheek.
+Dialogue: 0,0:07:09.80,0:07:12.26,Cap,,0,0,0,,Soft and dry, like a\Nfeather.
+Dialogue: 0,0:07:12.28,0:07:13.72,Cap,,0,0,0,,Then it touches your\Nneck.
+Dialogue: 0,0:07:13.74,0:07:14.92,Cap,,0,0,0,,Then your ear.
+Dialogue: 0,0:07:14.94,0:07:17.39,Cap,,0,0,0,,You feel cold breath\Non your face.
+Dialogue: 0,0:07:17.41,0:07:19.22,Cap,,0,0,0,,It smells like that\Ncage.
+Dialogue: 0,0:07:19.24,0:07:22.05,Cap,,0,0,0,,It waits beside your\Near for you to move.
+Dialogue: 0,0:07:22.07,0:07:24.30,Cap,,0,0,0,,High above, every bat\Nfolds
+Dialogue: 0,0:07:24.32,0:07:26.61,Cap,,0,0,0,,its wings over its\Nface.
+Dialogue: 0,0:07:26.63,0:07:28.33,Cap,,0,0,0,,Then the red lights\Nflicker.
+Dialogue: 0,0:07:28.35,0:07:30.20,Cap,,0,0,0,,The soft thing pulls\Naway.
+Dialogue: 0,0:07:30.22,0:07:32.10,Cap,,0,0,0,,And the far door bangs\Nopen
+Dialogue: 0,0:07:32.12,0:07:33.68,Cap,,0,0,0,,onto the dark zoo.
+Dialogue: 0,0:07:33.70,0:07:35.49,Cap,,0,0,0,,Part three is next.
+Dialogue: 0,0:07:35.51,0:07:36.50,Cap,,0,0,0,,Part three.
+Dialogue: 0,0:07:36.52,0:07:38.65,Cap,,0,0,0,,You made it out of the\Nnight house.
+Dialogue: 0,0:07:38.67,0:07:40.53,Cap,,0,0,0,,But the line is still\Nwalking,
+Dialogue: 0,0:07:40.55,0:07:42.48,Cap,,0,0,0,,and she is still\Ncounting.
+Dialogue: 0,0:07:42.50,0:07:43.53,Cap,,0,0,0,,Rule six.
+Dialogue: 0,0:07:43.55,0:07:46.24,Cap,,0,0,0,,When she counts heads,\Ndo not answer.
+Dialogue: 0,0:07:46.26,0:07:48.78,Cap,,0,0,0,,Behind the night house\Nis a fence
+Dialogue: 0,0:07:48.80,0:07:50.79,Cap,,0,0,0,,nobody ever goes past.
+Dialogue: 0,0:07:50.81,0:07:53.61,Cap,,0,0,0,,A rusty sign hangs on\Nit: African
+Dialogue: 0,0:07:53.63,0:07:55.62,Cap,,0,0,0,,Plains, opening soon.
+Dialogue: 0,0:07:55.64,0:07:58.34,Cap,,0,0,0,,It was painted in\Nnineteen eighty-eight.
+Dialogue: 0,0:07:58.36,0:08:01.39,Cap,,0,0,0,,Behind it is an old\Nempty enclosure,
+Dialogue: 0,0:08:01.41,0:08:04.53,Cap,,0,0,0,,with dead grass, a dry\Nmoat, and deep
+Dialogue: 0,0:08:04.55,0:08:07.65,Cap,,0,0,0,,claw marks on the\Nconcrete walls.
+Dialogue: 0,0:08:07.67,0:08:10.28,Cap,,0,0,0,,The line stands in a\Nrow along the moat,
+Dialogue: 0,0:08:10.30,0:08:13.03,Cap,,0,0,0,,and Ms. Pell stands in\Nfront of them.
+Dialogue: 0,0:08:13.05,0:08:15.76,Cap,,0,0,0,,For the first time all\Nday, she speaks.
+Dialogue: 0,0:08:15.78,0:08:16.83,Cap,,0,0,0,,"Head count."
+Dialogue: 0,0:08:16.84,0:08:18.48,Cap,,0,0,0,,She points at each\Nkid.
+Dialogue: 0,0:08:18.50,0:08:19.74,Cap,,0,0,0,,One, two, three.
+Dialogue: 0,0:08:19.76,0:08:21.54,Cap,,0,0,0,,And each kid answers,\Nhere.
+Dialogue: 0,0:08:21.56,0:08:22.77,Cap,,0,0,0,,Jonah says here.
+Dialogue: 0,0:08:22.79,0:08:24.05,Cap,,0,0,0,,Lily says here.
+Dialogue: 0,0:08:24.07,0:08:26.84,Cap,,0,0,0,,Her voice is soft,\Nlike a teacher's.
+Dialogue: 0,0:08:26.86,0:08:29.17,Cap,,0,0,0,,But every time a kid\Nanswers, her
+Dialogue: 0,0:08:29.19,0:08:31.75,Cap,,0,0,0,,shadow on the wall\Ngrows taller.
+Dialogue: 0,0:08:31.77,0:08:33.02,Cap,,0,0,0,,She points at you.
+Dialogue: 0,0:08:33.04,0:08:34.12,Cap,,0,0,0,,Twenty-two.
+Dialogue: 0,0:08:34.14,0:08:35.33,Cap,,0,0,0,,Do not answer.
+Dialogue: 0,0:08:35.35,0:08:37.43,Cap,,0,0,0,,Do not even breathe\Nloudly.
+Dialogue: 0,0:08:37.45,0:08:38.51,Cap,,0,0,0,,She waits.
+Dialogue: 0,0:08:38.53,0:08:40.75,Cap,,0,0,0,,Then she smiles, walks\Nto you,
+Dialogue: 0,0:08:40.77,0:08:42.80,Cap,,0,0,0,,and holds out her\Nhand.
+Dialogue: 0,0:08:42.82,0:08:44.23,Cap,,0,0,0,,The glove slides off.
+Dialogue: 0,0:08:44.25,0:08:46.33,Cap,,0,0,0,,There is no skin\Nunderneath.
+Dialogue: 0,0:08:46.35,0:08:48.62,Cap,,0,0,0,,Only long grey\Nfingers, folded
+Dialogue: 0,0:08:48.64,0:08:50.91,Cap,,0,0,0,,up tight like an\Numbrella, and
+Dialogue: 0,0:08:50.93,0:08:53.22,Cap,,0,0,0,,they are starting to\Nopen.
+Dialogue: 0,0:08:53.24,0:08:54.37,Cap,,0,0,0,,Now look up.
+Dialogue: 0,0:08:54.39,0:08:56.51,Cap,,0,0,0,,Over the fence, a\Nflashlight beam
+Dialogue: 0,0:08:56.53,0:08:58.49,Cap,,0,0,0,,is swinging across the\Nzoo.
+Dialogue: 0,0:08:58.51,0:09:00.43,Cap,,0,0,0,,It comes from the big\Ncat house.
+Dialogue: 0,0:09:00.45,0:09:01.50,Cap,,0,0,0,,Rule seven.
+Dialogue: 0,0:09:01.52,0:09:02.30,Cap,,0,0,0,,Get in.
+Dialogue: 0,0:09:02.32,0:09:03.19,Cap,,0,0,0,,Fast.
+Dialogue: 0,0:09:03.21,0:09:04.83,Cap,,0,0,0,,The second horn blows.
+Dialogue: 0,0:09:04.85,0:09:05.90,Cap,,0,0,0,,The last one.
+Dialogue: 0,0:09:05.92,0:09:07.87,Cap,,0,0,0,,When it ends, every\Ngate in the
+Dialogue: 0,0:09:07.89,0:09:09.72,Cap,,0,0,0,,zoo locks for the\Nnight.
+Dialogue: 0,0:09:09.74,0:09:10.70,Cap,,0,0,0,,So you run.
+Dialogue: 0,0:09:10.72,0:09:12.04,Cap,,0,0,0,,Not to the exit.
+Dialogue: 0,0:09:12.06,0:09:13.32,Cap,,0,0,0,,Towards the light.
+Dialogue: 0,0:09:13.34,0:09:14.72,Cap,,0,0,0,,Past the night house.
+Dialogue: 0,0:09:14.74,0:09:17.47,Cap,,0,0,0,,Past the cafe with its\Nblinds down.
+Dialogue: 0,0:09:17.49,0:09:19.61,Cap,,0,0,0,,Past the petting barn,\Nwhere the
+Dialogue: 0,0:09:19.63,0:09:21.81,Cap,,0,0,0,,little goat lies very\Nstill.
+Dialogue: 0,0:09:21.83,0:09:24.65,Cap,,0,0,0,,Behind you, she is not\Nwalking any more.
+Dialogue: 0,0:09:24.67,0:09:26.01,Cap,,0,0,0,,She is coming fast.
+Dialogue: 0,0:09:26.03,0:09:27.49,Cap,,0,0,0,,On too many feet.
+Dialogue: 0,0:09:27.51,0:09:29.56,Cap,,0,0,0,,And there is the big\Ncat house.
+Dialogue: 0,0:09:29.58,0:09:31.89,Cap,,0,0,0,,Ranger Walt holds the\Nkeeper's
+Dialogue: 0,0:09:31.91,0:09:34.28,Cap,,0,0,0,,gate open, just wide\Nenough.
+Dialogue: 0,0:09:34.30,0:09:37.68,Cap,,0,0,0,,Behind him, four lions\Nare on their feet.
+Dialogue: 0,0:09:37.70,0:09:38.87,Cap,,0,0,0,,You squeeze through.
+Dialogue: 0,0:09:38.89,0:09:41.99,Cap,,0,0,0,,Walt slams the gate\Nand throws the bolt.
+Dialogue: 0,0:09:42.01,0:09:44.96,Cap,,0,0,0,,As she reaches the\Nbars, the lions roar.
+Dialogue: 0,0:09:44.98,0:09:47.57,Cap,,0,0,0,,All four, so loud the\Nwindows shake.
+Dialogue: 0,0:09:47.59,0:09:48.56,Cap,,0,0,0,,She stops.
+Dialogue: 0,0:09:48.58,0:09:50.52,Cap,,0,0,0,,She backs away from\Nthe bars.
+Dialogue: 0,0:09:50.54,0:09:53.87,Cap,,0,0,0,,For the first time all\Nday, she looks afraid.
+Dialogue: 0,0:09:53.89,0:09:55.89,Cap,,0,0,0,,Remember how every\Nanimal moved
+Dialogue: 0,0:09:55.91,0:09:57.49,Cap,,0,0,0,,away from your class?
+Dialogue: 0,0:09:57.51,0:09:59.01,Cap,,0,0,0,,They were never scared\Nof you.
+Dialogue: 0,0:09:59.03,0:10:00.29,Cap,,0,0,0,,They were scared of\Nher.
+Dialogue: 0,0:10:00.31,0:10:01.99,Cap,,0,0,0,,She has been copying\Nthings
+Dialogue: 0,0:10:02.01,0:10:03.22,Cap,,0,0,0,,for a long time.
+Dialogue: 0,0:10:03.24,0:10:06.14,Cap,,0,0,0,,A coat, a smile, a\Nteacher's voice.
+Dialogue: 0,0:10:06.16,0:10:08.31,Cap,,0,0,0,,In nineteen\Neighty-eight, Ashbury
+Dialogue: 0,0:10:08.33,0:10:09.90,Cap,,0,0,0,,built a cage for her.
+Dialogue: 0,0:10:09.92,0:10:11.28,Cap,,0,0,0,,She never went in.
+Dialogue: 0,0:10:11.30,0:10:12.81,Cap,,0,0,0,,There is one animal\Nshe
+Dialogue: 0,0:10:12.83,0:10:14.49,Cap,,0,0,0,,never learned to copy.
+Dialogue: 0,0:10:14.51,0:10:16.38,Cap,,0,0,0,,The one with the\Nloudest roar.
+Dialogue: 0,0:10:16.40,0:10:18.09,Cap,,0,0,0,,She was never the\Nchaperone.
+Dialogue: 0,0:10:18.11,0:10:19.58,Cap,,0,0,0,,She is the exhibit.
+Dialogue: 0,0:10:19.60,0:10:21.13,Cap,,0,0,0,,Stay behind the lions.
+Dialogue: 0,0:10:21.15,0:10:22.42,Cap,,0,0,0,,Do not move.
+Dialogue: 0,0:10:22.44,0:10:25.32,Cap,,0,0,0,,Ranger Walt puts a\Nhand on your shoulder.
+Dialogue: 0,0:10:25.34,0:10:26.71,Cap,,0,0,0,,It is shaking too.
+Dialogue: 0,0:10:26.73,0:10:28.33,Cap,,0,0,0,,"Every year, I get\None.
+Dialogue: 0,0:10:28.35,0:10:30.12,Cap,,0,0,0,,This year, it's you."
+Dialogue: 0,0:10:30.14,0:10:33.74,Cap,,0,0,0,,Outside, the sky turns\Ngrey, and then gold.
+Dialogue: 0,0:10:33.76,0:10:37.02,Cap,,0,0,0,,When the sun comes up,\Nthe thing at the bars
+Dialogue: 0,0:10:37.04,0:10:40.39,Cap,,0,0,0,,is only an empty grey\Ncoat on the ground.
+Dialogue: 0,0:10:40.41,0:10:42.02,Cap,,0,0,0,,On the bus that\Nmorning,
+Dialogue: 0,0:10:42.04,0:10:43.66,Cap,,0,0,0,,everybody is yawning.
+Dialogue: 0,0:10:43.68,0:10:45.56,Cap,,0,0,0,,Nobody remembers a\Nthing.
+Dialogue: 0,0:10:45.58,0:10:46.93,Cap,,0,0,0,,Jonah is fine.
+Dialogue: 0,0:10:46.95,0:10:48.28,Cap,,0,0,0,,Lily is fine.
+Dialogue: 0,0:10:48.30,0:10:50.37,Cap,,0,0,0,,Mrs. Hale counts the\Nclass.
+Dialogue: 0,0:10:50.39,0:10:51.37,Cap,,0,0,0,,Twenty-two.
+Dialogue: 0,0:10:51.39,0:10:53.59,Cap,,0,0,0,,Every seat is full,\Nfor the first
+Dialogue: 0,0:10:53.61,0:10:55.72,Cap,,0,0,0,,time in thirty-eight\Nyears.
+Dialogue: 0,0:10:55.74,0:10:58.35,Cap,,0,0,0,,Ranger Walt waves from\Nthe gate with
+Dialogue: 0,0:10:58.37,0:11:00.64,Cap,,0,0,0,,his box of animal\Ncrackers.
+Dialogue: 0,0:11:00.66,0:11:02.45,Cap,,0,0,0,,"Stay with your group,\Nbuddy."
+Dialogue: 0,0:11:02.47,0:11:04.05,Cap,,0,0,0,,At home, your little\Nsister
+Dialogue: 0,0:11:04.07,0:11:05.84,Cap,,0,0,0,,Bea runs out to meet\Nyou.
+Dialogue: 0,0:11:05.86,0:11:07.37,Cap,,0,0,0,,Her class goes to\NAshbury
+Dialogue: 0,0:11:07.39,0:11:08.57,Cap,,0,0,0,,Zoo next Friday.
+Dialogue: 0,0:11:08.59,0:11:11.12,Cap,,0,0,0,,Her permission slip is\Non the fridge.
+Dialogue: 0,0:11:11.14,0:11:13.61,Cap,,0,0,0,,And on the line for\Nthe chaperone,
+Dialogue: 0,0:11:13.63,0:11:15.52,Cap,,0,0,0,,in neat, cold\Nhandwriting,
+Dialogue: 0,0:11:15.54,0:11:17.72,Cap,,0,0,0,,someone has already\Nsigned.
+Dialogue: 0,0:11:17.74,0:11:18.73,Cap,,0,0,0,,Ms. Pell.
+Dialogue: 0,0:11:18.75,0:11:19.95,Cap,,0,0,0,,Would you let your\Nsister
+Dialogue: 0,0:11:19.97,0:11:20.75,Cap,,0,0,0,,go on that trip?

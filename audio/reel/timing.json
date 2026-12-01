@@ -1,0 +1,2228 @@
+{
+ "duration": 681.9486666666667,
+ "units": [
+  {
+   "i": 0,
+   "beat": 0,
+   "chapter": "Intro",
+   "text": "If a zookeeper ever shuts himself inside the lion cage and holds the gate open for you, get in.",
+   "who": "nar",
+   "start": 0.0,
+   "end": 7.064
+  },
+  {
+   "i": 1,
+   "beat": 0,
+   "chapter": null,
+   "text": "Fast.",
+   "who": "nar",
+   "start": 7.284,
+   "end": 7.858
+  },
+  {
+   "i": 2,
+   "beat": 1,
+   "chapter": null,
+   "text": "The thing that walks this zoo after closing time scares the lions too.",
+   "who": "nar",
+   "start": 8.178,
+   "end": 13.074
+  },
+  {
+   "i": 3,
+   "beat": 2,
+   "chapter": null,
+   "text": "At the back of your class, a long grey hand is holding a little girl's hand.",
+   "who": "nar",
+   "start": 13.394,
+   "end": 18.484
+  },
+  {
+   "i": 4,
+   "beat": 2,
+   "chapter": null,
+   "text": "Its fingers wrap around hers twice.",
+   "who": "nar",
+   "start": 18.704,
+   "end": 20.917
+  },
+  {
+   "i": 5,
+   "beat": 3,
+   "chapter": null,
+   "text": "Eight minutes to five.",
+   "who": "nar",
+   "start": 21.237,
+   "end": 22.468
+  },
+  {
+   "i": 6,
+   "beat": 3,
+   "chapter": null,
+   "text": "Ranger Walt steps backwards into the lion cage, pulls the gate almost shut, and looks straight at you.",
+   "who": "nar",
+   "start": 22.688,
+   "end": 30.176
+  },
+  {
+   "i": 7,
+   "beat": 4,
+   "chapter": null,
+   "text": "Let us go back to the beginning.",
+   "who": "nar",
+   "start": 30.496,
+   "end": 32.113
+  },
+  {
+   "i": 8,
+   "beat": 5,
+   "chapter": null,
+   "text": "That morning, your bus pulled up at the gates of Ashbury Zoo.",
+   "who": "nar",
+   "start": 32.433,
+   "end": 36.326
+  },
+  {
+   "i": 9,
+   "beat": 6,
+   "chapter": null,
+   "text": "Ranger Walt was waiting there.",
+   "who": "nar",
+   "start": 36.646,
+   "end": 38.642
+  },
+  {
+   "i": 10,
+   "beat": 6,
+   "chapter": null,
+   "text": "He has worked here for thirty years.",
+   "who": "nar",
+   "start": 38.862,
+   "end": 40.903
+  },
+  {
+   "i": 11,
+   "beat": 7,
+   "chapter": null,
+   "text": "He had a box of animal crackers, one for every kid.",
+   "who": "nar",
+   "start": 41.223,
+   "end": 45.007
+  },
+  {
+   "i": 12,
+   "beat": 8,
+   "chapter": null,
+   "text": "And to every one of you, he said the same thing.",
+   "who": "nar",
+   "start": 45.327,
+   "end": 48.254
+  },
+  {
+   "i": 13,
+   "beat": 9,
+   "chapter": null,
+   "text": " \"Stay with your group, buddy.\"",
+   "who": "nar",
+   "start": 48.574,
+   "end": 50.066
+  },
+  {
+   "i": 14,
+   "beat": 10,
+   "chapter": null,
+   "text": "Every animal you walked past moved away from your class.",
+   "who": "nar",
+   "start": 50.386,
+   "end": 53.944
+  },
+  {
+   "i": 15,
+   "beat": 11,
+   "chapter": null,
+   "text": "The giraffes backed away.",
+   "who": "nar",
+   "start": 54.264,
+   "end": 55.643
+  },
+  {
+   "i": 16,
+   "beat": 11,
+   "chapter": null,
+   "text": "The goats hid.",
+   "who": "nar",
+   "start": 55.863,
+   "end": 56.733
+  },
+  {
+   "i": 17,
+   "beat": 11,
+   "chapter": null,
+   "text": "Even the parrots stopped talking.",
+   "who": "nar",
+   "start": 56.953,
+   "end": 58.623
+  },
+  {
+   "i": 18,
+   "beat": 12,
+   "chapter": null,
+   "text": "And there was the new chaperone, Ms. Pell.",
+   "who": "nar",
+   "start": 58.943,
+   "end": 61.253
+  },
+  {
+   "i": 19,
+   "beat": 13,
+   "chapter": null,
+   "text": "Grey coat, a neat grey bun, a kind smile, and a visitor badge with a blank space where the photo goes.",
+   "who": "nar",
+   "start": 61.573,
+   "end": 69.761
+  },
+  {
+   "i": 20,
+   "beat": 14,
+   "chapter": null,
+   "text": "She walked at the back of the line, holding the hand of whichever kid was last.",
+   "who": "nar",
+   "start": 70.081,
+   "end": 75.521
+  },
+  {
+   "i": 21,
+   "beat": 15,
+   "chapter": null,
+   "text": "Every year, the fourth grade comes here.",
+   "who": "nar",
+   "start": 75.841,
+   "end": 78.252
+  },
+  {
+   "i": 22,
+   "beat": 16,
+   "chapter": null,
+   "text": "And every year, the bus home has one empty seat.",
+   "who": "nar",
+   "start": 78.572,
+   "end": 82.027
+  },
+  {
+   "i": 23,
+   "beat": 17,
+   "chapter": null,
+   "text": "Nobody remembers who sat there.",
+   "who": "nar",
+   "start": 82.347,
+   "end": 84.279
+  },
+  {
+   "i": 24,
+   "beat": 17,
+   "chapter": null,
+   "text": "Not even the parents.",
+   "who": "nar",
+   "start": 84.499,
+   "end": 85.812
+  },
+  {
+   "i": 25,
+   "beat": 18,
+   "chapter": null,
+   "text": "Last year, it was Danny.",
+   "who": "nar",
+   "start": 86.132,
+   "end": 87.729
+  },
+  {
+   "i": 26,
+   "beat": 19,
+   "chapter": null,
+   "text": "On the way here, he drew you a lion on the back of his map.",
+   "who": "nar",
+   "start": 88.049,
+   "end": 92.049
+  },
+  {
+   "i": 27,
+   "beat": 20,
+   "chapter": null,
+   "text": "On the way home his seat was empty, and when you said his name, everyone just stared.",
+   "who": "nar",
+   "start": 92.369,
+   "end": 98.542
+  },
+  {
+   "i": 28,
+   "beat": 21,
+   "chapter": null,
+   "text": "You still have the drawing in your pocket.",
+   "who": "nar",
+   "start": 98.862,
+   "end": 101.016
+  },
+  {
+   "i": 29,
+   "beat": 22,
+   "chapter": null,
+   "text": "This story is inspired by the video If the Zookeeper Locks Himself in the Lion Cage, retold in our own words.",
+   "who": "nar",
+   "start": 101.336,
+   "end": 109.839
+  },
+  {
+   "i": 30,
+   "beat": 23,
+   "chapter": null,
+   "text": "So this year, you are watching, and you saw Ranger Walt lock himself in with the lions.",
+   "who": "nar",
+   "start": 110.159,
+   "end": 116.604
+  },
+  {
+   "i": 31,
+   "beat": 24,
+   "chapter": null,
+   "text": "He holds up four fingers.",
+   "who": "nar",
+   "start": 116.924,
+   "end": 118.458
+  },
+  {
+   "i": 32,
+   "beat": 24,
+   "chapter": null,
+   "text": "Then he points at you, and he taps the gate.",
+   "who": "nar",
+   "start": 118.678,
+   "end": 121.398
+  },
+  {
+   "i": 33,
+   "beat": 25,
+   "chapter": null,
+   "text": "There are seven rules.",
+   "who": "nar",
+   "start": 121.718,
+   "end": 122.916
+  },
+  {
+   "i": 34,
+   "beat": 25,
+   "chapter": null,
+   "text": "Follow every one until that gate opens.",
+   "who": "nar",
+   "start": 123.136,
+   "end": 126.005
+  },
+  {
+   "i": 35,
+   "beat": 26,
+   "chapter": null,
+   "text": "When the last light goes out at Ashbury Zoo, there is one more exhibit.",
+   "who": "nar",
+   "start": 126.325,
+   "end": 130.831
+  },
+  {
+   "i": 36,
+   "beat": 26,
+   "chapter": null,
+   "text": "It is not on the map.",
+   "who": "nar",
+   "start": 131.051,
+   "end": 132.391
+  },
+  {
+   "i": 37,
+   "beat": 27,
+   "chapter": null,
+   "text": "Rule one.",
+   "who": "nar",
+   "start": 132.711,
+   "end": 133.463
+  },
+  {
+   "i": 38,
+   "beat": 27,
+   "chapter": null,
+   "text": "When the closing horn sounds, do not let it finish.",
+   "who": "nar",
+   "start": 133.683,
+   "end": 136.908
+  },
+  {
+   "i": 39,
+   "beat": 28,
+   "chapter": null,
+   "text": "At five o'clock, the closing horn blows across the zoo.",
+   "who": "nar",
+   "start": 137.228,
+   "end": 140.978
+  },
+  {
+   "i": 40,
+   "beat": 29,
+   "chapter": null,
+   "text": "One long, low note, from a speaker on every lamp post.",
+   "who": "nar",
+   "start": 141.298,
+   "end": 145.422
+  },
+  {
+   "i": 41,
+   "beat": 30,
+   "chapter": null,
+   "text": "Anyone who hears that note to the end stops being afraid, and starts to follow her.",
+   "who": "nar",
+   "start": 145.742,
+   "end": 151.483
+  },
+  {
+   "i": 42,
+   "beat": 31,
+   "chapter": null,
+   "text": "Covering your ears is not enough.",
+   "who": "nar",
+   "start": 151.803,
+   "end": 154.063
+  },
+  {
+   "i": 43,
+   "beat": 31,
+   "chapter": null,
+   "text": "The note comes up through your shoes.",
+   "who": "nar",
+   "start": 154.283,
+   "end": 156.166
+  },
+  {
+   "i": 44,
+   "beat": 32,
+   "chapter": null,
+   "text": "So you hum as loud as you dare, tongue pressed to the roof of your mouth.",
+   "who": "nar",
+   "start": 156.486,
+   "end": 161.055
+  },
+  {
+   "i": 45,
+   "beat": 33,
+   "chapter": null,
+   "text": "Keep humming until it stops.",
+   "who": "nar",
+   "start": 161.375,
+   "end": 163.288
+  },
+  {
+   "i": 46,
+   "beat": 34,
+   "chapter": null,
+   "text": "Your best friend Jonah is standing next to you.",
+   "who": "nar",
+   "start": 163.608,
+   "end": 166.572
+  },
+  {
+   "i": 47,
+   "beat": 35,
+   "chapter": null,
+   "text": "He is laughing at the gorilla, and he does not hum.",
+   "who": "nar",
+   "start": 166.892,
+   "end": 170.168
+  },
+  {
+   "i": 48,
+   "beat": 36,
+   "chapter": null,
+   "text": "The horn ends.",
+   "who": "nar",
+   "start": 170.488,
+   "end": 171.404
+  },
+  {
+   "i": 49,
+   "beat": 36,
+   "chapter": null,
+   "text": "Jonah stops laughing.",
+   "who": "nar",
+   "start": 171.624,
+   "end": 172.918
+  },
+  {
+   "i": 50,
+   "beat": 37,
+   "chapter": null,
+   "text": "His face goes smooth and empty, like somebody asleep with their eyes open.",
+   "who": "nar",
+   "start": 173.238,
+   "end": 178.493
+  },
+  {
+   "i": 51,
+   "beat": 38,
+   "chapter": null,
+   "text": "He walks to the back of the line.",
+   "who": "nar",
+   "start": 178.813,
+   "end": 180.437
+  },
+  {
+   "i": 52,
+   "beat": 38,
+   "chapter": null,
+   "text": "So does everyone else.",
+   "who": "nar",
+   "start": 180.657,
+   "end": 182.094
+  },
+  {
+   "i": 53,
+   "beat": 39,
+   "chapter": null,
+   "text": "Twenty-one kids, silent, in a perfect line.",
+   "who": "nar",
+   "start": 182.414,
+   "end": 185.675
+  },
+  {
+   "i": 54,
+   "beat": 40,
+   "chapter": null,
+   "text": "At the very end, holding the last hand, Ms. Pell smiles.",
+   "who": "nar",
+   "start": 185.995,
+   "end": 190.194
+  },
+  {
+   "i": 55,
+   "beat": 41,
+   "chapter": null,
+   "text": "Rule two.",
+   "who": "nar",
+   "start": 190.514,
+   "end": 191.301
+  },
+  {
+   "i": 56,
+   "beat": 41,
+   "chapter": null,
+   "text": "Stay near the back of the line, but never be last.",
+   "who": "nar",
+   "start": 191.521,
+   "end": 194.806
+  },
+  {
+   "i": 57,
+   "beat": 42,
+   "chapter": null,
+   "text": "The line starts to walk.",
+   "who": "nar",
+   "start": 195.126,
+   "end": 196.617
+  },
+  {
+   "i": 58,
+   "beat": 42,
+   "chapter": null,
+   "text": "Not to the exit.",
+   "who": "nar",
+   "start": 196.837,
+   "end": 197.956
+  },
+  {
+   "i": 59,
+   "beat": 42,
+   "chapter": null,
+   "text": "Deeper into the zoo.",
+   "who": "nar",
+   "start": 198.176,
+   "end": 199.375
+  },
+  {
+   "i": 60,
+   "beat": 43,
+   "chapter": null,
+   "text": "You step in near the back, arms loose, eyes on the shoes in front of you.",
+   "who": "nar",
+   "start": 199.695,
+   "end": 204.516
+  },
+  {
+   "i": 61,
+   "beat": 44,
+   "chapter": null,
+   "text": "But count the kids behind you.",
+   "who": "nar",
+   "start": 204.836,
+   "end": 206.429
+  },
+  {
+   "i": 62,
+   "beat": 44,
+   "chapter": null,
+   "text": "There must always be one.",
+   "who": "nar",
+   "start": 206.649,
+   "end": 208.075
+  },
+  {
+   "i": 63,
+   "beat": 45,
+   "chapter": null,
+   "text": "Because the last kid in the line belongs to her.",
+   "who": "nar",
+   "start": 208.395,
+   "end": 211.311
+  },
+  {
+   "i": 64,
+   "beat": 46,
+   "chapter": null,
+   "text": "Lily is last.",
+   "who": "nar",
+   "start": 211.631,
+   "end": 212.721
+  },
+  {
+   "i": 65,
+   "beat": 46,
+   "chapter": null,
+   "text": "Lily, who sits in front of you and always has strawberry gum.",
+   "who": "nar",
+   "start": 212.941,
+   "end": 216.872
+  },
+  {
+   "i": 66,
+   "beat": 47,
+   "chapter": null,
+   "text": "Ms. Pell's fingers close around Lily's hand.",
+   "who": "nar",
+   "start": 217.192,
+   "end": 220.086
+  },
+  {
+   "i": 67,
+   "beat": 48,
+   "chapter": null,
+   "text": "They are far too long.",
+   "who": "nar",
+   "start": 220.406,
+   "end": 221.55
+  },
+  {
+   "i": 68,
+   "beat": 48,
+   "chapter": null,
+   "text": "They wrap around her hand twice.",
+   "who": "nar",
+   "start": 221.77,
+   "end": 223.648
+  },
+  {
+   "i": 69,
+   "beat": 49,
+   "chapter": null,
+   "text": "Lily does not pull away.",
+   "who": "nar",
+   "start": 223.968,
+   "end": 225.486
+  },
+  {
+   "i": 70,
+   "beat": 49,
+   "chapter": null,
+   "text": "She smiles.",
+   "who": "nar",
+   "start": 225.706,
+   "end": 226.542
+  },
+  {
+   "i": 71,
+   "beat": 50,
+   "chapter": null,
+   "text": "Part two is next.",
+   "who": "nar",
+   "start": 226.862,
+   "end": 228.191
+  },
+  {
+   "i": 72,
+   "beat": 51,
+   "chapter": "Part Two: The Lamps Go Out",
+   "text": "Part two.",
+   "who": "nar",
+   "start": 228.651,
+   "end": 229.424
+  },
+  {
+   "i": 73,
+   "beat": 51,
+   "chapter": null,
+   "text": "Your class is walking in a silent line, and the grey hand at the back is holding Lily's.",
+   "who": "nar",
+   "start": 229.644,
+   "end": 235.725
+  },
+  {
+   "i": 74,
+   "beat": 52,
+   "chapter": null,
+   "text": "Behind them, the lamp posts switch off, one after another.",
+   "who": "nar",
+   "start": 236.045,
+   "end": 240.591
+  },
+  {
+   "i": 75,
+   "beat": 53,
+   "chapter": null,
+   "text": "Then the line stops.",
+   "who": "nar",
+   "start": 240.911,
+   "end": 242.108
+  },
+  {
+   "i": 76,
+   "beat": 54,
+   "chapter": null,
+   "text": "Ms. Pell lets go and walks slowly up the line, looking into every face.",
+   "who": "nar",
+   "start": 242.428,
+   "end": 247.842
+  },
+  {
+   "i": 77,
+   "beat": 55,
+   "chapter": null,
+   "text": "She stops in front of you.",
+   "who": "nar",
+   "start": 248.162,
+   "end": 249.488
+  },
+  {
+   "i": 78,
+   "beat": 56,
+   "chapter": null,
+   "text": "Keep your face smooth and your eyes down.",
+   "who": "nar",
+   "start": 249.808,
+   "end": 252.422
+  },
+  {
+   "i": 79,
+   "beat": 57,
+   "chapter": null,
+   "text": "She leans in so close you can smell her coat.",
+   "who": "nar",
+   "start": 252.742,
+   "end": 255.988
+  },
+  {
+   "i": 80,
+   "beat": 57,
+   "chapter": null,
+   "text": "It smells like a cage nobody has cleaned in years.",
+   "who": "nar",
+   "start": 256.208,
+   "end": 260.267
+  },
+  {
+   "i": 81,
+   "beat": 58,
+   "chapter": null,
+   "text": "Then she walks back and takes Lily's hand again.",
+   "who": "nar",
+   "start": 260.587,
+   "end": 263.493
+  },
+  {
+   "i": 82,
+   "beat": 59,
+   "chapter": null,
+   "text": "Rule three.",
+   "who": "nar",
+   "start": 263.813,
+   "end": 264.582
+  },
+  {
+   "i": 83,
+   "beat": 59,
+   "chapter": null,
+   "text": "In the reptile house, do not look at the glass.",
+   "who": "nar",
+   "start": 264.802,
+   "end": 267.765
+  },
+  {
+   "i": 84,
+   "beat": 60,
+   "chapter": null,
+   "text": "The line walks into the reptile house.",
+   "who": "nar",
+   "start": 268.085,
+   "end": 270.271
+  },
+  {
+   "i": 85,
+   "beat": 60,
+   "chapter": null,
+   "text": "It is warm and dark, and every wall is glass.",
+   "who": "nar",
+   "start": 270.491,
+   "end": 273.981
+  },
+  {
+   "i": 86,
+   "beat": 61,
+   "chapter": null,
+   "text": "Snakes, lizards, and a crocodile as long as a car.",
+   "who": "nar",
+   "start": 274.301,
+   "end": 277.95
+  },
+  {
+   "i": 87,
+   "beat": 62,
+   "chapter": null,
+   "text": "Every one of them is pressed into the far corner of its tank.",
+   "who": "nar",
+   "start": 278.27,
+   "end": 282.422
+  },
+  {
+   "i": 88,
+   "beat": 63,
+   "chapter": null,
+   "text": "The glass shows everything.",
+   "who": "nar",
+   "start": 282.742,
+   "end": 284.178
+  },
+  {
+   "i": 89,
+   "beat": 63,
+   "chapter": null,
+   "text": "The kids.",
+   "who": "nar",
+   "start": 284.398,
+   "end": 285.1
+  },
+  {
+   "i": 90,
+   "beat": 63,
+   "chapter": null,
+   "text": "You.",
+   "who": "nar",
+   "start": 285.32,
+   "end": 286.061
+  },
+  {
+   "i": 91,
+   "beat": 63,
+   "chapter": null,
+   "text": "And her.",
+   "who": "nar",
+   "start": 286.281,
+   "end": 286.872
+  },
+  {
+   "i": 92,
+   "beat": 64,
+   "chapter": null,
+   "text": "Do not look at her reflection.",
+   "who": "nar",
+   "start": 287.192,
+   "end": 288.996
+  },
+  {
+   "i": 93,
+   "beat": 65,
+   "chapter": null,
+   "text": "In the glass, Ms. Pell is not wearing a grey coat.",
+   "who": "nar",
+   "start": 289.316,
+   "end": 292.653
+  },
+  {
+   "i": 94,
+   "beat": 65,
+   "chapter": null,
+   "text": "She does not look like a person at all.",
+   "who": "nar",
+   "start": 292.873,
+   "end": 294.955
+  },
+  {
+   "i": 95,
+   "beat": 66,
+   "chapter": null,
+   "text": "If you look at the reflection, it looks back.",
+   "who": "nar",
+   "start": 295.275,
+   "end": 297.951
+  },
+  {
+   "i": 96,
+   "beat": 67,
+   "chapter": null,
+   "text": "So you count the floor tiles.",
+   "who": "nar",
+   "start": 298.271,
+   "end": 299.736
+  },
+  {
+   "i": 97,
+   "beat": 67,
+   "chapter": null,
+   "text": "Blue, white, blue, white.",
+   "who": "nar",
+   "start": 299.956,
+   "end": 301.365
+  },
+  {
+   "i": 98,
+   "beat": 68,
+   "chapter": null,
+   "text": "From the corner of your eye, you see the crocodile's eye roll towards the end of the line.",
+   "who": "nar",
+   "start": 301.685,
+   "end": 307.28
+  },
+  {
+   "i": 99,
+   "beat": 69,
+   "chapter": null,
+   "text": "Then it shuts tight.",
+   "who": "nar",
+   "start": 307.6,
+   "end": 308.664
+  },
+  {
+   "i": 100,
+   "beat": 70,
+   "chapter": null,
+   "text": "Rule four.",
+   "who": "nar",
+   "start": 308.984,
+   "end": 309.744
+  },
+  {
+   "i": 101,
+   "beat": 70,
+   "chapter": null,
+   "text": "After the horn, never feed anything.",
+   "who": "nar",
+   "start": 309.964,
+   "end": 312.408
+  },
+  {
+   "i": 102,
+   "beat": 71,
+   "chapter": null,
+   "text": "The line walks past the cafe.",
+   "who": "nar",
+   "start": 312.728,
+   "end": 314.512
+  },
+  {
+   "i": 103,
+   "beat": 72,
+   "chapter": null,
+   "text": "Behind its big window, your teacher Mrs. Hale and the other grown-ups sit with their coffee, watching the line go by.",
+   "who": "nar",
+   "start": 314.832,
+   "end": 323.486
+  },
+  {
+   "i": 104,
+   "beat": 73,
+   "chapter": null,
+   "text": "Mrs. Hale looks straight at you.",
+   "who": "nar",
+   "start": 323.806,
+   "end": 325.688
+  },
+  {
+   "i": 105,
+   "beat": 73,
+   "chapter": null,
+   "text": "You are the only kid whose eyes are moving.",
+   "who": "nar",
+   "start": 325.908,
+   "end": 328.718
+  },
+  {
+   "i": 106,
+   "beat": 74,
+   "chapter": null,
+   "text": "She sees you.",
+   "who": "nar",
+   "start": 329.038,
+   "end": 329.854
+  },
+  {
+   "i": 107,
+   "beat": 74,
+   "chapter": null,
+   "text": "She puts down her cup.",
+   "who": "nar",
+   "start": 330.074,
+   "end": 331.323
+  },
+  {
+   "i": 108,
+   "beat": 75,
+   "chapter": null,
+   "text": "She stands up and pulls down the blind.",
+   "who": "nar",
+   "start": 331.643,
+   "end": 334.206
+  },
+  {
+   "i": 109,
+   "beat": 75,
+   "chapter": null,
+   "text": "Then the next.",
+   "who": "nar",
+   "start": 334.426,
+   "end": 335.271
+  },
+  {
+   "i": 110,
+   "beat": 75,
+   "chapter": null,
+   "text": "And the next.",
+   "who": "nar",
+   "start": 335.491,
+   "end": 336.265
+  },
+  {
+   "i": 111,
+   "beat": 76,
+   "chapter": null,
+   "text": "They know.",
+   "who": "nar",
+   "start": 336.585,
+   "end": 337.28
+  },
+  {
+   "i": 112,
+   "beat": 76,
+   "chapter": null,
+   "text": "Of course they know.",
+   "who": "nar",
+   "start": 337.5,
+   "end": 338.625
+  },
+  {
+   "i": 113,
+   "beat": 77,
+   "chapter": null,
+   "text": "Every grown-up in this town went on this trip in fourth grade.",
+   "who": "nar",
+   "start": 338.945,
+   "end": 343.202
+  },
+  {
+   "i": 114,
+   "beat": 77,
+   "chapter": null,
+   "text": "Mrs. Hale did too.",
+   "who": "nar",
+   "start": 343.422,
+   "end": 344.739
+  },
+  {
+   "i": 115,
+   "beat": 78,
+   "chapter": null,
+   "text": "Ask her on Monday, and she will smile and say it was the best day of her life.",
+   "who": "nar",
+   "start": 345.059,
+   "end": 350.277
+  },
+  {
+   "i": 116,
+   "beat": 79,
+   "chapter": null,
+   "text": "She will never tell you who sat in the empty seat.",
+   "who": "nar",
+   "start": 350.597,
+   "end": 353.691
+  },
+  {
+   "i": 117,
+   "beat": 80,
+   "chapter": null,
+   "text": "The line passes the petting barn.",
+   "who": "nar",
+   "start": 354.011,
+   "end": 355.898
+  },
+  {
+   "i": 118,
+   "beat": 81,
+   "chapter": null,
+   "text": "A little brown goat pushes its face through the fence.",
+   "who": "nar",
+   "start": 356.218,
+   "end": 359.368
+  },
+  {
+   "i": 119,
+   "beat": 81,
+   "chapter": null,
+   "text": "It is shaking.",
+   "who": "nar",
+   "start": 359.588,
+   "end": 360.489
+  },
+  {
+   "i": 120,
+   "beat": 82,
+   "chapter": null,
+   "text": "You have never felt so alone.",
+   "who": "nar",
+   "start": 360.809,
+   "end": 362.41
+  },
+  {
+   "i": 121,
+   "beat": 83,
+   "chapter": null,
+   "text": "In your pocket, you still have Ranger Walt's animal cracker.",
+   "who": "nar",
+   "start": 362.73,
+   "end": 366.728
+  },
+  {
+   "i": 122,
+   "beat": 84,
+   "chapter": null,
+   "text": "You hold it out, and the goat takes it.",
+   "who": "nar",
+   "start": 367.048,
+   "end": 369.458
+  },
+  {
+   "i": 123,
+   "beat": 85,
+   "chapter": null,
+   "text": "You should not have.",
+   "who": "nar",
+   "start": 369.778,
+   "end": 370.85
+  },
+  {
+   "i": 124,
+   "beat": 85,
+   "chapter": null,
+   "text": "Anything you feed after the horn belongs to her.",
+   "who": "nar",
+   "start": 371.07,
+   "end": 374.072
+  },
+  {
+   "i": 125,
+   "beat": 86,
+   "chapter": null,
+   "text": "The goat chews.",
+   "who": "nar",
+   "start": 374.392,
+   "end": 375.368
+  },
+  {
+   "i": 126,
+   "beat": 86,
+   "chapter": null,
+   "text": "It stops shaking.",
+   "who": "nar",
+   "start": 375.588,
+   "end": 376.646
+  },
+  {
+   "i": 127,
+   "beat": 87,
+   "chapter": null,
+   "text": "Then it opens its mouth and screams.",
+   "who": "nar",
+   "start": 376.966,
+   "end": 379.429
+  },
+  {
+   "i": 128,
+   "beat": 87,
+   "chapter": null,
+   "text": "And every animal in the zoo screams with it.",
+   "who": "nar",
+   "start": 379.649,
+   "end": 382.439
+  },
+  {
+   "i": 129,
+   "beat": 88,
+   "chapter": null,
+   "text": "Monkeys, birds, wolves, all at once.",
+   "who": "nar",
+   "start": 382.759,
+   "end": 385.261
+  },
+  {
+   "i": 130,
+   "beat": 89,
+   "chapter": null,
+   "text": "The line stops.",
+   "who": "nar",
+   "start": 385.581,
+   "end": 386.576
+  },
+  {
+   "i": 131,
+   "beat": 89,
+   "chapter": null,
+   "text": "Twenty-one heads turn to you at once, eyes glassy.",
+   "who": "nar",
+   "start": 386.796,
+   "end": 390.398
+  },
+  {
+   "i": 132,
+   "beat": 89,
+   "chapter": null,
+   "text": "Even Jonah.",
+   "who": "nar",
+   "start": 390.618,
+   "end": 391.479
+  },
+  {
+   "i": 133,
+   "beat": 90,
+   "chapter": null,
+   "text": "And at the end of the line, Ms. Pell lets go of Lily's hand.",
+   "who": "nar",
+   "start": 391.799,
+   "end": 395.951
+  },
+  {
+   "i": 134,
+   "beat": 91,
+   "chapter": null,
+   "text": "Rule five.",
+   "who": "nar",
+   "start": 396.271,
+   "end": 397.135
+  },
+  {
+   "i": 135,
+   "beat": 91,
+   "chapter": null,
+   "text": "In the night house, if something touches you, freeze.",
+   "who": "nar",
+   "start": 397.355,
+   "end": 400.488
+  },
+  {
+   "i": 136,
+   "beat": 92,
+   "chapter": null,
+   "text": "The line goes into the night house.",
+   "who": "nar",
+   "start": 400.808,
+   "end": 402.83
+  },
+  {
+   "i": 137,
+   "beat": 93,
+   "chapter": null,
+   "text": "It is pitch black, except for a row of small red lights along the floor.",
+   "who": "nar",
+   "start": 403.15,
+   "end": 408.419
+  },
+  {
+   "i": 138,
+   "beat": 94,
+   "chapter": null,
+   "text": "Bats live here, and owls.",
+   "who": "nar",
+   "start": 408.739,
+   "end": 410.573
+  },
+  {
+   "i": 139,
+   "beat": 95,
+   "chapter": null,
+   "text": "In the dark, you lose the line.",
+   "who": "nar",
+   "start": 410.893,
+   "end": 412.646
+  },
+  {
+   "i": 140,
+   "beat": 96,
+   "chapter": null,
+   "text": "Ahead, shoes are shuffling.",
+   "who": "nar",
+   "start": 412.966,
+   "end": 414.42
+  },
+  {
+   "i": 141,
+   "beat": 96,
+   "chapter": null,
+   "text": "Behind you is something that is not shoes.",
+   "who": "nar",
+   "start": 414.64,
+   "end": 417.666
+  },
+  {
+   "i": 142,
+   "beat": 97,
+   "chapter": null,
+   "text": "Something soft and slow, dragging across the floor.",
+   "who": "nar",
+   "start": 417.986,
+   "end": 421.671
+  },
+  {
+   "i": 143,
+   "beat": 98,
+   "chapter": null,
+   "text": "Do not run.",
+   "who": "nar",
+   "start": 421.991,
+   "end": 422.845
+  },
+  {
+   "i": 144,
+   "beat": 98,
+   "chapter": null,
+   "text": "Running is how prey moves.",
+   "who": "nar",
+   "start": 423.065,
+   "end": 424.639
+  },
+  {
+   "i": 145,
+   "beat": 99,
+   "chapter": null,
+   "text": "Stand still, arms down, chin tucked in.",
+   "who": "nar",
+   "start": 424.959,
+   "end": 427.851
+  },
+  {
+   "i": 146,
+   "beat": 100,
+   "chapter": null,
+   "text": "Something brushes your cheek.",
+   "who": "nar",
+   "start": 428.171,
+   "end": 429.576
+  },
+  {
+   "i": 147,
+   "beat": 100,
+   "chapter": null,
+   "text": "Soft and dry, like a feather.",
+   "who": "nar",
+   "start": 429.796,
+   "end": 431.958
+  },
+  {
+   "i": 148,
+   "beat": 101,
+   "chapter": null,
+   "text": "Then it touches your neck.",
+   "who": "nar",
+   "start": 432.278,
+   "end": 433.518
+  },
+  {
+   "i": 149,
+   "beat": 101,
+   "chapter": null,
+   "text": "Then your ear.",
+   "who": "nar",
+   "start": 433.738,
+   "end": 434.622
+  },
+  {
+   "i": 150,
+   "beat": 102,
+   "chapter": null,
+   "text": "You feel cold breath on your face.",
+   "who": "nar",
+   "start": 434.942,
+   "end": 437.189
+  },
+  {
+   "i": 151,
+   "beat": 102,
+   "chapter": null,
+   "text": "It smells like that cage.",
+   "who": "nar",
+   "start": 437.409,
+   "end": 438.925
+  },
+  {
+   "i": 152,
+   "beat": 103,
+   "chapter": null,
+   "text": "It waits beside your ear for you to move.",
+   "who": "nar",
+   "start": 439.245,
+   "end": 441.752
+  },
+  {
+   "i": 153,
+   "beat": 104,
+   "chapter": null,
+   "text": "High above, every bat folds its wings over its face.",
+   "who": "nar",
+   "start": 442.072,
+   "end": 446.314
+  },
+  {
+   "i": 154,
+   "beat": 105,
+   "chapter": null,
+   "text": "Then the red lights flicker.",
+   "who": "nar",
+   "start": 446.634,
+   "end": 448.126
+  },
+  {
+   "i": 155,
+   "beat": 105,
+   "chapter": null,
+   "text": "The soft thing pulls away.",
+   "who": "nar",
+   "start": 448.346,
+   "end": 449.902
+  },
+  {
+   "i": 156,
+   "beat": 106,
+   "chapter": null,
+   "text": "And the far door bangs open onto the dark zoo.",
+   "who": "nar",
+   "start": 450.222,
+   "end": 453.383
+  },
+  {
+   "i": 157,
+   "beat": 107,
+   "chapter": null,
+   "text": "Part three is next.",
+   "who": "nar",
+   "start": 453.703,
+   "end": 455.051
+  },
+  {
+   "i": 158,
+   "beat": 108,
+   "chapter": "Part Three: The Head Count",
+   "text": "Part three.",
+   "who": "nar",
+   "start": 455.511,
+   "end": 456.305
+  },
+  {
+   "i": 159,
+   "beat": 108,
+   "chapter": null,
+   "text": "You made it out of the night house.",
+   "who": "nar",
+   "start": 456.525,
+   "end": 458.446
+  },
+  {
+   "i": 160,
+   "beat": 108,
+   "chapter": null,
+   "text": "But the line is still walking, and she is still counting.",
+   "who": "nar",
+   "start": 458.666,
+   "end": 462.183
+  },
+  {
+   "i": 161,
+   "beat": 109,
+   "chapter": null,
+   "text": "Rule six.",
+   "who": "nar",
+   "start": 462.503,
+   "end": 463.331
+  },
+  {
+   "i": 162,
+   "beat": 109,
+   "chapter": null,
+   "text": "When she counts heads, do not answer.",
+   "who": "nar",
+   "start": 463.551,
+   "end": 465.944
+  },
+  {
+   "i": 163,
+   "beat": 110,
+   "chapter": null,
+   "text": "Behind the night house is a fence nobody ever goes past.",
+   "who": "nar",
+   "start": 466.264,
+   "end": 470.493
+  },
+  {
+   "i": 164,
+   "beat": 111,
+   "chapter": null,
+   "text": "A rusty sign hangs on it: African Plains, opening soon.",
+   "who": "nar",
+   "start": 470.813,
+   "end": 475.425
+  },
+  {
+   "i": 165,
+   "beat": 111,
+   "chapter": null,
+   "text": "It was painted in nineteen eighty-eight.",
+   "who": "nar",
+   "start": 475.645,
+   "end": 478.043
+  },
+  {
+   "i": 166,
+   "beat": 112,
+   "chapter": null,
+   "text": "Behind it is an old empty enclosure, with dead grass, a dry moat, and deep claw marks on the concrete walls.",
+   "who": "nar",
+   "start": 478.363,
+   "end": 487.347
+  },
+  {
+   "i": 167,
+   "beat": 113,
+   "chapter": null,
+   "text": "The line stands in a row along the moat, and Ms. Pell stands in front of them.",
+   "who": "nar",
+   "start": 487.667,
+   "end": 492.727
+  },
+  {
+   "i": 168,
+   "beat": 114,
+   "chapter": null,
+   "text": "For the first time all day, she speaks.",
+   "who": "nar",
+   "start": 493.047,
+   "end": 495.458
+  },
+  {
+   "i": 169,
+   "beat": 115,
+   "chapter": null,
+   "text": " \"Head count.\"",
+   "who": "nar",
+   "start": 495.778,
+   "end": 496.525
+  },
+  {
+   "i": 170,
+   "beat": 116,
+   "chapter": null,
+   "text": "She points at each kid.",
+   "who": "nar",
+   "start": 496.845,
+   "end": 498.275
+  },
+  {
+   "i": 171,
+   "beat": 116,
+   "chapter": null,
+   "text": "One, two, three.",
+   "who": "nar",
+   "start": 498.495,
+   "end": 499.442
+  },
+  {
+   "i": 172,
+   "beat": 117,
+   "chapter": null,
+   "text": "And each kid answers, here.",
+   "who": "nar",
+   "start": 499.762,
+   "end": 501.24
+  },
+  {
+   "i": 173,
+   "beat": 118,
+   "chapter": null,
+   "text": "Jonah says here.",
+   "who": "nar",
+   "start": 501.56,
+   "end": 502.569
+  },
+  {
+   "i": 174,
+   "beat": 118,
+   "chapter": null,
+   "text": "Lily says here.",
+   "who": "nar",
+   "start": 502.789,
+   "end": 503.746
+  },
+  {
+   "i": 175,
+   "beat": 119,
+   "chapter": null,
+   "text": "Her voice is soft, like a teacher's.",
+   "who": "nar",
+   "start": 504.066,
+   "end": 506.541
+  },
+  {
+   "i": 176,
+   "beat": 120,
+   "chapter": null,
+   "text": "But every time a kid answers, her shadow on the wall grows taller.",
+   "who": "nar",
+   "start": 506.861,
+   "end": 511.451
+  },
+  {
+   "i": 177,
+   "beat": 121,
+   "chapter": null,
+   "text": "She points at you.",
+   "who": "nar",
+   "start": 511.771,
+   "end": 512.822
+  },
+  {
+   "i": 178,
+   "beat": 121,
+   "chapter": null,
+   "text": "Twenty-two.",
+   "who": "nar",
+   "start": 513.042,
+   "end": 513.822
+  },
+  {
+   "i": 179,
+   "beat": 122,
+   "chapter": null,
+   "text": "Do not answer.",
+   "who": "nar",
+   "start": 514.142,
+   "end": 515.128
+  },
+  {
+   "i": 180,
+   "beat": 122,
+   "chapter": null,
+   "text": "Do not even breathe loudly.",
+   "who": "nar",
+   "start": 515.348,
+   "end": 517.127
+  },
+  {
+   "i": 181,
+   "beat": 123,
+   "chapter": null,
+   "text": "She waits.",
+   "who": "nar",
+   "start": 517.447,
+   "end": 518.211
+  },
+  {
+   "i": 182,
+   "beat": 124,
+   "chapter": null,
+   "text": "Then she smiles, walks to you, and holds out her hand.",
+   "who": "nar",
+   "start": 518.531,
+   "end": 522.495
+  },
+  {
+   "i": 183,
+   "beat": 125,
+   "chapter": null,
+   "text": "The glove slides off.",
+   "who": "nar",
+   "start": 522.815,
+   "end": 524.029
+  },
+  {
+   "i": 184,
+   "beat": 125,
+   "chapter": null,
+   "text": "There is no skin underneath.",
+   "who": "nar",
+   "start": 524.249,
+   "end": 526.03
+  },
+  {
+   "i": 185,
+   "beat": 126,
+   "chapter": null,
+   "text": "Only long grey fingers, folded up tight like an umbrella, and they are starting to open.",
+   "who": "nar",
+   "start": 526.35,
+   "end": 532.919
+  },
+  {
+   "i": 186,
+   "beat": 127,
+   "chapter": null,
+   "text": "Now look up.",
+   "who": "nar",
+   "start": 533.239,
+   "end": 534.066
+  },
+  {
+   "i": 187,
+   "beat": 128,
+   "chapter": null,
+   "text": "Over the fence, a flashlight beam is swinging across the zoo.",
+   "who": "nar",
+   "start": 534.386,
+   "end": 538.287
+  },
+  {
+   "i": 188,
+   "beat": 128,
+   "chapter": null,
+   "text": "It comes from the big cat house.",
+   "who": "nar",
+   "start": 538.507,
+   "end": 540.13
+  },
+  {
+   "i": 189,
+   "beat": 129,
+   "chapter": null,
+   "text": "Rule seven.",
+   "who": "nar",
+   "start": 540.45,
+   "end": 541.302
+  },
+  {
+   "i": 190,
+   "beat": 129,
+   "chapter": null,
+   "text": "Get in.",
+   "who": "nar",
+   "start": 541.522,
+   "end": 542.096
+  },
+  {
+   "i": 191,
+   "beat": 129,
+   "chapter": null,
+   "text": "Fast.",
+   "who": "nar",
+   "start": 542.316,
+   "end": 542.889
+  },
+  {
+   "i": 192,
+   "beat": 130,
+   "chapter": null,
+   "text": "The second horn blows.",
+   "who": "nar",
+   "start": 543.209,
+   "end": 544.629
+  },
+  {
+   "i": 193,
+   "beat": 130,
+   "chapter": null,
+   "text": "The last one.",
+   "who": "nar",
+   "start": 544.849,
+   "end": 545.696
+  },
+  {
+   "i": 194,
+   "beat": 130,
+   "chapter": null,
+   "text": "When it ends, every gate in the zoo locks for the night.",
+   "who": "nar",
+   "start": 545.916,
+   "end": 549.416
+  },
+  {
+   "i": 195,
+   "beat": 131,
+   "chapter": null,
+   "text": "So you run.",
+   "who": "nar",
+   "start": 549.736,
+   "end": 550.499
+  },
+  {
+   "i": 196,
+   "beat": 131,
+   "chapter": null,
+   "text": "Not to the exit.",
+   "who": "nar",
+   "start": 550.719,
+   "end": 551.838
+  },
+  {
+   "i": 197,
+   "beat": 131,
+   "chapter": null,
+   "text": "Towards the light.",
+   "who": "nar",
+   "start": 552.058,
+   "end": 553.022
+  },
+  {
+   "i": 198,
+   "beat": 132,
+   "chapter": null,
+   "text": "Past the night house.",
+   "who": "nar",
+   "start": 553.342,
+   "end": 554.518
+  },
+  {
+   "i": 199,
+   "beat": 132,
+   "chapter": null,
+   "text": "Past the cafe with its blinds down.",
+   "who": "nar",
+   "start": 554.738,
+   "end": 557.269
+  },
+  {
+   "i": 200,
+   "beat": 132,
+   "chapter": null,
+   "text": "Past the petting barn, where the little goat lies very still.",
+   "who": "nar",
+   "start": 557.489,
+   "end": 561.507
+  },
+  {
+   "i": 201,
+   "beat": 133,
+   "chapter": null,
+   "text": "Behind you, she is not walking any more.",
+   "who": "nar",
+   "start": 561.827,
+   "end": 564.453
+  },
+  {
+   "i": 202,
+   "beat": 133,
+   "chapter": null,
+   "text": "She is coming fast.",
+   "who": "nar",
+   "start": 564.673,
+   "end": 565.811
+  },
+  {
+   "i": 203,
+   "beat": 133,
+   "chapter": null,
+   "text": "On too many feet.",
+   "who": "nar",
+   "start": 566.031,
+   "end": 567.192
+  },
+  {
+   "i": 204,
+   "beat": 134,
+   "chapter": null,
+   "text": "And there is the big cat house.",
+   "who": "nar",
+   "start": 567.512,
+   "end": 569.255
+  },
+  {
+   "i": 205,
+   "beat": 135,
+   "chapter": null,
+   "text": "Ranger Walt holds the keeper's gate open, just wide enough.",
+   "who": "nar",
+   "start": 569.575,
+   "end": 574.085
+  },
+  {
+   "i": 206,
+   "beat": 135,
+   "chapter": null,
+   "text": "Behind him, four lions are on their feet.",
+   "who": "nar",
+   "start": 574.305,
+   "end": 577.376
+  },
+  {
+   "i": 207,
+   "beat": 136,
+   "chapter": null,
+   "text": "You squeeze through.",
+   "who": "nar",
+   "start": 577.696,
+   "end": 578.669
+  },
+  {
+   "i": 208,
+   "beat": 136,
+   "chapter": null,
+   "text": "Walt slams the gate and throws the bolt.",
+   "who": "nar",
+   "start": 578.889,
+   "end": 581.686
+  },
+  {
+   "i": 209,
+   "beat": 137,
+   "chapter": null,
+   "text": "As she reaches the bars, the lions roar.",
+   "who": "nar",
+   "start": 582.006,
+   "end": 584.761
+  },
+  {
+   "i": 210,
+   "beat": 137,
+   "chapter": null,
+   "text": "All four, so loud the windows shake.",
+   "who": "nar",
+   "start": 584.981,
+   "end": 587.272
+  },
+  {
+   "i": 211,
+   "beat": 138,
+   "chapter": null,
+   "text": "She stops.",
+   "who": "nar",
+   "start": 587.592,
+   "end": 588.361
+  },
+  {
+   "i": 212,
+   "beat": 138,
+   "chapter": null,
+   "text": "She backs away from the bars.",
+   "who": "nar",
+   "start": 588.581,
+   "end": 590.216
+  },
+  {
+   "i": 213,
+   "beat": 139,
+   "chapter": null,
+   "text": "For the first time all day, she looks afraid.",
+   "who": "nar",
+   "start": 590.536,
+   "end": 593.569
+  },
+  {
+   "i": 214,
+   "beat": 140,
+   "chapter": null,
+   "text": "Remember how every animal moved away from your class?",
+   "who": "nar",
+   "start": 593.889,
+   "end": 597.287
+  },
+  {
+   "i": 215,
+   "beat": 140,
+   "chapter": null,
+   "text": "They were never scared of you.",
+   "who": "nar",
+   "start": 597.507,
+   "end": 598.812
+  },
+  {
+   "i": 216,
+   "beat": 140,
+   "chapter": null,
+   "text": "They were scared of her.",
+   "who": "nar",
+   "start": 599.032,
+   "end": 599.993
+  },
+  {
+   "i": 217,
+   "beat": 141,
+   "chapter": null,
+   "text": "She has been copying things for a long time.",
+   "who": "nar",
+   "start": 600.313,
+   "end": 603.017
+  },
+  {
+   "i": 218,
+   "beat": 141,
+   "chapter": null,
+   "text": "A coat, a smile, a teacher's voice.",
+   "who": "nar",
+   "start": 603.237,
+   "end": 605.845
+  },
+  {
+   "i": 219,
+   "beat": 142,
+   "chapter": null,
+   "text": "In nineteen eighty-eight, Ashbury built a cage for her.",
+   "who": "nar",
+   "start": 606.165,
+   "end": 609.705
+  },
+  {
+   "i": 220,
+   "beat": 142,
+   "chapter": null,
+   "text": "She never went in.",
+   "who": "nar",
+   "start": 609.925,
+   "end": 610.983
+  },
+  {
+   "i": 221,
+   "beat": 143,
+   "chapter": null,
+   "text": "There is one animal she never learned to copy.",
+   "who": "nar",
+   "start": 611.303,
+   "end": 614.287
+  },
+  {
+   "i": 222,
+   "beat": 143,
+   "chapter": null,
+   "text": "The one with the loudest roar.",
+   "who": "nar",
+   "start": 614.507,
+   "end": 616.083
+  },
+  {
+   "i": 223,
+   "beat": 144,
+   "chapter": null,
+   "text": "She was never the chaperone.",
+   "who": "nar",
+   "start": 616.403,
+   "end": 617.889
+  },
+  {
+   "i": 224,
+   "beat": 144,
+   "chapter": null,
+   "text": "She is the exhibit.",
+   "who": "nar",
+   "start": 618.109,
+   "end": 619.282
+  },
+  {
+   "i": 225,
+   "beat": 145,
+   "chapter": null,
+   "text": "Stay behind the lions.",
+   "who": "nar",
+   "start": 619.602,
+   "end": 620.933
+  },
+  {
+   "i": 226,
+   "beat": 145,
+   "chapter": null,
+   "text": "Do not move.",
+   "who": "nar",
+   "start": 621.153,
+   "end": 622.116
+  },
+  {
+   "i": 227,
+   "beat": 146,
+   "chapter": null,
+   "text": "Ranger Walt puts a hand on your shoulder.",
+   "who": "nar",
+   "start": 622.436,
+   "end": 625.122
+  },
+  {
+   "i": 228,
+   "beat": 146,
+   "chapter": null,
+   "text": "It is shaking too.",
+   "who": "nar",
+   "start": 625.342,
+   "end": 626.413
+  },
+  {
+   "i": 229,
+   "beat": 147,
+   "chapter": null,
+   "text": " \"Every year, I get one. This year, it's you.\"",
+   "who": "nar",
+   "start": 626.733,
+   "end": 629.822
+  },
+  {
+   "i": 230,
+   "beat": 148,
+   "chapter": null,
+   "text": "Outside, the sky turns grey, and then gold.",
+   "who": "nar",
+   "start": 630.142,
+   "end": 633.435
+  },
+  {
+   "i": 231,
+   "beat": 149,
+   "chapter": null,
+   "text": "When the sun comes up, the thing at the bars is only an empty grey coat on the ground.",
+   "who": "nar",
+   "start": 633.755,
+   "end": 640.094
+  },
+  {
+   "i": 232,
+   "beat": 150,
+   "chapter": null,
+   "text": "On the bus that morning, everybody is yawning.",
+   "who": "nar",
+   "start": 640.414,
+   "end": 643.458
+  },
+  {
+   "i": 233,
+   "beat": 150,
+   "chapter": null,
+   "text": "Nobody remembers a thing.",
+   "who": "nar",
+   "start": 643.678,
+   "end": 645.257
+  },
+  {
+   "i": 234,
+   "beat": 151,
+   "chapter": null,
+   "text": "Jonah is fine.",
+   "who": "nar",
+   "start": 645.577,
+   "end": 646.729
+  },
+  {
+   "i": 235,
+   "beat": 151,
+   "chapter": null,
+   "text": "Lily is fine.",
+   "who": "nar",
+   "start": 646.949,
+   "end": 647.979
+  },
+  {
+   "i": 236,
+   "beat": 152,
+   "chapter": null,
+   "text": "Mrs. Hale counts the class.",
+   "who": "nar",
+   "start": 648.299,
+   "end": 650.174
+  },
+  {
+   "i": 237,
+   "beat": 152,
+   "chapter": null,
+   "text": "Twenty-two.",
+   "who": "nar",
+   "start": 650.394,
+   "end": 651.173
+  },
+  {
+   "i": 238,
+   "beat": 152,
+   "chapter": null,
+   "text": "Every seat is full, for the first time in thirty-eight years.",
+   "who": "nar",
+   "start": 651.393,
+   "end": 655.42
+  },
+  {
+   "i": 239,
+   "beat": 153,
+   "chapter": null,
+   "text": "Ranger Walt waves from the gate with his box of animal crackers.",
+   "who": "nar",
+   "start": 655.74,
+   "end": 660.341
+  },
+  {
+   "i": 240,
+   "beat": 154,
+   "chapter": null,
+   "text": " \"Stay with your group, buddy.\"",
+   "who": "nar",
+   "start": 660.661,
+   "end": 662.153
+  },
+  {
+   "i": 241,
+   "beat": 155,
+   "chapter": null,
+   "text": "At home, your little sister Bea runs out to meet you.",
+   "who": "nar",
+   "start": 662.473,
+   "end": 665.542
+  },
+  {
+   "i": 242,
+   "beat": 156,
+   "chapter": null,
+   "text": "Her class goes to Ashbury Zoo next Friday.",
+   "who": "nar",
+   "start": 665.862,
+   "end": 668.367
+  },
+  {
+   "i": 243,
+   "beat": 156,
+   "chapter": null,
+   "text": "Her permission slip is on the fridge.",
+   "who": "nar",
+   "start": 668.587,
+   "end": 670.819
+  },
+  {
+   "i": 244,
+   "beat": 157,
+   "chapter": null,
+   "text": "And on the line for the chaperone, in neat, cold handwriting, someone has already signed.",
+   "who": "nar",
+   "start": 671.139,
+   "end": 677.518
+  },
+  {
+   "i": 245,
+   "beat": 157,
+   "chapter": null,
+   "text": "Ms. Pell.",
+   "who": "nar",
+   "start": 677.738,
+   "end": 678.432
+  },
+  {
+   "i": 246,
+   "beat": 158,
+   "chapter": null,
+   "text": "Would you let your sister go on that trip?",
+   "who": "nar",
+   "start": 678.752,
+   "end": 680.749
+  }
+ ]
+}

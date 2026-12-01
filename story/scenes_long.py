@@ -1,308 +1,485 @@
-# Scene table for the LONG video (16:9, 5 Parts + punchy 7s ending).
-# ONE-USE LAW: every (set, v) entry is a unique picture across the whole video.
-# ONE-CREATURE LAW: every shot showing Ickbarr sets c='ickbarr_*' matching story/creature.json.
+# Scene table for the LONG video - "The Lion Cage" (kit s, engine v0.5, 3D). Made by story/expand.py from story/plan_long.py.
+# ONE LIST PER SPOKEN SENTENCE (the sync law).
 def S(st, **v): return (st, v)
-
 SC = [
- # ---- TEASER (beats 0..2, cuts <= 2.2 s; zero ending twist spoilers)
- # b00 (need 7): stitched sock monster by pillow, button eyes, floppy ears, zigzag grin
- [
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='front', x=960, y=890, k=0.58, dark=0.14, fc=[960, 500, 1.4]),
-  S('kidbed', c='ickbarr_toy', ick='pillow', who='child', nx=490, expr='fear', lamp=True, dark=0.2, fc=[840, 460, 1.8]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='three', headOnly=True, x=920, y=520, k=1.28, dark=0.12, fc=[820, 440, 1.6]),
-  S('ickstill', c='ickbarr_toy', state='toy', angle='side', x=1040, y=880, k=0.54, moonX=1380, dark=0.22, fc=[1040, 460, 1.5]),
-  S('bedroomwin', c='ickbarr_toy', ick=True, state='toy', angle='front', faceOut=True, dark=0.18, fc=[960, 480, 1.7]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='front', headOnly=True, talk=True, x=980, y=540, k=1.4, dark=0.1, fc=[980, 620, 1.5]),
-  S('closet', c='ickbarr_toy', ick='guard', state='toy', angle='three', open=0.22, shadow=True, who='child', dark=0.24, fc=[960, 660, 1.7]),
- ],
- # b01 (need 7): mom made him -> stood upright on bed -> locked door -> "Can I have your tooth?"
- [
-  S('sewing', c='ickbarr_toy', mom=True, ick=True, angle='three', dark=0.15, fc=[1340, 440, 1.8]),
-  S('kidbed', c='ickbarr_awakened', ick='standing', who='adult', nx=460, expr='fear', lamp=False, dark=0.28, fc=[1130, 420, 1.7]),
-  S('darkroom', c='ickbarr_awakened', doorShut=True, hand=True, ick=True, ix=1240, k=0.42, dark=0.26, fc=[1240, 620, 1.6]),
-  S('faces', who='noah', bg='dark', expr='fear', x=960, y=540, k=1.55, dark=0.2, fc=[960, 500, 1.4]),
-  S('darkroom', c='ickbarr_awakened', doorShut=True, who='noah', nx=500, ick=True, ix=1120, k=0.48, angle='front', talk=True, dark=0.24, fc=[1120, 580, 1.7]),
-  S('dreamworld', c='ickbarr_dream', ick=True, talk=True, tooth=True, ghouls=True, who='child', dark=0.14, fc=[1020, 520, 1.6]),
-  S('ickstill', c='ickbarr_dream', state='dream', angle='three', headOnly=True, talk=True, x=960, y=540, k=1.48, dark=0.1, last=True),
- ],
- # b02 (need 4): why did a pile of fabric need human teeth? -> Let's go back
- [
-  S('teethstash', mode='jar', blood=True, hand=True, dark=0.18, fc=[960, 560, 1.7]),
-  S('faces', who='child', bg='bedroom', expr='fear', tears=True, x=960, y=540, k=1.42, dark=0.16, fc=[960, 500, 1.4]),
-  S('kidbed', c='ickbarr_toy', ick='pillow', who='none', bedState='made', lamp=False, dark=0.3, fc=[840, 460, 1.9]),
-  S('sewing', mom=True, ick=False, child=True, dark=0.22, last=True),
- ],
-
- # ---- PART 1: The Sock Monster
- # b03 (need 6): six years old, terrified of dark, shifting shapes, window faces
- [
-  S('kidbed', who='child', nx=540, ick='none', expr='fear', bedState='made', lamp=True, dark=0.24, fc=[540, 580, 1.8]),
-  S('bedroomwin', ick=False, faceOut=True, who='child', dark=0.22, fc=[840, 390, 1.8]),
-  S('closet', ick='none', open=0.38, shadow=True, who='child', expr='fear', dark=0.26, fc=[960, 440, 1.7]),
-  S('faces', who='child', bg='bedroom', expr='fear', rot=-3, x=940, y=540, k=1.45, dark=0.18, fc=[940, 500, 1.4]),
-  S('kidbed', who='child', nx=620, ick='none', expr='fear', faceOut=True, lamp=False, dark=0.28, fc=[1530, 310, 2.0]),
-  S('bedroomwin', ick=False, faceOut=True, who='none', extraCurtain=True, dark=0.26, fc=[840, 390, 1.7]),
- ],
- # b04 (need 6): hiding under blankets, running to parents' room
- [
-  S('kidbed', who='none', ick='none', bedState='slept', lamp=False, openWin=True, dark=0.3, fc=[1150, 580, 1.7]),
-  S('kidbed', who='child', nx=380, ick='none', expr='fear', mode='shake', bedState='slept', lamp=True, dark=0.22, fc=[380, 580, 1.8]),
-  S('hallway', open=0.4, ick=False, who='none', dark=0.24, fc=[960, 560, 1.7]),
-  S('faces', who='child', bg='dark', expr='fear', tears=True, rot=4, x=980, y=540, k=1.52, dark=0.16, fc=[980, 500, 1.4]),
-  S('closet', ick='none', open=0.55, shadow=True, who='none', dark=0.28, fc=[960, 480, 1.6]),
-  S('breakfast', who='child', expr='fear', mexpr='fear', dark=0.2, fc=[1180, 560, 1.6]),
- ],
- # b05 (need 5): parents got clever, Mom at sewing machine with scraps
- [
-  S('sewing', mom=True, ick=False, child=False, expr='neutral', dark=0.14, fc=[1060, 620, 1.8]),
-  S('faces', who='mom', bg='sewing', expr='neutral', x=960, y=540, k=1.42, dark=0.14, fc=[960, 500, 1.4]),
-  S('sewing', mom=True, ick=False, child=True, expr='speak', dark=0.16, fc=[540, 560, 1.7]),
-  S('sewing', c='ickbarr_toy', mom=False, ick=True, angle='front', dark=0.18, fc=[1340, 480, 1.9]),
-  S('ickstill', c='ickbarr_toy', state='toy', angle='three', x=960, y=880, k=0.5, dark=0.18, fc=[960, 520, 1.5]),
- ],
- # b06 (need 6): Mr. Ickbarr Bigelsteine, Frankenstein gremlin, black cloth & green football sock
- [
-  S('sewing', c='ickbarr_toy', mom=True, ick=True, angle='front', child=True, dark=0.14, fc=[1340, 480, 1.8]),
-  S('ickstill', c='ickbarr_toy', state='toy', angle='front', headOnly=True, x=960, y=520, k=1.18, dark=0.12, fc=[960, 480, 1.5]),
-  S('ickstill', c='ickbarr_toy', state='toy', angle='three', x=900, y=890, k=0.55, moonX=440, dark=0.16, fc=[900, 460, 1.6]),
-  S('ickstill', c='ickbarr_toy', state='toy', angle='side', headOnly=True, x=1000, y=520, k=1.22, dark=0.14, fc=[1000, 480, 1.6]),
-  S('sewing', c='ickbarr_toy', mom=True, ick=True, angle='side', expr='speak', dark=0.16, fc=[1340, 500, 1.7]),
-  S('faces', who='child', bg='sewing', expr='neutral', x=960, y=540, k=1.4, dark=0.15, fc=[960, 500, 1.4]),
- ],
- # b07 (need 7): striped sock limbs, button eyes, floppy ears, zigzag teeth -> "I loved him"
- [
-  S('ickstill', c='ickbarr_toy', state='toy', angle='front', x=960, y=860, k=0.62, moonX=1500, dark=0.14, fc=[960, 680, 1.7]),
-  S('ickstill', c='ickbarr_toy', state='toy', angle='three', headOnly=True, x=940, y=560, k=1.35, dark=0.12, fc=[860, 460, 1.7]),
-  S('ickstill', c='ickbarr_toy', state='toy', angle='front', headOnly=True, x=960, y=480, k=1.42, dark=0.1, fc=[960, 600, 1.6]),
-  S('kidbed', c='ickbarr_toy', ick='pillow', who='child', nx=580, expr='neutral', lamp=True, dark=0.18, fc=[840, 470, 1.8]),
-  S('faces', who='child', bg='bedroom', expr='neutral', rot=2, x=940, y=540, k=1.45, dark=0.14, fc=[940, 500, 1.4]),
-  S('kidbed', c='ickbarr_toy', ick='pillow', who='child', nx=700, expr='neutral', bedState='made', lamp=True, dark=0.16, fc=[700, 540, 1.7]),
-  S('ickstill', c='ickbarr_toy', state='toy', angle='three', x=1020, y=890, k=0.52, dark=0.16, last=True),
- ],
- # b08 (need 5): hated sun, upset at school, only after dusk, told where monsters hid
- [
-  S('bedroomwin', c='ickbarr_toy', ick=True, state='toy', angle='side', extraCurtain=True, dark=0.22, fc=[960, 520, 1.7]),
-  S('bookshelf', c='ickbarr_toy', ick='shelf', state='toy', dusty=False, who='none', deskLamp=True, dark=0.18, fc=[960, 320, 1.9]),
-  S('kidbed', c='ickbarr_toy', ick='pillow', who='child', nx=460, expr='neutral', openWin=False, lamp=False, dark=0.24, fc=[840, 480, 1.7]),
-  S('closet', c='ickbarr_toy', ick='guard', state='toy', open=0.15, shadow=True, who='none', dark=0.24, fc=[960, 560, 1.7]),
-  S('faces', who='child', bg='bedroom', expr='fear', turn=0.3, x=980, y=540, k=1.4, dark=0.18, fc=[980, 500, 1.4]),
- ],
- # b09 (need 6): blocked closet door, pressed against window, went under the bed
- [
-  S('closet', c='ickbarr_toy', ick='guard', state='toy', angle='front', open=0.1, shadow=False, who='child', expr='neutral', dark=0.2, fc=[960, 680, 1.7]),
-  S('closet', c='ickbarr_toy', ick='guard', state='toy', angle='three', ix=880, open=0.28, shadow=True, who='none', dark=0.24, fc=[880, 640, 1.8]),
-  S('bedroomwin', c='ickbarr_toy', ick=True, state='toy', angle='front', faceOut=True, who='child', dark=0.2, fc=[960, 500, 1.7]),
-  S('bedroomwin', c='ickbarr_toy', ick=True, state='toy', angle='side', faceOut=False, who='none', dark=0.22, fc=[960, 520, 1.8]),
-  S('kidbed', c='ickbarr_toy', ick='under', who='child', nx=500, expr='neutral', lamp=True, dark=0.22, fc=[1150, 820, 1.8]),
-  S('kidbed', c='ickbarr_toy', ick='under', who='none', bedState='made', lamp=False, dark=0.26, fc=[1150, 820, 1.9]),
- ],
-
- # ---- PART 2: The First Tooth
- # b10 (need 5): monsters in dreams, Ickbarr joins to fight ghouls and demons
- [
-  S('dreamworld', c='ickbarr_dream', ick=True, angle='three', ghouls=True, who='child', expr='fear', dark=0.16, fc=[1020, 560, 1.6]),
-  S('dreamworld', c='ickbarr_dream', ick=True, angle='front', ghouls=True, who='none', ix=820, k=0.52, dark=0.14, fc=[820, 520, 1.7]),
-  S('ickstill', c='ickbarr_dream', state='dream', angle='three', x=920, y=880, k=0.58, dark=0.15, fc=[920, 480, 1.5]),
-  S('dreamworld', c='ickbarr_dream', ick=True, angle='side', ghouls=True, who='child', nx=460, ix=1060, dark=0.18, fc=[1500, 620, 1.6]),
-  S('faces', who='child', bg='dark', expr='fear', glow='#6d4a8a', x=960, y=540, k=1.45, dark=0.16, fc=[960, 500, 1.4]),
- ],
- # b11 (need 3): "How much do you love me?" "More than anything."
- [
-  S('dreamworld', c='ickbarr_dream', ick=True, talk=True, angle='front', ghouls=False, who='child', ix=960, k=0.5, dark=0.12, fc=[960, 540, 1.7]),
-  S('ickstill', c='ickbarr_dream', state='dream', angle='front', headOnly=True, talk=True, x=960, y=540, k=1.32, dark=0.1, fc=[960, 600, 1.5]),
-  S('faces', who='child', bg='dark', expr='neutral', glow='#8ab896', x=960, y=540, k=1.48, dark=0.14, last=True),
- ],
- # b12 (need 5): first lost baby tooth -> "Can I have your tooth?" -> "To help me kill the bad things."
- [
-  S('teethstash', mode='pillow', blood=True, hand=False, dark=0.18, fc=[960, 600, 1.8]),
-  S('dreamworld', c='ickbarr_dream', ick=True, talk=True, tooth=True, ghouls=False, who='child', expr='neutral', dark=0.14, fc=[780, 560, 1.9]),
-  S('ickstill', c='ickbarr_dream', state='dream', angle='three', talk=True, x=980, y=880, k=0.56, dark=0.14, fc=[980, 460, 1.6]),
-  S('dreamworld', c='ickbarr_dream', ick=True, talk=True, ghouls=True, tooth=False, who='child', ix=900, k=0.54, dark=0.16, fc=[900, 540, 1.7]),
-  S('ickstill', c='ickbarr_dream', state='dream', angle='side', headOnly=True, talk=True, x=960, y=540, k=1.38, dark=0.12, last=True),
- ],
- # b13 (need 7): next morning Mom asks where tooth went, tooth fairy missed it, Mom shrugs
- [
-  S('teethstash', mode='pillow', blood=False, hand=True, dark=0.14, fc=[960, 600, 1.7]),
-  S('breakfast', who='child', expr='neutral', mexpr='speak', dark=0.12, fc=[1180, 540, 1.6]),
-  S('faces', who='mom', bg='sewing', expr='speak', rot=-2, x=940, y=540, k=1.4, dark=0.14, fc=[940, 500, 1.4]),
-  S('sewing', c='ickbarr_toy', mom=True, ick=False, child=True, expr='neutral', dark=0.12, fc=[430, 600, 1.7]),
-  S('breakfast', who='child', expr='speak', mexpr='neutral', dark=0.14, fc=[720, 560, 1.7]),
-  S('kidbed', who='child', nx=540, ick='none', expr='neutral', bedState='slept', openWin=True, lamp=False, dark=0.12, fc=[540, 560, 1.7]),
-  S('kidbed', c='ickbarr_toy', ick='pillow', who='none', blood=True, bedState='made', lamp=True, dark=0.18, fc=[840, 480, 1.9]),
- ],
- # b14 (need 5): every lost tooth given to Ickbarr, thanks in sleep
- [
-  S('teethstash', mode='jar', blood=True, hand=False, dark=0.16, fc=[960, 620, 1.8]),
-  S('kidbed', c='ickbarr_toy', ick='pillow', who='child', nx=580, blood=True, lamp=True, dark=0.18, fc=[840, 490, 1.8]),
-  S('dreamworld', c='ickbarr_dream', ick=True, talk=True, tooth=True, ghouls=False, who='none', k=0.56, dark=0.14, fc=[960, 540, 1.6]),
-  S('ickstill', c='ickbarr_dream', state='dream', angle='front', talk=True, x=960, y=880, k=0.56, dark=0.14, fc=[960, 480, 1.6]),
-  S('dreamworld', c='ickbarr_dream', ick=True, talk=False, tooth=False, ghouls=False, who='child', nx=560, ix=1040, dark=0.16, last=True),
- ],
-
- # ---- PART 3: Forgotten on the Shelf
- # b15 (need 6): ran out of baby teeth, too old for dolls, dusty on bookshelf
- [
-  S('bookshelf', c='ickbarr_toy', ick='shelf', state='toy', angle='front', dusty=True, who='noah', dark=0.18, fc=[960, 320, 1.9]),
-  S('bookshelf', c='ickbarr_toy', ick='shelf', state='toy', angle='three', dusty=True, who='none', deskLamp=False, dark=0.22, fc=[960, 320, 2.0]),
-  S('faces', who='noah', bg='bedroom', expr='neutral', x=960, y=540, k=1.4, dark=0.18, fc=[960, 500, 1.4]),
-  S('bookshelf', c='ickbarr_toy', ick='shelf', state='toy', angle='side', dusty=True, who='noah', deskLamp=True, dark=0.24, fc=[960, 330, 1.8]),
-  S('ickstill', c='ickbarr_toy', state='toy', angle='front', x=960, y=890, k=0.48, dark=0.28, fc=[960, 500, 1.5]),
-  S('kidbed', who='adult', nx=520, ick='none', bedState='made', lamp=False, dark=0.24, fc=[520, 540, 1.7]),
- ],
- # b16 (need 5): nightmares return worse, leaking into waking world & dark bushes
- [
-  S('dreamworld', c='ickbarr_dream', ick=False, ghouls=True, who='none', dark=0.22, fc=[1480, 580, 1.7]),
-  S('faces', who='noah', bg='dark', expr='fear', rot=3, x=960, y=540, k=1.48, dark=0.18, fc=[960, 500, 1.4]),
-  S('bikeroad', dogs=True, bike=False, who='none', dark=0.26, fc=[1360, 780, 1.8]),
-  S('bedroomwin', ick=False, faceOut=True, extraCurtain=False, dark=0.24, fc=[840, 390, 1.8]),
-  S('closet', ick='none', open=0.45, shadow=True, who='none', dark=0.28, fc=[960, 480, 1.7]),
- ],
- # b17 (need 6): biking home, chased by rabid shadow dogs, bursts into room & freezes
- [
-  S('bikeroad', dogs=True, bike=True, who='noah', nx=560, dark=0.2, fc=[620, 620, 1.6]),
-  S('bikeroad', dogs=True, bike=True, who='noah', nx=640, bx=780, dark=0.22, fc=[1340, 790, 1.9]),
-  S('faces', who='noah', bg='dark', expr='fear', tears=False, rot=-4, x=940, y=540, k=1.56, dark=0.2, fc=[940, 500, 1.4]),
-  S('bikeroad', dogs=True, bike=False, who='noah', nx=480, dark=0.24, fc=[480, 580, 1.7]),
-  S('hallway', open=0.65, ick=False, who='noah', nx=660, expr='fear', dark=0.24, fc=[660, 540, 1.7]),
-  S('kidbed', c='ickbarr_awakened', ick='standing', who='adult', nx=450, expr='fear', lamp=False, dark=0.26, fc=[1130, 460, 1.8]),
- ],
- # b18 (need 5): Ickbarr standing upright on bed in moonlight; light switch clicks dead
- [
-  S('kidbed', c='ickbarr_awakened', ick='standing', angle='front', who='none', lamp=False, bedState='slept', dark=0.24, fc=[1130, 460, 1.8]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='three', x=960, y=890, k=0.58, moonX=1520, dark=0.2, fc=[960, 460, 1.6]),
-  S('darkroom', doorShut=False, hand=True, who='none', ick=False, dark=0.26, fc=[620, 520, 2.0]),
-  S('hallway', open=0.1, ick=False, who='noah', nx=580, expr='fear', dark=0.26, fc=[580, 540, 1.7]),
-  S('darkroom', c='ickbarr_awakened', doorShut=False, hand=True, who='noah', nx=440, ick=True, ix=1240, k=0.44, dark=0.3, fc=[1240, 600, 1.6]),
- ],
- # b19 (need 7): backing toward door, hand reaching doorknob, door slams shut into pitch darkness
- [
-  S('darkroom', c='ickbarr_awakened', doorShut=False, hand=False, who='noah', nx=480, ick=True, ix=1180, k=0.45, angle='front', dark=0.26, fc=[480, 560, 1.7]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='front', x=960, y=890, k=0.62, dark=0.28, fc=[960, 480, 1.7]),
-  S('darkroom', doorShut=False, hand=False, who='noah', nx=380, ick=False, dark=0.28, fc=[360, 540, 1.8]),
-  S('darkroom', c='ickbarr_awakened', doorShut=True, hand=False, who='noah', nx=420, ick=True, ix=1160, k=0.46, dark=0.32, fc=[360, 540, 1.8]),
-  S('faces', who='noah', bg='dark', expr='fear', x=960, y=540, k=1.6, dark=0.3, fc=[960, 500, 1.4]),
-  S('darkroom', c='ickbarr_awakened', doorShut=True, hand=False, who='none', ick=True, ix=1060, k=0.52, dark=0.34, fc=[1060, 540, 1.7]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='three', headOnly=True, x=960, y=540, k=1.42, dark=0.28, last=True),
- ],
- # b20 (need 5): frozen in silence -> "You stopped feeding me..." "Protect me from what?" "Let me show you."
- [
-  S('darkroom', c='ickbarr_awakened', doorShut=True, hand=False, who='noah', nx=540, ick=True, ix=1200, k=0.44, talk=False, dark=0.32, fc=[540, 540, 1.7]),
-  S('darkroom', c='ickbarr_awakened', doorShut=True, who='noah', nx=460, ick=True, ix=1100, k=0.5, talk=True, dark=0.3, fc=[1100, 560, 1.7]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='front', headOnly=True, talk=True, x=960, y=540, k=1.46, dark=0.22, fc=[960, 620, 1.5]),
-  S('faces', who='noah', bg='dark', expr='fear', turn=0.4, x=1000, y=540, k=1.5, dark=0.28, fc=[1000, 500, 1.4]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='side', talk=True, x=960, y=880, k=0.6, dark=0.22, last=True),
- ],
-
- # ---- PART 4: What He Held Back
- # b21 (need 7): blinked -> rotting nightmare forest, pale husks in canopy, swarming insects
- [
-  S('hellforest', husks=True, insects=True, lightning=False, beast=False, who='noah', dark=0.16, fc=[760, 560, 1.7]),
-  S('hellforest', husks=True, insects=False, lightning=True, beast=False, who='none', dark=0.14, fc=[680, 320, 1.8]),
-  S('hellforest', husks=False, insects=True, lightning=False, beast=False, who='none', dark=0.18, fc=[960, 820, 1.8]),
-  S('faces', who='noah', bg='forest', expr='fear', x=960, y=540, k=1.48, dark=0.16, fc=[960, 500, 1.4]),
-  S('hellforest', husks=True, insects=True, lightning=True, beast=False, who='noah', nx=540, dark=0.16, fc=[1140, 340, 1.8]),
-  S('hellforest', husks=True, insects=True, lightning=False, beast=True, who='none', dark=0.2, fc=[1320, 420, 1.7]),
-  S('faces', who='noah', bg='forest', expr='fear', rot=-4, x=940, y=540, k=1.52, dark=0.16, fc=[940, 500, 1.4]),
- ],
- # b22 (need 7): thick fog, chartreuse lightning, agonizing screams, tears pouring
- [
-  S('hellforest', husks=True, insects=True, lightning=True, beast=False, who='noah', nx=880, dark=0.14, fc=[1220, 260, 1.8]),
-  S('faces', who='noah', bg='forest', expr='fear', tears=True, x=960, y=540, k=1.56, dark=0.14, fc=[960, 500, 1.4]),
-  S('hellforest', husks=True, insects=False, lightning=True, beast=True, who='noah', nx=640, dark=0.18, fc=[1320, 400, 1.7]),
-  S('hellforest', husks=False, insects=True, lightning=True, beast=True, who='none', dark=0.18, fc=[960, 620, 1.6]),
-  S('hellforest', husks=True, insects=False, lightning=False, beast=False, who='noah', nx=700, dark=0.22, fc=[700, 540, 1.7]),
-  S('hellforest', husks=True, insects=True, lightning=False, beast=True, who='noah', nx=920, dark=0.22, fc=[920, 540, 1.7]),
-  S('faces', who='noah', bg='dark', expr='fear', tears=True, glow='#b7f238', x=960, y=540, k=1.54, dark=0.18, fc=[960, 500, 1.4]),
- ],
- # b23 (need 7): "This is what reality becomes..." earth-shaking footsteps -> huge creature behind -> wakes up
- [
-  S('hellforest', c='ickbarr_dream', husks=True, insects=True, lightning=True, beast=True, who='noah', nx=760, dark=0.16, fc=[1320, 380, 1.8]),
-  S('ickstill', c='ickbarr_dream', state='dream', angle='front', talk=True, x=960, y=880, k=0.58, dark=0.14, fc=[960, 500, 1.6]),
-  S('hellforest', husks=False, insects=False, lightning=True, beast=True, who='noah', nx=840, dark=0.2, fc=[1320, 360, 2.0]),
-  S('hallway', open=0.0, ick=False, who='noah', nx=780, expr='fear', dark=0.22, fc=[780, 540, 1.7]),
-  S('hellforest', husks=True, insects=True, lightning=False, beast=True, who='noah', nx=960, dark=0.24, fc=[1320, 440, 1.9]),
-  S('kidbed', who='adult', nx=560, ick='none', expr='fear', mode='shake', bedState='torn', lamp=True, dark=0.18, fc=[560, 520, 1.7]),
-  S('faces', who='noah', bg='bedroom', expr='fear', tears=True, x=960, y=540, k=1.5, dark=0.16, last=True),
- ],
- # b24 (need 5): raided parents' closet for brother's baby teeth, terrors stopped
- [
-  S('closet', ick='none', open=0.7, shadow=False, who='none', dark=0.18, fc=[960, 560, 1.7]),
-  S('teethstash', mode='closetbox', blood=False, hand=True, dark=0.16, fc=[960, 540, 1.8]),
-  S('teethstash', mode='jar', blood=False, hand=False, dark=0.16, fc=[960, 600, 1.8]),
-  S('kidbed', c='ickbarr_toy', ick='pillow', who='adult', nx=480, expr='neutral', bedState='made', lamp=True, dark=0.16, fc=[840, 480, 1.7]),
-  S('ickstill', c='ickbarr_toy', state='toy', angle='three', x=980, y=880, k=0.54, dark=0.18, last=True),
- ],
- # b25 (need 6): stealing from sister's pillow, shark-tooth necklaces, stray alley teeth
- [
-  S('teethstash', mode='pillow', blood=True, hand=True, dark=0.2, fc=[960, 580, 1.8]),
-  S('teethstash', mode='necklace', blood=False, hand=False, dark=0.16, fc=[960, 540, 1.8]),
-  S('teethstash', mode='necklace', blood=True, hand=True, dark=0.18, fc=[960, 560, 1.8]),
-  S('teethstash', mode='alley', blood=False, hand=False, dark=0.22, fc=[880, 560, 1.6]),
-  S('teethstash', mode='jar', blood=True, hand=False, dark=0.2, fc=[960, 640, 1.9]),
-  S('faces', who='noah', bg='bedroom', expr='fear', turn=0.3, x=940, y=540, k=1.45, dark=0.2, fc=[940, 500, 1.4]),
- ],
- # b26 (need 7): Ick changing: moving when out, extra curtains, teeth glistening, warm to touch
- [
-  S('bookshelf', c='ickbarr_awakened', ick='shelf', state='awakened', angle='three', dusty=False, extraCurtains=True, who='none', dark=0.2, fc=[960, 320, 1.9]),
-  S('bedroomwin', c='ickbarr_awakened', ick=True, state='awakened', angle='front', extraCurtain=True, who='none', dark=0.24, fc=[960, 500, 1.7]),
-  S('bookshelf', c='ickbarr_awakened', ick='shelf', state='awakened', angle='front', dusty=False, extraCurtains=True, who='noah', expr='fear', dark=0.22, fc=[520, 520, 1.7]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='front', headOnly=True, x=960, y=520, k=1.32, dark=0.14, fc=[960, 620, 1.6]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='three', x=920, y=890, k=0.58, moonX=420, dark=0.16, fc=[920, 520, 1.6]),
-  S('faces', who='noah', bg='bedroom', expr='fear', rot=-3, x=960, y=540, k=1.48, dark=0.2, fc=[960, 500, 1.4]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='side', headOnly=True, talk=False, x=980, y=540, k=1.35, dark=0.16, last=True),
- ],
-
- # ---- PART 5: More Than Anything
- # b27 (need 5): feeding Ickbarr through high school and college, more fears = more teeth
- [
-  S('bookshelf', c='ickbarr_awakened', ick='shelf', state='awakened', angle='side', dusty=False, who='noah', deskLamp=True, dark=0.18, fc=[520, 520, 1.7]),
-  S('teethstash', mode='closetbox', blood=True, hand=True, dark=0.22, fc=[960, 580, 1.8]),
-  S('dreamworld', c='ickbarr_dream', ick=True, ghouls=True, who='none', ix=940, k=0.56, dark=0.18, fc=[940, 520, 1.6]),
-  S('faces', who='noah', bg='dark', expr='fear', x=980, y=540, k=1.46, dark=0.2, fc=[980, 500, 1.4]),
-  S('ickstill', c='ickbarr_awakened', state='awakened', angle='three', blood=True, x=960, y=880, k=0.56, dark=0.18, fc=[960, 540, 1.6]),
- ],
- # b28 (need 6): twenty-two now, job, own apartment, dentures; month since last meal, horrors crowding
- [
-  S('apartment', ick=False, who='noah', nx=780, open=0.15, dark=0.18, fc=[780, 540, 1.7]),
-  S('bathroom', dentures=True, ickMirror=False, who='noah', nx=560, expr='neutral', dark=0.14, fc=[1210, 400, 2.0]),
-  S('bathroom', dentures=True, ickMirror=False, who='none', dark=0.16, fc=[1210, 400, 2.2]),
-  S('bathroom', c='ickbarr_ceiling', dentures=True, ickMirror=True, who='noah', nx=560, expr='fear', dark=0.18, fc=[960, 380, 1.8]),
-  S('faces', who='noah', bg='apartment', expr='fear', x=960, y=540, k=1.48, dark=0.18, fc=[960, 500, 1.4]),
-  S('dreamworld', c='ickbarr_dream', ick=False, ghouls=True, who='none', ix=960, dark=0.24, fc=[1460, 620, 1.7]),
- ],
- # b29 (need 5): detour through concrete parking garage, man fumbling with car keys
- [
-  S('garage', mode='sedan', dark=0.18, fc=[1120, 680, 1.6]),
-  S('garage', mode='walk', dark=0.2, fc=[1260, 580, 1.7]),
-  S('faces', who='stranger', bg='garage', expr='neutral', x=960, y=540, k=1.42, dark=0.18, fc=[960, 500, 1.4]),
-  S('garage', mode='keys', dark=0.18, fc=[960, 860, 2.0]),
-  S('garage', mode='sedan', dark=0.26, fc=[560, 620, 1.8]),
- ],
- # b30 (need 5): didn't want to hurt him, yellow molars, hammer aftermath (non-graphic: pool + hammer + keys)
- [
-  S('garage', mode='keys', dark=0.25, fc=[1360, 560, 1.7]),
-  S('garage', mode='aftermath', blood=True, dark=0.16, fc=[960, 880, 1.9]),
-  S('garage', mode='aftermath', blood=True, dark=0.22, fc=[750, 860, 2.1]),
-  S('teethstash', mode='jar', blood=True, hand=True, dark=0.22, fc=[960, 600, 1.8]),
-  S('faces', who='noah', bg='dark', expr='fear', glow='#d42620', x=960, y=540, k=1.54, dark=0.22, fc=[960, 500, 1.4]),
- ],
- # b31 (need 6): returns to apartment, Ick waiting on ceiling corner, two white eyes & razor mouth
- [
-  S('apartment', c='ickbarr_ceiling', mode='entry', open=0.35, ick=True, state='ceiling', ix=1380, iy=240, k=0.42, who='noah', nx=680, expr='fear', dark=0.2, fc=[680, 540, 1.7]),
-  S('ceilingcorner', c='ickbarr_ceiling', angle='front', ix=960, iy=340, k=0.56, dark=0.18, fc=[960, 380, 1.7]),
-  S('ickstill', c='ickbarr_ceiling', state='ceiling', angle='front', x=960, y=380, k=0.62, dark=0.16, fc=[960, 440, 1.6]),
-  S('ceilingcorner', c='ickbarr_ceiling', angle='three', ix=940, iy=360, k=0.64, talk=False, dark=0.16, fc=[940, 420, 1.8]),
-  S('ickstill', c='ickbarr_ceiling', state='ceiling', angle='three', headOnly=True, x=960, y=520, k=1.42, dark=0.14, fc=[960, 600, 1.6]),
-  S('apartment', c='ickbarr_ceiling', mode='ceiling', open=0, ick=True, state='ceiling', angle='front', ix=1360, iy=230, k=0.46, who='noah', nx=760, expr='fear', dark=0.2, fc=[1360, 300, 1.7]),
- ],
- # b32 (need 3): "How much do you love me?" "More than anything in the world."
- [
-  S('ceilingcorner', c='ickbarr_ceiling', angle='front', ix=960, iy=340, k=0.62, talk=True, dark=0.12, fc=[960, 420, 1.6]),
-  S('apartment', c='ickbarr_ceiling', mode='coat', open=0, ick=True, state='ceiling', talk=True, ix=1380, iy=240, k=0.48, who='noah', nx=720, expr='neutral', dark=0.18, fc=[720, 540, 1.7]),
-  S('faces', who='noah', bg='apartment', expr='neutral', tears=True, x=960, y=540, k=1.55, dark=0.16, last=True),
- ],
-
- # ---- CREDIT & CLOSING QUESTION (END_SCREEN_S = 7.0)
- [S('qcard', credit=True)],
+ #   0   7.2s [nar] If a zookeeper ever shuts himself inside the lion cage and holds the gate open f
+ [S('thingout', fr='wide', walt=True, gate=0.4, open=0.5, lions='stand'), S('gate', fr='waist', gate=0.4), S('walt', fr='bust', wpose='reach')],
+ #   1   0.9s [nar] Fast.
+ [S('gate', fr='detail', gate=0.4)],
+ #   2   5.2s [nar] The thing that walks this zoo after closing time scares the lions too.
+ [S('chase', fr='wide'), S('lions', fr='waist', lions='stand'), S('chase', fr='waist', yaw=0.35)],
+ #   3   5.3s [nar] At the back of your class, a long grey hand is holding a little girl's hand.
+ [S('pellend', fr='wide', tod='night', walk=False), S('handwrap', fr='detail', tod='night'), S('lily', fr='waist', tod='night', yaw=0.5)],
+ #   4   2.5s [nar] Its fingers wrap around hers twice.
+ [S('handwrap', fr='close', tod='night', wrap0=0.3, wrap1=1)],
+ #   5   1.5s [nar] Eight minutes to five.
+ [S('cage', fr='wide', cls=1, gate=0.2)],
+ #   6   7.8s [nar] Ranger Walt steps backwards into the lion cage, pulls the gate almost shut, and 
+ [S('cagein', fr='wide', cls=1, gate=0.6), S('gate', fr='waist', gate=0.25), S('walt', fr='waist'), S('youcage', fr='bust', cls=1)],
+ #   7   2.1s [nar] Let us go back to the beginning.
+ [S('zoosign', fr='wide', tod='dusk', cm='pull')],
+ #   8   4.2s [nar] That morning, your bus pulled up at the gates of Ashbury Zoo.
+ [S('busmorning', fr='wide', tod='day'), S('entrance', fr='wide')],
+ #   9   2.2s [nar] Ranger Walt was waiting there.
+ [S('waltgate', fr='wide', bus=False)],
+ #  10   2.4s [nar] He has worked here for thirty years.
+ [S('waltgate', fr='waist')],
+ #  11   4.1s [nar] He had a box of animal crackers, one for every kid.
+ [S('waltgate', fr='bust', kid='you'), S('waltgate', fr='waist', more=1, yaw=0.12)],
+ #  12   3.2s [nar] And to every one of you, he said the same thing.
+ [S('entrance', fr='waist', yaw=-0.3)],
+ #  13   2.1s [walt]  'Stay with your group, buddy.'
+ [S('waltgate', fr='bust', say=1, yaw=-0.12)],
+ #  14   3.9s [nar] Every animal you walked past moved away from your class.
+ [S('giraffes', fr='wide')],
+ #  15   1.6s [nar] The giraffes backed away.
+ [S('giraffes', fr='waist', line=False, yaw=0.3)],
+ #  16   1.1s [nar] The goats hid.
+ [S('goats', fr='wide')],
+ #  17   2.0s [nar] Even the parrots stopped talking.
+ [S('parrots', fr='wide')],
+ #  18   2.6s [nar] And there was the new chaperone, Ms. Pell.
+ [S('pell', fr='wide', tod='day')],
+ #  19   8.5s [nar] Grey coat, a neat grey bun, a kind smile, and a visitor badge with a blank space
+ [S('pell', fr='waist', yaw=0.3), S('badge', fr='bust'), S('badge', fr='detail')],
+ #  20   5.9s [nar] She walked at the back of the line, holding the hand of whichever kid was last.
+ [S('lineback', fr='wide', tod='day', zombie=False), S('handwrap', fr='detail', tod='day')],
+ #  21   2.7s [nar] Every year, the fourth grade comes here.
+ [S('entrance', fr='wide', tod='day', cm='crane', yaw=0.5)],
+ #  22   3.8s [nar] And every year, the bus home has one empty seat.
+ [S('seat', fr='wide', empty=1)],
+ #  23   2.2s [nar] Nobody remembers who sat there.
+ [S('busin', fr='wide', empty=1)],
+ #  24   1.6s [nar] Not even the parents.
+ [S('busback', fr='wide', empty=1)],
+ #  25   1.9s [nar] Last year, it was Danny.
+ [S('busin', fr='waist', danny=1)],
+ #  26   4.3s [nar] On the way here, he drew you a lion on the back of his map.
+ [S('busin', fr='bust', danny=1, yaw=0.15), S('drawing', fr='wide')],
+ #  27   6.5s [nar] On the way home his seat was empty, and when you said his name, everyone just st
+ [S('seat', fr='waist', empty=1, yaw=0.25), S('busin', fr='wide', empty=1, yexpr='sad', yaw=-0.15)],
+ #  28   2.5s [nar] You still have the drawing in your pocket.
+ [S('drawing', fr='waist')],
+ #  29   8.8s [nar] This story is inspired by the video If the Zookeeper Locks Himself in the Lion C
+ [S('zoosign', fr='wide'), S('lamps', fr='wide', tod='dusk', horn=0), S('linewalk', fr='wide', tod='dusk', zombie=False, pell=False)],
+ #  30   6.8s [nar] So this year, you are watching, and you saw Ranger Walt lock himself in with the
+ [S('you', fr='waist', tod='dusk', yexpr='determined'), S('cage', fr='wide', gate=0.3, yaw=0.3), S('gate', fr='waist', gate=0.15, yaw=-0.3)],
+ #  31   1.8s [nar] He holds up four fingers.
+ [S('walt', fr='waist', wpose='raise')],
+ #  32   3.0s [nar] Then he points at you, and he taps the gate.
+ [S('walt', fr='bust', wpose='point', yaw=0.3)],
+ #  33   1.4s [nar] There are seven rules.
+ [S('youcage', fr='bust', cls=1, yaw=0.3)],
+ #  34   3.2s [nar] Follow every one until that gate opens.
+ [S('gate', fr='close', gate=0, yaw=0.2)],
+ #  35   4.7s [nar] When the last light goes out at Ashbury Zoo, there is one more exhibit.
+ [S('lamps', fr='wide', tod='night', off=7), S('fence', fr='wide')],
+ #  36   1.8s [nar] It is not on the map.
+ [S('claws', fr='wide', row=False, pell=False)],
+ #  37   1.0s [nar] Rule one.
+ [S('horn', fr='wide', tod='dusk', horn=0)],
+ #  38   3.5s [nar] When the closing horn sounds, do not let it finish.
+ [S('horn', fr='waist', horn=1, yaw=0.3)],
+ #  39   4.1s [nar] At five o'clock, the closing horn blows across the zoo.
+ [S('lamps', fr='wide', horn=1, yaw=0.3), S('horn', fr='bust', horn=1)],
+ #  40   4.4s [nar] One long, low note, from a speaker on every lamp post.
+ [S('lamps', fr='waist', horn=1, yaw=-0.3), S('horn', fr='wide', horn=1, yaw=-0.4)],
+ #  41   6.1s [nar] Anyone who hears that note to the end stops being afraid, and starts to follow h
+ [S('linewalk', fr='wide', tod='dusk', horn=1, zombie=True), S('pellend', fr='wide', tod='dusk')],
+ #  42   2.5s [nar] Covering your ears is not enough.
+ [S('you', fr='waist', ypose='cover', yexpr='fear', yaw=0.3)],
+ #  43   2.2s [nar] The note comes up through your shoes.
+ [S('feet', fr='wide', horn=1)],
+ #  44   4.9s [nar] So you hum as loud as you dare, tongue pressed to the roof of your mouth.
+ [S('you', fr='bust', yexpr='determined', hum=1, tremble=0.4), S('gorilla', fr='wide')],
+ #  45   2.2s [nar] Keep humming until it stops.
+ [S('you', fr='close', yexpr='determined', tremble=0.5, yaw=-0.3)],
+ #  46   3.3s [nar] Your best friend Jonah is standing next to you.
+ [S('gorilla', fr='waist', yaw=0.3)],
+ #  47   3.6s [nar] He is laughing at the gorilla, and he does not hum.
+ [S('gorillapov', fr='wide')],
+ #  48   1.1s [nar] The horn ends.
+ [S('horn', fr='wide', horn=0, yaw=0.6)],
+ #  49   1.6s [nar] Jonah stops laughing.
+ [S('gorilla', fr='bust', jexpr='calm', jpose='idle')],
+ #  50   5.6s [nar] His face goes smooth and empty, like somebody asleep with their eyes open.
+ [S('gorillapov', fr='waist', jexpr='calm', jpose='idle'), S('you', fr='wide', jonah=1, jexpr='calm', jpose='idle', yaw=0.4)],
+ #  51   1.8s [nar] He walks to the back of the line.
+ [S('turnback', fr='wide', turn=0)],
+ #  52   1.8s [nar] So does everyone else.
+ [S('lineback', fr='wide', tod='dusk')],
+ #  53   3.6s [nar] Twenty-one kids, silent, in a perfect line.
+ [S('linewalk', fr='wide', tod='dusk', walk=False, yaw=0.35)],
+ #  54   4.7s [nar] At the very end, holding the last hand, Ms. Pell smiles.
+ [S('pellend', fr='wide'), S('pellend', fr='bust', walk=False, yaw=0.3)],
+ #  55   1.0s [nar] Rule two.
+ [S('lineback', fr='wide', tod='dusk', yaw=0.4)],
+ #  56   3.6s [nar] Stay near the back of the line, but never be last.
+ [S('lineback', fr='waist')],
+ #  57   1.7s [nar] The line starts to walk.
+ [S('linewalk', fr='wide', tod='dusk', yaw=-0.3)],
+ #  58   1.3s [nar] Not to the exit.
+ [S('zoosign', fr='waist', tod='dusk')],
+ #  59   1.5s [nar] Deeper into the zoo.
+ [S('linewalk', fr='waist', tod='dusk', yaw=0.5)],
+ #  60   5.1s [nar] You step in near the back, arms loose, eyes on the shoes in front of you.
+ [S('lineback', fr='bust'), S('feet', fr='wide', tod='dusk', yaw=0.4)],
+ #  61   1.8s [nar] But count the kids behind you.
+ [S('lineback', fr='waist', yaw=-0.35)],
+ #  62   1.7s [nar] There must always be one.
+ [S('pellend', fr='waist', yaw=-0.3)],
+ #  63   3.2s [nar] Because the last kid in the line belongs to her.
+ [S('pellend', fr='bust')],
+ #  64   1.3s [nar] Lily is last.
+ [S('lily', fr='waist')],
+ #  65   4.3s [nar] Lily, who sits in front of you and always has strawberry gum.
+ [S('lily', fr='bust'), S('lily', fr='wide', yaw=0.4)],
+ #  66   3.2s [nar] Ms. Pell's fingers close around Lily's hand.
+ [S('handwrap', fr='wide', wrap0=0, wrap1=0.6)],
+ #  67   1.4s [nar] They are far too long.
+ [S('handwrap', fr='detail', yaw=0.4)],
+ #  68   2.2s [nar] They wrap around her hand twice.
+ [S('handwrap', fr='close', wrap0=0.5, wrap1=1, yaw=-0.4)],
+ #  69   1.7s [nar] Lily does not pull away.
+ [S('lily', fr='waist', lexpr='calm', yaw=-0.4)],
+ #  70   1.2s [nar] She smiles.
+ [S('lily', fr='bust', lexpr='smile', yaw=0.3)],
+ #  71   4.9s [nar] Behind them, the lamp posts switch off, one after another.
+ [S('lampsoff', fr='wide', offAt=0.2), S('lampsoff', fr='waist', offAt=-1.5, yaw=0.4)],
+ #  72   1.5s [nar] Then the line stops.
+ [S('linewalk', fr='wide', tod='night', walk=False)],
+ #  73   5.7s [nar] Ms. Pell lets go and walks slowly up the line, looking into every face.
+ [S('pellwalk', fr='wide'), S('pellwalk', fr='waist', pz=1.6, yaw=0.3)],
+ #  74   1.6s [nar] She stops in front of you.
+ [S('pellwalk', fr='bust', lean=1, pz=1.4)],
+ #  75   2.9s [nar] Keep your face smooth and your eyes down.
+ [S('pellclose', fr='waist', still=1)],
+ #  76   3.5s [nar] She leans in so close you can smell her coat.
+ [S('pellclose', fr='bust')],
+ #  77   4.4s [nar] It smells like a cage nobody has cleaned in years.
+ [S('pellclose', fr='close', still=1, yaw=0.3), S('lions', fr='wide', tod='night', lions='lie')],
+ #  78   3.4s [nar] Then she walks back and takes Lily's hand again.
+ [S('pellend', fr='wide', tod='night', yaw=0.4)],
+ #  79   1.0s [nar] Rule three.
+ [S('lizhouse', fr='wide', walk=False)],
+ #  80   3.3s [nar] In the reptile house, do not look at the glass.
+ [S('tank', fr='wide')],
+ #  81   2.4s [nar] The line walks into the reptile house.
+ [S('lizhouse', fr='wide', yaw=0.3)],
+ #  82   3.8s [nar] It is warm and dark, and every wall is glass.
+ [S('lizhouse', fr='waist', cm='pan')],
+ #  83   4.0s [nar] Snakes, lizards, and a crocodile as long as a car.
+ [S('croc', fr='wide')],
+ #  84   4.5s [nar] Every one of them is pressed into the far corner of its tank.
+ [S('tank', fr='waist'), S('croc', fr='waist', yaw=0.3)],
+ #  85   1.7s [nar] The glass shows everything.
+ [S('glassghost', fr='wide')],
+ #  86   0.9s [nar] The kids.
+ [S('glassghost', fr='waist', cm='truck')],
+ #  87   1.0s [nar] You.
+ [S('glassghost', fr='bust', yaw=0.3)],
+ #  88   0.9s [nar] And her.
+ [S('glassghost', fr='close', yaw=-0.2)],
+ #  89   2.1s [nar] Do not look at her reflection.
+ [S('tiles', fr='wide')],
+ #  90   3.6s [nar] In the glass, Ms. Pell is not wearing a grey coat.
+ [S('glassghost', fr='wide', look=1, yaw=0.25)],
+ #  91   2.4s [nar] She does not look like a person at all.
+ [S('glassghost', fr='waist', look=1, yaw=-0.3)],
+ #  92   3.0s [nar] If you look at the reflection, it looks back.
+ [S('glassghost', fr='bust', look=1, cm='push', yaw=-0.1)],
+ #  93   1.7s [nar] So you count the floor tiles.
+ [S('tiles', fr='waist')],
+ #  94   1.7s [nar] Blue, white, blue, white.
+ [S('tiles', fr='bust')],
+ #  95   5.9s [nar] From the corner of your eye, you see the crocodile's eye roll towards the end of
+ [S('croc', fr='waist', roll=1, line=True, yaw=-0.2), S('croc', fr='close', roll=1)],
+ #  96   1.5s [nar] Then it shuts tight.
+ [S('croc', fr='bust', eye=1, shutAt=0.3)],
+ #  97   1.0s [nar] Rule four.
+ [S('cafe', fr='wide')],
+ #  98   2.8s [nar] After the horn, never feed anything.
+ [S('goat', fr='wide', gpose='shake')],
+ #  99   2.1s [nar] The line walks past the cafe.
+ [S('cafe', fr='wide', yaw=0.3)],
+ # 100   9.0s [nar] Behind its big window, your teacher Mrs. Hale and the other grown-ups sit with t
+ [S('cafe', fr='waist'), S('hale', fr='wide'), S('hale', fr='waist', yaw=0.3)],
+ # 101   2.1s [nar] Mrs. Hale looks straight at you.
+ [S('hale', fr='bust')],
+ # 102   3.1s [nar] You are the only kid whose eyes are moving.
+ [S('cafe', fr='bust', yaw=-0.3)],
+ # 103   1.0s [nar] She sees you.
+ [S('hale', fr='close', hexpr='shock')],
+ # 104   1.6s [nar] She puts down her cup.
+ [S('hale', fr='waist', hexpr='sad', yaw=-0.3)],
+ # 105   2.8s [nar] She stands up and pulls down the blind.
+ [S('cafe', fr='waist', drop=1, hstand=1, yaw=0.2)],
+ # 106   1.1s [nar] Then the next.
+ [S('cafe', fr='waist', pre=1, drop=1, yaw=-0.2)],
+ # 107   1.1s [nar] And the next.
+ [S('cafe', fr='bust', pre=2, drop=1)],
+ # 108   0.9s [nar] They know.
+ [S('cafe', fr='wide', pre=3, line=False, yaw=-0.4)],
+ # 109   1.4s [nar] Of course they know.
+ [S('hale', fr='bust', hexpr='sad', yaw=0.2)],
+ # 110   4.5s [nar] Every grown-up in this town went on this trip in fourth grade.
+ [S('busin', fr='wide', tod='day', yaw=0.15), S('entrance', fr='wide', tod='day', yaw=-0.5)],
+ # 111   1.6s [nar] Mrs. Hale did too.
+ [S('hale', fr='bust', pre=3, yaw=0.3)],
+ # 112   5.5s [nar] Ask her on Monday, and she will smile and say it was the best day of her life.
+ [S('hale', fr='close', hexpr='smile', pre=3), S('busmorning', fr='wide', tod='day', yaw=0.3)],
+ # 113   3.4s [nar] She will never tell you who sat in the empty seat.
+ [S('seat', fr='bust', empty=1)],
+ # 114   2.2s [nar] The line passes the petting barn.
+ [S('barn', fr='wide')],
+ # 115   3.4s [nar] A little brown goat pushes its face through the fence.
+ [S('goat', fr='wide', gpose='reach', yaw=0.3)],
+ # 116   1.2s [nar] It is shaking.
+ [S('goat', fr='waist', gpose='shake')],
+ # 117   1.9s [nar] You have never felt so alone.
+ [S('goat', fr='wide', gpose='shake', cm='pull', yaw=-0.3)],
+ # 118   4.3s [nar] In your pocket, you still have Ranger Walt's animal cracker.
+ [S('goat', fr='bust', cracker=1, gpose='shake'), S('waltgate', fr='bust', tod='day', yaw=0.12)],
+ # 119   2.7s [nar] You hold it out, and the goat takes it.
+ [S('goat', fr='close', cracker=1, gpose='reach')],
+ # 120   1.3s [nar] You should not have.
+ [S('pellend', fr='bust', tod='night', yaw=-0.4)],
+ # 121   3.3s [nar] Anything you feed after the horn belongs to her.
+ [S('pellend', fr='waist', tod='night', walk=False, yaw=0.5)],
+ # 122   1.2s [nar] The goat chews.
+ [S('goat', fr='close', gpose='chew', yaw=0.3)],
+ # 123   1.4s [nar] It stops shaking.
+ [S('goat', fr='waist', gpose='stand', yaw=0.3)],
+ # 124   2.7s [nar] Then it opens its mouth and screams.
+ [S('goat', fr='bust', gpose='scream', yaw=-0.3)],
+ # 125   3.1s [nar] And every animal in the zoo screams with it.
+ [S('scream', fr='wide')],
+ # 126   2.8s [nar] Monkeys, birds, wolves, all at once.
+ [S('scream', fr='waist', wolves=1, gorilla=1)],
+ # 127   1.2s [nar] The line stops.
+ [S('barn', fr='waist', walk=False, yaw=0.3)],
+ # 128   3.8s [nar] Twenty-one heads turn to you at once, eyes glassy.
+ [S('heads', fr='wide')],
+ # 129   1.2s [nar] Even Jonah.
+ [S('heads', fr='bust', turn=1)],
+ # 130   4.6s [nar] And at the end of the line, Ms. Pell lets go of Lily's hand.
+ [S('pellend', fr='wide', tod='night', walk=False, yaw=-0.5), S('handwrap', fr='detail', tod='night', wrap0=1, wrap1=0.1)],
+ # 131   1.1s [nar] Rule five.
+ [S('nh', fr='wide')],
+ # 132   3.5s [nar] In the night house, if something touches you, freeze.
+ [S('nh', fr='waist')],
+ # 133   2.3s [nar] The line goes into the night house.
+ [S('nh', fr='wide', yaw=0.1, z0=-3.5)],
+ # 134   5.6s [nar] It is pitch black, except for a row of small red lights along the floor.
+ [S('nh', fr='waist', alone=1), S('nh', fr='wide', alone=1, yaw=-0.1)],
+ # 135   2.2s [nar] Bats live here, and owls.
+ [S('bats', fr='wide')],
+ # 136   2.1s [nar] In the dark, you lose the line.
+ [S('nh', fr='bust', alone=1)],
+ # 137   1.7s [nar] Ahead, shoes are shuffling.
+ [S('nh', fr='wide', z0=-6, you=-1, yaw=-0.1)],
+ # 138   3.3s [nar] Behind you is something that is not shoes.
+ [S('nh', fr='waist', alone=1, thing=1, tz=2.2, yaw=0.1)],
+ # 139   4.0s [nar] Something soft and slow, dragging across the floor.
+ [S('nh', fr='wide', alone=1, thing=1, tz=1.2, hy=0.6)],
+ # 140   1.1s [nar] Do not run.
+ [S('nh', fr='bust', alone=1, still=1, yaw=0.1)],
+ # 141   1.9s [nar] Running is how prey moves.
+ [S('nh', fr='waist', alone=1, thing=1, tz=0.8, tpose='stalk', yaw=-0.1)],
+ # 142   3.2s [nar] Stand still, arms down, chin tucked in.
+ [S('nh', fr='waist', alone=1, still=1, tremble=0.3, yaw=0.1)],
+ # 143   1.6s [nar] Something brushes your cheek.
+ [S('feather', fr='bust', touch='cheek')],
+ # 144   2.5s [nar] Soft and dry, like a feather.
+ [S('nh', fr='wide', alone=1, still=1, thing=1, tx=-0.5, tz=-1.9, trot=0.3, tpose='loom', yaw=0.05)],
+ # 145   1.5s [nar] Then it touches your neck.
+ [S('feather', fr='bust', touch='neck', yaw=-0.25)],
+ # 146   1.2s [nar] Then your ear.
+ [S('feather', fr='close', touch='ear', yaw=-0.1)],
+ # 147   2.5s [nar] You feel cold breath on your face.
+ [S('feather', fr='waist', breath=1)],
+ # 148   1.8s [nar] It smells like that cage.
+ [S('cage', fr='waist', tod='night', walt=False, lions='lie', yaw=0.3)],
+ # 149   2.8s [nar] It waits beside your ear for you to move.
+ [S('nh', fr='waist', alone=1, still=1, thing=1, tx=-0.42, tz=-1.75, trot=0.2, tpose='loom', yaw=-0.05)],
+ # 150   4.6s [nar] High above, every bat folds its wings over its face.
+ [S('bats', fr='wide', wrap=1, yaw=0.2), S('bats', fr='waist', wrap=1, yaw=-0.2)],
+ # 151   1.7s [nar] Then the red lights flicker.
+ [S('nh', fr='wide', alone=1, flicker=1, yaw=0.1)],
+ # 152   1.9s [nar] The soft thing pulls away.
+ [S('feather', fr='waist', away=1, yaw=0.2)],
+ # 153   3.6s [nar] And the far door bangs open onto the dark zoo.
+ [S('nh', fr='wide', alone=1, dooropen=1, yaw=-0.1)],
+ # 154   1.0s [nar] Rule six.
+ [S('fence', fr='wide', yaw=0.17)],
+ # 155   2.7s [nar] When she counts heads, do not answer.
+ [S('kidrow', fr='wide')],
+ # 156   4.5s [nar] Behind the night house is a fence nobody ever goes past.
+ [S('fence', fr='wide', line=True, yaw=0.3), S('fence', fr='waist')],
+ # 157   4.8s [nar] A rusty sign hangs on it: African Plains, opening soon.
+ [S('fence', fr='bust'), S('fence', fr='close', yaw=-0.2)],
+ # 158   2.7s [nar] It was painted in nineteen eighty-eight.
+ [S('fence', fr='detail')],
+ # 159   9.3s [nar] Behind it is an old empty enclosure, with dead grass, a dry moat, and deep claw 
+ [S('kidrow', fr='wide', row=False, pell=False, yaw=0.3), S('claws', fr='wide', row=False, pell=False, yaw=0.17), S('claws', fr='waist', row=False, pell=False, yaw=-0.3)],
+ # 160   5.4s [nar] The line stands in a row along the moat, and Ms. Pell stands in front of them.
+ [S('kidrow', fr='wide', yaw=-0.3), S('count', fr='wide')],
+ # 161   2.7s [nar] For the first time all day, she speaks.
+ [S('count', fr='waist')],
+ # 162   1.3s [pell]  'Head count.'
+ [S('count', fr='bust')],
+ # 163   1.7s [nar] She points at each kid.
+ [S('count', fr='wide', ppose='point', yaw=0.3)],
+ # 164   1.3s [nar] One, two, three.
+ [S('count', fr='waist', ppose='point', answered=3, yaw=-0.25)],
+ # 165   1.8s [nar] And each kid answers, here.
+ [S('kidrow', fr='waist', answered=5)],
+ # 166   1.2s [nar] Jonah says here.
+ [S('kidrow', fr='bust', answered=6, yaw=-0.2)],
+ # 167   1.3s [nar] Lily says here.
+ [S('kidrow', fr='waist', answered=9, yaw=0.4)],
+ # 168   2.8s [nar] Her voice is soft, like a teacher's.
+ [S('count', fr='bust', ppose='idle', yaw=0.3)],
+ # 169   4.9s [nar] But every time a kid answers, her shadow on the wall grows taller.
+ [S('kidrow', fr='wide', grow=[0.6, 1.0], yaw=0.15), S('claws', fr='waist', grow=[1.0, 1.4], yaw=0.3)],
+ # 170   1.3s [nar] She points at you.
+ [S('count', fr='waist', ppose='point', prot=-0.3, yaw=0.45)],
+ # 171   1.1s [nar] Twenty-two.
+ [S('youcount', fr='bust')],
+ # 172   1.2s [nar] Do not answer.
+ [S('youcount', fr='close')],
+ # 173   2.1s [nar] Do not even breathe loudly.
+ [S('youcount', fr='waist', yaw=0.3)],
+ # 174   1.1s [nar] She waits.
+ [S('count', fr='wide', ppose='idle', yaw=-0.45)],
+ # 175   4.3s [nar] Then she smiles, walks to you, and holds out her hand.
+ [S('count', fr='waist', ppose='reach', px=0.7, pz=-1.3), S('youcount', fr='waist', ppose='reach', px=0.7, pz=-1.4, yaw=-0.3)],
+ # 176   1.4s [nar] The glove slides off.
+ [S('pellhand', fr='wide', glove0=0, glove1=1, open0=0, open1=0)],
+ # 177   2.1s [nar] There is no skin underneath.
+ [S('pellhand', fr='waist', glove0=1, glove1=1, yaw=0.3)],
+ # 178   6.9s [nar] Only long grey fingers, folded up tight like an umbrella, and they are starting 
+ [S('pellhand', fr='bust', glove0=1, open0=0, open1=0.3), S('pellhand', fr='close', glove0=1, open0=0.3, open1=0.7, yaw=-0.3), S('pellhand', fr='detail', glove0=1, open0=0.7, open1=1, yaw=0.3)],
+ # 179   1.1s [nar] Now look up.
+ [S('beam', fr='wide', you=1)],
+ # 180   4.1s [nar] Over the fence, a flashlight beam is swinging across the zoo.
+ [S('beam', fr='wide', yaw=0.3), S('beam', fr='waist')],
+ # 181   2.1s [nar] It comes from the big cat house.
+ [S('catout', fr='wide')],
+ # 182   1.1s [nar] Rule seven.
+ [S('catout', fr='waist', yaw=0.3)],
+ # 183   0.8s [nar] Get in.
+ [S('gate', fr='waist', gate=0.4, tod='night', yaw=0.35)],
+ # 184   0.9s [nar] Fast.
+ [S('gate', fr='bust', gate=0.4, tod='night')],
+ # 185   1.6s [nar] The second horn blows.
+ [S('horn', fr='wide', tod='night', horn=1, off=7, yaw=0.2)],
+ # 186   1.1s [nar] The last one.
+ [S('horn', fr='bust', tod='night', horn=1, off=7, yaw=-0.3)],
+ # 187   3.8s [nar] When it ends, every gate in the zoo locks for the night.
+ [S('zoosign', fr='wide', tod='night', yaw=0.3)],
+ # 188   1.0s [nar] So you run.
+ [S('dash', fr='wide')],
+ # 189   1.3s [nar] Not to the exit.
+ [S('dash', fr='waist')],
+ # 190   1.3s [nar] Towards the light.
+ [S('catout', fr='wide', you=1)],
+ # 191   1.4s [nar] Past the night house.
+ [S('nh', fr='waist', alone=1, dooropen=1, yaw=0.1, hy=0.25)],
+ # 192   2.8s [nar] Past the cafe with its blinds down.
+ [S('cafe', fr='wide', pre=3, line=False, run=1, yaw=0.4)],
+ # 193   4.3s [nar] Past the petting barn, where the little goat lies very still.
+ [S('barn', fr='wide', line=False, gpose='still', run=1, yaw=-0.3), S('goat', fr='waist', gpose='still', yaw=0.3)],
+ # 194   2.8s [nar] Behind you, she is not walking any more.
+ [S('chase', fr='wide', open=0.6)],
+ # 195   1.4s [nar] She is coming fast.
+ [S('chase', fr='waist')],
+ # 196   1.5s [nar] On too many feet.
+ [S('chase', fr='wide', cm='drop', yaw=0.5)],
+ # 197   2.1s [nar] And there is the big cat house.
+ [S('catout', fr='waist', you=1, yaw=-0.3)],
+ # 198   4.7s [nar] Ranger Walt holds the keeper's gate open, just wide enough.
+ [S('gate', fr='wide', gate=0.35, tod='night'), S('walt', fr='waist', wpose='reach', tod='night', yaw=-0.3)],
+ # 199   3.4s [nar] Behind him, four lions are on their feet.
+ [S('lions', fr='wide', lions='stand', tod='night', yaw=0.3)],
+ # 200   1.2s [nar] You squeeze through.
+ [S('gate', fr='waist', gate=0.35, you=1, tod='night', yaw=-0.2)],
+ # 201   3.1s [nar] Walt slams the gate and throws the bolt.
+ [S('gate', fr='bust', slam=1, you=1, tod='night')],
+ # 202   3.0s [nar] As she reaches the bars, the lions roar.
+ [S('thing', fr='wide', lions='roar', open=0.8, tpose='loom')],
+ # 203   2.6s [nar] All four, so loud the windows shake.
+ [S('lions', fr='waist', lions='roar', shake=1, tod='night', yaw=-0.3)],
+ # 204   1.0s [nar] She stops.
+ [S('thingout', fr='wide', open=0.6, tpose='stand')],
+ # 205   2.0s [nar] She backs away from the bars.
+ [S('thingout', fr='waist', back=1, yaw=0.4)],
+ # 206   3.4s [nar] For the first time all day, she looks afraid.
+ [S('thing', fr='bust', tpose='crouch', open=0.3, lions='roar', yaw=0.3)],
+ # 207   3.6s [nar] Remember how every animal moved away from your class?
+ [S('giraffes', fr='wide', tod='day', yaw=-0.4)],
+ # 208   1.5s [nar] They were never scared of you.
+ [S('goats', fr='wide', tod='day', yaw=0.4)],
+ # 209   1.3s [nar] They were scared of her.
+ [S('pell', fr='waist', tod='day', yaw=-0.3)],
+ # 210   2.9s [nar] She has been copying things for a long time.
+ [S('glassghost', fr='wide', yaw=-0.4)],
+ # 211   2.9s [nar] A coat, a smile, a teacher's voice.
+ [S('badge', fr='bust', tod='day', yaw=0.4)],
+ # 212   3.8s [nar] In nineteen eighty-eight, Ashbury built a cage for her.
+ [S('claws', fr='wide', row=False, pell=False, yaw=0.4)],
+ # 213   1.4s [nar] She never went in.
+ [S('kidrow', fr='wide', row=False, pell=False, fence=1, yaw=-0.4)],
+ # 214   3.2s [nar] There is one animal she never learned to copy.
+ [S('lions', fr='waist', lions='lie', tod='night', yaw=-0.15, hy=0.35)],
+ # 215   1.9s [nar] The one with the loudest roar.
+ [S('lions', fr='wide', lions='roar', tod='night', yaw=0.12, hy=0.6)],
+ # 216   1.7s [nar] She was never the chaperone.
+ [S('pellend', fr='wide', tod='night', walk=False, yaw=0.6)],
+ # 217   1.5s [nar] She is the exhibit.
+ [S('thingout', fr='wide', open=0.8, yaw=-0.4)],
+ # 218   1.6s [nar] Stay behind the lions.
+ [S('shoulder', fr='wide', thing=1)],
+ # 219   1.3s [nar] Do not move.
+ [S('shoulder', fr='waist')],
+ # 220   2.9s [nar] Ranger Walt puts a hand on your shoulder.
+ [S('shoulder', fr='bust', yaw=0.3)],
+ # 221   1.4s [nar] It is shaking too.
+ [S('shoulder', fr='close', yaw=-0.2)],
+ # 222   2.9s [walt]  'Every year, I get one. This year, it's you.'
+ [S('walt', fr='bust', tod='night', wexpr='sad', yaw=-0.3)],
+ # 223   3.6s [nar] Outside, the sky turns grey, and then gold.
+ [S('dawn', fr='wide')],
+ # 224   6.7s [nar] When the sun comes up, the thing at the bars is only an empty grey coat on the g
+ [S('dawn', fr='waist', you=1), S('coat', fr='wide')],
+ # 225   3.3s [nar] On the bus that morning, everybody is yawning.
+ [S('busin', fr='wide', yawn=1, full=1, tod='dawn')],
+ # 226   1.9s [nar] Nobody remembers a thing.
+ [S('busin', fr='waist', yawn=1, full=1, tod='dawn', yaw=0.15)],
+ # 227   1.4s [nar] Jonah is fine.
+ [S('busin', fr='bust', full=1, tod='dawn', yaw=-0.15)],
+ # 228   1.4s [nar] Lily is fine.
+ [S('busback', fr='waist', full=1, tod='dawn')],
+ # 229   2.1s [nar] Mrs. Hale counts the class.
+ [S('busback', fr='wide', full=1, hale=1, tod='dawn')],
+ # 230   1.0s [nar] Twenty-two.
+ [S('busback', fr='bust', full=1, hale=1, tod='dawn', yaw=0.1)],
+ # 231   4.3s [nar] Every seat is full, for the first time in thirty-eight years.
+ [S('busin', fr='wide', full=1, tod='dawn', yaw=0.1), S('busmorning', fr='wide', tod='dawn')],
+ # 232   4.9s [nar] Ranger Walt waves from the gate with his box of animal crackers.
+ [S('busmorning', fr='waist', wave=1, yaw=0.3), S('waltgate', fr='waist', tod='dawn', bus=True)],
+ # 233   2.1s [walt]  'Stay with your group, buddy.'
+ [S('waltgate', fr='bust', tod='dawn', say=1, yaw=0.12)],
+ # 234   3.4s [nar] At home, your little sister Bea runs out to meet you.
+ [S('home', fr='wide')],
+ # 235   2.7s [nar] Her class goes to Ashbury Zoo next Friday.
+ [S('home', fr='waist', yaw=0.3)],
+ # 236   2.6s [nar] Her permission slip is on the fridge.
+ [S('fridge', fr='wide')],
+ # 237   6.6s [nar] And on the line for the chaperone, in neat, cold handwriting, someone has alread
+ [S('fridge', fr='waist'), S('slip', fr='wide')],
+ # 238   1.0s [nar] Ms. Pell.
+ [S('slip', fr='close')],
+ # 239   2.1s [nar] Would you let your sister go on that trip?
  [S('end')],
 ]
