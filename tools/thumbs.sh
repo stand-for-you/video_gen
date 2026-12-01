@@ -1,45 +1,26 @@
 #!/bin/bash
-# Render YouTube A/B thumbnails (ThumbA/B/C 1280x720) + Serialized Reel covers (ThumbR1..5 1080x1920)
-# Usage (work folder): bash tools/thumbs.sh <File_Prefix>
+# Render the 6 thumbnails (ThumbA/B/C 1280x720 for the YouTube A/B test, ThumbR1/R2/R3 1080x1920 = the covers of Reel Part 1, 2, 3)
+# from src/ThumbsStory.tsx and save JPG quality 90 in final/. Usage (work folder): bash tools/thumbs.sh <File_Prefix>
 set -e
 cd "$(dirname "$0")/.."
 T="${1:?give a file prefix}"; mkdir -p qa final
-PY=python3; command -v python3 >/dev/null 2>&1 || PY=python
-BR=(); [ -f .browser ] && BR=("--browser-executable=$(cat .browser)")
-
-for t in A B C R; do
-  npx remotion still src/index.ts Thumb$t qa/thumb$t.png --gl=swiftshader --log=error "${BR[@]}" > /dev/null
-done
-
-# Also render ThumbR1..ThumbR5 for the 5 Serialized Reels when exported from ThumbsStory.tsx
-for p in 1 2 3 4 5; do
-  if grep -q "ThumbR$p" src/ThumbsStory.tsx 2>/dev/null; then
-    npx remotion still src/index.ts ThumbR$p qa/thumbR$p.png --gl=swiftshader --log=error "${BR[@]}" > /dev/null
-  else
-    cp -f qa/thumbR.png qa/thumbR$p.png
-  fi
-done
-
-$PY - "$T" <<'PY'
-import sys, os
+BR=""; [ -f .browser ] && BR="--browser-executable=$(cat .browser)"
+[ -d build ] || npx remotion bundle src/index.ts --out-dir build > /dev/null 2>&1
+RT="R1 R2 R3"; [ -f src/reel_parts.json ] && [ "$(python3 -c "import json;print(len(json.load(open('src/reel_parts.json'))['cuts'])-1)")" = 1 ] && RT=R1
+for t in A B C $RT; do npx remotion still build Thumb$t qa/thumb$t.png --gl=swiftshader --timeout=240000 --log=error $BR > /dev/null; done
+python3 - "$T" <<'PY'
+import sys
 from PIL import Image
 T = sys.argv[1]
-for x, n in [('A', f'{T}_Thumb_A_1280x720'), ('B', f'{T}_Thumb_B_1280x720'), ('C', f'{T}_Thumb_C_1280x720')]:
-    Image.open(f'qa/thumb{x}.png').convert('RGB').save(f'final/{n}.jpg', quality=90, optimize=True)
-has_parts = any(os.path.exists(f'story/script_reel{p}.py') or os.path.exists(f'story/scenes_reel{p}.py') for p in range(1, 6))
-if has_parts:
-    for p in range(1, 6):
-        Image.open(f'qa/thumbR{p}.png').convert('RGB').save(f'final/{T}_Reel_Part{p}_Thumb_1080x1920.jpg', quality=90, optimize=True)
-else:
-    Image.open('qa/thumbR.png').convert('RGB').save(f'final/{T}_Reel_Thumb_1080x1920.jpg', quality=90, optimize=True)
-a, b, c, r = [Image.open(f'qa/thumb{x}.png').convert('RGB') for x in 'ABCR']
-sh = Image.new('RGB', (1280 * 2 + 20 + 560, 1460), 'white'); sh.paste(a, (0, 0)); sh.paste(b, (1300, 0)); sh.paste(c, (0, 740)); sh.paste(r.resize((560, 996)), (2580, 0))
+import json, os
+one = os.path.exists('src/reel_parts.json') and len(json.load(open('src/reel_parts.json'))['cuts']) == 2
+names = [('A', f'{T}_Thumb_A_1280x720'), ('B', f'{T}_Thumb_B_1280x720'), ('C', f'{T}_Thumb_C_1280x720')]
+names += [('R1', f'{T}_Reel_Thumb_1080x1920')] if one else [('R1', f'{T}_Reel_Part1_Thumb_1080x1920'), ('R2', f'{T}_Reel_Part2_Thumb_1080x1920'), ('R3', f'{T}_Reel_Part3_Thumb_1080x1920')]
+for x, n in names: Image.open(f'qa/thumb{x}.png').convert('RGB').save(f'final/{n}.jpg', quality=90, optimize=True)
+I = {x: Image.open(f'qa/thumb{x}.png').convert('RGB') for x, _ in names}
+sh = Image.new('RGB', (1280 * 3 + 40, 720 + 20 + 996), 'white')
+for i, x in enumerate('ABC'): sh.paste(I[x], (i * 1300, 0))
+for i, x in enumerate([n for n, _ in names if n.startswith('R')]): sh.paste(I[x].resize((560, 996)), (i * 600, 740))
 sh.resize((sh.width // 2, sh.height // 2)).save('qa/thumbs_sheet.jpg', quality=88)
-if has_parts:
-    rs = [Image.open(f'qa/thumbR{p}.png').convert('RGB').resize((360, 640)) for p in range(1, 6)]
-    rsh = Image.new('RGB', (360 * 5 + 40, 640), 'white')
-    for idx, im in enumerate(rs):
-        rsh.paste(im, (idx * 370, 0))
-    rsh.save('qa/thumbs_reels_sheet.jpg', quality=88)
 print('thumbnails ok -> final/, review qa/thumbs_sheet.jpg')
 PY

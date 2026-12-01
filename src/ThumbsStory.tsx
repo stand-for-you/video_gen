@@ -1,110 +1,56 @@
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
-import { Defs } from './Kit';
-import { FullMan, NOAH } from './Body';
-import { Snow } from './Room';
-import { HorrorBack, Reach, Title } from './Thumbs';
-import { Ickbarr, IckbarrHead, TeethJar, Glow } from './IK';
-
-/**
- * Kit (m) Thumbnails for "Ickbarr Bigelsteine".
- * ONE-CREATURE LAW: imports the exact same IckbarrHead / Ickbarr from src/IK.tsx.
- * A: main (giant IckbarrHead on right, title left, tiny Noah back view).
- * B: close face crop (eyes & zigzag teeth huge, 2-word title, smaller red moon).
- * C: key object big and glowing (TeethJar on left/center, full-body Ickbarr smaller further away, title on top).
- * R / R1..R5: vertical 1080x1920 Reel covers for Parts 1..5.
- */
-
+import { Thumb3, HorrorBack3, Title3 } from './k3/Thumbs3';
+import { Person } from './k3/Person';
+import { Halo } from './k3/World';
+import { CRT, StrapTable } from './Lab3';
+import { ARTHUR, ARTHUR_TEARS, DEAD, REED } from './LabCast';
+// STORY SLOT (kit t, "Gateway of the Mind"): four thumbnails. A/B/C = the YouTube A/B test (1280x720, ONE clear difference each);
+// R = the Reel cover (1080x1920, drawn on its own canvas). Law: the giant figure (bandaged Arthur, our own design), a person tiny and
+// seen from behind, 2-3 big words, no blood, readable on a phone, the channel's horror backdrop.
+const T = 1.4;
+const Rows: React.FC<{ n?: number; z?: number; x0?: number; sp?: number }> = ({ n = 7, z = -5, x0 = -4.5, sp = 1.5 }) => <>
+  {Array.from({ length: n }, (_, i) => <Person key={i} s={DEAD} at={[x0 + i * sp, 0, z - (i % 2) * 0.8]} rot={0} t={T + i} pose="idle" seed={i * 3 + 1} far detail={false} />)}
+</>;
+// A (main): bandaged Arthur big on the right, arms raised, mouth open; the rows of the dead behind; a scientist tiny, from behind
 export const ThumbA: React.FC = () => (
-  <AbsoluteFill style={{ background: '#000' }}>
-    <svg width={1280} height={720} viewBox="0 0 1280 720" style={{ position: 'absolute' }}>
-      <Defs />
-      <HorrorBack W={1280} H={720} moon={[470, 310, 175]} gy={520} />
-      <g transform="translate(915,375) scale(1.12)">
-        <IckbarrHead f={8} state="awakened" angle="three" talk />
-      </g>
-      {[[70, 740, 0.72, -12], [220, 760, 0.82, 8], [380, 770, 0.7, -6]].map((h, i) => (
-        <Reach key={i} x={h[0]} y={h[1]} s={h[2]} rot={h[3]} />
-      ))}
-      <FullMan look={NOAH} view="back" x={520} y={716} s={0.1} f={4} />
-      <Snow f={9} n={28} op={0.5} />
-    </svg>
-    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 70% 48%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.56) 100%)' }} />
-    <div style={{ position: 'absolute', left: 42, top: 44, width: 720 }}>
-      <Title a="ICKBARR" b="FEED ME" sa={106} sb={122} align="left" />
-    </div>
-  </AbsoluteFill>
+  <Thumb3 W={1280} H={720} t={T} cam={{ p: [-0.4, 1.7, 5.2], l: [0.9, 2.1, -0.6], fov: 46, move: 'hold' }}
+    overlay={<Title3 a="NO" b="HEAVEN" W={1280} H={720} sa={96} sb={140} />}>
+    <HorrorBack3 t={T} />
+    <Rows z={-6} />
+    <Person s={ARTHUR} at={[1.5, 0, -0.9]} rot={-0.35} t={T} pose="raise" expr="scream" seed={4} scale={1.9} />
+    <pointLight position={[0.6, 3.6, 1.8]} intensity={8} distance={7} decay={1.5} color="#e6ecf2" />
+    <Person s={REED} at={[-0.15, 0, 0.1]} rot={Math.PI - 0.6} t={T} pose="idle" seed={2} detail={false} />
+  </Thumb3>
 );
-
+// B: a much closer crop (the bandaged head: dark eye holes, open mouth), a SHORTER title, the moon smaller
 export const ThumbB: React.FC = () => (
-  <AbsoluteFill style={{ background: '#000' }}>
-    <svg width={1280} height={720} viewBox="0 0 1280 720" style={{ position: 'absolute' }}>
-      <Defs />
-      <HorrorBack W={1280} H={720} moon={[250, 260, 112]} gy={540} />
-      <g transform="translate(830,430) scale(1.75)">
-        <IckbarrHead f={12} state="ceiling" angle="front" talk />
-      </g>
-      {[[100, 745, 0.75, -14], [320, 765, 0.8, 10]].map((h, i) => (
-        <Reach key={i} x={h[0]} y={h[1]} s={h[2]} rot={h[3]} />
-      ))}
-      <FullMan look={NOAH} view="back" x={450} y={716} s={0.095} f={4} />
-      <Snow f={15} n={24} op={0.45} />
-    </svg>
-    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 66% 52%, rgba(0,0,0,0) 32%, rgba(0,0,0,0.62) 100%)' }} />
-    <div style={{ position: 'absolute', left: 42, top: 52, width: 640 }}>
-      <Title a="BUTTON" b="EYES" sa={112} sb={128} align="left" />
-    </div>
-  </AbsoluteFill>
+  <Thumb3 W={1280} H={720} t={T} cam={{ p: [0.55, 1.62, 1.05], l: [0.1, 1.55, 0], fov: 44, move: 'hold' }}
+    overlay={<Title3 a="GOD" b="LEFT" W={1280} H={720} sa={92} sb={132} x={0.045} y={0.06} />}>
+    <HorrorBack3 t={T} hands={2} />
+    <Person s={ARTHUR_TEARS} at={[0.35, 0, -0.1]} rot={-0.25} t={T} pose="idle" expr="scream" seed={4} />
+    <pointLight position={[0.7, 2.0, 1.2]} intensity={6} distance={3.5} decay={1.6} color="#eef0f2" />
+  </Thumb3>
 );
-
+// C: the key object big and glowing - the heart monitor with its red line; Arthur small, strapped down behind it
 export const ThumbC: React.FC = () => (
-  <AbsoluteFill style={{ background: '#000' }}>
-    <svg width={1280} height={720} viewBox="0 0 1280 720" style={{ position: 'absolute' }}>
-      <Defs />
-      <HorrorBack W={1280} H={720} moon={[640, 320, 165]} gy={530} />
-      <Ickbarr x={980} y={560} s={0.28} f={10} state="awakened" angle="three" />
-      <Glow x={380} y={480} r={340} c="#ff4c3b" op={0.42} />
-      <TeethJar x={380} y={640} s={1.45} blood />
-      <FullMan look={NOAH} view="back" x={690} y={716} s={0.1} f={4} />
-      {[[90, 750, 0.68, -10], [1160, 745, 0.72, 12]].map((h, i) => (
-        <Reach key={i} x={h[0]} y={h[1]} s={h[2]} rot={h[3]} />
-      ))}
-      <Snow f={5} n={30} op={0.5} />
-    </svg>
-    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 52%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.58) 100%)' }} />
-    <div style={{ position: 'absolute', left: 40, right: 40, top: 28 }}>
-      <Title a="HE NEEDS" b="YOUR TEETH" sa={92} sb={104} align="center" />
-    </div>
-  </AbsoluteFill>
+  <Thumb3 W={1280} H={720} t={T} cam={{ p: [0.55, 1.25, 1.0], l: [0.1, 1.05, -0.6], fov: 42, move: 'hold' }}
+    overlay={<Title3 a="DAY" b="32" W={1280} H={720} sa={86} sb={150} align="center" y={0.04} />}>
+    <HorrorBack3 t={T} hands={3} />
+    <CRT at={[0.0, 0.62, -0.2]} rot={0.15} s={1.25} t={T} screen="ekg" />
+    <Halo at={[0.0, 0.92, 0.1]} r={0.55} c="#ff5a4a" o={0.16} t={T} />
+    <StrapTable at={[0.8, 0, -3.2]} rot={0.3} />
+    <Person s={ARTHUR_TEARS} at={[1.6, 0.04, -3.0]} rot={Math.PI / 2 + 0.3} t={T} pose="lie" seed={4} />
+    <pointLight position={[0.4, 1.6, 1.0]} intensity={4} distance={3} decay={1.6} color="#f0e8dc" />
+  </Thumb3>
 );
-
-const ReelCover: React.FC<{ top: string; sub: string; state?: 'toy' | 'dream' | 'awakened' | 'ceiling' }> = ({
-  top, sub, state = 'awakened',
-}) => (
-  <AbsoluteFill style={{ background: '#000' }}>
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
-      <Defs />
-      <HorrorBack W={1080} H={1920} moon={[840, 540, 195]} gy={1340} />
-      <g transform="translate(540,940) scale(1.42)">
-        <IckbarrHead f={8} state={state} angle="three" talk={state !== 'toy'} />
-      </g>
-      {[[80, 1900, 1.1, -14], [250, 1930, 1.3, 8], [420, 1960, 1.1, -6], [660, 1950, 1.2, 10], [840, 1925, 1.3, -10], [1000, 1900, 1.1, 14]].map((h, i) => (
-        <Reach key={i} x={h[0]} y={h[1]} s={h[2]} rot={h[3]} />
-      ))}
-      <FullMan look={NOAH} view="back" x={540} y={1850} s={0.17} f={4} />
-      <Snow f={9} n={40} op={0.5} />
-      <rect x={-60} y={-60} width={1200} height={2040} fill="url(#darkv)" opacity={0.2} />
-    </svg>
-    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.58) 100%)' }} />
-    <div style={{ position: 'absolute', left: 30, right: 30, top: 84 }}>
-      <Title a={top} b={sub} sa={146} sb={140} align="center" />
-    </div>
-  </AbsoluteFill>
+// R (the Reel cover): title on top, bandaged Arthur in the middle with the dead behind him, a scientist tiny below, from behind
+export const ThumbR1: React.FC = () => (
+  <Thumb3 W={1080} H={1920} t={T} cam={{ p: [0.1, 1.9, 6.4], l: [0, 2.4, -0.6], fov: 58, move: 'hold' }}
+    overlay={<Title3 a="NO" b="HEAVEN" W={1080} H={1920} sa={110} sb={160} align="center" y={0.06} />}>
+    <HorrorBack3 t={T} />
+    <Rows n={5} z={-5.5} x0={-3} />
+    <Person s={ARTHUR} at={[0, 0, -0.8]} rot={0.05} t={T} pose="raise" expr="scream" seed={4} scale={1.9} />
+    <pointLight position={[0.2, 3.8, 1.8]} intensity={8} distance={7} decay={1.5} color="#e6ecf2" />
+    <Person s={REED} at={[-0.35, 0, 1.4]} rot={Math.PI - 0.15} t={T} pose="idle" seed={2} detail={false} />
+  </Thumb3>
 );
-
-export const ThumbR: React.FC = () => <ReelCover top="ICKBARR" sub="PART 1" state="toy" />;
-export const ThumbR1: React.FC = () => <ReelCover top="ICKBARR" sub="PART 1" state="toy" />;
-export const ThumbR2: React.FC = () => <ReelCover top="ICKBARR" sub="PART 2" state="dream" />;
-export const ThumbR3: React.FC = () => <ReelCover top="ICKBARR" sub="PART 3" state="awakened" />;
-export const ThumbR4: React.FC = () => <ReelCover top="ICKBARR" sub="PART 4" state="awakened" />;
-export const ThumbR5: React.FC = () => <ReelCover top="ICKBARR" sub="FINALE" state="ceiling" />;

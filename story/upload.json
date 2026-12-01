@@ -1,97 +1,89 @@
 {
-  "title": "Ickbarr Bigelsteine",
-  "slug": "ickbarr-bigelsteine",
-  "question": "Would you have fed him?",
-  "titles": {
-    "A": {
-      "angle": "question + creature name",
-      "text": "Why Did Mr. Ickbarr Need Real Teeth?"
-    },
-    "B": {
-      "angle": "childhood setup fact",
-      "text": "My Mom Sewed a Sock Monster to Guard My Bed"
-    },
-    "C": {
-      "angle": "short warning",
-      "text": "Never Stop Feeding Mr. Ickbarr Bigelsteine"
-    }
+ "title": "Gateway of the Mind",
+ "question": "Would you have stopped the experiment on day six?",
+ "titles": {
+  "A": {
+   "angle": "the story's hook as a short statement",
+   "text": "They Took His Senses So He Could Hear God"
   },
-  "hindi_title": "मिस्टर इकबार बिगेलस्टाइन: दांतों की भूख (हॉरर कहानी)",
-  "thumbs": {
-    "A": "Giant Ickbarr head on the right with button eyes and zigzag teeth, title 'ICKBARR FEED ME' on the left, tiny hero from behind.",
-    "B": "Extreme close-up crop on Ickbarr's button eyes and razor grin, 2-word title 'BUTTON EYES', smaller blood moon.",
-    "C": "Glowing glass teeth jar big on the left, full-body Ickbarr standing smaller in the distance, 'HE NEEDS YOUR TEETH' title on top."
+  "B": {
+   "angle": "a date fact and a mystery",
+   "text": "1983: The Experiment That Spoke With the Dead"
   },
-  "description": [
-    "Every night at bedtime, a stitched-up sock monster sat beside his pillow to scare away the dark.",
-    "When a six-year-old boy couldn't sleep without seeing shadows in his room, his mother sewed Mr. Ickbarr Bigelsteine out of striped socks, white buttons, and a zigzag grin. At first he guarded the closet and window—until he started talking in dreams and asking for baby teeth.",
-    "A Scroll Kaos paper-cutout horror story, told in five parts in the first person. Watch until the very end."
-  ],
-  "credit_long": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (original site and publication date UNVERIFIED). This is a non-graphic retelling in our own words, with original 2D paper-cutout artwork.",
-  "hashtags_long": "#horrorstories #ickbarrbigelsteine #scarystories #creepypasta",
-  "tags_story": "Ickbarr Bigelsteine, Mr Ickbarr, sock monster horror, tooth monster creepypasta, Stephan D Harris, childhood bedroom horror, monster under the bed",
-  "short_title": "The Sock Monster Wanted My Teeth #shorts",
-  "short_hook": "My mom sewed a creepy sock doll to scare away the dark... until it started asking for my baby teeth.",
-  "short_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. AI narration, original animation.",
-  "short_hashtags": "#shorts #horrorstories #ickbarrbigelsteine #scarystories",
-  "reel_hooks": {
-    "1": "Part 1: Terrified of the dark at age six, my mom sewed me a creepy sock monster named Ickbarr.",
-    "2": "Part 2: Inside my dreams, Ickbarr asked for my very first baby tooth to fight the monsters.",
-    "3": "Part 3: When I ran out of baby teeth and left him on a shelf, Ickbarr stood up on my bed.",
-    "4": "Part 4: After showing me a nightmare forest, I had to hunt for teeth just to keep him full.",
-    "5": "Part 5 (Finale): At twenty-two, with dentures and a hammer in a dark garage, he's still waiting on my ceiling."
-  },
-  "ig_caption": [
-    "My mom stitched him out of striped socks and white buttons to guard my bed. 🪡",
-    "I never should've stopped feeding him."
-  ],
-  "ig_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. AI narration, original paper-cutout animation by Scroll Kaos.",
-  "ig_hashtags": "#horrorstories #creepypasta #scarystories #horrorstory #darkstories #horroranimation #papercutout #nightmarefuel #spookystories #horrorreels #scaryreels #ickbarrbigelsteine #scrollkaos",
-  "hindi_caption": [
-    "अंधेरे से बचाने के लिए माँ ने जो मोज़े वाला गुड्डा सिला था... वो असली दाँत माँगने लगा। 🪡",
-    "",
-    "स्टीफन डी. हैरिस की कहानी 'इकबार बिगेलस्टाइन' से प्रेरित। AI आवाज़ और मूल पेपर-कटआउट एनीमेशन।",
-    "",
-    "क्या आप उसे दाँत देते?"
-  ],
-  "facebook": [
-    "She stitched together a sock monster with button eyes and zigzag teeth to keep the dark away.",
-    "Years later, it was still waiting in the ceiling corner."
-  ],
-  "facebook_credit": "Our new 5-part paper-cutout horror story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. AI narration, original animation.",
-  "threads": [
-    "A handmade sock monster with button eyes.",
-    "One missing tooth under a pillow.",
-    "New Scroll Kaos story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris."
-  ],
-  "pinterest_title": "Ickbarr Bigelsteine — Paper-Cutout Horror Story",
-  "pinterest_description": "A five-part dark paper-cutout horror retelling inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris, featuring original 2D animation and AI narration.",
-  "community": {
-    "teaser": [
-      "He had big white button eyes, floppy cat ears, and a grin sewn in a zigzag of sharp teeth.",
-      "Tomorrow's 5-part story asks what happens when a childhood toy demands to be fed.",
-      "Would you have kept him in your room?"
-    ],
-    "long_first_line": "New 5-part story is live: \"Ickbarr Bigelsteine\" 🪡",
-    "long_second_line": "A handmade sock doll keeps a six-year-old safe from the dark... until he runs out of baby teeth.",
-    "short_line": "Watch all 5 serialized parts roll out in 9:16 vertical.",
-    "poll_options": [
-      "Mom sewing Ickbarr at midnight",
-      "Ickbarr asking for the first tooth in a dream",
-      "Standing upright on the bed when the switch fails",
-      "Clinging to the apartment ceiling corner at age 22"
-    ]
-  },
-  "flags": {
-    "top": [
-      "- Story rights: Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. Original website, publication date, and narration/monetisation permission are UNVERIFIED; obtain written permission from the author before monetising.",
-      "- Reference images: User-uploaded reference photos of Ickbarr were used as shape and palette inspiration only to build an original 2D paper-cutout SVG creature (`ickbarr`) per the One-Creature Law."
-    ],
-    "age_restriction": "- Age restriction risk: Story deals with childhood terror, stolen teeth, and a dark parking garage confrontation. Nothing graphic is shown (no open wounds or on-screen violence); age-restriction status is UNVERIFIED.",
-    "bottom": [
-      "- Non-graphic content softening applied: Nightmare canopy imagery softened to twisted pale root-sacs; animal strangling removed and replaced with finding stray alley teeth and old necklaces; parking garage assault moved off-screen (shows dropped keys, hammer, loose molars, and bright red concrete stain).",
-      "- Blood depiction: Bright red stains and pools are shown clearly where the story involves blood, with zero open wounds or cutting on screen.",
-      "- Look kit used: Kit m (Patchwork Nursery & Midnight Suburbia: plum-indigo/ochre/sock-green + crimson red accent, 'rise' camera habit, stitched sock-tag chapter card), distinct from kits l, k, j, and i."
-    ]
+  "C": {
+   "angle": "a short warning (the last words)",
+   "text": "\"No Heaven, No Forgiveness\" | Gateway of the Mind"
   }
+ },
+ "hindi_title": "दिमाग़ का दरवाज़ा | भगवान से बात करने वाला प्रयोग",
+ "thumbs": {
+  "A": "Main: bandaged Arthur big on the right, arms raised, mouth open, rows of the dead behind him, title \"NO / HEAVEN\" on the left, a scientist tiny from behind, big red moon",
+  "B": "Much closer crop: only the bandaged head (dark eye holes, open mouth, tears) fills the frame, short 2-word title \"GOD / LEFT\", the moon smaller",
+  "C": "Key object big and glowing: the heart monitor with its red line, Arthur small and strapped to the table behind it, title \"DAY / 32\" on top"
+ },
+ "description": [
+  "In 1983, a team of deeply religious scientists believed that our five senses are a wall between us and God. Take them away, they said, and a human mind could reach God by thought alone.",
+  "One old widower volunteered. For thirty-two days, the only voices he could hear belonged to the dead. Then he gave the scientists their answer."
+ ],
+ "credit_long": "Inspired by the creepypasta \"Gateway of the Mind\" (Creepypasta Wiki, author unknown). This is a non-graphic retelling in our own words, with new names and an original 3D animation. Nothing in this video is real.",
+ "hashtags_long": "#horrorstories #scarystories #creepypasta #gatewayofthemind",
+ "tags_story": "gateway of the mind, gateway of the mind creepypasta, creepypasta animated, sensory deprivation horror, experiment horror story, 1983 experiment, talking to god story, voices of the dead, scientist horror story, animated horror story, 3d horror animation, classic creepypasta",
+ "short_title": "They Took His Senses So He Could Hear God",
+ "short_hook": "In 1983, scientists cut an old man off from every sense he had. On day four, he heard whispering.",
+ "short_credit": "Inspired by the creepypasta \"Gateway of the Mind\" (Creepypasta Wiki, author unknown). Retold in our own words. AI narration, original 3D animation.",
+ "short_hashtags": "#horrorstories #scarystories #creepypasta",
+ "ig_caption": [
+  "In 1983, scientists took away every sense an old man had, so he could hear God. 🕯️",
+  "For a month, the only voices he heard belonged to the dead. Then he gave them their answer."
+ ],
+ "ig_credit": "Inspired by the creepypasta \"Gateway of the Mind\" (Creepypasta Wiki, author unknown). Retold in our own words. AI narration, original 3D animation by Scroll Kaos.",
+ "ig_hashtags": "#horrorstories #scarystories #creepypasta #horrorreels #scaryreels #3danimation #animation #storytime #latenightstories #gatewayofthemind #scrollkaos",
+ "hindi_caption": [
+  "1983 में, वैज्ञानिकों ने एक बूढ़े आदमी की सारी इंद्रियाँ छीन लीं, ताकि वह भगवान को सुन सके। 🕯️",
+  "एक महीने तक, उसे सिर्फ़ मुर्दों की आवाज़ें सुनाई दीं। फिर उसने उन्हें उनका जवाब दे दिया।",
+  "",
+  "क्रीपीपास्ता \"Gateway of the Mind\" (लेखक अज्ञात) से प्रेरित, हमारे अपने शब्दों में। AI आवाज़, Scroll Kaos का अपना 3D एनीमेशन।",
+  "",
+  "Would you have stopped the experiment on day six?"
+ ],
+ "facebook": [
+  "In 1983, a team of religious scientists cut an old man off from all five senses, hoping he could reach God by thought alone. On day four he heard whispering. On day six, his dead wife answered him. On day thirty-two, he gave them the answer they had prayed for."
+ ],
+ "facebook_credit": "Our new 3D horror story, inspired by the creepypasta \"Gateway of the Mind\" (Creepypasta Wiki, author unknown), retold in our own words. AI narration, original animation.",
+ "threads": [
+  "1983. A white room behind one-way glass.",
+  "An old man with no sight, no hearing, no touch.",
+  "On day four, the dead started talking. New Scroll Kaos story: Gateway of the Mind."
+ ],
+ "pinterest_title": "Gateway of the Mind - 3D Creepypasta Horror Story",
+ "pinterest_description": "A 1983 experiment takes away an old man's five senses so he can speak with God, and the dead answer instead. Original 3D horror animation by Scroll Kaos, inspired by the creepypasta \"Gateway of the Mind\" (Creepypasta Wiki, author unknown).",
+ "community": {
+  "teaser": [
+   "1983. A white room behind one-way glass.",
+   "An old man who can't see, hear, taste, smell or feel anything.",
+   "Tomorrow's story: the experiment that tried to talk to God."
+  ],
+  "long_first_line": "New story is live: \"Gateway of the Mind\" 🕯️",
+  "long_second_line": "A 1983 experiment, a man with no senses, and the voices of the dead.",
+  "short_line": "No sight. No sound. Only the dead.",
+  "poll_options": [
+   "Day 4: the whispers",
+   "Day 6: Margaret",
+   "Day 17: No heaven",
+   "Day 32: the answer"
+  ]
+ },
+ "flags": {
+  "top": [
+   "- **Story rights:** \"Gateway of the Mind\" is a popular creepypasta by an unknown author, first posted on the Creepypasta Wiki around 2009-2010 (the exact date differs between sources). We retold it in our own words, added names, and made every picture ourselves. Creepypasta Wiki text is usually shared under a Creative Commons licence, but the licence of this exact story is UNVERIFIED; keep the credit line in the description.",
+   "- The reference look of the test subject (a thin man with a bandaged head) is our own 3D design made in the same spirit as the pictures you sent; no existing photo, drawing or thumbnail was copied."
+  ],
+  "age_restriction": "- Age-restriction risk: a man suffering in an experiment, begging to die, and hurting himself (said in one line, never shown); no blood, no wounds and no surgery are shown. YouTube may still age-restrict it (UNVERIFIED).",
+  "voice_translation": "- Instagram Voice translation with AI voices is UNVERIFIED. The Reel has ONE speaker (the narrator).",
+  "bottom": [
+   "- Photosensitive safety: no flashing or strobe; the lights only flicker softly.",
+   "- Self-harm and suicide: the story mentions a man begging to die and hurting himself. It is said in one plain sentence and never shown. If you add a pinned resource line, keep it short and calm.",
+   "- Word subtitles: the word times are measured by speech recognition (faster-whisper) where it heard the word, and estimated between those words otherwise; small offsets are possible."
+  ]
+ }
 }

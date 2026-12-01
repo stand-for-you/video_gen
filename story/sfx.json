@@ -1,9 +1,10 @@
 [
-  {"match": "Click.", "kind": "click", "at": "start", "db": -12},
-  {"match": "slammed shut", "kind": "thud", "at": "start", "db": -10},
-  {"match": "slammed itself shut", "kind": "thud", "at": "start", "db": -10},
-  {"match": "thundered", "kind": "rumble", "at": "start", "db": -14},
-  {"match": "lightning", "kind": "sting", "at": "start", "db": -16},
-  {"match": "button eyes", "kind": "creak", "at": "end", "db": -22},
-  {"match": "glisten", "kind": "hiss", "at": "end", "db": -24}
+ {"match": "The operation took all night.", "kind": "rumble", "at": "start", "db": -26},
+ {"match": "Doctor Vale's clipboard hit the floor.", "kind": "thud", "at": "start", "db": -12},
+ {"match": "He threw himself against the walls", "kind": "thud", "at": "start", "db": -14},
+ {"match": "The next morning, Arthur woke up screaming.", "kind": "rumble", "at": "start", "db": -22},
+ {"match": "The team rushed into the white room", "kind": "click", "at": "start", "db": -18},
+ {"match": "Then the line on his heart monitor went flat.", "kind": "hiss", "at": "end", "db": -28},
+ {"match": "Then his heart monitor went flat.", "kind": "hiss", "at": "end", "db": -28},
+ {"match": "Doctor Vale a message from her dead father.", "kind": "thud", "at": "end", "db": -14}
 ]

@@ -1,0 +1,81 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Lora,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,6,2,2,70,70,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.71,Cap,,0,0,0,,On the thirty-second\Nday, a blind
+Dialogue: 0,0:00:02.73,0:00:05.28,Cap,,0,0,0,,man turned his head,\Nand looked
+Dialogue: 0,0:00:05.30,0:00:08.34,Cap,,0,0,0,,a scientist straight\Nin the eye.
+Dialogue: 0,0:00:08.36,0:00:11.11,Cap,,0,0,0,,For a whole month, the\Nonly voices he
+Dialogue: 0,0:00:11.13,0:00:13.93,Cap,,0,0,0,,could hear belonged to\Nthe dead.
+Dialogue: 0,0:00:13.95,0:00:15.72,Cap,,0,0,0,,Let us go back to the\Nbeginning.
+Dialogue: 0,0:00:16.30,0:00:18.39,Cap,,0,0,0,,In nineteen\Neighty-three,
+Dialogue: 0,0:00:18.41,0:00:20.58,Cap,,0,0,0,,a team of deeply\Nreligious
+Dialogue: 0,0:00:20.60,0:00:23.02,Cap,,0,0,0,,scientists had a\Ntheory.
+Dialogue: 0,0:00:23.04,0:00:26.32,Cap,,0,0,0,,Our five senses are a\Nwall, they said.
+Dialogue: 0,0:00:26.34,0:00:29.41,Cap,,0,0,0,,Take them away, and a\Nhuman mind might
+Dialogue: 0,0:00:29.43,0:00:32.02,Cap,,0,0,0,,reach God by thought\Nalone.
+Dialogue: 0,0:00:32.04,0:00:34.64,Cap,,0,0,0,,One old widower\Nvolunteered.
+Dialogue: 0,0:00:34.66,0:00:36.01,Cap,,0,0,0,,Arthur Lowell.
+Dialogue: 0,0:00:36.03,0:00:39.11,Cap,,0,0,0,,He said he had nothing\Nleft to live for.
+Dialogue: 0,0:00:39.13,0:00:42.46,Cap,,0,0,0,,In one long night,\Nsurgeons disconnected
+Dialogue: 0,0:00:42.48,0:00:44.46,Cap,,0,0,0,,every nerve that\Ncarried
+Dialogue: 0,0:00:44.48,0:00:46.97,Cap,,0,0,0,,the world into his\Nbrain.
+Dialogue: 0,0:00:46.99,0:00:48.45,Cap,,0,0,0,,He could still move.
+Dialogue: 0,0:00:48.47,0:00:51.27,Cap,,0,0,0,,But he could not see,\Nhear, taste,
+Dialogue: 0,0:00:51.29,0:00:53.85,Cap,,0,0,0,,smell, or feel\Nanything at all.
+Dialogue: 0,0:00:54.43,0:00:56.64,Cap,,0,0,0,,They locked him in a\Nwhite room
+Dialogue: 0,0:00:56.66,0:00:59.28,Cap,,0,0,0,,and listened through\Nthe glass.
+Dialogue: 0,0:00:59.30,0:01:01.05,Cap,,0,0,0,,On the fourth day, he\Nsaid
+Dialogue: 0,0:01:01.07,0:01:03.03,Cap,,0,0,0,,he could hear\Nwhispering.
+Dialogue: 0,0:01:03.05,0:01:06.23,Cap,,0,0,0,,The scientists wrote\Nit down as madness.
+Dialogue: 0,0:01:06.81,0:01:09.47,Cap,,0,0,0,,Two days later, he was\Ncrying.
+Dialogue: 0,0:01:09.49,0:01:12.73,Cap,,0,0,0,,He was talking to his\Ndead wife, Margaret.
+Dialogue: 0,0:01:12.75,0:01:14.34,Cap,,0,0,0,,And she was answering.
+Dialogue: 0,0:01:14.36,0:01:16.53,Cap,,0,0,0,,She told him he had\Nforgotten
+Dialogue: 0,0:01:16.55,0:01:18.39,Cap,,0,0,0,,to water her roses.
+Dialogue: 0,0:01:18.41,0:01:20.84,Cap,,0,0,0,,Then he turned toward\Nthe glass,
+Dialogue: 0,0:01:20.86,0:01:23.14,Cap,,0,0,0,,and gave Doctor Vale a\Nmessage
+Dialogue: 0,0:01:23.16,0:01:25.17,Cap,,0,0,0,,from her dead father.
+Dialogue: 0,0:01:25.19,0:01:27.30,Cap,,0,0,0,,Words that only she\Nand her
+Dialogue: 0,0:01:27.32,0:01:29.45,Cap,,0,0,0,,father had ever heard.
+Dialogue: 0,0:01:29.47,0:01:31.64,Cap,,0,0,0,,By the end of the\Nweek, a third
+Dialogue: 0,0:01:31.66,0:01:33.15,Cap,,0,0,0,,of the team had quit.
+Dialogue: 0,0:01:33.73,0:01:36.09,Cap,,0,0,0,,But the voices never\Nstopped.
+Dialogue: 0,0:01:36.11,0:01:39.93,Cap,,0,0,0,,Hundreds of the dead,\Nall talking at once.
+Dialogue: 0,0:01:39.95,0:01:42.51,Cap,,0,0,0,,He threw himself\Nagainst the walls,
+Dialogue: 0,0:01:42.53,0:01:44.56,Cap,,0,0,0,,trying to feel\Nanything.
+Dialogue: 0,0:01:44.58,0:01:47.20,Cap,,0,0,0,,He begged them to make\Nhim sleep.
+Dialogue: 0,0:01:47.22,0:01:50.48,Cap,,0,0,0,,Then the dead followed\Nhim into his dreams.
+Dialogue: 0,0:01:50.50,0:01:52.67,Cap,,0,0,0,,They stood all around\Nhis bed.
+Dialogue: 0,0:01:53.25,0:01:55.28,Cap,,0,0,0,,The voices turned\Nfurious.
+Dialogue: 0,0:01:55.30,0:01:56.90,Cap,,0,0,0,,They spoke of hell,\Nand
+Dialogue: 0,0:01:56.92,0:01:58.80,Cap,,0,0,0,,the end of the world.
+Dialogue: 0,0:01:58.82,0:02:01.05,Cap,,0,0,0,,For five hours, he\Nscreamed
+Dialogue: 0,0:02:01.07,0:02:03.00,Cap,,0,0,0,,the same four words.
+Dialogue: 0,0:02:03.02,0:02:04.13,Cap,,0,0,0,,No heaven.
+Dialogue: 0,0:02:04.15,0:02:05.65,Cap,,0,0,0,,No forgiveness.
+Dialogue: 0,0:02:05.67,0:02:07.82,Cap,,0,0,0,,He begged them to let\Nhim die.
+Dialogue: 0,0:02:07.84,0:02:09.62,Cap,,0,0,0,,Father Kerr said no.
+Dialogue: 0,0:02:09.64,0:02:11.02,Cap,,0,0,0,,They were too close\Nnow.
+Dialogue: 0,0:02:11.60,0:02:13.89,Cap,,0,0,0,,When he started to\Nhurt himself,
+Dialogue: 0,0:02:13.91,0:02:16.40,Cap,,0,0,0,,they strapped him to a\Ntable.
+Dialogue: 0,0:02:16.42,0:02:19.19,Cap,,0,0,0,,He fought, and then he\Nwent still,
+Dialogue: 0,0:02:19.21,0:02:20.99,Cap,,0,0,0,,and he cried without a
+Dialogue: 0,0:02:21.01,0:02:23.54,Cap,,0,0,0,,sound for two whole\Nweeks.
+Dialogue: 0,0:02:23.56,0:02:26.09,Cap,,0,0,0,,Then, on the\Nthirty-second day,
+Dialogue: 0,0:02:26.11,0:02:28.32,Cap,,0,0,0,,he turned his head,\Nand his
+Dialogue: 0,0:02:28.34,0:02:31.13,Cap,,0,0,0,,blind eyes found\NDoctor Reed.
+Dialogue: 0,0:02:31.15,0:02:34.08,Cap,,0,0,0,,I have spoken with\NGod, he whispered.
+Dialogue: 0,0:02:34.10,0:02:35.87,Cap,,0,0,0,,And He has abandoned\Nus.
+Dialogue: 0,0:02:35.89,0:02:38.47,Cap,,0,0,0,,Then his heart monitor\Nwent flat.
+Dialogue: 0,0:02:38.49,0:02:41.51,Cap,,0,0,0,,No cause of death was\Never found.
+Dialogue: 0,0:02:41.53,0:02:43.11,Cap,,0,0,0,,Would you have stopped\Nthe
+Dialogue: 0,0:02:43.13,0:02:44.48,Cap,,0,0,0,,experiment on day six?

@@ -1,0 +1,8 @@
+{
+ "fps": 60,
+ "scale": 1.0,
+ "dissolve": 14,
+ "crf": 21,
+ "parts": 20,
+ "_note": "v0.5 3D engine. fps 60. parts = render jobs PER VIDEO (the long video = 20 jobs; each of the 3 Reel parts = 20 jobs). crf 21 + a small gamma lift in tools/render.sh."
+}

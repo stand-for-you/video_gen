@@ -1,55 +1,76 @@
-# Ickbarr Bigelsteine - Scroll Kaos own-words, non-graphic retelling (LONG video, 5 Parts).
-# [tag]"..." uses character voices in story/voices.py (LONG VIDEO ONLY).
+# "Gateway of the Mind" - Scroll Kaos long script (kit t). Own-words, non-graphic retelling with new names.
+# Source: the creepypasta "Gateway of the Mind" (Creepypasta Wiki, about 2009-2010, author unknown; flagged).
+# Teaser -> cut line -> the story in order -> one-sentence credit after 0:45 -> the closing question as the last line.
 BEATS = [
-# ---- TEASER (beats 0..2, ~25-30 s; zero ending-twist spoilers)
-("Intro", "Every night at bedtime, a stitched-up sock monster sat beside my pillow. Two huge white button eyes. Floppy cat ears. And a jagged zigzag grin sewn from sharp white teeth."),
-(None, "My mom made him to scare the monsters out of my closet... until the night he stood upright on my bed, locked my bedroom door in pitch blackness, and whispered in the dark. [creature]\"Can I have your tooth?\""),
-(None, "Why did a pile of fabric and thread need real human teeth... Let's go back to the beginning."),
-
-# ---- PART 1: The Sock Monster
-("Part 1: The Sock Monster", "When I was six years old, I was terrified of the dark. Even with a night light glowing, I'd still see dark shapes shifting in the corners, and strange pale faces staring through my bedroom window."),
-(None, "Most nights I hid under my blankets till exhaustion took over. Other nights I'd run screaming into my parents' room, waking my brother and sister until nobody got any sleep at all."),
-(None, "Reason and logic don't work on a panicked six-year-old. So my parents got clever. My mom pulled out her sewing machine and a pile of old fabric scraps."),
-(None, "She stitched together a creature I called Mr. Ickbarr Bigelsteine... or Ick for short. He looked like a homemade Frankenstein gremlin, half black cloth and half green football sock."),
-(None, "His little arms and legs came from my sister's black-and-white striped socks. He had big white button eyes, floppy cat ears, and a wide white grin sewn in a zigzag pattern of sharp teeth. [you]\"He was creepy... but I loved him right away.\""),
-(None, "Ick hated the sun, and got upset whenever I tried bringing him to school. So I only kept him by my side after dusk. Every night, he'd tell me where the monsters were hiding."),
-(None, "If something lurked in the closet, Ick blocked the door. If dark claws scratched the glass, Ick pressed up against the window. If a beast hid beneath my bed, under the bed he went."),
-
-# ---- PART 2: The First Tooth
-("Part 2: The First Tooth", "Sometimes the monsters didn't stay in my room. They slipped straight into my nightmares... and Ickbarr came with me into my dreams to fight off the ghouls and demons."),
-(None, "The best part was that in my dreams, Ick could talk for real. [creature]\"How much do you love me?\" [child]\"More than anything.\""),
-(None, "Then one night in a dream, right after I'd lost my very first baby tooth, Ick asked me for a favor. [creature]\"Can I have your tooth?\" [you]\"I asked him why.\" [creature]\"To help me kill the bad things.\""),
-(None, "The next morning at breakfast, Mom asked where my tooth had gone. The tooth fairy hadn't found it under my pillow. [family]\"Where'd your tooth go, sweetie?\" When I said I gave it to Ickbarr, she just shrugged and went back to feeding my little sister."),
-(None, "From that morning on, every time I lost a tooth, I gave it straight to Ick. He'd always thank me in my sleep, and tell me how much he loved me."),
-
-# ---- PART 3: Forgotten on the Shelf
-("Part 3: Forgotten on the Shelf", "Eventually, though, I ran out of baby teeth. And I was getting too old to sleep with stuffed dolls. So Ickbarr sat on my bookshelf gathering dust, slowly fading from my mind."),
-(None, "That's when the nightmares came back worse than ever. Soon they started bleeding into the waking world... lurking in every dark corner and every rustle in the bushes."),
-(None, "One night, biking home from a friend's house, I swore a pack of rabid shadow dogs was chasing me down the street. I sprinted inside and threw open my bedroom door... and froze."),
-(None, "There, standing fully upright on my bed in the pale moonlight, was Ickbarr. My hand slapped the wall switch. Click. Click. Click. The lights wouldn't turn on."),
-(None, "I backed slowly toward the hallway behind me, my eyes locked on Ick's silhouette as my fingers fumbled for the doorknob. Just before I could escape, the heavy door slammed shut on its own, trapping me in pitch darkness."),
-(None, "I stood frozen, barely breathing. Then, out of the blackness, came that shrill, familiar voice. [creature]\"You stopped feeding me... so why should I protect you?\" [you]\"Protect me from what?\" [creature]\"Let me show you.\""),
-
-# ---- PART 4: What He Held Back
-("Part 4: What He Held Back", "I blinked once, and my bedroom vanished. I was standing in a rotting forest under a black sky. Twisted pale husks and tangled root-sacs hung overhead from the canopy, while the ground swarmed with carnivorous insects."),
-(None, "Thick fog choked the air with the stench of decay as sickly chartreuse lightning tore across the clouds. Something not quite human screamed in the distance, and my head throbbed until tears poured down my face."),
-(None, "[creature]\"This is what your reality becomes without me.\" Earth-shaking footsteps thundered closer through the fog. [creature]\"I'm the only one who can stop it.\" Something huge and furious breathed hot air onto my neck. [creature]\"Bring me what I need... and I will.\" I woke up screaming before I could turn around."),
-(None, "The next day, I raided my parents' closet for my brother's saved baby teeth and gave every single one to Ickbarr. Instantly, the terrors stopped."),
-(None, "After that, I took whatever I could find to keep the visions away. I stole from under my little sister's pillow, cracked open old shark-tooth necklaces, and hunted stray animal teeth in dark alleys."),
-(None, "And I noticed Ick changing. Whenever I left my room, he'd move around on his own, rearranging my shelves and hanging extra curtains to block the sun. In the dim light, his teeth began to glisten... and his cloth skin felt warm to the touch."),
-
-# ---- PART 5: More Than Anything
-("Part 5: More Than Anything", "I kept feeding Ickbarr all through high school and college. The older I got, the more things I learned to fear... and the more teeth Ick needed to keep me safe."),
-(None, "I'm twenty-two years old now. I have a steady job, my own apartment, and a full set of dentures. It's been almost a month since Ick's last meal, and the horrors are crowding around me again."),
-(None, "Tonight after work, I took a shortcut through a dimly lit concrete parking garage. I spotted a man fumbling with his car keys beside a parked sedan."),
-(None, "I didn't want to hurt him... I just needed his molars. His teeth were stained yellow from a lifetime of coffee and cigarettes. Even with the hammer, it wasn't easy."),
-(None, "When I got back to my apartment, he was already waiting for me. Clinging upside down in the dark corner of my ceiling. Two huge white button eyes, and a mouth full of glistening razors."),
-(None, "[creature]\"How much do you love me?\" [you]\"More than anything.\" I whispered, slipping off my coat. [you]\"More than anything in the world.\""),
-
-# ---- CREDIT & CLOSING QUESTION
-(None, "This story was inspired by Ickbarr Bigelsteine, written by Stephan D. Harris."),
-(None, "Now tell me. Would you have fed him?"),
+# ---- TEASER (about 30 s; the scariest moment first, ends on an open question) ----
+("Intro", "On the thirty-second day, a blind man turned his head on the hospital table, and looked a scientist straight in the eye."),
+(None, "He could not see. He could not hear, or taste, or smell, or feel anything at all."),
+(None, "For a whole month, the only voices he could hear belonged to the dead."),
+(None, "They told him secrets that only the dead could know."),
+(None, "And at the very end, he gave the scientists the answer they had prayed for."),
+(None, "[arthur] \"I have spoken with God.\""),
+(None, "Let us go back to the beginning."),
+# ---- 1. THE EXPERIMENT ----
+("The Experiment", "In nineteen eighty-three, behind a locked gate in a pine forest, a small team of scientists began an experiment that no one has ever admitted to."),
+(None, "Every one of them was a believer. Their leader, Father Ambrose Kerr, was both a doctor and a priest."),
+(None, "They had a theory. Our five senses, they said, are a wall."),
+(None, "Sight, sound, touch, taste and smell keep us so busy with this world that we can never hear the next one."),
+(None, "Take the senses away, and a human mind might reach God by thought alone."),
+(None, "This story is inspired by the creepypasta Gateway of the Mind, by an unknown author."),
+(None, "All they needed was someone willing to lose everything."),
+# ---- 2. THE VOLUNTEER ----
+("The Volunteer", "Only one person said yes. An old widower named Arthur Lowell."),
+(None, "[arthur] \"I have nothing left to live for. Take whatever you need.\""),
+(None, "He signed with a steady hand, beside a photo of his late wife, Margaret."),
+(None, "The operation took all night."),
+(None, "One by one, the surgeons disconnected every nerve that carried the world into his brain."),
+(None, "When Arthur woke up, he could still move every muscle in his body."),
+(None, "But he could not see, hear, taste, smell, or feel a single thing."),
+(None, "No light. No sound. Not even the weight of his own body. He was alone, inside his own head."),
+# ---- 3. DAY 4 ----
+("Day 4: The Whispers", "They put him in a white room behind a window of one-way glass, and they listened."),
+(None, "All day, he talked to himself in slow, slurred words that he could not even hear."),
+(None, "On the fourth day, he said someone was whispering."),
+(None, "[arthur] \"There are people talking. Lots of people. I can't make out the words.\""),
+(None, "The scientists wrote down one word in the logbook. Psychosis. A broken mind making noise."),
+# ---- 4. DAY 6 ----
+("Day 6: Margaret", "Two days later, Arthur started to cry."),
+(None, "[arthur] \"Margaret? Margaret, I can hear you. She says I forgot to water her roses.\""),
+(None, "He was talking to his dead wife. And she was talking back."),
+(None, "The team still did not believe it. Then Arthur turned his face toward the glass."),
+(None, "[arthur] \"Doctor Vale, your father is here. He says he never meant what he said at the hospital.\""),
+(None, "Doctor Vale's clipboard hit the floor. Nobody alive had heard those last words, except her."),
+(None, "Then he gave Doctor Reyes a message from his mother, using a nickname that nobody else had ever heard."),
+(None, "By the end of that week, a third of the team had packed their things and left the institute."),
+# ---- 5. DAY 13 ----
+("Day 13: Too Many", "The ones who stayed kept listening. But the voices did not stop. Not for one minute."),
+(None, "Hundreds of the dead crowded into Arthur's mind, all talking at once, and not one of them would leave him alone."),
+(None, "He threw himself against the walls of the white room, trying to feel anything at all."),
+(None, "[arthur] \"Make me sleep. Please. Just let me sleep.\""),
+(None, "So they gave him sedatives, and for three days, sleep was his only escape."),
+(None, "Then the nightmares started."),
+(None, "[arthur] \"They're in my dreams now. I can see them. They're standing all around my bed.\""),
+# ---- 6. DAY 17 ----
+("Day 17: No Heaven", "The next morning, Arthur woke up screaming."),
+(None, "He pressed his hands over his useless eyes, desperate to sense anything from the real world."),
+(None, "The voices were not gentle anymore. They were furious, and they spoke about hell, and about the end of the world."),
+(None, "For five hours straight, he shouted the same four words, over and over."),
+(None, "[arthur] \"No heaven. No forgiveness.\""),
+(None, "He begged the scientists to let him die."),
+(None, "They said no. Father Kerr was certain they were close. Closer than anyone had ever been."),
+# ---- 7. DAY 32 ----
+("Day 32: The Answer", "The next day, Arthur stopped making sense, and he started to hurt himself."),
+(None, "The team rushed into the white room and strapped him to a table, so he could not do it again."),
+(None, "For a few hours, he fought the straps. Then, all at once, he went still."),
+(None, "He lay there staring at the ceiling, and tears ran silently down his face."),
+(None, "He cried for two weeks without stopping. The nurses had to give him water through a drip, just to keep up with the tears."),
+(None, "Then, on the thirty-second day, Arthur slowly turned his head."),
+(None, "His blind eyes found Doctor Reed, and held him there, as if he could see him perfectly."),
+(None, "[arthur] \"I have spoken with God. And He has abandoned us.\""),
+(None, "Then the line on his heart monitor went flat."),
+(None, "The doctors never found a cause of death. Not one."),
+(None, "The institute was closed that winter. The tapes were never found."),
+(None, "Would you have stopped the experiment on day six?"),
 ]
-QUESTION = "Would you have fed him?"
-TEASER_LAST_BEAT = 2
-END_SCREEN_S = 7.0
+TEASER_LAST_BEAT = 6
+END_SCREEN_S = 20.0

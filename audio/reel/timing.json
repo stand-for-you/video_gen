@@ -1,0 +1,401 @@
+{
+ "duration": 165.68158333333332,
+ "units": [
+  {
+   "i": 0,
+   "beat": 0,
+   "chapter": "Intro",
+   "text": "On the thirty-second day, a blind man turned his head, and looked a scientist straight in the eye.",
+   "who": "nar",
+   "start": 0.0,
+   "end": 7.943
+  },
+  {
+   "i": 1,
+   "beat": 1,
+   "chapter": null,
+   "text": "For a whole month, the only voices he could hear belonged to the dead.",
+   "who": "nar",
+   "start": 8.363,
+   "end": 13.527
+  },
+  {
+   "i": 2,
+   "beat": 2,
+   "chapter": null,
+   "text": "Let us go back to the beginning.",
+   "who": "nar",
+   "start": 13.947,
+   "end": 15.724
+  },
+  {
+   "i": 3,
+   "beat": 3,
+   "chapter": "The Experiment",
+   "text": "In nineteen eighty-three, a team of deeply religious scientists had a theory.",
+   "who": "nar",
+   "start": 16.304,
+   "end": 22.618
+  },
+  {
+   "i": 4,
+   "beat": 4,
+   "chapter": null,
+   "text": "Our five senses are a wall, they said.",
+   "who": "nar",
+   "start": 23.038,
+   "end": 26.056
+  },
+  {
+   "i": 5,
+   "beat": 4,
+   "chapter": null,
+   "text": "Take them away, and a human mind might reach God by thought alone.",
+   "who": "nar",
+   "start": 26.336,
+   "end": 31.621
+  },
+  {
+   "i": 6,
+   "beat": 5,
+   "chapter": null,
+   "text": "One old widower volunteered.",
+   "who": "nar",
+   "start": 32.041,
+   "end": 34.381
+  },
+  {
+   "i": 7,
+   "beat": 5,
+   "chapter": null,
+   "text": "Arthur Lowell.",
+   "who": "nar",
+   "start": 34.661,
+   "end": 35.747
+  },
+  {
+   "i": 8,
+   "beat": 5,
+   "chapter": null,
+   "text": "He said he had nothing left to live for.",
+   "who": "nar",
+   "start": 36.027,
+   "end": 38.714
+  },
+  {
+   "i": 9,
+   "beat": 6,
+   "chapter": null,
+   "text": "In one long night, surgeons disconnected every nerve that carried the world into his brain.",
+   "who": "nar",
+   "start": 39.134,
+   "end": 46.572
+  },
+  {
+   "i": 10,
+   "beat": 7,
+   "chapter": null,
+   "text": "He could still move.",
+   "who": "nar",
+   "start": 46.992,
+   "end": 48.193
+  },
+  {
+   "i": 11,
+   "beat": 7,
+   "chapter": null,
+   "text": "But he could not see, hear, taste, smell, or feel anything at all.",
+   "who": "nar",
+   "start": 48.473,
+   "end": 53.853
+  },
+  {
+   "i": 12,
+   "beat": 8,
+   "chapter": "Day 4",
+   "text": "They locked him in a white room and listened through the glass.",
+   "who": "nar",
+   "start": 54.433,
+   "end": 58.884
+  },
+  {
+   "i": 13,
+   "beat": 9,
+   "chapter": null,
+   "text": "On the fourth day, he said he could hear whispering.",
+   "who": "nar",
+   "start": 59.304,
+   "end": 62.766
+  },
+  {
+   "i": 14,
+   "beat": 9,
+   "chapter": null,
+   "text": "The scientists wrote it down as madness.",
+   "who": "nar",
+   "start": 63.046,
+   "end": 66.229
+  },
+  {
+   "i": 15,
+   "beat": 10,
+   "chapter": "Day 6",
+   "text": "Two days later, he was crying.",
+   "who": "nar",
+   "start": 66.809,
+   "end": 69.212
+  },
+  {
+   "i": 16,
+   "beat": 10,
+   "chapter": null,
+   "text": "He was talking to his dead wife, Margaret.",
+   "who": "nar",
+   "start": 69.492,
+   "end": 72.467
+  },
+  {
+   "i": 17,
+   "beat": 10,
+   "chapter": null,
+   "text": "And she was answering.",
+   "who": "nar",
+   "start": 72.747,
+   "end": 73.937
+  },
+  {
+   "i": 18,
+   "beat": 11,
+   "chapter": null,
+   "text": "She told him he had forgotten to water her roses.",
+   "who": "nar",
+   "start": 74.357,
+   "end": 77.992
+  },
+  {
+   "i": 19,
+   "beat": 12,
+   "chapter": null,
+   "text": "Then he turned toward the glass, and gave Doctor Vale a message from her dead father.",
+   "who": "nar",
+   "start": 78.412,
+   "end": 84.772
+  },
+  {
+   "i": 20,
+   "beat": 13,
+   "chapter": null,
+   "text": "Words that only she and her father had ever heard.",
+   "who": "nar",
+   "start": 85.192,
+   "end": 89.054
+  },
+  {
+   "i": 21,
+   "beat": 14,
+   "chapter": null,
+   "text": "By the end of the week, a third of the team had quit.",
+   "who": "nar",
+   "start": 89.474,
+   "end": 93.149
+  },
+  {
+   "i": 22,
+   "beat": 15,
+   "chapter": "Day 13",
+   "text": "But the voices never stopped.",
+   "who": "nar",
+   "start": 93.729,
+   "end": 95.833
+  },
+  {
+   "i": 23,
+   "beat": 15,
+   "chapter": null,
+   "text": "Hundreds of the dead, all talking at once.",
+   "who": "nar",
+   "start": 96.113,
+   "end": 99.531
+  },
+  {
+   "i": 24,
+   "beat": 16,
+   "chapter": null,
+   "text": "He threw himself against the walls, trying to feel anything.",
+   "who": "nar",
+   "start": 99.951,
+   "end": 104.301
+  },
+  {
+   "i": 25,
+   "beat": 16,
+   "chapter": null,
+   "text": "He begged them to make him sleep.",
+   "who": "nar",
+   "start": 104.581,
+   "end": 106.803
+  },
+  {
+   "i": 26,
+   "beat": 17,
+   "chapter": null,
+   "text": "Then the dead followed him into his dreams.",
+   "who": "nar",
+   "start": 107.223,
+   "end": 110.224
+  },
+  {
+   "i": 27,
+   "beat": 17,
+   "chapter": null,
+   "text": "They stood all around his bed.",
+   "who": "nar",
+   "start": 110.504,
+   "end": 112.666
+  },
+  {
+   "i": 28,
+   "beat": 18,
+   "chapter": "Day 17",
+   "text": "The voices turned furious.",
+   "who": "nar",
+   "start": 113.246,
+   "end": 115.017
+  },
+  {
+   "i": 29,
+   "beat": 18,
+   "chapter": null,
+   "text": "They spoke of hell, and the end of the world.",
+   "who": "nar",
+   "start": 115.297,
+   "end": 118.399
+  },
+  {
+   "i": 30,
+   "beat": 19,
+   "chapter": null,
+   "text": "For five hours, he screamed the same four words.",
+   "who": "nar",
+   "start": 118.819,
+   "end": 122.742
+  },
+  {
+   "i": 31,
+   "beat": 19,
+   "chapter": null,
+   "text": "No heaven.",
+   "who": "nar",
+   "start": 123.022,
+   "end": 123.868
+  },
+  {
+   "i": 32,
+   "beat": 19,
+   "chapter": null,
+   "text": "No forgiveness.",
+   "who": "nar",
+   "start": 124.148,
+   "end": 125.248
+  },
+  {
+   "i": 33,
+   "beat": 20,
+   "chapter": null,
+   "text": "He begged them to let him die.",
+   "who": "nar",
+   "start": 125.668,
+   "end": 127.56
+  },
+  {
+   "i": 34,
+   "beat": 20,
+   "chapter": null,
+   "text": "Father Kerr said no.",
+   "who": "nar",
+   "start": 127.84,
+   "end": 129.362
+  },
+  {
+   "i": 35,
+   "beat": 20,
+   "chapter": null,
+   "text": "They were too close now.",
+   "who": "nar",
+   "start": 129.642,
+   "end": 131.023
+  },
+  {
+   "i": 36,
+   "beat": 21,
+   "chapter": "Day 32",
+   "text": "When he started to hurt himself, they strapped him to a table.",
+   "who": "nar",
+   "start": 131.603,
+   "end": 135.997
+  },
+  {
+   "i": 37,
+   "beat": 22,
+   "chapter": null,
+   "text": "He fought, and then he went still, and he cried without a sound for two whole weeks.",
+   "who": "nar",
+   "start": 136.417,
+   "end": 143.142
+  },
+  {
+   "i": 38,
+   "beat": 23,
+   "chapter": null,
+   "text": "Then, on the thirty-second day, he turned his head, and his blind eyes found Doctor Reed.",
+   "who": "nar",
+   "start": 143.562,
+   "end": 150.726
+  },
+  {
+   "i": 39,
+   "beat": 24,
+   "chapter": null,
+   "text": "I have spoken with God, he whispered.",
+   "who": "nar",
+   "start": 151.146,
+   "end": 153.823
+  },
+  {
+   "i": 40,
+   "beat": 24,
+   "chapter": null,
+   "text": "And He has abandoned us.",
+   "who": "nar",
+   "start": 154.103,
+   "end": 155.473
+  },
+  {
+   "i": 41,
+   "beat": 25,
+   "chapter": null,
+   "text": "Then his heart monitor went flat.",
+   "who": "nar",
+   "start": 155.893,
+   "end": 158.211
+  },
+  {
+   "i": 42,
+   "beat": 25,
+   "chapter": null,
+   "text": "No cause of death was ever found.",
+   "who": "nar",
+   "start": 158.491,
+   "end": 161.112
+  },
+  {
+   "i": 43,
+   "beat": 26,
+   "chapter": null,
+   "text": "Would you have stopped the experiment on day six?",
+   "who": "nar",
+   "start": 161.532,
+   "end": 164.482
+  }
+ ]
+}
