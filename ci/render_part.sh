@@ -12,6 +12,18 @@ BR=""; [ -f .browser ] && BR="--browser-executable=$(cat .browser)"
 C=$(nproc 2>/dev/null || echo 2)
 echo "rendering $COMP frames $A-$B -> renders/$FILE (concurrency $C)"
 # shellcheck disable=SC2086
-npx remotion render build "$COMP" "renders/tmp_$FILE" --frames="$A-$B" $FLAGS --concurrency="$C" $BR
+for ATTEMPT in 1 2 3; do
+  rm -f "renders/tmp_$FILE"
+  if npx remotion render build "$COMP" "renders/tmp_$FILE" --frames="$A-$B" $FLAGS --concurrency="$C" $BR; then
+    break
+  fi
+  if [ "$ATTEMPT" = 3 ]; then
+    echo "::error::$FILE failed three times (frames $A-$B)"
+    exit 1
+  fi
+  echo "::warning::$FILE attempt $ATTEMPT failed; retrying in 20 s with concurrency 1"
+  C=1
+  sleep 20
+done
 mv "renders/tmp_$FILE" "renders/$FILE"
 ls -la "renders/$FILE"

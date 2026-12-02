@@ -334,29 +334,29 @@ export const S_heads: SC = ({ t, v }) => <>
 </>;
 // 37. the night house: the line going in between the red floor lights. keys: walk, door, flicker, wrap, alone (YOU alone in the dark)
 export const S_nh: SC = ({ t, v }) => <>
-  <Night t={t} indoor sky="#0c0608" fog="#24101a" density={0.04} amb={0.85} ambC="#7a4a54" moonI={1.1} moonC="#9a6a7a" rim={0.4} fill={0.3} disc={null} stars={false} />
+  <Night t={t} indoor sky="#180c14" fog="#361a26" density={0.032} amb={1.45} ambC="#a06e7a" moonI={1.8} moonC="#b88898" rim={0.8} fill={0.7} disc={null} stars={false} />
   <NightHouse t={t} flicker={v?.flicker ?? 0} door={v?.dooropen ? ss(t / 0.5) : v?.door ?? 0} wrap={v?.wrap ? ss(t / 1.2) : 0}>
     {!v?.alone && <group position={[0.1, 0, v?.z0 ?? -2]}><KidLine t={t} n={4} gap={0.8} walk move={0.45} you={v?.you ?? 3} lily pell={false} zombie farFrom={2} /></group>}
     {v?.alone && <Person s={YOU} at={[0.15, 0, -1.2]} rot={v?.yrot ?? 0.3} t={t} pose="idle" expr={v?.yexpr || 'fear'} seed={4} tremble={v?.tremble ?? 0.7} rig={v?.still ? { shLf: 0.02, shRf: 0.02, hdX: 0.3 } : undefined} />}
-    {v?.thing && <PellThing at={[v?.tx ?? -0.4, 0, v?.tz ?? 1.8]} rot={v?.trot ?? Math.PI} t={t} pose={v?.tpose || 'crawl'} open={0.4} scale={0.9} light={false} />}
+    {v?.thing && <PellThing at={[v?.tx ?? -0.4, 0, v?.tz ?? 1.8]} rot={v?.trot ?? Math.PI} t={t} pose={v?.tpose || 'crawl'} open={0.4} scale={0.9} />}
   </NightHouse>
 </>;
 // 38. close, in the dark: something soft brushes YOUR cheek - one long grey finger from the dark. keys: touch (cheek | neck | ear), breath
 export const S_feather: SC = ({ t, v }) => {
   const reach = v?.away ? 1 - ss(t / 1.1) : ss(t / 1.2); const y = v?.touch === 'neck' ? 0.95 : v?.touch === 'ear' ? 1.13 : 1.06;
   return <>
-    <Night t={t} indoor sky="#0c0608" fog="#24101a" density={0.04} amb={0.9} ambC="#7a4a54" moonI={1.1} moonC="#9a6a7a" rim={0.5} fill={0.3} disc={null} stars={false} />
+    <Night t={t} indoor sky="#180c14" fog="#361a26" density={0.032} amb={1.45} ambC="#a06e7a" moonI={1.8} moonC="#b88898" rim={0.85} fill={0.7} disc={null} stars={false} />
     <NightHouse t={t}>
       <Person s={YOU} at={[0, 0, 0]} rot={0.15} t={t} pose="idle" expr="fear" seed={4} tremble={0.9} rig={{ hdX: 0.32, shLf: 0.02, shRf: 0.02 }} />
       <PellHand at={[-0.62 + 0.36 * reach, y + 0.02 * Math.sin(t * 2), 0.02]} rot={[0, Math.PI / 2 - 0.15, 0.1]} t={t} glove={1} open={0.12} s={0.45} />
       {v?.breath && <Halo at={[-0.16, 1.07, 0.1]} r={0.15} c="#c8d0d8" o={0.18 + 0.1 * Math.sin(t * 2.2)} t={t} />}
-      <pointLight position={[0.6, 1.3, 0.8]} intensity={1.6} distance={3} decay={1.8} color="#ff5040" />
+      <pointLight position={[0.6, 1.3, 0.8]} intensity={2.4} distance={4} decay={1.6} color="#ff6050" />
     </NightHouse>
   </>;
 };
 // 39. the bats under the ceiling folding their wings over their faces
 export const S_bats: SC = ({ t, v }) => <>
-  <Night t={t} indoor sky="#0c0608" fog="#24101a" density={0.03} amb={0.85} ambC="#7a4a54" moonI={1.2} moonC="#9a6a7a" rim={0.5} fill={0.4} disc={null} stars={false} />
+  <Night t={t} indoor sky="#180c14" fog="#361a26" density={0.028} amb={1.45} ambC="#a06e7a" moonI={1.8} moonC="#b88898" rim={0.85} fill={0.75} disc={null} stars={false} />
   <NightHouse t={t} wrap={v?.wrap ? ss(t / 1.4) : 0} />
   <pointLight position={[0, 2.5, -1.5]} intensity={5} distance={6} decay={1.5} color="#ff6a5a" /><pointLight position={[0, 2.45, 0.4]} intensity={4.5} distance={5} decay={1.5} color="#e0aaa4" /><pointLight position={[0, 2.5, -3.6]} intensity={3.5} distance={5} decay={1.5} color="#ff7a6a" /><pointLight position={[0.5, 2.6, 0.8]} intensity={1.8} distance={5} decay={1.6} color="#8a9ac8" />
 </>;

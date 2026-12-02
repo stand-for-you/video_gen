@@ -354,15 +354,16 @@ export const NightHouse: React.FC<{ t: number; flicker?: number; door?: number; 
   const fl = flicker > 0 ? 1 - flicker * 0.4 * (0.5 + 0.5 * Math.sin(t * 5.5)) * (0.6 + 0.4 * Math.sin(t * 2.3)) : 1; // slow and soft (no strobe: photosensitive safety)
   const L: number[] = []; for (let z = 3; z > -14; z -= 0.9) L.push(z);
   return <group>
-    <mesh position={[0, 0, -5.5]} rotation={[-Math.PI / 2, 0, 0]} material={M('#3a2c30')}><planeGeometry args={[3.6, 20]} /></mesh>
-    <mesh position={[0, 3.2, -5.5]} material={M('#2e2428')}><boxGeometry args={[3.6, 0.1, 20]} /></mesh>
-    {[-1, 1].map((k) => <mesh key={k} position={[k * 1.8, 1.6, -5.5]} material={M('#4a3a40')}><boxGeometry args={[0.1, 3.2, 20]} /></mesh>)}
+    <mesh position={[0, 0, -5.5]} rotation={[-Math.PI / 2, 0, 0]} material={M('#5a424a')}><planeGeometry args={[3.6, 20]} /></mesh>
+    <mesh position={[0, 3.2, -5.5]} material={M('#4a3840')}><boxGeometry args={[3.6, 0.1, 20]} /></mesh>
+    {[-1, 1].map((k) => <mesh key={k} position={[k * 1.8, 1.6, -5.5]} material={M('#68505a')}><boxGeometry args={[0.1, 3.2, 20]} /></mesh>)}
     {[-1, 1].map((k) => L.map((z, i) => <mesh key={k + '' + i} position={[k * 1.68, 0.06, z]} material={G(ZP.red, fl)}><boxGeometry args={[0.12, 0.06, 0.12]} /></mesh>))}
-    {[2, -3, -8, -12.5].map((z, i) => <pointLight key={z} position={[i % 2 ? 1.3 : -1.3, 0.35, z]} intensity={4.2 * fl} distance={6.5} decay={1.5} color="#ff3a2a" />)}
-    <pointLight position={[0, 2.6, 0.5]} intensity={3.0} distance={9} decay={1.4} color="#8a9ac8" />
-    <pointLight position={[0, 2.9, -5]} intensity={1.4} distance={7} decay={1.5} color="#8a6a7a" />
+    {[2, -3, -8, -12.5].map((z, i) => <pointLight key={z} position={[i % 2 ? 1.3 : -1.3, 0.35, z]} intensity={4.6 * fl} distance={7.0} decay={1.4} color="#ff4434" />)}
+    <pointLight position={[0, 2.6, 0.5]} intensity={5.5} distance={10} decay={1.3} color="#8a9ac8" />
+    <pointLight position={[0, 2.6, -2.5]} intensity={4.2} distance={9} decay={1.4} color="#8a9ac8" />
+    <pointLight position={[0, 2.9, -5]} intensity={3.5} distance={9} decay={1.4} color="#9a7888" />
     {/* the owl window on the left wall */}
-    <mesh position={[-1.74, 1.5, -4]} rotation={[0, Math.PI / 2, 0]} material={G('#1e2a4a', 0.9)}><boxGeometry args={[2.2, 1.0, 0.02]} /></mesh>
+    <mesh position={[-1.74, 1.5, -4]} rotation={[0, Math.PI / 2, 0]} material={G('#2a3c68', 0.9)}><boxGeometry args={[2.2, 1.0, 0.02]} /></mesh>
     {/* bats along the ceiling */}
     {Array.from({ length: 14 }, (_, i) => <Bat_ key={i} at={[(i % 2 ? 0.7 : -0.6) + 0.2 * Math.sin(i * 5), 3.14, 2 - i * 1.0]} t={t} wrap={wrap} seed={i} s={2.1} />)}
     {/* the door at the far end */}
