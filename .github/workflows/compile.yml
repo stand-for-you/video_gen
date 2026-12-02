@@ -9,8 +9,13 @@ name: Scroll Kaos Cloud Compiler
 #   render    -> ONE dynamic matrix over all of those jobs, max-parallel 20.
 #                One matrix (not one job block per video) is what lets the number of part videos
 #                change with every story: a workflow cannot grow new job blocks at run time.
+#   repair    -> runs ONLY if a render job failed. ci/plan.py --missing lists the chunks that are not on disk,
+#                and this one runner re-renders exactly those, one at a time. render_part.sh has already
+#                retried each chunk three times by itself, so this catches what survived that.
 #   assemble  -> joins each video's 20 chunks, cuts the sound and the captions at the same instants,
 #                encodes, makes thumbnails + upload .md, runs the quality gate, uploads ONE package.
+#   release   -> publishes every video, thumbnail, .srt and the upload .md to a GitHub RELEASE tagged with
+#                the video name, so the finished files have a permanent home instead of a 14-day artifact.
 #
 # Start it: push to main (src/, story/, audio/, out/ or engine.json changed), or
 #   gh workflow run compile.yml -f file_prefix=Night_Visitor -f target=all
@@ -40,7 +45,7 @@ on:
       - '.github/workflows/compile.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: compile-${{ github.ref }}
@@ -101,10 +106,61 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
+  repair:
+    name: Re-render whatever failed
+    needs: [plan, render]
+    # only when something actually broke. A clean run skips this job entirely and costs nothing.
+    if: always() && needs.plan.result == 'success' && needs.render.result == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: bash ci/prepare.sh
+      - run: npx remotion browser ensure
+      # bring down whatever DID succeed, so only the real gaps are re-rendered
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: renders
+          merge-multiple: true
+      - name: Re-render the missing chunks
+        run: |
+          set -e
+          python3 ci/plan.py --missing renders > /tmp/missing.txt
+          MISS=$(grep '^missing=' /tmp/missing.txt | cut -d= -f2-)
+          N=$(grep '^missing_count=' /tmp/missing.txt | cut -d= -f2)
+          echo "$N chunk(s) to repair"
+          if [ "$N" = "0" ]; then echo "nothing missing - the failures left no gap"; exit 0; fi
+          echo "$MISS" > /tmp/missing.json
+          python3 - <<'PY' > /tmp/repair.sh
+          import json
+          for j in json.load(open('/tmp/missing.json')):
+              print('bash ci/render_part.sh %s %d %d %s "%s" %d' % (j['comp'], j['a'], j['b'], j['file'], j['flags'], j['skip']))
+          PY
+          cat /tmp/repair.sh
+          # one at a time: a runner that already ran out of memory will not survive them in parallel
+          bash -e /tmp/repair.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-repaired
+          path: renders/*.mp4
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: warn
+
   assemble:
     name: Join chunks, encode, thumbnails, quality gate
-    needs: [plan, render]
-    if: always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
+    needs: [plan, render, repair]
+    # runs when the renders are clean, OR when the repair job filled the gaps
+    if: always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped' || needs.repair.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -139,3 +195,59 @@ jobs:
           path: final/
           retention-days: 14
           if-no-files-found: warn
+
+  release:
+    name: Publish to Releases
+    needs: [plan, assemble]
+    if: always() && needs.assemble.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: scroll-kaos-${{ needs.plan.outputs.prefix }}
+          path: final
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFIX: ${{ needs.plan.outputs.prefix }}
+        run: |
+          set -e
+          TAG="$PREFIX"
+          ls -la final
+          # the release notes: what is in the package, and the numbers the quality gate measured
+          {
+            echo "## $PREFIX"
+            echo
+            echo "Rendered by the Scroll Kaos cloud compiler - run [#${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo
+            echo "### Files"
+            echo
+            for f in final/*; do
+              [ -f "$f" ] || continue
+              SZ=$(du -h "$f" | cut -f1)
+              echo "- \`$(basename "$f")\` ($SZ)"
+            done
+            if [ -f final/QUALITY_GATE.txt ]; then
+              echo
+              echo "### Quality gate"
+              echo
+              echo '```'
+              cat final/QUALITY_GATE.txt
+              echo '```'
+            fi
+          } > /tmp/notes.md
+          # every delivered file goes on the release: the videos, the thumbnails, the .srt files and the upload .md
+          shopt -s nullglob
+          ASSETS=(final/*.mp4 final/*.jpg final/*.png final/*.srt final/*.md final/*.txt final/*.json)
+          echo "attaching ${#ASSETS[@]} file(s) to tag $TAG"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "$PREFIX" --notes-file /tmp/notes.md
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --title "$PREFIX" --notes-file /tmp/notes.md
+          fi
+          echo "released: ${{ github.server_url }}/${{ github.repository }}/releases/tag/$TAG"

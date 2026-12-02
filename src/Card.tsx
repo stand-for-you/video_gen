@@ -1,53 +1,33 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-// STORY SLOT (Kit o — Stitched Patchwork): Tailor's aged linen pattern card pinned onto dark moss cloth,
-// stitched zigzag border, a white 4-hole button, and a red-threaded sewing needle beside "STITCH nn".
-// Contract: ChapterCard({ W, H, t, n, title, vertical }) where t = SECONDS since card started; visible 0..3 s, smooth fades.
-export const ChapterCard: React.FC<{ W: number; H: number; t: number; n: number; title: string; vertical?: boolean }> =
-  ({ W, H, t, n, title, vertical = false }) => {
-    if (t < 0 || t > 3) return null;
-    const e = (x: number) => { const c = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - c, 3); };
-    const a = Math.min(e(t / 0.45), 1 - e((t - 2.45) / 0.55));
-    const sz = vertical ? W * 0.84 : H * 0.62;
-    const w = sz * 1.28, h = sz * 0.78;
-    const fs = h * 0.145 * (title.length > 16 ? 0.78 : title.length > 12 ? 0.88 : 1);
-    return (
-      <AbsoluteFill style={{ background: `rgba(8,12,11,${0.54 * a})` }}>
-        <div style={{
-          position: 'absolute', left: (W - w) / 2, top: (H - h) / 2 + (1 - a) * 55,
-          width: w, height: h, opacity: a, transform: `rotate(${-1.5 + (1 - a) * 2.5}deg)`,
-        }}>
-          <svg viewBox="0 0 520 320" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', filter: 'drop-shadow(10px 14px 0 rgba(0,0,0,0.6))' }}>
-            {/* Dark moss cloth backing */}
-            <rect x={14} y={14} width={492} height={292} rx={6} fill="#1b2420" stroke="#0b0e0d" strokeWidth={4} />
-            {/* Pinned aged linen pattern patch */}
-            <rect x={30} y={30} width={460} height={260} rx={4} fill="#dcd2ba" stroke="#5c5649" strokeWidth={2.5} />
-            {/* Zigzag sewn border inside patch */}
-            <path d="M44,44 H476 V276 H44 Z" fill="none" stroke="#2a2824" strokeWidth={2} strokeDasharray="8 6" />
-            {/* White 4-hole button pinned top-left */}
-            <circle cx={78} cy={76} r={18} fill="#f2ede0" stroke="#221e1a" strokeWidth={2.5} />
-            <path d="M72,70 L84,82 M84,70 L72,82" stroke="#c62828" strokeWidth={3} strokeLinecap="round" />
-            {/* Red-threaded sewing needle bottom-right */}
-            <line x1={382} y1={246} x2={446} y2={206} stroke="#9aa2a6" strokeWidth={4} strokeLinecap="round" />
-            <path d="M446,206 Q468,236 420,256 T340,254" fill="none" stroke="#c62828" strokeWidth={3} strokeLinecap="round" />
-            {/* Red stitched underline */}
-            <path d="M120,222 L400,222" stroke="#c62828" strokeWidth={3} strokeDasharray="10 6" />
-          </svg>
-          <div style={{
-            position: 'absolute', left: '22%', right: '14%', top: '16%', height: '12%',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontFamily: 'Lora, Georgia, serif', fontWeight: 700, fontSize: fs * 0.44, letterSpacing: fs * 0.14, color: '#4a4339',
-          }}>
-            STITCH {String(n).padStart(2, '0')}
-          </div>
-          <div style={{
-            position: 'absolute', left: '12%', right: '12%', top: '30%', height: '38%',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
-            fontFamily: 'Lora, Georgia, serif', fontStyle: 'italic', fontWeight: 700, fontSize: fs, lineHeight: 1.08, color: '#141917',
-          }}>
-            {title}
-          </div>
-        </div>
-      </AbsoluteFill>
-    );
-  };
+// STORY SLOT: the chapter title card (kit u, "Ickbarr Bigelsteine"). Ornament: a small TOOTH-FAIRY ENVELOPE on cream felt,
+// "TOOTH No. n" written on the flap, a red running stitch along its seam (the kit's one red), a little tooth drawn on the front.
+// Contract: ChapterCard({ W, H, t, n, title, vertical }) where t = SECONDS since the card started; visible 0..3 s, SMOOTH fades.
+export const ChapterCard: React.FC<{ W: number; H: number; t: number; n: number; title: string; vertical?: boolean }> = ({ W, H, t, n, title, vertical = false }) => {
+  if (t < 0 || t > 3) return null;
+  const e = (x: number) => { const c = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - c, 3); };
+  const a = Math.min(e(t / 0.5), 1 - e((t - 2.4) / 0.6));
+  const sz = vertical ? W * 0.82 : H * 0.6, w = sz * 1.3, h = sz * 0.82;
+  const fs = h * 0.14 * (title.length > 16 ? 0.82 : 1);
+  const sway = Math.sin(t * 1.4) * 0.8;
+  return (
+    <AbsoluteFill style={{ background: `rgba(8,10,24,${0.55 * a})` }}>
+      <div style={{ position: 'absolute', left: (W - w) / 2, top: (H - h) / 2 + (1 - a) * 50, width: w, height: h, opacity: a, transform: `rotate(${-1.5 + sway + (1 - a) * 4}deg)` }}>
+        <svg viewBox="0 0 520 330" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', filter: 'drop-shadow(10px 14px 0 rgba(0,0,0,0.5))' }}>
+          {/* the envelope body */}
+          <rect x={20} y={40} width={480} height={270} rx={6} fill="#efe6cf" stroke="#2a2030" strokeWidth={4} />
+          <path d="M20,310 L260,170 L500,310" fill="none" stroke="#c9bb9a" strokeWidth={3} />
+          {/* the flap, slightly open */}
+          <path d="M20,40 L260,150 L500,40 Z" fill="#e3d6b8" stroke="#2a2030" strokeWidth={4} strokeLinejoin="round" />
+          {/* red running stitch along the seam */}
+          <path d="M36,58 L260,160 L484,58" fill="none" stroke="#c8302a" strokeWidth={4} strokeDasharray="12 9" strokeLinecap="round" />
+          <path d="M34,294 H486" fill="none" stroke="#c8302a" strokeWidth={4} strokeDasharray="12 9" strokeLinecap="round" />
+          {/* a small drawn tooth */}
+          <path d="M408,212 q14,-14 28,0 q14,-14 28,0 q2,26 -8,46 q-6,10 -10,-6 q-4,-12 -10,-12 q-6,0 -10,12 q-4,16 -10,6 q-10,-20 -8,-46z" fill="#fbf7ee" stroke="#2a2030" strokeWidth={3} strokeLinejoin="round" />
+        </svg>
+        <div style={{ position: 'absolute', left: '22%', right: '22%', top: '11%', height: '13%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Lora', fontStyle: 'italic', fontWeight: 700, fontSize: fs * 0.46, letterSpacing: fs * 0.06, color: '#3a2a3a' }}>TOOTH No. {n}</div>
+        <div style={{ position: 'absolute', left: '8%', right: '24%', top: '52%', height: '34%', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: 'Lora', fontWeight: 700, fontSize: fs, lineHeight: 1.05, color: '#1c1828' }}>{title}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};

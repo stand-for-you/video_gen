@@ -22,6 +22,9 @@ WHY ONE MATRIX AND NOT ONE JOB BLOCK PER VIDEO
   limit instead of trying to start 280 runners at once.
 
 Inputs (environment): IN_PREFIX (optional), IN_TARGET (optional, default all).
+
+    python3 ci/plan.py --missing renders
+Prints the jobs whose chunk file is absent, so the repair job can re-render exactly those and nothing else.
 """
 from __future__ import annotations
 import json
@@ -114,7 +117,31 @@ def plan():
     return target, videos, matrix
 
 
+def missing(root: str = 'renders') -> list[dict]:
+    """The jobs whose chunk is NOT on disk. This is what the repair job re-renders.
+
+    A render job writes renders/<video>_partNN.mp4, or renders/<video>_partNN.mp4.skip for an empty job.
+    After the 20 artifacts are downloaded, anything absent is a job that failed, timed out or was cancelled -
+    so this is the whole fault list, however it failed, and it needs no knowledge of WHY.
+    """
+    _, _, matrix = plan()
+    out = []
+    for j in matrix:
+        f = os.path.join(root, j['file'])
+        if not (os.path.exists(f) or os.path.exists(f + '.skip')):
+            out.append(j)
+    return out
+
+
 if __name__ == '__main__':
+    if '--missing' in sys.argv:
+        where = sys.argv[sys.argv.index('--missing') + 1] if len(sys.argv) > sys.argv.index('--missing') + 1 else 'renders'
+        miss = missing(where)
+        print('missing=%s' % json.dumps(miss, separators=(',', ':')))
+        print('missing_count=%d' % len(miss))
+        for j in miss:
+            print('  MISSING %s (%s frames %d-%d)' % (j['file'], j['comp'], j['a'], j['b']), file=sys.stderr)
+        sys.exit(0)
     t, videos, matrix = plan()
     print('prefix=%s' % prefix())
     print('target=%s' % t)

@@ -1,83 +1,92 @@
 {
  "title": "Ickbarr Bigelsteine",
- "question": "Would you have kept feeding Ickbarr?",
+ "question": "Would you have kept feeding Ick?",
  "titles": {
-  "A": {"angle": "the famous story title + a short hook", "text": "Ickbarr Bigelsteine | The Sock Monster That Eats Teeth"},
-  "B": {"angle": "a childhood bedtime detail", "text": "My Mother Sewed a Monster to Guard My Bed"},
-  "C": {"angle": "a short warning", "text": "Never Stop Feeding Him | Ickbarr Bigelsteine"}
+  "A": {
+   "angle": "the story name people search for + a short hook",
+   "text": "Ickbarr Bigelsteine | The Sock Monster That Eats Teeth"
+  },
+  "B": {
+   "angle": "a time and age fact",
+   "text": "I Was 6 When My Mom Sewed Him. Now I'm 22."
+  },
+  "C": {
+   "angle": "a short warning",
+   "text": "Never Stop Feeding Him | A Sock Monster Horror Story"
+  }
  },
- "hindi_title": "इक्बार बिगलस्टाइन | दाँत खाने वाला मोज़े का राक्षस",
+ "hindi_title": "इकबार बिगलस्टाइन | दाँत खाने वाला मोज़े का राक्षस",
  "thumbs": {
-  "A": "Main: giant stitched Ickbarr on the right with white button eyes and razor teeth, title \"MR. ICKBARR BIGELSTEINE\" on the left, tiny Noah from behind, huge red moon",
-  "B": "Much closer face crop (only the button eyes, green sock cheek, and razor grin huge), short 2-word title \"FEED ME\", smaller red moon",
-  "C": "Key story objects big and glowing: the stitched sock doll, sewing machine with red thread, and box of teeth in front; tall elder Ickbarr further back, title \"HE WANTS YOUR TEETH\" on top"
+  "A": "Main: giant stitched sock-monster face (button eyes, zigzag teeth) on the right, title \"FEED HIM\" on the left, tiny girl from behind, big red moon",
+  "B": "Much closer face crop (only the button eyes and the zigzag grin huge), short 2-word title \"MORE TEETH\", smaller red moon",
+  "C": "Key story object big and glowing: the red tooth tin full of teeth, Ick smaller and further away, title \"ICK\" on top"
  },
  "description": [
-  "Something is clinging to the ceiling corner above my bed, staring down with white button eyes and a mouth packed with glistening razors.",
-  "When I was six years old and terrified of the dark, my mother sewed me a sock monster named Mr. Ickbarr Bigelsteine to scare the shadows away. At first he only guarded my closet and window. Then he asked for my first baby tooth.",
-  "A Scroll Kaos 3D paper-cutout horror story, told in the first person. Watch until the very end."
+  "When I was six, I was terrified of the dark. So my mother sat down at her sewing machine and stitched me a bedtime friend: a sock monster with big white button eyes, floppy cat ears, striped sock arms and a zigzag grin of sharp cloth teeth. I named him Mister Ickbarr Bigelsteine. Ick, for short.",
+  "Ick kept every monster away. In my dreams, he could even talk. And one night, after I lost my first tooth, he asked me for it.",
+  "That was sixteen years ago. I am twenty-two now. And Ick is hungry again."
  ],
- "credit_long": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (Creepypasta.com, September 2012). This is a shortened, non-graphic retelling in our own words, with original 3D artwork.",
- "hashtags_long": "#horrorstories #ickbarrbigelsteine #scarystories #creepypasta",
- "tags_story": "ickbarr bigelsteine, mr ickbarr bigelsteine, sock monster, tooth monster, stephan d harris, childhood monster, monster under the bed, scary bedtime story, animated horror story, 3d horror story, classic creepypasta",
- "short_title": "He Sewed His Teeth Into a Sock Monster #shorts",
- "short_hook": "When I was six, my mother stitched me a sock monster to scare away the dark. Then he asked for my baby teeth.",
- "short_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. AI narration, original animation.",
- "short_hashtags": "#shorts #horrorstories #ickbarrbigelsteine #scarystories",
+ "credit_long": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris, as published on Creepypasta.com. This is a non-graphic retelling in our own words, with AI narration and original 3D animation by Scroll Kaos.",
+ "hashtags_long": "#horrorstories #creepypasta #scarystories #sockmonster",
+ "tags_story": "ickbarr bigelsteine, ickbarr bigelsteine creepypasta, ick creepypasta, sock monster, sock monster story, creepy doll story, haunted doll, doll horror story, tooth fairy horror, baby teeth horror, nightmare protector, imaginary friend horror, stephan d harris",
+ "short_title": "The Sock Monster That Eats Teeth #shorts",
+ "short_hook": "My mom sewed me a sock monster to keep the monsters away. It worked. But every protector has to eat.",
+ "short_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (as published on Creepypasta.com). AI narration, original animation.",
+ "short_hashtags": "#shorts #horrorstories #creepypasta #scarystories",
  "ig_caption": [
-  "Two big white button eyes and a stitched grin packed with razors—waiting up in my ceiling corner. 🧶🦷",
-  "My mother sewed Ickbarr Bigelsteine out of old socks to protect me from the dark. When I ran out of baby teeth, he showed me what happens if I stop feeding him.",
-  "Now I wear dentures, and my coat pocket feels heavy tonight."
+  "My mom stitched me a sock monster when I was six. Button eyes. Cat ears. A zigzag grin. 🧦🦷",
+  "He kept every nightmare out of my room. All he ever wanted was my teeth.",
+  "Would you have kept feeding Ick?"
  ],
- "ig_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (Creepypasta.com). AI narration, original 3D animation by Scroll Kaos.",
- "ig_hashtags": "#horrorstories #scarystories #creepypasta #ickbarrbigelsteine #sockmonster #toothhorror #horrorreels #scaryreels #animation #3danimation #storytime #latenightstories #scrollkaos",
+ "ig_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (as published on Creepypasta.com). AI narration, original 3D animation by Scroll Kaos.",
+ "ig_hashtags": "#horrorstories #scarystories #creepypasta #sockmonster #creepydoll #hauntedoll #horrorreels #scaryreels #animation #3danimation #storytime #latenightstories #scrollkaos",
  "hindi_caption": [
-  "मेरी छत के कोने में दो सफेद बटन वाली आँखें और तेज़ ब्लेड जैसे दाँतों वाली मुस्कान टँगी है। 🧶🦷",
-  "बचपन में अँधेरे से बचाने के लिए माँ ने पुराने मोज़ों से इक्बार बिगलस्टाइन सिला था। जब मेरे दूध के दाँत खत्म हो गए, तो उसने दिखाया कि खाना बंद करने पर क्या होता है।",
-  "आज मैं नकली दाँत पहनता हूँ, और मेरी जेब फिर भारी है।",
-  "",
-  "स्टीफ़न डी. हैरिस की कहानी \"Ickbarr Bigelsteine\" से प्रेरित (Creepypasta.com)। AI आवाज़, ओरिजिनल 3D एनिमेशन।",
-  "",
-  "क्या आप इक्बार को दाँत खिलाते रहते?"
+  "जब मैं छह साल की थी, मेरी माँ ने मेरे लिए एक मोज़े का राक्षस सिला। 🧦",
+  "बटन जैसी आँखें, बिल्ली जैसे कान, टेढ़ी-मेढ़ी मुस्कान।",
+  "उसने हर बुरे सपने को मेरे कमरे से दूर रखा।",
+  "बदले में उसे बस एक चीज़ चाहिए थी — मेरे दाँत।",
+  "अब मैं बाईस साल की हूँ।",
+  "और वह फिर से भूखा है।",
+  "क्या आप इक को खिलाते रहते?"
  ],
  "facebook": [
-  "When I was six, my mother sewed a mismatched sock monster named Mr. Ickbarr Bigelsteine to guard me from the dark. Inside my dreams, he asked for my baby teeth. Years later, I found out what waited outside my bedroom if I ever stopped feeding him."
+  "When she was six, her mother sewed her a sock monster to scare away the monsters under the bed. His name was Mister Ickbarr Bigelsteine, and he worked. But one night, after she lost her first tooth, he asked for it. Sixteen years later, he is still asking."
  ],
- "facebook_credit": "Our new 3D horror story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (Creepypasta.com). AI narration, original animation.",
+ "facebook_credit": "Our new 3D horror story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (as published on Creepypasta.com). AI narration, original animation by Scroll Kaos.",
  "threads": [
-  "White button eyes. Striped sock limbs. A stitched grin full of razors.",
-  "Never stop feeding Mr. Ickbarr Bigelsteine.",
-  "New Scroll Kaos story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris."
+  "Button eyes. Cat ears. A zigzag grin of cloth teeth.",
+  "He kept the monsters away. All he wanted were her teeth.",
+  "New Scroll Kaos story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. Would you have kept feeding Ick?"
  ],
- "pinterest_title": "Ickbarr Bigelsteine - Sock Monster Horror Story",
- "pinterest_description": "A homemade sock monster stitched to protect a six-year-old from the dark begins demanding teeth in exchange for keeping a nightmare world away. Original 3D horror animation by Scroll Kaos, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (Creepypasta.com). AI narration.",
+ "pinterest_title": "Ickbarr Bigelsteine - Sock Monster 3D Horror Story",
+ "pinterest_description": "A mother sews her daughter a sock monster to keep the nightmares away. It works, but it wants teeth. Original 3D horror animation by Scroll Kaos, inspired by the creepypasta by Stephan D. Harris.",
  "community": {
   "teaser": [
-   "When I was six, my mother stitched me a sock monster out of mismatched scraps.",
-   "Tomorrow's story starts the night I stopped feeding him my baby teeth.",
-   "What would you give to keep the dark outside your door?"
+   "Her mother sewed her a sock monster to keep the monsters away.",
+   "It worked. For sixteen years.",
+   "Tomorrow's story is about what it ate."
   ],
-  "long_first_line": "New story is live: \"Ickbarr Bigelsteine\" 🧶🦷",
-  "long_second_line": "A homemade sock guardian, a nightmare forest under green lightning, and a hunger for teeth.",
-  "short_line": "A sock monster waiting in the ceiling corner asks how much you love him.",
+  "long_first_line": "New story is live: \"Ickbarr Bigelsteine\" 🧦🦷",
+  "long_second_line": "A sock monster, a box of baby teeth, and a promise she can never break.",
+  "short_line": "Every protector has to eat.",
   "poll_options": [
-   "Ickbarr standing upright on the bed in the moonlight",
-   "The nightmare forest under chartreuse lightning",
-   "Noticing the doll growing warm and rearranging the room",
-   "Seeing him perched in the apartment ceiling corner"
+   "Ick standing on the bed in the moonlight",
+   "The rotten green forest",
+   "The parking garage",
+   "Ick on the ceiling"
   ]
  },
  "flags": {
   "top": [
-   "- **Story rights (important):** the story \"Ickbarr Bigelsteine\" was written by **Stephan D. Harris** and published on Creepypasta.com (September 2012). Creepypasta.com states stories remain copyrighted to their authors and may not be narrated or performed without permission. **Get written permission from Stephan D. Harris before publishing or monetising.**",
-   "- The creature design is our own original 3D stitched-sock build following the story's exact description (no copied film/game art)."
+   "- **Story rights (important):** the story is by **Stephan D. Harris** (some podcast pages spell it \"Stephen\"), published on Creepypasta.com. Authors on that site usually keep their rights. **Before you monetise, contact the author and ask about narration rights.** Whether permission is needed, and who can give it, is UNVERIFIED.",
+   "- Ick is an original 3D design built only from the story's own words (button eyes, cat ears, striped socks, green sock half, zigzag grin). No fan art or other video was copied."
   ],
-  "age_restriction": "- Age-restriction risk: dark themes involving scavenging teeth, implied assault in a parking garage (kept completely off-screen with no weapon contact or wounds), and a creepy razor-toothed creature. No blood or gore is shown. YouTube may still age-restrict it (UNVERIFIED).",
+  "age_restriction": "- Age-restriction risk: a creepy doll, a nightmare forest, and an attack that is only implied (\"I had brought a hammer\"); nothing is shown and there is no blood. YouTube may still age-restrict it or limit ads (UNVERIFIED).",
   "bottom": [
-   "- Non-graphic changes: in the original story, the nightmare canopy had graphic body-horror shapes (\"partial embryonic abortions\") and rotting meat, the narrator strangled neighborhood cats for incisors, and attacked a man with a hammer for molars. Here the canopy shapes are softened to hanging pale cocoon silhouettes, animal cruelty is omitted/softened to scavenging in alleys, and the garage encounter cuts to dropped car keys with zero violence, injury, gore, or blood shown.",
-   "- Photosensitive safety: no strobing anywhere; the chartreuse lightning in the nightmare forest is drawn as a single smooth brighten and fade.",
-   "- Estimated word timings: word-by-word times in src/words_*.json are ESTIMATED from exact Kokoro sentence start/end times and are UNVERIFIED.",
-   "- Reel shortening: the Reel keeps every major beat and the ceiling-corner ending, shortening the childhood sleep panic, breakfast scene, and scavenging montage to fit the 2:40-2:55 vertical limit."
+   "- Non-graphic changes: the forest's \"embryonic\" shapes became empty cocoons; the line about hurting neighbourhood cats was removed; the parking-garage attack is never shown (only the man alive from far away, then his dropped keys); swearing was removed.",
+   "- Photosensitive safety: no flashing or strobe; the green lightning is one slow, soft brighten, never repeated fast.",
+   "- The long video is longer than 3 minutes, so it is delivered as part videos (each part under 3:00, cut at a story break). Upload the parts in order and link them in the descriptions.",
+   "- Reel shortening: the Reel keeps every main beat and the ending, but shortens the parents' nights, the school rule, the breakfast scene, the forest description and the high-school years."
   ]
  }
 }

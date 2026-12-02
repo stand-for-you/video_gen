@@ -1,7 +1,7 @@
 {
  "name": "long",
  "fps": 30,
- "total_s": 610.524,
+ "total_s": 583.333,
  "n": 4,
  "max_part_s": 180.0,
  "parts": [
@@ -9,49 +9,49 @@
    "i": 1,
    "of": 4,
    "s": 0.0,
-   "e": 171.592,
-   "secs": 171.592,
+   "e": 172.117,
+   "secs": 172.117,
    "cut_reason": "start",
    "score": 0.0,
    "unit": 0,
    "a": 0,
-   "b": 5148
+   "b": 5164
   },
   {
    "i": 2,
    "of": 4,
-   "s": 171.592,
-   "e": 309.776,
-   "secs": 138.184,
-   "cut_reason": "chapter 'The Night Watch' starts, 0.50s pause, suspense word at the end, the place changes",
-   "score": 9.6,
-   "unit": 39,
-   "a": 5148,
-   "b": 9293
+   "s": 172.117,
+   "e": 303.199,
+   "secs": 131.082,
+   "cut_reason": "chapter 'The Guard' starts, 0.60s pause, the place changes",
+   "score": 8.6,
+   "unit": 35,
+   "a": 5164,
+   "b": 9096
   },
   {
    "i": 3,
    "of": 4,
-   "s": 309.776,
-   "e": 437.973,
-   "secs": 128.197,
-   "cut_reason": "new beat, next line opens a new time, the place changes",
-   "score": 6.74,
-   "unit": 73,
-   "a": 9293,
-   "b": 13139
+   "s": 303.199,
+   "e": 427.953,
+   "secs": 124.754,
+   "cut_reason": "chapter 'He Was Standing' starts, 0.60s pause",
+   "score": 7.4,
+   "unit": 68,
+   "a": 9096,
+   "b": 12839
   },
   {
    "i": 4,
    "of": 4,
-   "s": 437.973,
-   "e": 610.524,
-   "secs": 172.551,
-   "cut_reason": "chapter 'The Price of Safety' starts, 0.50s pause, next line opens a new time, the place changes",
-   "score": 9.8,
-   "unit": 106,
-   "a": 13139,
-   "b": 18316
+   "s": 427.953,
+   "e": 583.333,
+   "secs": 155.38,
+   "cut_reason": "chapter 'Feeding Ick' starts, 0.60s pause, suspense word at the end, next line opens a new time",
+   "score": 10.4,
+   "unit": 101,
+   "a": 12839,
+   "b": 17500
   }
  ]
 }

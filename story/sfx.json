@@ -1,9 +1,0 @@
-[
-  {"match": "razor teeth", "kind": "hiss", "at": "end", "db": -26},
-  {"match": "slammed itself shut", "kind": "thud", "at": "end", "db": -12},
-  {"match": "flicked the switch", "kind": "click", "at": "end", "db": -14},
-  {"match": "green lightning", "kind": "rumble", "at": "start", "db": -18},
-  {"match": "earth-shaking footsteps", "kind": "thud", "at": "end", "db": -12},
-  {"match": "car keys", "kind": "click", "at": "end", "db": -16},
-  {"match": "mouth of razors", "kind": "hiss", "at": "end", "db": -24}
-]

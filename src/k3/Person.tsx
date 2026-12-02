@@ -1,9 +1,12 @@
 import React from 'react';
-import { M, G, PAL, rng, sway, noise1, ss, clamp, lerp, V3 } from './core';
+import { M as MAT, G, PAL, SEG, rng, sway, noise1, ss, clamp, lerp, V3, MatOpt } from './core';
 import { Torch, Lantern, Candle } from './Fx';
 import { Doll } from './Interior';
 import { Ink } from './InkLine';
-// ===== THE 3D PERMANENT CAST BUILDER (engine v0.5). Low-poly, flat shaded (MeshStandardMaterial flatShading) people with a full rig.
+// SMOOTH SHADING. Every material in this file goes through here, so the whole body is smooth-shaded and
+// its facet edges disappear. The world keeps core's flat default - see the note on MatOpt in core.ts.
+const M = (c: string, o: MatOpt = {}) => MAT(c, { ...o, smooth: true });
+// ===== THE 3D PERMANENT CAST BUILDER (engine v0.5). Low-poly, SMOOTH-shaded people with a drawn ink line and a full rig.
 // One builder for every human. A cast member = one P3 spec (src/Cast3D.ts). Face, hair, body and height of a cast member never change;
 // clothes may change only for a story note. Human proportions: adult about 7 heads tall, child bigger head and shorter legs.
 // Facing: a person faces +z at rot 0. Their LEFT side is +x.
@@ -83,9 +86,9 @@ const measures = (s: P3) => {
 };
 // A limb segment: a tapered cylinder with a rounded joint ball at its far end, so an arm or a leg does not end in a hard
 // disc where the next bone starts. 10 sides reads as a rounded limb while still showing flat facets; 6 read as a pencil.
-const Seg: React.FC<{ len: number; r0: number; r1?: number; c: string; n?: number; joint?: boolean }> = ({ len, r0, r1, c, n = 10, joint = true }) => (<>
+const Seg: React.FC<{ len: number; r0: number; r1?: number; c: string; n?: number; joint?: boolean }> = ({ len, r0, r1, c, n = SEG.limb, joint = true }) => (<>
   <mesh position={[0, -len / 2, 0]} material={M(c)}><cylinderGeometry args={[r1 ?? r0 * 0.85, r0, len, n]} /></mesh>
-  {joint && <mesh position={[0, -len, 0]} material={M(c)} scale={(r1 ?? r0 * 0.85) * 1.02}><icosahedronGeometry args={[1, 1]} /></mesh>}
+  {joint && <mesh position={[0, -len, 0]} material={M(c)} scale={(r1 ?? r0 * 0.85) * 1.02}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>}
 </>);
 // THE HAND. A hand is the part that gives away a cheap model, because it sits at the end of a long straight arm where the
 // eye lands. The palm is a squashed ball, not a slab; the fingers are tapered cylinders that splay slightly and curl from
@@ -98,9 +101,9 @@ const Hand: React.FC<{ s: P3; R: number; curl: number; side: 1 | -1; hold?: Hold
       const len = R * (1.08 - Math.abs(k) * 0.1);            // the middle fingers are the long ones
       return (
         <group key={i} position={[k * R * 0.42, -R * 1.85, 0]} rotation={[-curl * 1.15, 0, -k * 0.06]}>
-          <mesh position={[0, -len / 2, 0]} material={M(s.skin)}><cylinderGeometry args={[R * 0.15, R * 0.19, len, 6]} /></mesh>
+          <mesh position={[0, -len / 2, 0]} material={M(s.skin)}><cylinderGeometry args={[R * 0.15, R * 0.19, len, SEG.finger]} /></mesh>
           <group position={[0, -len, 0]} rotation={[-curl * 0.9, 0, 0]}>
-            <mesh position={[0, -len * 0.34, 0]} material={M(s.skin)}><cylinderGeometry args={[R * 0.13, R * 0.15, len * 0.68, 6]} /></mesh>
+            <mesh position={[0, -len * 0.34, 0]} material={M(s.skin)}><cylinderGeometry args={[R * 0.13, R * 0.15, len * 0.68, SEG.finger]} /></mesh>
             <mesh position={[0, -len * 0.68, 0]} material={M(s.skin)} scale={R * 0.13}><icosahedronGeometry args={[1, 1]} /></mesh>
           </group>
         </group>
@@ -108,7 +111,7 @@ const Hand: React.FC<{ s: P3; R: number; curl: number; side: 1 | -1; hold?: Hold
     }) : <mesh position={[0, -R * 2.2, 0]} rotation={[-curl, 0, 0]} scale={[R * 0.9, R * 0.62, R * 0.3]} material={M(s.skin)}><icosahedronGeometry args={[1, 1]} /></mesh>}
     {/* thumb: forward and across the palm, not out to the side */}
     <group position={[side * R * 0.78, -R * 1.15, R * 0.28]} rotation={[-0.5, 0, side * 0.75]}>
-      <mesh position={[0, -R * 0.42, 0]} material={M(s.skin)}><cylinderGeometry args={[R * 0.15, R * 0.2, R * 0.84, 6]} /></mesh>
+      <mesh position={[0, -R * 0.42, 0]} material={M(s.skin)}><cylinderGeometry args={[R * 0.15, R * 0.2, R * 0.84, SEG.finger]} /></mesh>
       <mesh position={[0, -R * 0.84, 0]} material={M(s.skin)} scale={R * 0.15}><icosahedronGeometry args={[1, 1]} /></mesh>
     </group>
     {hold && hold !== 'none' && <HeldItem k={hold} t={t} R={R} seed={seed} />}
@@ -153,7 +156,7 @@ const Face: React.FC<{ s: P3; hr: number; e: Expr; t: number; seed: number; jaw:
     <group>
       <mesh scale={[hr * 0.86, hr * 1.02, hr * 0.88]} position={[0, hr * 0.04, 0]} material={M(s.skin)}><icosahedronGeometry args={[1, 2]} /></mesh>
       <mesh scale={[hr * 0.66 * jw, hr * 0.5 * jl, hr * 0.7]} position={[0, -hr * 0.42 * jl, hr * 0.12]} material={M(s.stubble || s.beard ? mix(s.skin, s.hair, s.beard ? 0.7 : 0.25) : s.skin)}><icosahedronGeometry args={[1, 2]} /></mesh>
-      {[-1, 1].map((k) => <mesh key={'ear' + k} position={[k * hr * 0.82, 0, -hr * 0.05]} scale={[hr * 0.1, hr * 0.24, hr * 0.17]} material={M(s.skin)}><icosahedronGeometry args={[1, 1]} /></mesh>)}
+      {[-1, 1].map((k) => <mesh key={'ear' + k} position={[k * hr * 0.82, 0, -hr * 0.05]} scale={[hr * 0.1, hr * 0.24, hr * 0.17]} material={M(s.skin)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>)}
       {/* eyes */}
       {gh && [-1, 1].map((k) => <group key={'ge' + k} position={[k * eyeX, eyeY, eyeZ - hr * 0.04]}>
         <mesh scale={[hr * (s.ghost === 'child' ? 0.3 : 0.26), hr * (s.ghost === 'child' ? 0.3 : 0.28), hr * 0.12]} material={G('#030305')}><icosahedronGeometry args={[1, 1]} /></mesh>
@@ -162,7 +165,7 @@ const Face: React.FC<{ s: P3; hr: number; e: Expr; t: number; seed: number; jaw:
         <mesh position={[k * hr * 0.06, -hr * 0.7, hr * 0.02]} material={M('#1a1a22')}><boxGeometry args={[hr * 0.06, hr * 0.5, hr * 0.03]} /></mesh>
       </group>)}
       {!gh && [-1, 1].map((k) => <group key={'eye' + k} position={[k * eyeX, eyeY, eyeZ]}>
-        <mesh position={[0, hr * 0.03, -hr * 0.04]} scale={[hr * 0.2, hr * 0.12, hr * 0.06]} material={M(mix(s.skin, '#000000', 0.18))}><icosahedronGeometry args={[1, 0]} /></mesh>
+        <mesh position={[0, hr * 0.03, -hr * 0.04]} scale={[hr * 0.2, hr * 0.12, hr * 0.06]} material={M(mix(s.skin, '#000000', 0.18))}><icosahedronGeometry args={[1, 1]} /></mesh>
         <group scale={[1, eo, 1]}>
           <mesh scale={[hr * 0.2, hr * 0.14, hr * 0.07]} material={M('#efeade')}><icosahedronGeometry args={[1, 1]} /></mesh>
           <mesh position={[0, 0, hr * 0.05]} scale={[hr * 0.095, hr * 0.095, hr * 0.035]} material={M(s.eyeC || '#3a2414')}><icosahedronGeometry args={[1, 1]} /></mesh>
@@ -170,26 +173,31 @@ const Face: React.FC<{ s: P3; hr: number; e: Expr; t: number; seed: number; jaw:
           {detail && <mesh position={[hr * 0.025, hr * 0.03, hr * 0.075]} scale={hr * 0.012} material={G('#ffffff')}><icosahedronGeometry args={[1, 0]} /></mesh>}
         </group>
         {/* brow */}
-        {!gh && <mesh position={[k * hr * 0.02, hr * (0.2 + 0.07 * x.bi), hr * 0.04]} rotation={[0, 0, k * (x.ba * 0.45)]} scale={[1, s.brow ?? 1, 1]} material={M(s.hairStyle === 'greyshort' ? mix(s.hair, '#555', 0.3) : s.hair)}><boxGeometry args={[hr * 0.4, hr * 0.075, hr * 0.07]} /></mesh>}
+        {!gh && <mesh position={[k * hr * 0.02, hr * (0.2 + 0.07 * x.bi), hr * 0.04]} rotation={[0, 0, k * (x.ba * 0.45)]} scale={[hr * 0.2, hr * 0.037 * (s.brow ?? 1), hr * 0.035]} material={M(s.hairStyle === 'greyshort' ? mix(s.hair, '#555', 0.3) : s.hair)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>}
       </group>)}
-      {/* nose */}
-      <mesh position={[0, -hr * 0.1, hr * 0.88]} rotation={[-0.25, Math.PI / 4, 0]} scale={[s.nose === 'broad' ? 1.4 : s.nose === 'button' || s.nose === 'small' ? 0.75 : 1, s.nose === 'hook' ? 1.25 : 1, 1]} material={M(mix(s.skin, '#5a2a1a', 0.08))}><coneGeometry args={[hr * 0.11, hr * 0.3, 4]} /></mesh>
+      {/* NOSE: a rounded bridge, a ball tip and two nostril wings. The old one was a 4-sided cone turned 45 degrees -
+          a paper dart stuck to the face, and the single sharpest corner on the whole model. */}
+      <group position={[0, -hr * 0.05, hr * 0.78]} scale={[s.nose === 'broad' ? 1.35 : s.nose === 'button' || s.nose === 'small' ? 0.78 : 1, s.nose === 'hook' ? 1.2 : 1, 1]}>
+        <mesh position={[0, hr * 0.12, hr * 0.02]} scale={[hr * 0.055, hr * 0.16, hr * 0.08]} material={M(mix(s.skin, '#5a2a1a', 0.05))}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
+        <mesh position={[0, -hr * 0.06, hr * 0.1]} scale={[hr * 0.085, hr * 0.075, hr * 0.1]} material={M(mix(s.skin, '#5a2a1a', 0.08))}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
+        {[-1, 1].map((k) => <mesh key={'nw' + k} position={[k * hr * 0.075, -hr * 0.08, hr * 0.05]} scale={[hr * 0.045, hr * 0.045, hr * 0.055]} material={M(mix(s.skin, '#5a2a1a', 0.12))}><icosahedronGeometry args={[1, SEG.small]} /></mesh>)}
+      </group>
       {/* mouth: dark opening + lips; smile bends the corners */}
       <group position={[0, -hr * 0.45, hr * 0.78]}>
-        <mesh scale={[x.mw, 1, 1]} material={G('#1a0a0a')}><boxGeometry args={[hr * 0.3, hr * (0.035 + 0.3 * mo), hr * 0.04]} /></mesh>
+        <mesh scale={[hr * 0.15 * x.mw, hr * (0.018 + 0.15 * mo), hr * 0.02]} material={G('#1a0a0a')}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
         {mo > 0.35 && <mesh position={[0, hr * (0.015 + 0.13 * mo), hr * 0.015]} material={M('#e8e2d0')}><boxGeometry args={[hr * 0.24 * x.mw, hr * 0.04, hr * 0.03]} /></mesh>}
-        <mesh position={[0, hr * (0.03 + 0.15 * mo), hr * 0.02]} material={M(lip)}><boxGeometry args={[hr * 0.32 * x.mw, hr * 0.035, hr * 0.04]} /></mesh>
-        <mesh position={[0, -hr * (0.03 + 0.15 * mo), hr * 0.02]} material={M(lip)}><boxGeometry args={[hr * 0.28 * x.mw, hr * 0.045, hr * 0.04]} /></mesh>
-        {[-1, 1].map((k) => <mesh key={k} position={[k * hr * 0.16 * x.mw, hr * 0.03 * x.sm, hr * 0.02]} rotation={[0, 0, -k * x.sm * 0.6]} material={M(lip)}><boxGeometry args={[hr * 0.06, hr * 0.03, hr * 0.04]} /></mesh>)}
+        <mesh position={[0, hr * (0.03 + 0.15 * mo), hr * 0.02]} scale={[hr * 0.16 * x.mw, hr * 0.018, hr * 0.02]} material={M(lip)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
+        <mesh position={[0, -hr * (0.03 + 0.15 * mo), hr * 0.02]} scale={[hr * 0.14 * x.mw, hr * 0.023, hr * 0.02]} material={M(lip)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
+        {[-1, 1].map((k) => <mesh key={k} position={[k * hr * 0.16 * x.mw, hr * 0.03 * x.sm, hr * 0.02]} rotation={[0, 0, -k * x.sm * 0.6]} scale={[hr * 0.03, hr * 0.015, hr * 0.02]} material={M(lip)}><icosahedronGeometry args={[1, SEG.small]} /></mesh>)}
       </group>
       {s.ghost === 'grin' || s.ghost === 'child' ? <group position={[0, -hr * 0.45, hr * 0.74]}>
         <mesh material={G('#0a0608')}><boxGeometry args={[hr * (s.ghost === 'grin' ? 0.78 : 0.5), hr * 0.26, hr * 0.06]} /></mesh>
         {Array.from({ length: s.ghost === 'grin' ? 12 : 8 }, (_, i) => { const n = s.ghost === 'grin' ? 6 : 4, k2 = i % n, row = i < n ? 1 : -1; const xx = (k2 - (n - 1) / 2) * hr * (s.ghost === 'grin' ? 0.13 : 0.12); return <mesh key={i} position={[xx, row * hr * 0.07, hr * 0.04]} material={M('#e8e4d4')}><boxGeometry args={[hr * 0.1, hr * 0.11, hr * 0.03]} /></mesh>; })}
         {Array.from({ length: s.ghost === 'grin' ? 5 : 3 }, (_, i) => <mesh key={'l' + i} position={[(i - 2) * hr * 0.13, 0, hr * 0.06]} material={M('#0a0608')}><boxGeometry args={[hr * 0.02, hr * 0.26, hr * 0.02]} /></mesh>)}
       </group> : null}
-      {s.stache && <mesh position={[0, -hr * 0.3, hr * 0.84]} material={M(s.hair)}><boxGeometry args={[hr * 0.42, hr * 0.08, hr * 0.06]} /></mesh>}
+      {s.stache && <mesh position={[0, -hr * 0.3, hr * 0.84]} scale={[hr * 0.21, hr * 0.04, hr * 0.035]} material={M(s.hair)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>}
       {s.freckles && detail && Array.from({ length: 8 }, (_, i) => <mesh key={'fr' + i} position={[(i < 4 ? -1 : 1) * hr * (0.25 + q() * 0.2), -hr * (0.08 + q() * 0.12), hr * 0.78]} scale={hr * 0.018} material={M('#9a6a4a')}><icosahedronGeometry args={[1, 0]} /></mesh>)}
-      {s.glasses && <group position={[0, eyeY, eyeZ + hr * 0.08]}>{[-1, 1].map((k) => <mesh key={k} position={[k * eyeX, 0, 0]} material={M('#2a2622', { m: 0.6 })}><torusGeometry args={[hr * 0.16, hr * 0.018, 4, 10]} /></mesh>)}<mesh material={M('#2a2622')}><boxGeometry args={[hr * 0.2, hr * 0.025, hr * 0.02]} /></mesh></group>}
+      {s.glasses && <group position={[0, eyeY, eyeZ + hr * 0.08]}>{[-1, 1].map((k) => <mesh key={k} position={[k * eyeX, 0, 0]} material={M('#2a2622', { m: 0.6 })}><torusGeometry args={[hr * 0.16, hr * 0.018, 8, 20]} /></mesh>)}<mesh material={M('#2a2622')}><boxGeometry args={[hr * 0.2, hr * 0.025, hr * 0.02]} /></mesh></group>}
       <Hair s={s} hr={hr} t={t} seed={seed} />
     </group>
   );
@@ -199,27 +207,31 @@ const Hair: React.FC<{ s: P3; hr: number; t: number; seed: number }> = ({ s, hr,
   const c = s.hair; const st = s.hairStyle; const q = rng(seed * 7 + 3); const sw = sway(t, 3.5, 0.04, seed);
   if (st === 'bald') return null;
   const cap = <mesh position={[0, hr * 0.38, -hr * 0.1]} scale={[hr * 0.9, hr * (st === 'slick' || st === 'short' || st === 'greyshort' ? 0.72 : 0.8), hr * 0.95]} material={M(c)}><icosahedronGeometry args={[1, 2]} /></mesh>;
-  const fringe = <mesh position={[0, hr * 0.66, hr * 0.38]} rotation={[0.45, 0, 0]} scale={[hr * 0.74, hr * 0.17, hr * 0.38]} material={M(c)}><icosahedronGeometry args={[1, 1]} /></mesh>;
-  if (st === 'cap') return <group>{cap}<mesh position={[0, hr * 0.62, 0]} material={M('#202838')}><cylinderGeometry args={[hr * 0.86, hr * 0.92, hr * 0.42, 8]} /></mesh><mesh position={[0, hr * 0.44, hr * 0.62]} rotation={[0.2, 0, 0]} material={M('#121620')}><boxGeometry args={[hr * 1.2, hr * 0.05, hr * 0.6]} /></mesh></group>;
+  const fringe = <mesh position={[0, hr * 0.66, hr * 0.38]} rotation={[0.45, 0, 0]} scale={[hr * 0.74, hr * 0.17, hr * 0.38]} material={M(c)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>;
+  if (st === 'cap') return <group>{cap}<mesh position={[0, hr * 0.62, 0]} material={M('#202838')}><cylinderGeometry args={[hr * 0.86, hr * 0.92, hr * 0.42, SEG.torso]} /></mesh><mesh position={[0, hr * 0.44, hr * 0.5]} rotation={[1.37, 0, 0]} material={M('#121620')}><cylinderGeometry args={[hr * 0.66, hr * 0.66, hr * 0.05, SEG.torso, 1, false, -Math.PI / 2, Math.PI]} /></mesh></group>;
   if (st === 'hood') return <mesh position={[0, hr * 0.12, -hr * 0.18]} scale={[hr * 1.08, hr * 1.12, hr * 1.1]} material={M(s.topC)}><icosahedronGeometry args={[1, 1]} /></mesh>;
-  const spikes = st === 'messy' ? Array.from({ length: 11 }, (_, i) => { const a = q() * Math.PI * 2, el = 0.25 + q() * 0.9; return <mesh key={'sp' + i} position={[Math.cos(a) * hr * 0.6 * Math.cos(el), hr * (0.3 + 0.6 * Math.sin(el)), Math.sin(a) * hr * 0.6 * Math.cos(el) - hr * 0.05]} rotation={[Math.sin(a) * 1.1 + sw, 0, -Math.cos(a) * 1.1]} material={M(c)}><coneGeometry args={[hr * 0.16, hr * 0.5, 4]} /></mesh>; }) : null;
+  const spikes = st === 'messy' ? Array.from({ length: 11 }, (_, i) => { const a = q() * Math.PI * 2, el = 0.25 + q() * 0.9; return <mesh key={'sp' + i} position={[Math.cos(a) * hr * 0.6 * Math.cos(el), hr * (0.3 + 0.6 * Math.sin(el)), Math.sin(a) * hr * 0.6 * Math.cos(el) - hr * 0.05]} rotation={[Math.sin(a) * 1.1 + sw, 0, -Math.cos(a) * 1.1]} material={M(c)}><coneGeometry args={[hr * 0.16, hr * 0.5, SEG.cone]} /></mesh>; }) : null;
   const long = (st === 'long' || st === 'wavy') ? <group rotation={[sw * 0.5, 0, 0]}>
-    <mesh position={[0, -hr * 0.55, -hr * 0.52]} rotation={[0.12, 0, 0]} material={M(c)}><boxGeometry args={[hr * 1.6, hr * 2.0, hr * 0.42]} /></mesh>
-    {[-1, 1].map((k) => <mesh key={k} position={[k * hr * 0.78, -hr * 0.45, hr * 0.05]} rotation={[0, 0, k * 0.08]} material={M(c)}><boxGeometry args={[hr * 0.26, hr * 1.6, hr * 0.6]} /></mesh>)}
+    {/* the back mass and two front locks as rounded volumes. As boxes these were three flat slabs hung off the head. */}
+    <mesh position={[0, -hr * 0.5, -hr * 0.5]} rotation={[0.12, 0, 0]} scale={[hr * 0.82, hr * 1.04, hr * 0.26]} material={M(c)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
+    {[-1, 1].map((k) => <mesh key={k} position={[k * hr * 0.74, -hr * 0.42, hr * 0.02]} rotation={[0, 0, k * 0.08]} scale={[hr * 0.16, hr * 0.84, hr * 0.3]} material={M(c)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>)}
   </group> : null;
   const bun = st === 'bun' ? <mesh position={[0, hr * 0.7, -hr * 0.62]} scale={hr * 0.36} material={M(c)}><icosahedronGeometry args={[1, 2]} /></mesh> : null;
-  const tails = st === 'pigtails' ? [-1, 1].map((k) => <group key={k} position={[k * hr * 0.88, hr * 0.15, -hr * 0.15]} rotation={[sw, 0, k * 0.3]}><mesh position={[0, -hr * 0.55, 0]} material={M(c)}><coneGeometry args={[hr * 0.24, hr * 1.2, 5]} /></mesh></group>) : null;
-  const ribbons = (s.acc || []).includes('redRibbons') ? [-1, 1].map((k) => <group key={'rb' + k} position={[k * hr * 0.85, hr * (st === 'pigtails' ? 0.15 : 0.35), -hr * 0.25]}>{[-1, 1].map((j) => <mesh key={j} position={[0, 0, j * hr * 0.12]} rotation={[j * 0.5, 0, 0]} material={M(PAL.red)}><boxGeometry args={[hr * 0.08, hr * 0.16, hr * 0.2]} /></mesh>)}</group>) : null;
+  const tails = st === 'pigtails' ? [-1, 1].map((k) => <group key={k} position={[k * hr * 0.88, hr * 0.15, -hr * 0.15]} rotation={[sw, 0, k * 0.3]}><mesh position={[0, -hr * 0.55, 0]} material={M(c)}><coneGeometry args={[hr * 0.24, hr * 1.2, SEG.cone]} /></mesh></group>) : null;
+  const ribbons = (s.acc || []).includes('redRibbons') ? [-1, 1].map((k) => <group key={'rb' + k} position={[k * hr * 0.85, hr * (st === 'pigtails' ? 0.15 : 0.35), -hr * 0.25]}>{[-1, 1].map((j) => <mesh key={j} position={[0, 0, j * hr * 0.12]} rotation={[j * 0.5, 0, 0]} scale={[hr * 0.04, hr * 0.08, hr * 0.1]} material={M(PAL.red)}><icosahedronGeometry args={[1, SEG.small]} /></mesh>)}</group>) : null;
   return <group>{cap}{st !== 'slick' && st !== 'greyshort' && fringe}{spikes}{long}{bun}{tails}{ribbons}</group>;
 };
 // ---- full person
-export type PersonP = { s: P3; at?: V3; rot?: number; far?: boolean; t: number; pose?: Pose; pose2?: Pose; at2?: number; blend?: number; expr?: Expr; hold?: Hold; holdL?: Hold; look?: [number, number]; seed?: number; speed?: number; travel?: boolean; tremble?: number; rig?: Partial<Rig>; detail?: boolean; side?: number; scale?: number; ink?: number };
-export const Person: React.FC<PersonP> = ({ s, at = [0, 0, 0], rot = 0, far = false, t, pose = 'idle', pose2, at2 = 1, blend = 0.6, expr = 'calm', hold, holdL, look, seed = 1, speed, travel, tremble, rig, detail = true, side, scale = 1, ink = 3.2 }) => {
+export type PersonP = { s: P3; at?: V3; rot?: number; far?: boolean; t: number; pose?: Pose; pose2?: Pose; at2?: number; blend?: number; expr?: Expr; hold?: Hold; holdL?: Hold; look?: [number, number]; seed?: number; speed?: number; travel?: boolean; tremble?: number; rig?: Partial<Rig>; detail?: boolean; side?: number; scale?: number; ink?: number; talk?: number };
+export const Person: React.FC<PersonP> = ({ s, at = [0, 0, 0], rot = 0, far = false, t, pose = 'idle', pose2, at2 = 1, blend = 0.6, expr = 'calm', hold, holdL, look, seed = 1, speed, travel, tremble, rig, detail = true, side, scale = 1, ink = 3.2, talk = 0 }) => {
   const m = measures(s); const legH = m.hipY;
   let R = poseRig(pose, t, { speed, seed, travel, legH, tremble, side });
   if (pose2) R = blendRig(R, poseRig(pose2, t, { speed, seed, travel, legH, tremble, side }), ss((t - at2) / blend));
   if (rig) R = { ...R, ...rig };
   if (look) { R.hdY += look[0]; R.hdX += look[1]; }
+  // LIP SYNC: `talk` is the jaw opening for this instant, from src/k3/Lips.ts via the player (v.lip). It takes the
+  // WIDER of the two, so a scream or a pose that already opens the mouth is never closed by a quiet moment in the line.
+  if (talk > 0) R.jaw = Math.max(R.jaw, talk);
   const thigh = m.hipY * 0.5, shin = m.hipY * 0.46, lr = m.limbR;
   const coatLong = ['coat', 'raincoat'].includes(s.top), dress = s.top === 'dress' || s.top === 'shift';
   const skirt = s.bottom === 'skirtLong' || s.bottom === 'dressKnee' || dress;
@@ -235,9 +247,13 @@ export const Person: React.FC<PersonP> = ({ s, at = [0, 0, 0], rot = 0, far = fa
         <Seg len={thigh} r0={lr * 1.45} r1={lr * 1.15} c={legC} />
         <group position={[0, -thigh, 0]} rotation={[kn, 0, 0]}>
           <Seg len={shin} r0={lr * 1.1} r1={lr * 0.85} c={legC} />
-          {s.bottom === 'dressKnee' && <mesh position={[0, -shin * 0.82, 0]} material={M('#d8d0bc')}><cylinderGeometry args={[lr * 0.95, lr * 0.95, shin * 0.3, 12]} /></mesh>}
+          {s.bottom === 'dressKnee' && <mesh position={[0, -shin * 0.82, 0]} material={M('#d8d0bc')}><cylinderGeometry args={[lr * 0.95, lr * 0.95, shin * 0.3, SEG.neck]} /></mesh>}
           <group position={[0, -shin, 0]} rotation={[-kn * 0.3 + ft, 0, 0]}>
-            {s.ghost ? <group><mesh position={[0, -m.H * 0.018, m.H * 0.022]} material={M(s.skin)}><boxGeometry args={[lr * 2.0, m.H * 0.035, m.H * 0.1]} /></mesh>{[-1, 0, 1].map((i) => <mesh key={i} position={[i * lr * 0.6, -m.H * 0.028, m.H * 0.068]} material={M(s.skin)}><boxGeometry args={[lr * 0.5, m.H * 0.018, m.H * 0.02]} /></mesh>)}</group>
+            {s.ghost ? <group>
+                {/* the ghosts go barefoot, so the foot is a real shape with toes, not a plank with three tabs */}
+                <mesh position={[0, -m.H * 0.018, m.H * 0.022]} scale={[lr * 1.0, m.H * 0.018, m.H * 0.05]} material={M(s.skin)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
+                {[-1, 0, 1].map((i) => <mesh key={i} position={[i * lr * 0.6, -m.H * 0.026, m.H * 0.066]} scale={[lr * 0.26, m.H * 0.011, m.H * 0.013]} material={M(s.skin)}><icosahedronGeometry args={[1, SEG.small]} /></mesh>)}
+              </group>
               : <group>
                 {/* shoe: a sole, a rounded toe and a heel - a single box reads as a brick on the end of the leg */}
                 <mesh position={[0, -m.H * 0.022, m.H * 0.028]} material={M(shoe)}><boxGeometry args={[lr * 2.2, m.H * 0.04, m.H * 0.12]} /></mesh>
@@ -260,8 +276,8 @@ export const Person: React.FC<PersonP> = ({ s, at = [0, 0, 0], rot = 0, far = fa
         <Seg len={m.uArm} r0={lr * 1.25} r1={lr * 1.05} c={s.topC} />
         <group position={[0, -m.uArm, 0]} rotation={[-el, 0, 0]}>
           <Seg len={m.lArm} r0={lr * 1.0} r1={lr * 0.8} c={sleeveLong ? s.topC : s.skin} />
-          {!sleeveLong && <mesh position={[0, -0.02, 0]} material={M(s.topC)}><cylinderGeometry args={[lr * 1.2, lr * 1.2, 0.05, 12]} /></mesh>}
-          {s.acc?.includes('redThread') && <mesh position={[0, -m.lArm + lr * 0.4, 0]} rotation={[Math.PI / 2, 0, 0]} material={M(PAL.red)}><torusGeometry args={[lr * 1.05, lr * 0.16, 3, 8]} /></mesh>}
+          {!sleeveLong && <mesh position={[0, -0.02, 0]} material={M(s.topC)}><cylinderGeometry args={[lr * 1.2, lr * 1.2, 0.05, SEG.band]} /></mesh>}
+          {s.acc?.includes('redThread') && <mesh position={[0, -m.lArm + lr * 0.4, 0]} rotation={[Math.PI / 2, 0, 0]} material={M(PAL.red)}><torusGeometry args={[lr * 1.05, lr * 0.16, 6, 16]} /></mesh>}
           <group position={[0, -m.lArm, 0]}><Hand s={s} R={lr * 0.85} curl={h && h !== 'none' ? 1 : R.hand} side={k} hold={h} t={t} seed={seed + (k > 0 ? 10 : 0)} detail={detail} far={far} /></group>
         </group>
       </group>
@@ -274,21 +290,23 @@ export const Person: React.FC<PersonP> = ({ s, at = [0, 0, 0], rot = 0, far = fa
     <group position={[at[0], at[1], at[2]]} rotation={[0, rot, 0]} scale={scale}>
       <group position={[R.x, m.hipY + R.y + float, R.z]} rotation={[R.rx, R.ry, R.rz]}>
         {/* hips */}
-        <mesh material={M(skirt ? (dress ? s.topC : s.botC) : s.botC)}><cylinderGeometry args={[m.waist * 1.0, m.hipW * 1.5, m.H * 0.08, 14]} /></mesh>
+        <mesh material={M(skirt ? (dress ? s.topC : s.botC) : s.botC)}><cylinderGeometry args={[m.waist * 1.0, m.hipW * 1.5, m.H * 0.08, SEG.torso]} /></mesh>
         {Leg(1)}{Leg(-1)}
-        {skirt && <mesh position={[0, -skirtLen / 2, 0]} material={M(dress ? s.topC : s.botC)}><cylinderGeometry args={[m.hipW * 1.55, m.hipW * 2.3, skirtLen, 16, 1, true]} /></mesh>}
-        {coatLong && <mesh position={[0, -m.hipY * 0.28, 0]} material={M(s.topC, { side: 'double' })}><cylinderGeometry args={[m.waist * 1.1, m.hipW * 2.25, m.hipY * 0.62, 16, 1, true]} /></mesh>}
+        {skirt && <mesh position={[0, -skirtLen / 2, 0]} material={M(dress ? s.topC : s.botC)}><cylinderGeometry args={[m.hipW * 1.55, m.hipW * 2.3, skirtLen, SEG.skirt, 1, true]} /></mesh>}
+        {coatLong && <mesh position={[0, -m.hipY * 0.28, 0]} material={M(s.topC, { side: 'double' })}><cylinderGeometry args={[m.waist * 1.1, m.hipW * 2.25, m.hipY * 0.62, SEG.skirt, 1, true]} /></mesh>}
         {/* spine -> chest */}
         <group rotation={[R.spX, R.spY, R.spZ]}>
           <group scale={[br, 1, br]}>
-            <mesh position={[0, torsoH / 2, 0]} scale={[1, 1, 0.62]} material={M(s.topC)}><cylinderGeometry args={[m.shW * 0.98, m.waist, torsoH, 14]} /></mesh>
-            <mesh position={[0, torsoH - m.H * 0.012, 0]} scale={[1, 0.3, 0.62]} material={M(s.topC)}><icosahedronGeometry args={[m.shW * 0.98, 2]} /></mesh>
+            <mesh position={[0, torsoH / 2, 0]} scale={[1, 1, 0.62]} material={M(s.topC)}><cylinderGeometry args={[m.shW * 0.98, m.waist, torsoH, SEG.torso]} /></mesh>
+            <mesh position={[0, torsoH - m.H * 0.012, 0]} scale={[1, 0.3, 0.62]} userData={{ noInk: true }} material={M(s.topC)}><icosahedronGeometry args={[m.shW * 0.98, SEG.head]} /></mesh>
+            {/* collarbones: the structure that tells a chest from a tube. Inside the silhouette, so they carry no line. */}
+            {detail && !far && [-1, 1].map((k) => <mesh key={'cl' + k} position={[k * m.shW * 0.4, torsoH * 0.9, m.shW * 0.44]} rotation={[0, 0, k * 0.24]} scale={[m.shW * 0.3, m.shW * 0.055, m.shW * 0.07]} userData={{ noInk: true }} material={M(mix(s.topC, '#ffffff', 0.07))}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>)}
             {/* front details: collar V, buttons, pockets, belt */}
             {!far && <mesh position={[0, torsoH * 0.86, m.shW * 0.5]} rotation={[0.2, 0, Math.PI / 4]} material={M(s.inner || mix(s.topC, '#ffffff', 0.3))}><boxGeometry args={[m.shW * 0.42, m.shW * 0.42, 0.01]} /></mesh>}
             {detail && !far && ['shirt', 'workshirt', 'cardigan', 'coat', 'raincoat', 'uniform', 'jacket'].includes(s.top) && [0.25, 0.45, 0.65].map((y, i) => <mesh key={i} position={[0, torsoH * y, m.shW * 0.56]} material={M(mix(s.topC, '#000000', 0.45))}><boxGeometry args={[0.018, 0.018, 0.01]} /></mesh>)}
             {detail && !far && (s.top === 'workshirt' || s.top === 'uniform') && [-1, 1].map((k) => <mesh key={k} position={[k * m.shW * 0.45, torsoH * 0.68, m.shW * 0.52]} material={M(mix(s.topC, '#000000', 0.2))}><boxGeometry args={[m.shW * 0.36, m.shW * 0.3, 0.012]} /></mesh>)}
             {!far && (s.top === 'cardigan' || s.top === 'jacket' || coatLong) && [-1, 1].map((k) => <mesh key={'lap' + k} position={[k * m.shW * 0.2, torsoH * 0.5, m.shW * 0.57]} material={M(mix(s.topC, '#000000', 0.25))}><boxGeometry args={[0.02, torsoH * 0.95, 0.012]} /></mesh>)}
-            {!skirt && !coatLong && <mesh position={[0, m.H * 0.01, 0]} scale={[1, 1, 0.68]} material={M('#2a1e16')}><cylinderGeometry args={[m.waist * 1.04, m.waist * 1.04, m.H * 0.022, 14]} /></mesh>}
+            {!skirt && !coatLong && <mesh position={[0, m.H * 0.01, 0]} scale={[1, 1, 0.68]} material={M('#2a1e16')}><cylinderGeometry args={[m.waist * 1.04, m.waist * 1.04, m.H * 0.022, SEG.band]} /></mesh>}
             {s.acc?.includes('apron') && <mesh position={[0, torsoH * 0.15, m.shW * 0.55]} material={M(s.accC || '#c8bca0')}><boxGeometry args={[m.shW * 1.2, torsoH * 0.9, 0.01]} /></mesh>}
             {s.acc?.includes('badge') && <mesh position={[m.shW * 0.45, torsoH * 0.7, m.shW * 0.58]} material={M('#c8a850', { m: 0.7, r: 0.3 })}><octahedronGeometry args={[0.03, 0]} /></mesh>}
           </group>
@@ -297,17 +315,24 @@ export const Person: React.FC<PersonP> = ({ s, at = [0, 0, 0], rot = 0, far = fa
           {Arm(1)}{Arm(-1)}
           {/* neck + head */}
           <group position={[0, torsoH, 0]}>
-            <mesh position={[0, m.neck / 2, 0]} material={M(s.skin)}><cylinderGeometry args={[m.H * 0.024, m.H * 0.028, m.neck * 1.3, 12]} /></mesh>
+            <mesh position={[0, m.neck / 2, 0]} material={M(s.skin)}><cylinderGeometry args={[m.H * 0.024, m.H * 0.028, m.neck * 1.3, SEG.neck]} /></mesh>
             <group position={[0, m.neck + m.headR * 0.95, 0]} rotation={[R.hdX, R.hdY, R.hdZ]}>
               <Face s={s} hr={m.headR} e={expr} t={t} seed={seed} jaw={R.jaw} detail={detail && !far} far={far} />
               {s.acc?.includes('hat') && <group position={[0, m.headR * 0.75, -m.headR * 0.05]}><mesh material={M(s.accC || '#3a2c20')}><cylinderGeometry args={[m.headR * 1.5, m.headR * 1.5, m.headR * 0.08, 10]} /></mesh><mesh position={[0, m.headR * 0.32, 0]} material={M(s.accC || '#3a2c20')}><cylinderGeometry args={[m.headR * 0.82, m.headR * 0.92, m.headR * 0.62, 8]} /></mesh></group>}
             </group>
           </group>
         </group>
+        {/* THE SATCHEL. The strap used to be one box 29 cm THICK, which read as a plank nailed across the chest - the
+            hardest shape left on the hero once everything else had been rounded. It is now two thin straps lying ON the
+            body, front and back, and a bag with rounded corners and a flap. */}
         {s.acc?.includes('satchel') && <group>
-          <mesh position={[0, torsoH * 0.52, 0]} rotation={[0, 0, 0.72]} material={M(s.accC || '#7a5a36')}><boxGeometry args={[0.07, m.shW * 3.4, m.shW * 1.45]} /></mesh>
-          <mesh position={[m.hipW * 2.0, torsoH * 0.06, m.shW * 0.35]} material={M(s.accC || '#7a5a36')}><boxGeometry args={[m.H * 0.13, m.H * 0.11, m.H * 0.05]} /></mesh>
-          <mesh position={[m.hipW * 2.0, torsoH * 0.1, m.shW * 0.4]} material={M(mix(s.accC || '#7a5a36', '#000000', 0.25))}><boxGeometry args={[m.H * 0.134, m.H * 0.045, m.H * 0.052]} /></mesh>
+          {[1, -1].map((f) => (
+            <mesh key={'st' + f} position={[0, torsoH * 0.5, f * m.shW * 0.54]} rotation={[0, 0, f * 0.68]} material={M(s.accC || '#7a5a36')}>
+              <boxGeometry args={[m.shW * 0.26, m.shW * 3.1, m.shW * 0.1]} />
+            </mesh>
+          ))}
+          <mesh position={[m.hipW * 1.9, torsoH * 0.08, m.shW * 0.3]} scale={[m.H * 0.062, m.H * 0.052, m.H * 0.026]} material={M(s.accC || '#7a5a36')}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
+          <mesh position={[m.hipW * 1.9, torsoH * 0.13, m.shW * 0.33]} scale={[m.H * 0.064, m.H * 0.022, m.H * 0.028]} material={M(mix(s.accC || '#7a5a36', '#000000', 0.25))}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
         </group>}
       </group>
     </group>

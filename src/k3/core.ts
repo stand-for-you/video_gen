@@ -18,19 +18,43 @@ export const rng = (seed: number) => { let s = (Math.floor(seed * 9301 + 49297) 
 export const noise1 = (x: number, seed = 1) => { const i = Math.floor(x), f = x - i; const h = (n: number) => rng(n * 7919 + seed * 104729)() * 2 - 1; const s = f * f * (3 - 2 * f); return h(i) * (1 - s) + h(i + 1) * s; };
 // fire / candle flicker 0..1, smooth (no jumps)
 export const flick = (t: number, seed = 1, depth = 0.3) => 1 - depth * (0.5 + 0.5 * noise1(t * 7, seed)) * (0.6 + 0.4 * (0.5 + 0.5 * noise1(t * 17, seed + 3)));
+// ===== SMOOTHNESS (engine v0.5). How round a curved thing is allowed to look, in ONE place.
+// The look is low-poly and flat-shaded, which means facets are wanted - but a facet should be a SMALL plane catching its
+// own light, not a slab. A 6-sided arm reads as a pencil and a 4-sided nose reads as a paper dart; both were real faults.
+// Raise these numbers to soften the whole cast at once, lower them if a render ever gets too heavy.
+// (`head`/`ball`/`small` are icosahedron SUBDIVISIONS, not side counts: 0 = 20 faces, 1 = 80, 2 = 320, 3 = 1280.)
+// Smooth shading removes the facets ON the surface; these numbers remove them from the OUTLINE, which is still a
+// polygon however the faces are lit. Both are needed: smooth shading alone leaves a visibly many-sided edge.
+export const SEG = {
+  limb: 18,     // arms, legs - the long tapered bones
+  torso: 26,    // chest and hips: the widest curves on the body, so they show faceting first
+  skirt: 30,    // skirts and long coats: a wide thin cone shows every side
+  neck: 20,
+  finger: 10,
+  band: 24,     // belts, cuffs, collars - rings seen edge-on
+  cone: 12,     // hair spikes, pigtails
+  head: 3,      // the skull and the hair cap: the roundest things on screen, and the most looked at
+  ball: 2,      // joints, the nose, lips, brows - anything small and round
+  small: 1,     // pupils, freckles, fingertips: too small on screen to pay for more
+} as const;
 export const deg = Math.PI / 180;
 export type V3 = [number, number, number];
 
 // ===== MATERIAL LAW: every model = MeshStandardMaterial with flatShading: true (low-poly faceted look). Cached by key.
 const MC = new Map<string, THREE.Material>();
-export type MatOpt = { e?: string; ei?: number; r?: number; m?: number; op?: number; side?: 'double'; fog?: boolean };
+// `smooth: true` = interpolated vertex normals, so a curved surface reads as ONE continuous curve with no visible
+// facet edges. THIS, not the segment count, is what makes an edge disappear: under flat shading every face stays a
+// visible plane however many of them there are, so raising sides from 14 to 40 just gives 40 smaller visible facets.
+// Bodies (people, the creature) are smooth. The world - planks, rocks, trees, houses - stays FLAT on purpose: faceted
+// scenery is the channel's look, and a smooth rock looks like plastic.
+export type MatOpt = { e?: string; ei?: number; r?: number; m?: number; op?: number; side?: 'double'; fog?: boolean; smooth?: boolean };
 const q50 = (x: number) => Math.round(Math.max(0, Math.min(1, x)) * 50) / 50; // opacity in 2 % steps: small material cache, invisible steps
 export const M = (color: string, o: MatOpt = {}): THREE.MeshStandardMaterial => {
   if (o.op != null) o = { ...o, op: q50(o.op) };
   const k = color + JSON.stringify(o);
   let m = MC.get(k) as THREE.MeshStandardMaterial;
   if (!m) {
-    m = new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: o.r ?? 0.92, metalness: o.m ?? 0, emissive: o.e || '#000000', emissiveIntensity: o.ei ?? 1, transparent: o.op != null && o.op < 1, opacity: o.op ?? 1, side: o.side ? THREE.DoubleSide : THREE.FrontSide, fog: o.fog ?? true });
+    m = new THREE.MeshStandardMaterial({ color, flatShading: !o.smooth, roughness: o.r ?? 0.92, metalness: o.m ?? 0, emissive: o.e || '#000000', emissiveIntensity: o.ei ?? 1, transparent: o.op != null && o.op < 1, opacity: o.op ?? 1, side: o.side ? THREE.DoubleSide : THREE.FrontSide, fog: o.fog ?? true });
     MC.set(k, m);
   }
   return m;

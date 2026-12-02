@@ -237,6 +237,11 @@ def _ts(t):
 def write(name, show=False):
     fps = _fps()
     units, total = load_units(name)
+    # the long video runs past the narration: the 20 s end screen. The parts must cover the WHOLE picture, so the
+    # total is the shot list's length when that is longer than the audio (otherwise the last part drops the end screen).
+    sp = 'src/shots_%s.json' % name
+    if os.path.exists(sp):
+        total = max(total, json.load(open(sp, encoding='utf-8'))['frames'] / float(fps))
     parts = plan(total, units, load_sets(name, fps))
     for p in parts:
         p['a'] = int(round(p['s'] * fps))

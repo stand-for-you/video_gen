@@ -51,11 +51,9 @@ def gate_one(name: str) -> int:
     need = MIN_SPM['reel'] if name.startswith('reel') else MIN_SPM['long']
     chk('pictures per minute', spm >= need, '%.1f' % spm, '>= %.0f' % need)
 
-    CARD_SETS = ('end', 'qcard', 'rqcard')
-    body = [s for s in S if s.get('set') not in CARD_SETS] or S
-    lens = [(s['e'] - s['s']) / fps for s in S]
-    blens = [(s['e'] - s['s']) / fps for s in body]
-    chk('longest shot', max(blens) <= MAX_SHOT_S, '%.1fs' % max(blens), '<= %.1f s' % MAX_SHOT_S)
+    # the 20 s end screen and the one-still question cards are planned holds, not shots (channel policy section 4)
+    lens = [(s['e'] - s['s']) / fps for s in S if s.get('set') not in ('end', 'qcard', 'rqcard')]
+    chk('longest shot', max(lens) <= MAX_SHOT_S, '%.1fs' % max(lens), '<= %.1f s' % MAX_SHOT_S)
 
     # the hook: the teaser must keep moving
     teaser = J.get('teaser')

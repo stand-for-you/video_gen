@@ -230,6 +230,95 @@ for f, w in (('Stage3.tsx', 'every shot'), ('Lab3.tsx', 'the kit lab')):
     ok('antialias: true' in src_f, '%s renders with antialiasing (no jagged edges)' % w)
     ok('setInkResolution' in src_f, '%s tells the ink line how tall the frame is' % w)
 
+# ---------------------------------------------------------------- 9. smoothness
+print('9. smoothness (small facets, not slabs)')
+core = read(os.path.join(ENG, 'src', 'k3', 'core.ts'))
+ok('export const SEG' in core, 'how round things are allowed to look lives in ONE table (SEG)')
+import re as _re
+_seg = dict(_re.findall(r'(\w+):\s*(\d+),', core[core.find('export const SEG'):core.find('} as const;')]))
+ok(int(_seg.get('limb', 0)) >= 12, 'limbs are at least 12-sided (6 reads as a pencil)')
+ok(int(_seg.get('torso', 0)) >= 16, 'the torso is at least 16-sided')
+for f in ('Person.tsx', 'Creature.tsx'):
+    src_f = read(os.path.join(ENG, 'src', 'k3', f))
+    ok('SEG' in src_f, '%s takes its segment counts from SEG' % f)
+    # A body part built as a box is the fault this section exists to stop. Boxes are still CORRECT for flat things -
+    # a strap, a shoe sole, a tooth, a button, a pocket, a lapel, a held book - so the count is capped as a canary
+    # rather than banned outright. If this fails, something round was built out of a box again.
+    cap = 20 if f == 'Person.tsx' else 10
+    ok(src_f.count('boxGeometry') <= cap, '%s builds round things out of round shapes (%d boxes, cap %d)'
+       % (f, src_f.count('boxGeometry'), cap))
+person = read(os.path.join(ENG, 'src', 'k3', 'Person.tsx'))
+ok('coneGeometry args={[hr * 0.11, hr * 0.3, 4]}' not in person, 'the nose is no longer a 4-sided cone')
+ok('noInk: true' in person, 'parts inside the silhouette are excluded from the ink line')
+
+# ---------------------------------------------------------------- 10. the surface is smooth
+print('10. smooth surfaces (no facet edges on a body)')
+core = read(os.path.join(ENG, 'src', 'k3', 'core.ts'))
+ok('smooth?: boolean' in core, 'the material can be smooth-shaded')
+ok('flatShading: !o.smooth' in core, 'flat shading is OFF when smooth is asked for')
+for f in ('Person.tsx', 'Creature.tsx'):
+    src_f = read(os.path.join(ENG, 'src', 'k3', f))
+    ok('smooth: true' in src_f, '%s shades every body material smooth' % f)
+# the world must NOT follow: faceted scenery is the channel's look
+for f in ('World.tsx', 'Nature.tsx', 'Build.tsx'):
+    src_f = read(os.path.join(ENG, 'src', 'k3', f))
+    ok('smooth: true' not in src_f, '%s keeps the flat faceted look' % f)
+
+# ---------------------------------------------------------------- 11. lip sync
+print('11. lip sync (the mouth moves with the words)')
+lips = read(os.path.join(ENG, 'src', 'k3', 'Lips.ts'))
+ok('export const jawAt' in lips, 'word times turn into a jaw opening')
+ok('export const speakerAt' in lips, 'the speaker is known, so only one person talks at a time')
+pl = read(os.path.join(ENG, 'src', 'Player3.tsx'))
+ok('jawAt(words' in pl and 'lip:' in pl, 'the player hands the jaw to the set as v.lip')
+ok('talk?: number' in read(os.path.join(ENG, 'src', 'k3', 'Person.tsx')), 'a person can be told to talk')
+for w in ('src/words_long.json', 'src/words_reel.json'):
+    ok(os.path.exists(os.path.join(ENG, w)), '%s exists so the build never breaks before tools/words.py has run' % w)
+
+# ---------------------------------------------------------------- 12. background music
+print('12. background music under the narration')
+mx = read(os.path.join(HERE, 'mix.py'))
+ok('THE PAD' in mx and 'THE BELLS' in mx, 'the bed has a pad and bell notes, not only a drone')
+ok("story/music.json" in mx, 'the bed is configurable (level, duck, key, bells, pulse)')
+ok('story/music.wav' in mx, 'a track of your own replaces the synth bed')
+ok('MDUCK' in mx and 'duck = 1 - MDUCK' in mx, 'the music ducks under speech')
+
+# ---------------------------------------------------------------- 13. the cloud finishes the job
+print('13. the cloud retries what breaks, and publishes what it made')
+wf2 = read(os.path.join(ENG, '.github', 'workflows', 'compile.yml'))
+rp = read(os.path.join(ENG, 'ci', 'render_part.sh'))
+ok('for ATTEMPT in 1 2 3' in rp, 'a render job retries itself three times before giving up')
+ok('C=1' in rp, 'a retry drops concurrency, so an out-of-memory runner can still finish')
+ok('--missing' in read(os.path.join(ENG, 'ci', 'plan.py')), 'ci/plan.py can list the chunks that are missing')
+ok('repair:' in wf2, 'there is a repair job')
+ok("needs.render.result == 'failure'" in wf2, 'the repair job runs ONLY when a render job failed')
+ok('needs: [plan, render, repair]' in wf2, 'assemble waits for the repair job')
+ok("needs.repair.result == 'success'" in wf2, 'assemble proceeds when the repair filled the gaps')
+ok('release:' in wf2 and 'gh release' in wf2, 'there is a release job')
+ok('contents: write' in wf2, 'the workflow may write a release')
+ok('gh release upload "$TAG"' in wf2 and '--clobber' in wf2, 'a re-run updates the same release instead of failing')
+ok('TAG="$PREFIX"' in wf2, 'the release is tagged with the video name')
+for kind in ('final/*.mp4', 'final/*.jpg', 'final/*.srt', 'final/*.md'):
+    ok(kind in wf2, 'the release carries %s' % kind)
+
+# ---------------------------------------------------------------- 14. the technique law
+print('14. the technique law (every video leaves the plugin smarter)')
+REFS = os.path.join(os.path.dirname(ENG), 'references')
+tech = read(os.path.join(REFS, 'techniques.md'))
+ok(bool(tech), 'references/techniques.md exists')
+ok('method, never the asset' in tech.lower(), 'it says method, never the asset')
+for head in ('**Problem**', '**Method**', '**Numbers**', '**Check**', '**From**'):
+    ok(head in tech, 'the entry format has a %s field' % head.strip('*'))
+# the seeded entries: a place, a creature, a ghost, and light. These are the four things every horror story needs.
+for topic in ('Building a place', 'Making a creature frightening', 'Making a ghost read as a ghost', 'Making a dark scene readable'):
+    ok(topic in tech, 'a method is written down for: %s' % topic)
+pol = read(os.path.join(REFS, 'channel-policy.md'))
+ok('1E. THE TECHNIQUE LAW' in pol, 'the law is in the channel policy')
+ok(pol.count('## 1C.') == 1 and pol.count('## 1E.') == 1, 'no two policies share a number')
+sk = read(os.path.join(os.path.dirname(ENG), 'SKILL.md'))
+ok('techniques.md' in sk, 'the workflow points at the library')
+ok('Harvest the method' in sk, 'the workflow has a harvest step at the end')
+
 print()
 if FAILS:
     print('SELFTEST: FAIL (%d)' % len(FAILS))

@@ -1,717 +1,715 @@
 1
-00:00:00,000 --> 00:00:03,641
-Something is clinging to the ceiling above
-my bed.
+00:00:00,000 --> 00:00:02,394
+There is something on my ceiling.
 
 2
-00:00:03,661 --> 00:00:07,983
-Its stitched grin is packed with
-glistening razors.
+00:00:02,414 --> 00:00:06,864
+It hangs in the corner of my dark
+apartment, with two
 
 3
-00:00:08,003 --> 00:00:12,162
-Big white button eyes stare down without
-blinking.
+00:00:06,884 --> 00:00:11,616
+white button eyes, and a grin of sharp
+white teeth.
 
 4
-00:00:12,182 --> 00:00:16,109
-My mother sewed him from old socks when I
-was six.
+00:00:11,636 --> 00:00:13,041
+"How much do you love me?"
 
 5
-00:00:16,129 --> 00:00:17,745
-"How much do you love me?"
+00:00:13,061 --> 00:00:15,328
+It asks me that every night.
 
 6
-00:00:17,765 --> 00:00:22,082
-Tonight my heavy coat holds the only thing
-he wants.
+00:00:15,348 --> 00:00:21,604
+My mother sewed it for me when I was six
+years old, to keep the monsters away.
 
 7
-00:00:22,102 --> 00:00:23,874
-Let us go back to the beginning.
+00:00:21,624 --> 00:00:23,495
+And it did keep them away.
 
 8
-00:00:24,374 --> 00:00:27,911
-When I was six years old, I feared the
-dark.
+00:00:23,515 --> 00:00:25,101
+But it was never free.
 
 9
-00:00:27,931 --> 00:00:32,083
-Even today, blackness still makes my heart
-race.
+00:00:25,121 --> 00:00:30,782
+It always wanted something from me, and
+tonight, it is hungry again.
 
 10
-00:00:32,103 --> 00:00:36,462
-Back then, I could not survive a single
-night alone.
+00:00:30,802 --> 00:00:32,824
+What does a sock monster eat?
 
 11
-00:00:36,482 --> 00:00:40,328
-I cried for my parents to check beneath my
-bed.
+00:00:32,844 --> 00:00:34,607
+Let us go back to the beginning.
 
 12
-00:00:40,348 --> 00:00:45,112
-They searched inside my closet for
-monsters waiting to eat me.
+00:00:35,207 --> 00:00:39,497
+When I was six years old, I was terrified
+of the dark.
 
 13
-00:00:45,132 --> 00:00:49,408
-Even with a warm nightlight, dark shapes
-still moved.
+00:00:39,517 --> 00:00:40,667
+I still am.
 
 14
-00:00:49,428 --> 00:00:55,433
-Strange pale faces pressed close against
-my bedroom windowpane.
+00:00:40,687 --> 00:00:46,401
+Every night, I cried out for my mom or dad
+to check under my bed,
 
 15
-00:00:55,453 --> 00:00:59,863
-My parents insisted it was only a trick of
-shadows.
+00:00:46,421 --> 00:00:52,586
+and inside my closet, for the monster that
+was waiting to eat me.
 
 16
-00:00:59,883 --> 00:01:03,505
-Yet I felt sure the monsters would grab me
-asleep.
+00:00:52,606 --> 00:00:58,382
+Even with my night light on, I saw dark
+shapes moving in the corners
 
 17
-00:01:03,525 --> 00:01:09,523
-Most nights I hid deep beneath my quilt
-until exhaustion won.
+00:00:58,402 --> 00:01:03,435
+of my room, and strange faces looking in
+at my window.
 
 18
-00:01:09,543 --> 00:01:13,141
-Other nights, pure terror took over
-completely.
+00:01:03,455 --> 00:01:09,519
+My parents told me it was just a bad
+dream, or a trick of the light.
 
 19
-00:01:13,161 --> 00:01:17,601
-I sprinted screaming into my parents'
-bedroom down the hall.
+00:01:09,539 --> 00:01:14,958
+But I knew that the second I fell asleep,
+the bad things would get me.
 
 20
-00:01:17,621 --> 00:01:22,023
-My cries woke up both my brother and my
-little sister.
+00:01:14,978 --> 00:01:20,801
+Most nights, I hid under the blanket until
+I was too tired to be scared.
 
 21
-00:01:22,043 --> 00:01:26,161
-After an ordeal like that, nobody got any
-rest.
+00:01:20,821 --> 00:01:26,201
+But some nights, I panicked so badly that
+I ran screaming into my
 
 22
-00:01:26,181 --> 00:01:31,619
-After one terrible night, my parents
-finally ran out of patience.
+00:01:26,221 --> 00:01:31,885
+parents' room, and woke up my brother and
+my little sister too.
 
 23
-00:01:31,639 --> 00:01:35,867
-Logic could not fix a child's fear, so
-they got clever.
+00:01:31,905 --> 00:01:36,536
+After a night like that, nobody in our
+house slept again.
 
 24
-00:01:36,367 --> 00:01:40,932
-My mother decided to stitch together a
-bedtime guardian.
+00:01:36,556 --> 00:01:41,269
+And after one very bad night, my parents
+had had enough.
 
 25
-00:01:40,952 --> 00:01:45,714
-She pulled out her sewing machine and
-piled up old scraps.
+00:01:41,289 --> 00:01:45,110
+You cannot argue a six year old out of her
+fears.
 
 26
-00:01:45,734 --> 00:01:50,812
-She sewed mismatched socks into a strange
-little companion.
+00:01:45,130 --> 00:01:46,429
+They had to be clever.
 
 27
-00:01:50,832 --> 00:01:56,134
-I named him Mister Ickbarr Bigelsteine, or
-Ick for short.
+00:01:47,029 --> 00:01:48,941
+It was my mother's idea.
 
 28
-00:01:56,154 --> 00:02:00,968
-Mom called him a sock monster built to
-scare nightmares away.
+00:01:48,961 --> 00:01:54,505
+She gathered a big pile of old fabric and
+socks, sat down at her
 
 29
-00:02:00,988 --> 00:02:05,881
-Even looking back, he was genuinely
-unsettling to look at.
+00:01:54,525 --> 00:02:00,171
+sewing machine, and stitched together my
+new bedtime friend.
 
 30
-00:02:05,901 --> 00:02:10,152
-He had the stitched-together frame of a
-patchwork gremlin.
+00:02:00,191 --> 00:02:03,670
+I named him Mister Ickbarr Bigelsteine.
 
 31
-00:02:10,172 --> 00:02:14,913
-Two big white button eyes sat below floppy
-cat ears.
+00:02:03,690 --> 00:02:05,047
+Ick, for short.
 
 32
-00:02:14,933 --> 00:02:18,964
-His long limbs came from my sister's
-striped socks.
+00:02:05,067 --> 00:02:09,353
+He was a sock monster, my mother said,
+made to keep me
 
 33
-00:02:18,984 --> 00:02:24,020
-Half his bulbous face was green from my
-brother's football sock.
+00:02:09,373 --> 00:02:14,030
+safe at night by scaring all the other
+monsters away.
 
 34
-00:02:24,040 --> 00:02:29,245
-Across his mouth, Mom sewed white cloth in
-a sharp zigzag.
+00:02:14,050 --> 00:02:15,338
+And he was creepy.
 
 35
-00:02:29,265 --> 00:02:33,536
-It formed a wide grin of jagged fabric
-teeth.
+00:02:15,358 --> 00:02:19,539
+Even now, I cannot believe my mom thought
+him up.
 
 36
-00:02:33,556 --> 00:02:38,410
-The moment Mom handed him over, I loved
-him at once.
+00:02:19,559 --> 00:02:23,460
+He looked like a stitched together little
+gremlin,
 
 37
-00:02:38,430 --> 00:02:43,281
-After sunset, Ickbarr never left my side
-for a second.
+00:02:23,480 --> 00:02:27,674
+with big white button eyes, and floppy cat
+ears.
 
 38
-00:02:43,301 --> 00:02:47,359
-He hated sunlight and squirmed when packed
-for school.
+00:02:27,694 --> 00:02:33,422
+His arms and legs were my sister's black
+and white striped socks.
 
 39
-00:02:47,379 --> 00:02:51,092
-So I kept him hidden indoors until dusk
-fell.
+00:02:33,442 --> 00:02:38,989
+Half of his face was green, cut from my
+brother's tall football sock.
 
 40
-00:02:51,592 --> 00:02:55,934
-Every night at bedtime, Ick knew where
-monsters hid.
+00:02:39,009 --> 00:02:41,304
+His head was big and round.
 
 41
-00:02:55,954 --> 00:03:00,649
-I set him down facing whichever corner
-felt coldest.
+00:02:41,324 --> 00:02:45,975
+And for a mouth, my mother sewed a strip
+of white cloth
 
 42
-00:03:00,669 --> 00:03:04,945
-If claws scratched the closet, Ick blocked
-the door.
-
-43
-00:03:04,965 --> 00:03:10,081
-If dark shapes tapped the glass, I pressed
-him against the window.
-
-44
-00:03:10,101 --> 00:03:14,918
-If a beast growled beneath the box spring,
-under went Ick.
-
-45
-00:03:14,938 --> 00:03:20,321
-Sometimes the monsters waited inside my
-dreams instead.
-
-46
-00:03:20,341 --> 00:03:23,954
-We stepped into my nightmare world
-together for hours.
-
-47
-00:03:23,974 --> 00:03:28,331
-Together we chased off creeping ghouls and
-dark shapes.
-
-48
-00:03:28,351 --> 00:03:32,331
-Best of all, inside dreams, Ick could
-speak.
-
-49
-00:03:32,351 --> 00:03:33,967
-"How much do you love me?"
-
-50
-00:03:33,987 --> 00:03:35,181
-"More than anything."
-
-51
-00:03:35,681 --> 00:03:40,275
-One night in a dream, my first baby tooth
-fell out.
-
-52
-00:03:40,295 --> 00:03:44,612
-Ick leaned closer and asked for a strange
-favor.
-
-53
-00:03:44,632 --> 00:03:46,092
-"Can I have your tooth?"
-
-54
-00:03:46,112 --> 00:03:47,548
-"Why do you want it?"
-
-55
-00:03:47,568 --> 00:03:49,405
-"To help me kill the bad things."
-
-56
-00:03:49,425 --> 00:03:54,505
-Next morning at breakfast, Mom asked where
-my tooth went.
-
-57
-00:03:54,525 --> 00:03:59,172
-The tooth fairy had searched beneath my
-pillow and found nothing.
-
-58
-00:03:59,192 --> 00:04:02,587
-I told her I gave the tooth to Ickbarr.
-
-59
-00:04:02,607 --> 00:04:07,437
-Mom simply shrugged and went back to
-feeding my little sister.
-
-60
-00:04:07,457 --> 00:04:11,740
-From then on, every baby tooth went
-straight to Ick.
-
-61
-00:04:11,760 --> 00:04:15,741
-He always thanked me and whispered that he
-loved me.
-
-62
-00:04:15,761 --> 00:04:20,116
-Eventually I ran out of baby teeth
-altogether.
-
-63
-00:04:20,136 --> 00:04:24,436
-I was also growing too old to keep playing
-with dolls.
-
-64
-00:04:24,456 --> 00:04:28,606
-So I left Ick sitting up on my wooden
-bookshelf.
-
-65
-00:04:28,626 --> 00:04:33,291
-He gathered quiet dust while my attention
-drifted elsewhere.
-
-66
-00:04:33,311 --> 00:04:38,158
-Yet the moment I forgot him, the
-nightmares came back worse.
-
-67
-00:04:38,178 --> 00:04:42,145
-Soon those horrors spilled out into my
-waking life.
-
-68
-00:04:42,645 --> 00:04:47,130
-Shadows seemed to crouch in every bush
-along the street.
-
-69
-00:04:47,150 --> 00:04:51,767
-One late evening biking home, panic
-gripped me again.
-
-70
-00:04:51,787 --> 00:04:56,281
-I swore a pack of rabid dogs chased my
-back tire.
-
-71
-00:04:56,301 --> 00:05:00,272
-I burst inside the house and ran up to my
-room.
-
-72
-00:05:00,292 --> 00:05:04,766
-Something impossible waited there in the
-pale moonlight.
-
-73
-00:05:04,786 --> 00:05:09,756
-Standing fully upright on my bed was
-Ickbarr Bigelsteine.
-
-74
-00:05:09,776 --> 00:05:14,228
-At first I thought exhaustion was playing
-tricks again.
-
-75
-00:05:14,248 --> 00:05:19,550
-My trembling hand reached sideways for the
-bedroom light switch.
-
-76
-00:05:19,570 --> 00:05:22,192
-I flicked the switch up and down.
-
-77
-00:05:22,212 --> 00:05:23,687
-Nothing changed.
-
-78
-00:05:23,707 --> 00:05:29,361
-Darkness swallowed the corners as cold
-fear locked my chest.
-
-79
-00:05:29,381 --> 00:05:33,257
-I backed slowly toward the hallway door
-behind me.
-
-80
-00:05:33,277 --> 00:05:38,772
-My eyes stayed pinned on Ick's tall
-silhouette across the mattress.
-
-81
-00:05:38,792 --> 00:05:43,507
-My outstretched fingers finally grazed the
-brass doorknob.
-
-82
-00:05:43,527 --> 00:05:47,182
-Just then, the heavy door slammed itself
-shut.
-
-83
-00:05:47,202 --> 00:05:50,747
-It locked me inside absolute pitch
-blackness.
-
-84
-00:05:50,767 --> 00:05:55,270
-I stood frozen without breathing in the
-crushing silence.
-
-85
-00:05:55,290 --> 00:05:59,913
-After an endless chill, a shrill familiar
-voice spoke.
-
-86
-00:05:59,933 --> 00:06:02,768
-"You stopped feeding me, so why should I
-protect you?"
-
-87
-00:06:02,788 --> 00:06:04,359
-"Protect me from what?"
-
-88
-00:06:04,379 --> 00:06:06,518
-I barely managed to whisper.
-
-89
-00:06:06,538 --> 00:06:07,858
-"Let me show you."
-
-90
-00:06:07,878 --> 00:06:09,102
-Everything vanished.
-
-91
-00:06:09,602 --> 00:06:14,013
-I blinked once, and my bedroom disappeared
-completely.
-
-92
-00:06:14,033 --> 00:06:17,969
-It was not quite hell, yet it felt close
-enough.
-
-93
-00:06:17,989 --> 00:06:22,570
-I stood inside a rotting forest choked
-with thick fog.
-
-94
-00:06:22,590 --> 00:06:28,240
-Twisted pale shapes hung motionless from
-the dead canopy above.
-
-95
-00:06:28,260 --> 00:06:33,937
-Dark carnivorous insects swarmed across
-the ground at my feet.
-
-96
-00:06:33,957 --> 00:06:37,849
-Sickly green lightning tore across the
-black sky.
-
-97
-00:06:37,869 --> 00:06:43,961
-Far in the distance, something inhuman let
-out an agonizing scream.
-
-98
-00:06:43,981 --> 00:06:48,471
-My head throbbed so hard that hot tears
-spilled down.
-
-99
-00:06:48,491 --> 00:06:52,575
-Then Ickbarr's voice echoed inside my
-skull.
-
-100
-00:06:52,595 --> 00:06:55,263
-"This is what your reality would become
-without me."
-
-101
-00:06:55,283 --> 00:07:00,110
-Earth-shaking footsteps began pounding
-closer through the trees.
-
-102
-00:07:00,130 --> 00:07:02,240
-"I am the only one who can stop it."
-
-103
-00:07:02,260 --> 00:07:07,736
-Something massive halted right behind my
-back, breathing hot air.
-
-104
-00:07:07,756 --> 00:07:09,709
-"Bring me what I need, and I will."
-
-105
-00:07:09,729 --> 00:07:13,645
-I jolted awake in my bed before turning
-around.
-
-106
-00:07:13,665 --> 00:07:17,473
-My heart hammered violently inside my
-chest.
-
-107
-00:07:17,973 --> 00:07:22,006
-The next day I raided my parents' hall
-closet.
-
-108
-00:07:22,026 --> 00:07:26,568
-Inside a box sat my brother's saved baby
+00:02:45,995 --> 00:02:50,096
+in a zigzag, into a wide grin of sharp
 teeth.
 
-109
-00:07:26,588 --> 00:07:30,343
-I dumped every single tooth out for
-Ickbarr.
+43
+00:02:50,116 --> 00:02:51,517
+I loved him at once.
 
-110
-00:07:30,363 --> 00:07:35,247
-Almost immediately, the waking horrors
-vanished completely.
+44
+00:02:52,117 --> 00:02:55,608
+From then on, Ick never left my side.
 
-111
-00:07:35,267 --> 00:07:39,377
-Life felt almost normal again for a little
-while.
+45
+00:02:55,628 --> 00:02:57,319
+After dark, that is.
 
-112
-00:07:39,397 --> 00:07:43,789
-Yet every few weeks, dark shadows crept
-back closer.
+46
+00:02:57,339 --> 00:03:03,719
+Ick did not like the sun, and he got upset
+if I tried to take him to school.
 
-113
-00:07:43,809 --> 00:07:47,379
-So I sneaked into my sister's bedroom at
-night.
+47
+00:03:03,739 --> 00:03:05,043
+That was fine.
 
-114
-00:07:47,399 --> 00:07:51,170
-I snatched the baby teeth meant for the
-tooth fairy.
+48
+00:03:05,063 --> 00:03:11,661
+I only needed him at night, to keep the
+bogeymen away, and he was very good at it.
 
-115
-00:07:51,190 --> 00:07:56,730
-Other nights I scavenged sharp animal
-teeth in dark alleys.
+49
+00:03:11,681 --> 00:03:18,352
+Every bedtime, Ick told me where the
+monsters were hiding, and I put him there.
 
-116
-00:07:56,750 --> 00:08:01,635
-I bought shark tooth necklaces and chipped
-old bicuspids.
+50
+00:03:18,372 --> 00:03:22,516
+If something was in the closet, Ick
+blocked the door.
 
-117
-00:08:01,655 --> 00:08:05,381
-I offered anything to keep that green
-forest away.
+51
+00:03:22,536 --> 00:03:27,999
+If something scratched at my window, Ick
+was pressed against the glass.
 
-118
-00:08:05,401 --> 00:08:10,631
-Meanwhile, Ickbarr began moving around
-whenever I left home.
+52
+00:03:28,019 --> 00:03:32,855
+If a big hairy beast was under my bed,
+under the bed he went.
 
-119
-00:08:10,651 --> 00:08:16,253
-He rearranged my desk and pinned extra
-curtains over glass.
+53
+00:03:33,455 --> 00:03:37,557
+Sometimes, the monsters hid inside my
+dreams.
 
-120
-00:08:16,273 --> 00:08:20,932
-Worse still, his stitched body was
-becoming lifelike.
+54
+00:03:37,577 --> 00:03:40,993
+So Ick came with me, into my nightmares.
 
-121
-00:08:20,952 --> 00:08:25,542
-In dim light, his jagged cloth teeth
-glistened wetly.
+55
+00:03:41,013 --> 00:03:42,176
+It was fun.
 
-122
-00:08:25,562 --> 00:08:29,785
-When my hand brushed him, his fabric felt
-warm.
+56
+00:03:42,196 --> 00:03:46,815
+Together, we spent hours chasing off
+ghouls and demons.
 
-123
-00:08:29,805 --> 00:08:34,097
-He terrified me, yet I never dared destroy
-him.
+57
+00:03:46,835 --> 00:03:52,142
+And the best part was, in my dreams, Ick
+could really talk.
 
-124
-00:08:34,117 --> 00:08:38,415
-I knew exactly what waited behind the
-curtain if I did.
-
-125
-00:08:38,435 --> 00:08:42,608
-So I collected teeth through high school
-and college.
-
-126
-00:08:42,628 --> 00:08:46,215
-The more I feared, the hungrier Ickbarr
-became.
-
-127
-00:08:46,715 --> 00:08:51,456
-I am twenty-two now, with a steady job and
-apartment.
-
-128
-00:08:51,476 --> 00:08:55,361
-On my nightstand sits a full set of
-dentures.
-
-129
-00:08:55,381 --> 00:08:59,377
-Almost a month has passed since Ick's last
-meal.
-
-130
-00:08:59,397 --> 00:09:04,199
-The creeping shadows are crowding around
-my life once more.
-
-131
-00:09:04,219 --> 00:09:09,446
-Tonight after work, I walked through a
-concrete parking garage.
-
-132
-00:09:09,466 --> 00:09:14,314
-Near a pillar, a tired man fumbled with
-his car keys.
-
-133
-00:09:14,334 --> 00:09:18,862
-His teeth were stained yellow from coffee
-and cigarettes.
-
-134
-00:09:18,882 --> 00:09:23,128
-His keys dropped onto concrete with a
-metallic ring.
-
-135
-00:09:23,148 --> 00:09:28,364
-Stubborn molars never give up easily, even
-with a hammer.
-
-136
-00:09:28,384 --> 00:09:32,298
-Minutes later, I walked out with heavy
-pockets.
-
-137
-00:09:32,318 --> 00:09:36,726
-Back inside my dark apartment, he was
-already waiting.
-
-138
-00:09:36,746 --> 00:09:40,586
-Perched high in the ceiling corner hung
-Ickbarr.
-
-139
-00:09:40,606 --> 00:09:46,100
-Two bright white eyes stared down above a
-mouth of razors.
-
-140
-00:09:46,120 --> 00:09:47,736
+58
+00:03:52,162 --> 00:03:53,567
 "How much do you love me?"
 
-141
-00:09:47,756 --> 00:09:49,387
-He asks softly.
+59
+00:03:53,587 --> 00:03:54,761
+he would ask.
 
-142
-00:09:49,407 --> 00:09:50,939
+60
+00:03:54,781 --> 00:03:56,260
 "More than anything."
 
+61
+00:03:56,280 --> 00:03:57,556
+I always told him.
+
+62
+00:03:58,156 --> 00:04:04,778
+One night, after I lost my very first
+tooth, Ick asked me for a favour.
+
+63
+00:04:04,798 --> 00:04:06,160
+"Can I have your tooth?"
+
+64
+00:04:06,180 --> 00:04:07,618
+I asked him why.
+
+65
+00:04:07,638 --> 00:04:09,498
+"To help me kill the bad things."
+
+66
+00:04:09,518 --> 00:04:15,226
+The next morning at breakfast, my mom
+asked me where my tooth had gone.
+
+67
+00:04:15,246 --> 00:04:19,145
+The tooth fairy had not found it under my
+pillow.
+
+68
+00:04:19,165 --> 00:04:23,298
+When I told her I gave it to Ick, she just
+shrugged,
+
+69
+00:04:23,318 --> 00:04:26,793
+and went back to feeding my baby sister.
+
+70
+00:04:26,813 --> 00:04:30,660
+From then on, every tooth I lost went to
+Ick.
+
+71
+00:04:30,680 --> 00:04:32,172
+He always thanked me.
+
+72
+00:04:32,192 --> 00:04:34,906
+And he always told me that he loved me.
+
+73
+00:04:35,506 --> 00:04:38,936
+But one day, I ran out of baby teeth.
+
+74
+00:04:38,956 --> 00:04:42,023
+I was getting too old to play with dolls.
+
+75
+00:04:42,043 --> 00:04:49,196
+So Ick sat on my bookshelf, gathering
+dust, and slowly, I forgot about him.
+
+76
+00:04:49,216 --> 00:04:52,019
+The nightmares did not forget about me.
+
+77
+00:04:52,039 --> 00:04:57,504
+They came back worse than ever, and soon
+they followed me out of my
+
+78
+00:04:57,524 --> 00:05:02,599
+sleep, into every dark corner, and every
+rustle in the bushes.
+
+79
+00:05:03,199 --> 00:05:08,118
+One night, I rode my bike home from a
+friend's house, sure
+
+80
+00:05:08,138 --> 00:05:13,167
+that a pack of wild dogs was chasing me
+the whole way.
+
+81
+00:05:13,187 --> 00:05:17,201
+When I got to my room, something was
+waiting for me.
+
+82
+00:05:17,221 --> 00:05:22,480
+There, on my bed, standing upright in the
+moonlight, was Ick.
+
+83
+00:05:22,500 --> 00:05:26,536
+I told myself my eyes were playing tricks
+again.
+
+84
+00:05:26,556 --> 00:05:28,429
+I flicked the light switch.
+
+85
+00:05:28,449 --> 00:05:29,432
+Nothing.
+
+86
+00:05:29,452 --> 00:05:31,959
+I flicked it again, and again.
+
+87
+00:05:31,979 --> 00:05:33,769
+The room stayed dark.
+
+88
+00:05:33,789 --> 00:05:38,762
+I backed slowly toward the door, my eyes
+never leaving his
+
+89
+00:05:38,782 --> 00:05:44,055
+little shape, my hand reaching behind me
+for the doorknob.
+
+90
+00:05:44,075 --> 00:05:48,052
+I was just about to get out, when the door
+slammed
+
+91
+00:05:48,072 --> 00:05:52,020
+shut on its own, and locked me in the
+black.
+
+92
+00:05:52,040 --> 00:05:53,474
+I stood frozen.
+
+93
+00:05:53,494 --> 00:05:55,292
+I did not even breathe.
+
+94
+00:05:55,312 --> 00:06:01,670
+Then, after what felt like a lifetime, I
+heard that shrill, familiar voice.
+
+95
+00:06:01,690 --> 00:06:04,384
+"You stopped feeding me. So why should I
+protect you?"
+
+96
+00:06:04,404 --> 00:06:05,903
+"Protect me from what?"
+
+97
+00:06:05,923 --> 00:06:06,837
+"Let me show you."
+
+98
+00:06:07,437 --> 00:06:10,907
+I blinked once, and my bedroom was gone.
+
+99
+00:06:10,927 --> 00:06:12,966
+I was standing in a forest.
+
+100
+00:06:12,986 --> 00:06:16,014
+It was not hell, but it was close.
+
+101
+00:06:16,034 --> 00:06:21,144
+Pale, wet shapes hung from the branches
+like empty cocoons,
+
+102
+00:06:21,164 --> 00:06:25,183
+and the ground crawled with biting
+insects.
+
+103
+00:06:25,203 --> 00:06:30,750
+Thick fog rolled through the trees, and it
+stank of rotting meat.
+
+104
+00:06:30,770 --> 00:06:34,552
+Sickly green lightning crawled across the
+sky.
+
+105
+00:06:34,572 --> 00:06:39,378
+Somewhere far away, something not quite
+human was screaming.
+
+106
+00:06:39,398 --> 00:06:43,416
+My head throbbed, and tears poured down my
+face.
+
+107
+00:06:43,436 --> 00:06:46,864
+Then, inside my head, I heard him again.
+
+108
+00:06:46,884 --> 00:06:49,185
+"This is what your world becomes, without
+me."
+
+109
+00:06:49,205 --> 00:06:51,214
+The ground began to shake.
+
+110
+00:06:51,234 --> 00:06:53,910
+Huge footsteps, coming fast.
+
+111
+00:06:53,930 --> 00:06:55,923
+"I am the only one who can stop it."
+
+112
+00:06:55,943 --> 00:07:00,555
+Something was right behind me now, huge
+and angry.
+
+113
+00:07:00,575 --> 00:07:03,065
+I felt its hot breath on my back.
+
+114
+00:07:03,085 --> 00:07:04,847
+"Bring me what I need, and I will."
+
+115
+00:07:04,867 --> 00:07:07,353
+I woke up before I could turn around.
+
+116
+00:07:07,953 --> 00:07:13,509
+The next day, I searched my parents'
+closet, found the little box
+
+117
+00:07:13,529 --> 00:07:19,041
+of my brother's baby teeth, and gave every
+single one to Ick.
+
+118
+00:07:19,061 --> 00:07:22,460
+The night terrors stopped almost at once.
+
+119
+00:07:22,480 --> 00:07:26,324
+Now and then, I crept into my little
+sister's room,
+
+120
+00:07:26,344 --> 00:07:29,958
+and took what was meant for the tooth
+fairy.
+
+121
+00:07:29,978 --> 00:07:32,115
+A shark tooth from a necklace.
+
+122
+00:07:32,135 --> 00:07:34,214
+An old tooth from a jar.
+
+123
+00:07:34,234 --> 00:07:36,953
+Anything, to keep the visions away.
+
+124
+00:07:36,973 --> 00:07:39,047
+And Ick began to change.
+
+125
+00:07:39,067 --> 00:07:43,343
+Whenever I left my room, he moved my
+things around,
+
+126
+00:07:43,363 --> 00:07:47,078
+and hung extra curtains over my window.
+
+127
+00:07:47,098 --> 00:07:49,390
+He started to look more alive.
+
+128
+00:07:49,410 --> 00:07:52,614
+In the right light, his teeth would
+glisten.
+
+129
+00:07:52,634 --> 00:07:54,625
+And he was warm to the touch.
+
+130
+00:07:54,645 --> 00:07:55,918
+He scared me.
+
+131
+00:07:55,938 --> 00:07:59,111
+But I could never bring myself to destroy
+him.
+
+132
+00:07:59,131 --> 00:08:02,087
+I knew exactly where that would leave me.
+
+133
+00:08:02,107 --> 00:08:05,812
+So I kept collecting teeth for Ick, all
+through
+
+134
+00:08:05,832 --> 00:08:09,195
+high school, and all through college.
+
+135
+00:08:09,215 --> 00:08:13,277
+The older I got, the more things I learned
+to fear.
+
+136
+00:08:13,297 --> 00:08:18,020
+And the more I feared, the more teeth Ick
+needed to keep me safe.
+
+137
+00:08:18,620 --> 00:08:20,674
+I am twenty two years old now.
+
+138
+00:08:20,694 --> 00:08:26,088
+I have a decent job, my own apartment, and
+a set of dentures.
+
+139
+00:08:26,108 --> 00:08:29,944
+It has been almost a month since Ick's
+last meal,
+
+140
+00:08:29,964 --> 00:08:33,936
+and the horrors are crowding around me
+again.
+
+141
+00:08:33,956 --> 00:08:39,960
+Tonight, after work, I took the long way
+home, through a parking garage.
+
+142
+00:08:39,980 --> 00:08:43,830
+I found a man there, fumbling with his car
+keys.
+
 143
-00:09:50,959 --> 00:09:53,799
-I whisper, sliding off my coat.
+00:08:43,850 --> 00:08:48,953
+His teeth were yellow from years of
+cigarettes and coffee.
 
 144
-00:09:53,819 --> 00:09:55,912
-"More than anything in the world."
+00:08:48,973 --> 00:08:50,385
+They would have to do.
 
 145
-00:09:55,932 --> 00:10:01,517
-This story was inspired by Ickbarr
-Bigelsteine by Stephan
+00:08:50,405 --> 00:08:51,916
+I had brought a hammer.
 
 146
-00:10:01,537 --> 00:10:06,105
-D. Harris, as published on
-Creepypasta.com.
+00:08:51,936 --> 00:08:56,069
+When I got back to my apartment, he was
+waiting for me.
 
 147
-00:10:06,125 --> 00:10:07,394
-Now tell me.
+00:08:56,089 --> 00:08:57,268
+On the ceiling.
 
 148
-00:10:07,414 --> 00:10:09,324
-Would you have kept feeding Ickbarr?
+00:08:57,288 --> 00:08:58,431
+In the corner.
+
+149
+00:08:58,451 --> 00:09:02,163
+Two white eyes, and a mouth of razors.
+
+150
+00:09:02,183 --> 00:09:03,588
+"How much do you love me?"
+
+151
+00:09:03,608 --> 00:09:04,717
+he asks.
+
+152
+00:09:04,737 --> 00:09:06,201
+"More than anything,"
+
+153
+00:09:06,221 --> 00:09:09,312
+I tell him, as I take off my coat.
+
+154
+00:09:09,332 --> 00:09:11,698
+"More than anything in the world."
+
+155
+00:09:11,718 --> 00:09:17,241
+This story was inspired by Ickbarr
+Bigelsteine, by Stephan
+
+156
+00:09:17,261 --> 00:09:22,032
+D. Harris, as published on Creepypasta dot
+com.
+
+157
+00:09:22,052 --> 00:09:23,403
+Now tell me.
+
+158
+00:09:23,423 --> 00:09:25,055
+Would you have kept feeding Ick?
 

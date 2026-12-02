@@ -1,9 +1,12 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { M, G, PAL, rng, sway, noise1, ss, lerp, V3 } from './core';
+import { M as MAT, G, PAL, SEG, rng, sway, noise1, ss, lerp, V3, MatOpt } from './core';
 import { mix } from './Person';
 import { Ink } from './InkLine';
-// ===== MONSTER BUILDER 3D (engine v0.5): low-poly, flat-shaded skeletal creature with a full rig, built from ONE spec.
+// SMOOTH SHADING. Every material in this file goes through here, so the whole body is smooth-shaded and
+// its facet edges disappear. The world keeps core's flat default - see the note on MatOpt in core.ts.
+const M = (c: string, o: MatOpt = {}) => MAT(c, { ...o, smooth: true });
+// ===== MONSTER BUILDER 3D (engine v0.5): low-poly, SMOOTH-shaded skeletal creature with a full rig, built from ONE spec.
 // This is a BUILDER, not one monster: every video's creature is a C3 record filled in from that story's own words.
 // Dress: 'living' (hat, face cloth, long coat), 'ghost' (burnt rags, bare skull, ribs), 'bare' (no clothes, ribs).
 // MONSTER PROTOCOL (policy 2D): the creature looks exactly as the story describes. List every body detail of the story
@@ -57,24 +60,24 @@ export const cRig = (pose: CPose, t: number, c: C3, o: { speed?: number; seed?: 
   return r;
 };
 const Bone: React.FC<{ len: number; r0: number; r1?: number; c: string; knob?: boolean }> = ({ len, r0, r1, c, knob = true }) => (
-  <>{knob && <mesh material={M(c)} scale={r0 * 1.6}><icosahedronGeometry args={[1, 0]} /></mesh>}<mesh position={[0, -len / 2, 0]} material={M(c)}><cylinderGeometry args={[r1 ?? r0 * 0.8, r0, len, 5]} /></mesh></>
+  <>{knob && <mesh material={M(c)} scale={r0 * 1.6}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>}<mesh position={[0, -len / 2, 0]} material={M(c)}><cylinderGeometry args={[r1 ?? r0 * 0.8, r0, len, SEG.limb]} /></mesh></>
 );
 const Vein: React.FC<{ pts: V3[]; r: number; c: string }> = ({ pts, r, c }) => {
-  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 10, r, 3, false), [JSON.stringify(pts), r]);
+  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 12, r, 6, false), [JSON.stringify(pts), r]);
   return <mesh geometry={geo} material={M(c)} />;
 };
 // tattered cloth ring: hanging strips of different lengths (burnt rags), they sway
 const Rags: React.FC<{ r: number; len: number; n?: number; c: string; t: number; seed: number }> = ({ r, len, n = 11, c, t, seed }) => {
   const q = rng(seed); const st = Array.from({ length: n }, () => [q(), q()]);
-  return <group>{st.map(([a, b], i) => { const ang = (i / n) * Math.PI * 2; const l = len * (0.45 + b * 0.75); return <group key={i} position={[Math.sin(ang) * r, 0, Math.cos(ang) * r]} rotation={[Math.cos(ang) * (0.12 + sway(t, 2.6, 0.06, i)), ang, -Math.sin(ang) * 0.12]}><mesh position={[0, -l / 2, 0]} material={M(i % 3 ? c : mix(c, '#000000', 0.35), { side: 'double' })}><coneGeometry args={[r * (0.32 + a * 0.15), l, 3, 1, true]} /></mesh></group>; })}</group>;
+  return <group>{st.map(([a, b], i) => { const ang = (i / n) * Math.PI * 2; const l = len * (0.45 + b * 0.75); return <group key={i} position={[Math.sin(ang) * r, 0, Math.cos(ang) * r]} rotation={[Math.cos(ang) * (0.12 + sway(t, 2.6, 0.06, i)), ang, -Math.sin(ang) * 0.12]}><mesh position={[0, -l / 2, 0]} material={M(i % 3 ? c : mix(c, '#000000', 0.35), { side: 'double' })}><coneGeometry args={[r * (0.32 + a * 0.15), l, 6, 1, true]} /></mesh></group>; })}</group>;
 };
 const Finger: React.FC<{ len: number; r: number; curl: number; c: string; claw: string }> = ({ len, r, curl, c, claw }) => (
   <group rotation={[-curl * 0.6, 0, 0]}>
-    <mesh position={[0, -len * 0.27, 0]} material={M(c)}><cylinderGeometry args={[r * 0.8, r, len * 0.55, 4]} /></mesh>
+    <mesh position={[0, -len * 0.27, 0]} material={M(c)}><cylinderGeometry args={[r * 0.8, r, len * 0.55, SEG.finger]} /></mesh>
     <group position={[0, -len * 0.55, 0]} rotation={[-curl * 0.9, 0, 0]}>
-      <mesh material={M(c)} scale={r * 1.15}><icosahedronGeometry args={[1, 0]} /></mesh>
-      <mesh position={[0, -len * 0.22, 0]} material={M(c)}><cylinderGeometry args={[r * 0.6, r * 0.8, len * 0.45, 4]} /></mesh>
-      <mesh position={[0, -len * 0.5, r * 0.2]} rotation={[0.25, 0, 0]} material={M(claw, { r: 0.4 })}><coneGeometry args={[r * 0.65, len * 0.2, 4]} /></mesh>
+      <mesh material={M(c)} scale={r * 1.15}><icosahedronGeometry args={[1, SEG.small]} /></mesh>
+      <mesh position={[0, -len * 0.22, 0]} material={M(c)}><cylinderGeometry args={[r * 0.6, r * 0.8, len * 0.45, SEG.finger]} /></mesh>
+      <mesh position={[0, -len * 0.5, r * 0.2]} rotation={[0.25, 0, 0]} material={M(claw, { r: 0.4 })}><coneGeometry args={[r * 0.65, len * 0.2, SEG.cone]} /></mesh>
     </group>
   </group>
 );
@@ -82,7 +85,7 @@ const CHand: React.FC<{ c: C3; R: number; curl: number; t: number; seed: number;
   const fl = R * 9 * c.fingerL;
   return (
     <group>
-      <mesh position={[0, -R * 1.4, 0]} scale={[1, 1, 0.45]} material={M(c.skin)}><boxGeometry args={[R * 3, R * 2.8, R * 1.6]} /></mesh>
+      <mesh position={[0, -R * 1.4, 0]} scale={[R * 1.5, R * 1.4, R * 0.62]} material={M(c.skin)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
       {[-1.5, -0.5, 0.5, 1.5].map((k, i) => <group key={i} position={[k * R * 0.85, -R * 2.7, 0]} rotation={[0, 0, k * 0.07]}><Finger len={fl * (1 - Math.abs(k) * 0.08)} r={R * 0.38} curl={curl + sway(t, 1.3 + i * 0.27, 0.12, seed + i)} c={c.skin} claw={c.claws} /></group>)}
       <group position={[side * R * 1.5, -R * 1.2, R * 0.4]} rotation={[0.3, 0, side * 0.7]}><Finger len={fl * 0.6} r={R * 0.38} curl={curl * 0.6} c={c.skin} claw={c.claws} /></group>
     </group>
@@ -92,19 +95,19 @@ const Skull: React.FC<{ c: C3; hr: number; jaw: number; t: number; cloth: boolea
   const dark = mix(c.skin, '#1a1418', 0.45), bone = mix(c.skin, '#ffffff', 0.12);
   return (
     <group>
-      <mesh position={[0, hr * 0.15, -hr * 0.05]} scale={[hr * 0.86, hr * 1.08, hr * 0.98]} material={M(c.skin)}><icosahedronGeometry args={[1, 1]} /></mesh>
-      <mesh position={[0, hr * 0.32, hr * 0.62]} scale={[hr * 0.78, hr * 0.16, hr * 0.28]} material={M(bone)}><icosahedronGeometry args={[1, 0]} /></mesh>
+      <mesh position={[0, hr * 0.15, -hr * 0.05]} scale={[hr * 0.86, hr * 1.08, hr * 0.98]} material={M(c.skin)}><icosahedronGeometry args={[1, SEG.head]} /></mesh>
+      <mesh position={[0, hr * 0.32, hr * 0.62]} scale={[hr * 0.78, hr * 0.16, hr * 0.28]} material={M(bone)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
       {[-1, 1].map((k) => <group key={k}>
-        <mesh position={[k * hr * 0.33, hr * 0.08, hr * 0.72]} scale={[hr * 0.27, hr * 0.27, hr * 0.12]} material={G(c.eyes === 'glow' ? (c.glowC || PAL.red) : '#000000')}><icosahedronGeometry args={[1, 1]} /></mesh>
-        <mesh position={[k * hr * 0.35, hr * 0.06, hr * 0.62]} scale={[hr * 0.36, hr * 0.36, hr * 0.12]} material={M(dark)}><icosahedronGeometry args={[1, 0]} /></mesh>
-        <mesh position={[k * hr * 0.55, -hr * 0.28, hr * 0.5]} scale={[hr * 0.2, hr * 0.12, hr * 0.2]} material={M(bone)}><icosahedronGeometry args={[1, 0]} /></mesh>
-        <mesh position={[k * hr * 0.45, -hr * 0.45, hr * 0.48]} scale={[hr * 0.16, hr * 0.22, hr * 0.12]} material={M(dark)}><icosahedronGeometry args={[1, 0]} /></mesh>
+        <mesh position={[k * hr * 0.33, hr * 0.08, hr * 0.72]} scale={[hr * 0.27, hr * 0.27, hr * 0.12]} material={G(c.eyes === 'glow' ? (c.glowC || PAL.red) : '#000000')}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
+        <mesh position={[k * hr * 0.35, hr * 0.06, hr * 0.62]} scale={[hr * 0.36, hr * 0.36, hr * 0.12]} material={M(dark)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
+        <mesh position={[k * hr * 0.55, -hr * 0.28, hr * 0.5]} scale={[hr * 0.2, hr * 0.12, hr * 0.2]} material={M(bone)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
+        <mesh position={[k * hr * 0.45, -hr * 0.45, hr * 0.48]} scale={[hr * 0.16, hr * 0.22, hr * 0.12]} material={M(dark)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>
       </group>)}
-      {[-1, 1].map((k) => <mesh key={'n' + k} position={[k * hr * 0.06, -hr * 0.18, hr * 0.92]} rotation={[0, 0, k * 0.4]} material={G('#050505')}><coneGeometry args={[hr * 0.05, hr * 0.14, 3]} /></mesh>)}
+      {[-1, 1].map((k) => <mesh key={'n' + k} position={[k * hr * 0.06, -hr * 0.18, hr * 0.92]} rotation={[0, 0, k * 0.4]} material={G('#050505')}><coneGeometry args={[hr * 0.05, hr * 0.14, 6]} /></mesh>)}
       {!cloth && c.mouth !== 'none' && <group position={[0, -hr * 0.55, hr * 0.72]}>
         <mesh scale={[1, 1 + jaw * 2.5, 1]} material={G('#0c0606')}><boxGeometry args={[hr * 0.7, hr * 0.12, hr * 0.1]} /></mesh>
         {Array.from({ length: c.teeth }, (_, i) => { const n = c.teeth / 2, k = i % n, row = i < n ? 1 : -1; const x = (k - (n - 1) / 2) * hr * 0.085; return <mesh key={i} position={[x, row * hr * (0.03 + jaw * 0.12), hr * 0.06 - Math.abs(x) * 0.35]} material={M('#e6e0cc')}><boxGeometry args={[hr * 0.07, hr * 0.11, hr * 0.04]} /></mesh>; })}
-        <group position={[0, -hr * (0.12 + jaw * 0.18), -hr * 0.12]}><mesh scale={[hr * 0.55, hr * 0.2, hr * 0.42]} material={M(c.skin)}><icosahedronGeometry args={[1, 0]} /></mesh></group>
+        <group position={[0, -hr * (0.12 + jaw * 0.18), -hr * 0.12]}><mesh scale={[hr * 0.55, hr * 0.2, hr * 0.42]} material={M(c.skin)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh></group>
       </group>}
       {c.veins && <>
         <Vein pts={[[-hr * 0.2, hr * 1.1, hr * 0.3], [-hr * 0.35, hr * 0.85, hr * 0.62], [-hr * 0.5, hr * 0.55, hr * 0.64], [-hr * 0.7, hr * 0.3, hr * 0.45]]} r={hr * 0.035} c={c.veinC || '#5a4a62'} />
@@ -117,21 +120,21 @@ const Skull: React.FC<{ c: C3; hr: number; jaw: number; t: number; cloth: boolea
       </group>)}
       {c.hood && <group position={[0, hr * 0.12, -hr * 0.3]}>
         {/* a cowl that covers the back and the top of the head and leaves the face in shadow, not hidden */}
-        <mesh scale={[hr * 1.16, hr * 1.22, hr * 1.0]} material={M(c.hood, { side: 'double' })}><icosahedronGeometry args={[1, 1]} /></mesh>
-        <mesh position={[0, hr * 0.05, hr * 0.72]} rotation={[0.2, 0, 0]} material={M(mix(c.hood, '#000000', 0.25), { side: 'double' })}><torusGeometry args={[hr * 0.92, hr * 0.16, 4, 10]} /></mesh>
-        <mesh position={[0, hr * 0.6, -hr * 0.5]} rotation={[0.5, 0, 0]} material={M(c.hood)}><coneGeometry args={[hr * 0.72, hr * 0.8, 6]} /></mesh>
+        <mesh scale={[hr * 1.16, hr * 1.22, hr * 1.0]} material={M(c.hood, { side: 'double' })}><icosahedronGeometry args={[1, SEG.head]} /></mesh>
+        <mesh position={[0, hr * 0.05, hr * 0.72]} rotation={[0.2, 0, 0]} material={M(mix(c.hood, '#000000', 0.25), { side: 'double' })}><torusGeometry args={[hr * 0.92, hr * 0.16, 8, 22]} /></mesh>
+        <mesh position={[0, hr * 0.6, -hr * 0.5]} rotation={[0.5, 0, 0]} material={M(c.hood)}><coneGeometry args={[hr * 0.72, hr * 0.8, SEG.cone]} /></mesh>
       </group>}
-      {c.scar && <mesh position={[hr * 0.55, hr * 0.5, hr * 0.35]} scale={[hr * 0.35, hr * 0.42, hr * 0.3]} material={M('#6a4a3e')}><icosahedronGeometry args={[1, 0]} /></mesh>}
+      {c.scar && <mesh position={[hr * 0.55, hr * 0.5, hr * 0.35]} scale={[hr * 0.3, hr * 0.34, hr * 0.14]} material={M(mix(c.skin, '#6a4a3e', 0.55))}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>}
       {cloth && <group position={[0, -hr * (c.hood ? 0.66 : 0.42), hr * 0.62]} scale={c.hood ? [1, 0.72, 1] : [1, 1, 1]}>
-        <mesh scale={[1, 1, 0.55]} material={M(c.clothC || '#8c8a80')}><cylinderGeometry args={[hr * 0.9, hr * 0.98, hr * 0.85, 8, 1, true, -Math.PI * 0.75, Math.PI * 1.5]} /></mesh>
+        <mesh scale={[1, 1, 0.55]} material={M(c.clothC || '#8c8a80')}><cylinderGeometry args={[hr * 0.9, hr * 0.98, hr * 0.85, SEG.torso, 1, true, -Math.PI * 0.75, Math.PI * 1.5]} /></mesh>
         <mesh position={[0, 0, hr * 0.32]} material={M(mix(c.clothC || '#8c8a80', '#000000', 0.15))}><boxGeometry args={[hr * 1.3, hr * 0.85, hr * 0.06]} /></mesh>
-        <mesh position={[hr * 0.1, -hr * 0.62, hr * 0.28]} rotation={[0.1 + sway(t, 3, 0.08, 2), 0, 0.15]} material={M(c.clothC || '#8c8a80')}><coneGeometry args={[hr * 0.3, hr * 0.6, 3]} /></mesh>
+        <mesh position={[hr * 0.1, -hr * 0.62, hr * 0.28]} rotation={[0.1 + sway(t, 3, 0.08, 2), 0, 0.15]} material={M(c.clothC || '#8c8a80')}><coneGeometry args={[hr * 0.3, hr * 0.6, 6]} /></mesh>
         {[-0.3, 0.05, 0.4].map((y, i) => <mesh key={i} position={[0, hr * y * 0.8, hr * 0.36]} material={M(mix(c.clothC || '#8c8a80', '#000000', 0.3))}><boxGeometry args={[hr * 1.2, hr * 0.02, hr * 0.01]} /></mesh>)}
       </group>}
       {c.dress === 'living' && !c.hood && <group position={[0, hr * 0.95, -hr * 0.05]} rotation={[-0.1, 0, 0.05]}>
-        <mesh material={M(c.hatC || '#5a4630')}><cylinderGeometry args={[hr * 1.55, hr * 1.6, hr * 0.08, 12]} /></mesh>
-        <mesh position={[0, hr * 0.38, 0]} material={M(c.hatC || '#5a4630')}><cylinderGeometry args={[hr * 0.78, hr * 0.92, hr * 0.72, 8]} /></mesh>
-        <mesh position={[0, hr * 0.08, 0]} material={M(mix(c.hatC || '#5a4630', '#000000', 0.45))}><cylinderGeometry args={[hr * 0.93, hr * 0.93, hr * 0.12, 8]} /></mesh>
+        <mesh material={M(c.hatC || '#5a4630')}><cylinderGeometry args={[hr * 1.55, hr * 1.6, hr * 0.08, SEG.skirt]} /></mesh>
+        <mesh position={[0, hr * 0.38, 0]} material={M(c.hatC || '#5a4630')}><cylinderGeometry args={[hr * 0.78, hr * 0.92, hr * 0.72, SEG.torso]} /></mesh>
+        <mesh position={[0, hr * 0.08, 0]} material={M(mix(c.hatC || '#5a4630', '#000000', 0.45))}><cylinderGeometry args={[hr * 0.93, hr * 0.93, hr * 0.12, SEG.torso]} /></mesh>
       </group>}
     </group>
   );
@@ -153,10 +156,10 @@ export const Creature: React.FC<CreatureP> = ({ c = MONSTER, at = [0, 0, 0], rot
       <Bone len={thigh} r0={lr * 1.5} r1={lr * 1.1} c={legC} />
       <group position={[0, -thigh, 0]} rotation={[k > 0 ? R.knL : R.knR, 0, 0]}>
         <Bone len={shin} r0={lr * 1.25} r1={lr * 0.9} c={ghost ? c.skin : legC} />
-        {ghost && <mesh position={[0, -shin * 0.12, 0]} material={M(legC, { side: 'double' })}><coneGeometry args={[lr * 2.6, shin * 0.35, 5, 1, true]} /></mesh>}
+        {ghost && <mesh position={[0, -shin * 0.12, 0]} material={M(legC, { side: 'double' })}><coneGeometry args={[lr * 2.6, shin * 0.35, SEG.cone, 1, true]} /></mesh>}
         <group position={[0, -shin, 0]} rotation={[-(k > 0 ? R.knL : R.knR) * 0.4 + (k > 0 ? R.hpLf : R.hpRf) * 0.3, 0, 0]}>
           {living ? <mesh position={[0, -lr, H * 0.035]} material={M('#1e1814')}><boxGeometry args={[lr * 3, lr * 2.2, H * 0.11]} /></mesh>
-            : <group><mesh position={[0, -lr, H * 0.03]} material={M(c.skin)}><boxGeometry args={[lr * 2.6, lr * 1.6, H * 0.09]} /></mesh>{[-1, 0, 1].map((i) => <mesh key={i} position={[i * lr * 0.9, -lr * 1.3, H * 0.085]} rotation={[1.3, 0, 0]} material={M(c.skin)}><coneGeometry args={[lr * 0.4, H * 0.04, 4]} /></mesh>)}</group>}
+            : <group><mesh position={[0, -lr, H * 0.03]} scale={[lr * 1.3, lr * 0.8, H * 0.045]} material={M(c.skin)}><icosahedronGeometry args={[1, SEG.ball]} /></mesh>{[-1, 0, 1].map((i) => <mesh key={i} position={[i * lr * 0.9, -lr * 1.3, H * 0.085]} rotation={[1.3, 0, 0]} material={M(c.skin)}><coneGeometry args={[lr * 0.4, H * 0.04, 6]} /></mesh>)}</group>}
         </group>
       </group>
     </group>
@@ -166,12 +169,12 @@ export const Creature: React.FC<CreatureP> = ({ c = MONSTER, at = [0, 0, 0], rot
     return (
       <group position={[k * shW, torso - lr, 0]} rotation={[-f, 0, k * o]}>
         <Bone len={uA} r0={lr * 1.35} r1={lr * 1.0} c={living || ghost ? body : c.skin} />
-        {ghost && <mesh position={[0, -uA * 0.55, 0]} material={M(body, { side: 'double' })}><coneGeometry args={[lr * 3.2, uA * 0.9, 5, 1, true]} /></mesh>}
+        {ghost && <mesh position={[0, -uA * 0.55, 0]} material={M(body, { side: 'double' })}><coneGeometry args={[lr * 3.2, uA * 0.9, SEG.cone, 1, true]} /></mesh>}
         <group position={[0, -uA, 0]} rotation={[-el, 0, 0]}>
           <Bone len={lA} r0={lr * 1.1} r1={lr * 0.85} c={living ? body : c.skin} />
           {c.veins && !living && <Vein pts={[[lr * 0.8, -lA * 0.05, lr * 0.6], [lr * 1.0, -lA * 0.4, lr * 0.4], [lr * 0.6, -lA * 0.75, lr * 0.8], [lr * 0.7, -lA * 0.95, lr * 0.5]]} r={lr * 0.32} c={c.veinC || '#5a4a62'} />}
-          {living && <mesh position={[0, -lA * 0.9, 0]} material={M(mix(body, '#000000', 0.3))}><cylinderGeometry args={[lr * 1.6, lr * 1.5, lA * 0.12, 6]} /></mesh>}
-          <group position={[0, -lA, 0]}><mesh material={M(c.skin)} scale={lr * 1.2}><icosahedronGeometry args={[1, 0]} /></mesh><CHand c={c} R={lr * 1.05} curl={cu} t={t} seed={seed + k} side={k} /></group>
+          {living && <mesh position={[0, -lA * 0.9, 0]} material={M(mix(body, '#000000', 0.3))}><cylinderGeometry args={[lr * 1.6, lr * 1.5, lA * 0.12, SEG.band]} /></mesh>}
+          <group position={[0, -lA, 0]}><mesh material={M(c.skin)} scale={lr * 1.2}><icosahedronGeometry args={[1, SEG.ball]} /></mesh><CHand c={c} R={lr * 1.05} curl={cu} t={t} seed={seed + k} side={k} /></group>
         </group>
       </group>
     );
@@ -181,14 +184,14 @@ export const Creature: React.FC<CreatureP> = ({ c = MONSTER, at = [0, 0, 0], rot
   const fig = (
     <group position={at} rotation={[0, rot, 0]} scale={scale}>
       <group position={[0, hipY + R.y, R.z]}>
-        <mesh material={M(legC)}><cylinderGeometry args={[H * 0.035, H * 0.045, H * 0.05, 6]} /></mesh>
+        <mesh material={M(legC)}><cylinderGeometry args={[H * 0.035, H * 0.045, H * 0.05, SEG.torso]} /></mesh>
         {Leg(1)}{Leg(-1)}
-        {living && <mesh position={[0, -hipY * 0.3, 0]} material={M(body, { side: 'double' })}><cylinderGeometry args={[H * 0.05, H * 0.085, hipY * 0.7, 8, 1, true]} /></mesh>}
+        {living && <mesh position={[0, -hipY * 0.3, 0]} material={M(body, { side: 'double' })}><cylinderGeometry args={[H * 0.05, H * 0.085, hipY * 0.7, SEG.skirt, 1, true]} /></mesh>}
         {ghost && <Rags r={H * 0.045} len={hipY * 0.55} c={body} t={t} seed={seed} />}
         <group rotation={[R.spX, 0, R.spZ]}>
           <group scale={[br, 1, br]}>
-            <mesh position={[0, torso * 0.5, 0]} scale={[1, 1, 0.6]} material={M(body)}><cylinderGeometry args={[shW * 0.95, H * 0.032, torso, 6]} /></mesh>
-            {(ghost || c.dress === 'bare') && c.ribs && Array.from({ length: 5 }, (_, i) => <mesh key={i} position={[0, torso * (0.42 + i * 0.1), shW * 0.14]} rotation={[Math.PI / 2 + 0.2, 0, 0]} scale={[1, 0.62, 1]} material={M(mix(c.skin, '#2a2420', 0.35))}><torusGeometry args={[shW * (0.55 + i * 0.07), lr * 0.42, 3, 8, Math.PI * 0.9]} /></mesh>)}
+            <mesh position={[0, torso * 0.5, 0]} scale={[1, 1, 0.6]} material={M(body)}><cylinderGeometry args={[shW * 0.95, H * 0.032, torso, SEG.torso]} /></mesh>
+            {(ghost || c.dress === 'bare') && c.ribs && Array.from({ length: 5 }, (_, i) => <mesh key={i} position={[0, torso * (0.42 + i * 0.1), shW * 0.14]} rotation={[Math.PI / 2 + 0.2, 0, 0]} scale={[1, 0.62, 1]} material={M(mix(c.skin, '#2a2420', 0.35))}><torusGeometry args={[shW * (0.55 + i * 0.07), lr * 0.42, 6, 18, Math.PI * 0.9]} /></mesh>)}
             {ghost && <mesh position={[shW * 0.15, torso * 0.62, shW * 0.4]} rotation={[0, 0, 0.6]} material={M(body)}><boxGeometry args={[shW * 0.35, torso * 0.55, lr * 2]} /></mesh>}
             {living && [-1, 1].map((k) => <mesh key={k} position={[k * shW * 0.25, torso * 0.65, shW * 0.5]} rotation={[0, 0, k * 0.4]} material={M(mix(body, '#000000', 0.3))}><boxGeometry args={[shW * 0.25, torso * 0.5, lr * 1.2]} /></mesh>)}
             <mesh position={[0, torso, 0]} scale={[1, 0.35, 0.6]} material={M(body)}><icosahedronGeometry args={[shW, 0]} /></mesh>

@@ -1,198 +1,45 @@
-# Scene table for the REEL (9:16 vertical, src/SetsR.tsx): one list per beat of script_reel.BEATS (39 beats).
-# Every beat has >= as many unique scenes as shots so re-shows = 0%, and every pair of shots agrees on <= 2/4 buckets.
-
-def S(st, **v): return (st, v)
-
+# Scene table for the REEL (9:16, its own vertical artwork in src/SetsR.tsx). One list per beat of script_reel.BEATS (15 beats).
+# Same keys as the long table. Close-up focus points stay above the burned-in captions (y < 1420 of 1920).
+CASTS = {
+ 'rceil': 'woman,ick-ceiling', 'rkid': 'girl6-bed', 'rwin': 'window-shadow', 'rparents': 'mom,dad,girl6', 'rsew': 'mom-sewing', 'rick': 'ick-doll-table',
+ 'rhug': 'girl6-hugs-ick', 'rguard': 'ick-guards', 'rdream': 'girl6,dream-ick,ghouls', 'rtalk': 'girl6,dream-ick-talks', 'rtooth': 'girl6,ick,envelope',
+ 'rshelf': 'ick-shelf', 'rnight': 'girl11-nightmare', 'rbike': 'girl11-bike,dogs', 'rmoon': 'girl11,ick-stands', 'rslam': 'girl11-door',
+ 'rforest': 'girl11-forest', 'rfeed': 'girl11-takes-teeth', 'rnest': 'ick-nest', 'rtin': 'student,tin', 'rapt': 'woman-home', 'rgarage': 'woman,man-garage',
+}
+def S(st, **v):
+    if st != 'rqcard':
+        extra = v.get('spot') or v.get('where') or ('giant-shadow' if v.get('giant') else 'breath' if v.get('breath') else '')
+        v.setdefault('cast', CASTS[st] + ('-' + extra if extra else ''))
+    return (st, v)
 SC = [
-    # ---- TEASER (0..3, <= 2.5 s per shot) ----
-    # 0 (3.69s -> 2 shots): Something is clinging to my ceiling corner right now.
-    [
-        S('rapt_ceiling', fr='wide', cm='arc', coat=True, pose='look', expr='fear', tag='eyes'),
-        S('rapt_ceiling', fr='bust', cm='push', coat=False, pose='idle', expr='shock'),
-    ],
-    # 1 (4.18s -> 2 shots): Big white button eyes stare down without blinking.
-    [
-        S('rapt_ceiling', fr='close', cm='push', hero=False, pose='idle', expr='calm'),
-        S('rick_explain', fr='bust', cm='orbit', form='elder', part='face', pose='reach', jaw=0.72),
-    ],
-    # 2 (4.34s -> 2 shots): Its stitched grin is packed with glistening razors.
-    [
-        S('rapt_ceiling', fr='close', cm='arc', hero=False, pose='cower', expr='fear', tag='teeth'),
-        S('rick_explain', fr='close', cm='push', form='elder', part='face', pose='loom', jaw=0.88),
-    ],
-    # 3 (2.13s -> 1 shot): Let us go back to the beginning.
-    [
-        S('rkid_bed', fr='wide', cm='pull', windowFace=True, doll=False, pose='sleep', expr='fear'),
-    ],
-
-    # ---- STORY BODY (4..36) ----
-    # 4 (10.29s -> 4 shots): At six, the dark terrified me, so my mother sewed a strange sock monster at her machine: Mister Ickbarr Bigelsteine.
-    [
-        S('rkid_bed', fr='bust', cm='push', windowFace=True, doll=False, pose='cover', expr='fear', tag='sleep'),
-        S('rkid_bed', fr='wide', cm='drop', windowFace=False, doll=False, pose='scream', expr='scream'),
-        S('rsewing', fr='wide', cm='arc', morning=False, boy=False, tag='sew'),
-        S('rick_explain', fr='wide', cm='orbit', form='doll', part='body', pose='sit', jaw=0.25),
-    ],
-    # 5 (4.84s -> 2 shots): He had floppy cat ears and black-and-white striped sock limbs.
-    [
-        S('rick_explain', fr='bust', cm='truck', form='doll', part='limbs', pose='stand', jaw=0.2),
-        S('rick_explain', fr='waist', cm='pull', form='doll', part='limbs', pose='reach', jaw=0.35),
-    ],
-    # 6 (4.14s -> 2 shots): Half his bulbous face was green football sock.
-    [
-        S('rick_explain', fr='close', cm='push', form='doll', part='face', pose='bend', jaw=0.45),
-        S('rsewing', fr='bust', cm='arc', morning=False, boy=True, tag='sew'),
-    ],
-    # 7 (5.66s -> 2 shots): Across his mouth sat zigzag white cloth shaped like sharp teeth.
-    [
-        S('rick_explain', fr='waist', cm='arc', form='doll', part='teeth', pose='reach', jaw=0.65),
-        S('rick_explain', fr='close', cm='vertigo', form='doll', part='face', pose='loom', jaw=0.82),
-    ],
-    # 8 (4.32s -> 2 shots): I loved him instantly, though he hated sunlight.
-    [
-        S('rkid_bed', fr='waist', cm='arc', windowFace=False, doll=True, pose='hug', expr='smile'),
-        S('rsewing', fr='wide', cm='pull', morning=True, boy=True),
-    ],
-    # 9 (5.20s -> 2 shots): Every night I propped Ick near the closet, window, or bed.
-    [
-        S('rkid_guard', fr='wide', cm='push', spot='closet', tag='guard'),
-        S('rkid_guard', fr='waist', cm='truck', spot='window', tag='guard'),
-    ],
-    # 10 (2.33s -> 1 shot): Inside dreams, he spoke.
-    [
-        S('rdream', fr='wide', cm='orbit', pose='idle', expr='calm', jaw=0.35),
-    ],
-    # 11 (1.76s -> 1 shot): How much do you love me?
-    [
-        S('rdream', fr='close', cm='push', pose='look', expr='calm', jaw=0.72),
-    ],
-    # 12 (1.55s -> 1 shot): More than anything.
-    [
-        S('rkid_bed', fr='close', cm='pull', windowFace=False, doll=True, pose='hold', expr='smile'),
-    ],
-    # 13 (6.33s -> 2 shots): When I lost my first baby tooth, Ick asked for it to kill bad things.
-    [
-        S('rdream', fr='bust', cm='push', pose='reach', expr='shock', jaw=0.58, tag='tooth'),
-        S('rdream', fr='wide', cm='vertigo', pose='cower', expr='fear', jaw=0.85),
-    ],
-    # 14 (3.91s -> 1 shot): Every baby tooth I lost went straight to Ick.
-    [
-        S('rsewing', fr='waist', cm='push', morning=True, boy=False),
-    ],
-    # 15 (5.20s -> 2 shots): Soon I ran out of teeth and left him dusty on my shelf.
-    [
-        S('rkid_guard', fr='wide', cm='arc', spot='shelf', teen=True, pose='walk', expr='calm'),
-        S('rkid_guard', fr='detail', cm='push', spot='shelf', teen=False, pose='idle', tag='dust'),
-    ],
-    # 16 (3.76s -> 1 shot): That was when the nightmares spilled into real life.
-    [
-        S('rkid_bed', fr='wide', cm='push', windowFace=True, doll=False, pose='cower', expr='pain'),
-    ],
-    # 17 (6.35s -> 2 shots): One night after running from shadows in the street, I stepped inside my room.
-    [
-        S('rteen_street', fr='wide', cm='truck', dogs=True, bike=True, pose='run', expr='fear', tag='dogs'),
-        S('rteen_reveal', fr='wide', cm='push', beat='dark'),
-    ],
-    # 18 (4.84s -> 2 shots): Standing upright on my bed in the moonlight was Ickbarr.
-    [
-        S('rteen_reveal', fr='waist', cm='truck', beat='wrong'),
-        S('rteen_reveal', fr='wide', cm='crane', beat='loom'),
-    ],
-    # 19 (2.46s -> 1 shot): The light switch would not work.
-    [
-        S('rteen_door', fr='detail', cm='push', pose='reach', expr='fear'),
-    ],
-    # 20 (4.47s -> 2 shots): My bedroom door slammed itself shut in the pitch dark.
-    [
-        S('rteen_door', fr='wide', cm='vertigo', tag='slam'),
-        S('rteen_reveal', fr='bust', cm='push', beat='over'),
-    ],
-    # 21 (6.56s -> 2 shots): Then his shrill voice whispered: you stopped feeding me, why should I protect you?
-    [
-        S('rteen_reveal', fr='close', cm='arc', beat='sockets'),
-        S('rteen_reveal', fr='wide', cm='crane', beat='scale'),
-    ],
-    # 22 (1.31s -> 1 shot): Let me show you.
-    [
-        S('rteen_reveal', fr='wide', cm='vertigo', beat='lunge'),
-    ],
-    # 23 (5.77s -> 2 shots): My room vanished into a nightmare forest under sickly green lightning.
-    [
-        S('rforest_hell', fr='wide', cm='arc', lightning=True, behind=False, tag='sky'),
-        S('rforest_hell', fr='bust', cm='push', lightning=True, behind=False, shake=0.5),
-    ],
-    # 24 (3.73s -> 1 shot): Twisted pale shapes hung from dead branches.
-    [
-        S('rforest_hell', fr='waist', cm='crane', lightning=False, behind=False),
-    ],
-    # 25 (6.09s -> 2 shots): Insects swarmed the earth, while heavy footsteps rushed behind my back.
-    [
-        S('rforest_hell', fr='detail', cm='push', lightning=False, behind=False, tag='bugs'),
-        S('rforest_hell', fr='wide', cm='truck', lightning=False, behind=True, shake=1.1, tag='steps'),
-    ],
-    # 26 (4.45s -> 2 shots): Bring me what I need, he hissed, and I woke up shaking.
-    [
-        S('rforest_hell', fr='close', cm='vertigo', lightning=True, behind=True, shake=1.3),
-        S('rkid_bed', fr='waist', cm='pull', windowFace=False, doll=False, pose='sit', expr='shock'),
-    ],
-    # 27 (4.29s -> 2 shots): That day I fed him my brother's saved baby teeth.
-    [
-        S('rteeth_hunt', fr='wide', cm='arc', mode='box', pose='hold', expr='determined', tag='brother'),
-        S('rteeth_hunt', fr='detail', cm='push', mode='box', pose='reach', expr='calm'),
-    ],
-    # 28 (4.33s -> 2 shots): Later I raided my sister's pillow and dark alleys.
-    [
-        S('rteeth_hunt', fr='bust', cm='pull', mode='box', pose='kneel', expr='fear'),
-        S('rteen_street', fr='waist', cm='push', dogs=False, bike=False, pose='crouch', expr='determined'),
-    ],
-    # 29 (4.27s -> 2 shots): Each month Ick grew warmer while his teeth glistened.
-    [
-        S('rteeth_hunt', fr='wide', cm='truck', mode='rearrange', pose='stalk', expr='fear', tag='warmer'),
-        S('rick_explain', fr='close', cm='arc', form='elder', part='face', pose='bend', jaw=0.88),
-    ],
-    # 30 (4.67s -> 2 shots): I fed him through high school and college as my fears grew.
-    [
-        S('rteeth_hunt', fr='bust', cm='push', mode='rearrange', pose='cower', expr='shock'),
-        S('rick_explain', fr='wide', cm='orbit', form='elder', part='limbs', pose='stalk', jaw=0.65),
-    ],
-    # 31 (4.67s -> 2 shots): At twenty-two, I own an apartment and wear dentures.
-    [
-        S('rapt_room', fr='wide', cm='arc', coat=False, tag='dentures'),
-        S('rapt_room', fr='detail', cm='push', coat=False),
-    ],
-    # 32 (7.44s -> 3 shots): Tonight in a dim garage, a man dropped his car keys, and my coat pocket grew heavy.
-    [
-        S('rgarage', fr='wide', cm='arc'),
-        S('rgarage', fr='detail', cm='push', keysOnly=True, tag='keys'),
-        S('rapt_room', fr='bust', cm='push', coat=True, pose='look', expr='shock'),
-    ],
-    # 33 (6.56s -> 2 shots): Waiting in my ceiling corner were two white eyes and a mouth of razors.
-    [
-        S('rapt_ceiling', fr='wide', cm='tilt', coat=True, pose='look', expr='fear', tag='corner'),
-        S('rapt_ceiling', fr='close', cm='arc', hero=False, pose='idle', expr='calm', tag='teeth'),
-    ],
-    # 34 (1.76s -> 1 shot): How much do you love me?
-    [
-        S('rapt_ceiling', fr='bust', cm='pull', hero=False, jaw=0.92, pose='cower', expr='pain'),
-    ],
-    # 35 (1.73s -> 1 shot): I slipped off my coat.
-    [
-        S('rapt_ceiling', fr='waist', cm='pull', coat=False, pose='idle', expr='sad'),
-    ],
-    # 36 (2.66s -> 1 shot): More than anything in the world.
-    [
-        S('rapt_ceiling', fr='close', cm='vertigo', coat=False, pose='reach', expr='fear'),
-    ],
-
-    # ---- CREDIT & CLOSING QUESTION (37..38) ----
-    # 37 (7.09s -> 3 shots): Inspired by Ickbarr Bigelsteine by Stephan D. Harris, on Creepypasta.com.
-    [
-        S('rsewing', fr='wide', cm='pull', morning=False, boy=False),
-        S('rick_explain', fr='wide', cm='pull', form='doll', part='teeth', pose='reach', jaw=0.5),
-        S('rapt_ceiling', fr='wide', cm='push', hero=True, coat=False, pose='cower', expr='sad', tag='corner'),
-    ],
-    # 38 (3.39s -> 1 card): Would you have kept feeding Ickbarr?
-    [
-        S('rqcard'),
-    ],
+ # 0 TEASER: the ceiling first, then back to the beginning
+ [S('rceil', a=0), S('rceil', a=1, fr='close', woman=0), S('rceil', a=2, fr='waist', expr='fear'), S('rceil', a=3, fr='bust', expr='sad', coat=0), S('rkid', a=2, ick=1, sit=0, m='night'), S('rwin', a=0, fr='wide')],
+ # 1 afraid of the dark
+ [S('rkid', a=0, sit=1, expr='fear'), S('rkid', a=1, fr='bust', expr='scream', tremble=0.6, shade=1), S('rwin', a=1, fr='waist'), S('rwin', a=0, fr='bust', m='dark'), S('rparents', a=0), S('rparents', a=1, fr='waist')],
+ # 2 mother sews a sock monster
+ [S('rsew', a=0), S('rsew', a=1, fr='detail'), S('rick', a=0, tags=4), S('rsew', a=2, fr='bust', mexpr='smile'), S('rick', a=1, fr='bust', ipose='sit'), S('rick', a=2, fr='waist', irot=0.6)],
+ # 3 what he looked like
+ [S('rick', a=2, tags=1), S('rick', a=3, tags=2, fr='waist'), S('rick', a=1, tags=3, fr='close'), S('rick', a=0, fr='detail', irot=0.5, ipose='limp'), S('rhug', a=0), S('rhug', a=1, fr='bust'), S('rhug', a=0, fr='waist', expr='calm', m='dark')],
+ # 4 the guard
+ [S('rguard', spot='closet'), S('rguard', spot='window'), S('rguard', spot='bed'), S('rkid', a=1, sit=0, ick=1, fr='waist', expr='sleepy'), S('rguard', spot='closet', fr='close', ipose='reach')],
+ # 5 in my dreams he could talk
+ [S('rdream', a=0), S('rtalk', a=0), S('rtalk', a=1, fr='bust'), S('rtalk', a=2, fr='bust', expr='smile')],
+ # 6 the first tooth
+ [S('rtalk', a=0, tooth=1, fr='waist'), S('rdream', a=1, pose='point', ipose='reach', gh=4, sd=5), S('rtooth', a=0), S('rtooth', a=1, many=1, fr='detail'), S('rtalk', a=1, tooth=1, fr='close', ipose='reach')],
+ # 7 gathering dust, nightmares
+ [S('rshelf', a=0, m='dust'), S('rshelf', a=1, m='dust', fr='wide'), S('rnight', a=0), S('rnight', a=1, fr='waist'), S('rshelf', a=0, m='night', fr='bust')],
+ # 8 Ick standing on the bed, the lights, the door
+ [S('rbike', a=0), S('rmoon', a=0), S('rmoon', a=1, fr='close', girl=0), S('rslam', a=1, sw=1), S('rslam', a=0), S('rbike', a=1, back=1)],
+ # 9 "You stopped feeding me" - the other place
+ [S('rmoon', a=1, fr='bust', girl=0, ipose='talk'), S('rmoon', a=2, fr='waist', expr='fear'), S('rforest', a=0, flash=1), S('rforest', a=1, fr='bust', breath=1, expr='scream'), S('rforest', a=2, giant=1), S('rforest', a=0, giant=1, fr='waist', breath=1, sd=6, cast='girl11-forest-giant-breath')],
+ # 10 feeding Ick
+ [S('rmoon', a=0, fr='waist', girl=0, ipose='talk', ix=0.2), S('rfeed', where='closet', a=0), S('rfeed', where='closet', a=1, fr='detail'), S('rfeed', where='sister', a=0), S('rfeed', where='sister', a=1, fr='detail'), S('rfeed', where='bed', a=1)],
+ # 11 Ick began to change
+ [S('rnest', a=0), S('rnest', a=2, fr='waist'), S('rnest', a=1, fr='close', girl=1), S('rtin', a=1, dorm=1, who2='woman', fill=0.9)],
+ # 12 twenty two: dentures, the garage
+ [S('rapt', a=0, woman=0), S('rapt', a=1, expr='sad'), S('rgarage', a=0), S('rgarage', a=1, keys=1, walk=0, woman=0), S('rgarage', a=2, bag=1, walk=0), S('rgarage', a=3, gone=1, cdoor=1, woman=0, cast='aftermath-keys')],
+ # 13 home: Ick on the ceiling, "how much do you love me?"
+ [S('rceil', a=0, fr='waist', expr='shock'), S('rceil', a=1, fr='bust', woman=0, ix=0.2), S('rceil', a=3, fr='waist', expr='smile', coat=0), S('rceil', a=2, fr='bust', expr='smile')],
+ # 14 credit + the closing question (one still card, the question is the last on-screen text)
+ [S('rqcard')],
 ]

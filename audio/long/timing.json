@@ -1,1328 +1,1247 @@
 {
- "duration": 610.5237083333334,
+ "duration": 566.2550416666667,
  "units": [
   {
    "i": 0,
    "beat": 0,
    "chapter": "Intro",
-   "text": "Something is clinging to the ceiling above my bed.",
+   "text": "There is something on my ceiling.",
    "who": "nar",
    "start": 0.0,
-   "end": 3.301
+   "end": 2.114
   },
   {
    "i": 1,
-   "beat": 1,
+   "beat": 0,
    "chapter": null,
-   "text": "Its stitched grin is packed with glistening razors.",
+   "text": "It hangs in the corner of my dark apartment, with two white button eyes, and a grin of sharp white teeth.",
    "who": "nar",
-   "start": 3.661,
-   "end": 7.643
+   "start": 2.414,
+   "end": 11.186
   },
   {
    "i": 2,
-   "beat": 2,
+   "beat": 1,
    "chapter": null,
-   "text": "Big white button eyes stare down without blinking.",
-   "who": "nar",
-   "start": 8.003,
-   "end": 11.822
+   "text": "\"How much do you love me?\"",
+   "who": "creature",
+   "start": 11.636,
+   "end": 12.761
   },
   {
    "i": 3,
-   "beat": 3,
+   "beat": 1,
    "chapter": null,
-   "text": "My mother sewed him from old socks when I was six.",
+   "text": "It asks me that every night.",
    "who": "nar",
-   "start": 12.182,
-   "end": 15.769
+   "start": 13.061,
+   "end": 15.048
   },
   {
    "i": 4,
-   "beat": 4,
+   "beat": 1,
    "chapter": null,
-   "text": "\"How much do you love me?\"",
-   "who": "creature",
-   "start": 16.129,
-   "end": 17.405
+   "text": "My mother sewed it for me when I was six years old, to keep the monsters away.",
+   "who": "nar",
+   "start": 15.348,
+   "end": 21.174
   },
   {
    "i": 5,
-   "beat": 5,
+   "beat": 2,
    "chapter": null,
-   "text": "Tonight my heavy coat holds the only thing he wants.",
+   "text": "And it did keep them away.",
    "who": "nar",
-   "start": 17.765,
-   "end": 21.742
+   "start": 21.624,
+   "end": 23.215
   },
   {
    "i": 6,
-   "beat": 6,
+   "beat": 2,
    "chapter": null,
-   "text": "Let us go back to the beginning.",
+   "text": "But it was never free.",
    "who": "nar",
-   "start": 22.102,
-   "end": 23.874
+   "start": 23.515,
+   "end": 24.821
   },
   {
    "i": 7,
-   "beat": 7,
-   "chapter": "The Dark Room",
-   "text": "When I was six years old, I feared the dark.",
+   "beat": 2,
+   "chapter": null,
+   "text": "It always wanted something from me, and tonight, it is hungry again.",
    "who": "nar",
-   "start": 24.374,
-   "end": 27.571
+   "start": 25.121,
+   "end": 30.502
   },
   {
    "i": 8,
-   "beat": 8,
+   "beat": 2,
    "chapter": null,
-   "text": "Even today, blackness still makes my heart race.",
+   "text": "What does a sock monster eat?",
    "who": "nar",
-   "start": 27.931,
-   "end": 31.743
+   "start": 30.802,
+   "end": 32.544
   },
   {
    "i": 9,
-   "beat": 9,
+   "beat": 2,
    "chapter": null,
-   "text": "Back then, I could not survive a single night alone.",
+   "text": "Let us go back to the beginning.",
    "who": "nar",
-   "start": 32.103,
-   "end": 36.122
+   "start": 32.844,
+   "end": 34.607
   },
   {
    "i": 10,
-   "beat": 10,
-   "chapter": null,
-   "text": "I cried for my parents to check beneath my bed.",
+   "beat": 3,
+   "chapter": "Afraid of the Dark",
+   "text": "When I was six years old, I was terrified of the dark.",
    "who": "nar",
-   "start": 36.482,
-   "end": 39.988
+   "start": 35.207,
+   "end": 39.217
   },
   {
    "i": 11,
-   "beat": 11,
+   "beat": 3,
    "chapter": null,
-   "text": "They searched inside my closet for monsters waiting to eat me.",
+   "text": "I still am.",
    "who": "nar",
-   "start": 40.348,
-   "end": 44.772
+   "start": 39.517,
+   "end": 40.387
   },
   {
    "i": 12,
-   "beat": 12,
+   "beat": 3,
    "chapter": null,
-   "text": "Even with a warm nightlight, dark shapes still moved.",
+   "text": "Every night, I cried out for my mom or dad to check under my bed, and inside my closet, for the monster that was waiting to eat me.",
    "who": "nar",
-   "start": 45.132,
-   "end": 49.068
+   "start": 40.687,
+   "end": 52.156
   },
   {
    "i": 13,
-   "beat": 13,
+   "beat": 4,
    "chapter": null,
-   "text": "Strange pale faces pressed close against my bedroom windowpane.",
+   "text": "Even with my night light on, I saw dark shapes moving in the corners of my room, and strange faces looking in at my window.",
    "who": "nar",
-   "start": 49.428,
-   "end": 55.093
+   "start": 52.606,
+   "end": 63.005
   },
   {
    "i": 14,
-   "beat": 14,
+   "beat": 5,
    "chapter": null,
-   "text": "My parents insisted it was only a trick of shadows.",
+   "text": "My parents told me it was just a bad dream, or a trick of the light.",
    "who": "nar",
-   "start": 55.453,
-   "end": 59.523
+   "start": 63.455,
+   "end": 69.239
   },
   {
    "i": 15,
-   "beat": 15,
+   "beat": 5,
    "chapter": null,
-   "text": "Yet I felt sure the monsters would grab me asleep.",
+   "text": "But I knew that the second I fell asleep, the bad things would get me.",
    "who": "nar",
-   "start": 59.883,
-   "end": 63.165
+   "start": 69.539,
+   "end": 74.528
   },
   {
    "i": 16,
-   "beat": 16,
+   "beat": 6,
    "chapter": null,
-   "text": "Most nights I hid deep beneath my quilt until exhaustion won.",
+   "text": "Most nights, I hid under the blanket until I was too tired to be scared.",
    "who": "nar",
-   "start": 63.525,
-   "end": 69.183
+   "start": 74.978,
+   "end": 80.521
   },
   {
    "i": 17,
-   "beat": 17,
+   "beat": 6,
    "chapter": null,
-   "text": "Other nights, pure terror took over completely.",
+   "text": "But some nights, I panicked so badly that I ran screaming into my parents' room, and woke up my brother and my little sister too.",
    "who": "nar",
-   "start": 69.543,
-   "end": 72.801
+   "start": 80.821,
+   "end": 91.455
   },
   {
    "i": 18,
-   "beat": 18,
+   "beat": 7,
    "chapter": null,
-   "text": "I sprinted screaming into my parents' bedroom down the hall.",
+   "text": "After a night like that, nobody in our house slept again.",
    "who": "nar",
-   "start": 73.161,
-   "end": 77.261
+   "start": 91.905,
+   "end": 96.257
   },
   {
    "i": 19,
-   "beat": 19,
+   "beat": 7,
    "chapter": null,
-   "text": "My cries woke up both my brother and my little sister.",
+   "text": "And after one very bad night, my parents had had enough.",
    "who": "nar",
-   "start": 77.621,
-   "end": 81.683
+   "start": 96.556,
+   "end": 100.989
   },
   {
    "i": 20,
-   "beat": 20,
+   "beat": 7,
    "chapter": null,
-   "text": "After an ordeal like that, nobody got any rest.",
+   "text": "You cannot argue a six year old out of her fears.",
    "who": "nar",
-   "start": 82.043,
-   "end": 85.821
+   "start": 101.289,
+   "end": 104.83
   },
   {
    "i": 21,
-   "beat": 21,
+   "beat": 7,
    "chapter": null,
-   "text": "After one terrible night, my parents finally ran out of patience.",
+   "text": "They had to be clever.",
    "who": "nar",
-   "start": 86.181,
-   "end": 91.279
+   "start": 105.13,
+   "end": 106.429
   },
   {
    "i": 22,
-   "beat": 22,
-   "chapter": null,
-   "text": "Logic could not fix a child's fear, so they got clever.",
+   "beat": 8,
+   "chapter": "The Sock Monster",
+   "text": "It was my mother's idea.",
    "who": "nar",
-   "start": 91.639,
-   "end": 95.867
+   "start": 107.029,
+   "end": 108.661
   },
   {
    "i": 23,
-   "beat": 23,
-   "chapter": "Mr. Ickbarr Bigelsteine",
-   "text": "My mother decided to stitch together a bedtime guardian.",
+   "beat": 8,
+   "chapter": null,
+   "text": "She gathered a big pile of old fabric and socks, sat down at her sewing machine, and stitched together my new bedtime friend.",
    "who": "nar",
-   "start": 96.367,
-   "end": 100.592
+   "start": 108.961,
+   "end": 119.741
   },
   {
    "i": 24,
-   "beat": 24,
+   "beat": 9,
    "chapter": null,
-   "text": "She pulled out her sewing machine and piled up old scraps.",
+   "text": "I named him Mister Ickbarr Bigelsteine.",
    "who": "nar",
-   "start": 100.952,
-   "end": 105.374
+   "start": 120.191,
+   "end": 123.39
   },
   {
    "i": 25,
-   "beat": 25,
+   "beat": 9,
    "chapter": null,
-   "text": "She sewed mismatched socks into a strange little companion.",
+   "text": "Ick, for short.",
    "who": "nar",
-   "start": 105.734,
-   "end": 110.472
+   "start": 123.69,
+   "end": 124.767
   },
   {
    "i": 26,
-   "beat": 26,
+   "beat": 9,
    "chapter": null,
-   "text": "I named him Mister Ickbarr Bigelsteine, or Ick for short.",
+   "text": "He was a sock monster, my mother said, made to keep me safe at night by scaring all the other monsters away.",
    "who": "nar",
-   "start": 110.832,
-   "end": 115.794
+   "start": 125.067,
+   "end": 133.6
   },
   {
    "i": 27,
-   "beat": 27,
+   "beat": 10,
    "chapter": null,
-   "text": "Mom called him a sock monster built to scare nightmares away.",
+   "text": "And he was creepy.",
    "who": "nar",
-   "start": 116.154,
-   "end": 120.628
+   "start": 134.05,
+   "end": 135.058
   },
   {
    "i": 28,
-   "beat": 28,
+   "beat": 10,
    "chapter": null,
-   "text": "Even looking back, he was genuinely unsettling to look at.",
+   "text": "Even now, I cannot believe my mom thought him up.",
    "who": "nar",
-   "start": 120.988,
-   "end": 125.541
+   "start": 135.358,
+   "end": 139.259
   },
   {
    "i": 29,
-   "beat": 29,
+   "beat": 10,
    "chapter": null,
-   "text": "He had the stitched-together frame of a patchwork gremlin.",
+   "text": "He looked like a stitched together little gremlin, with big white button eyes, and floppy cat ears.",
    "who": "nar",
-   "start": 125.901,
-   "end": 129.812
+   "start": 139.559,
+   "end": 147.244
   },
   {
    "i": 30,
-   "beat": 30,
+   "beat": 11,
    "chapter": null,
-   "text": "Two big white button eyes sat below floppy cat ears.",
+   "text": "His arms and legs were my sister's black and white striped socks.",
    "who": "nar",
-   "start": 130.172,
-   "end": 134.573
+   "start": 147.694,
+   "end": 153.142
   },
   {
    "i": 31,
-   "beat": 31,
+   "beat": 11,
    "chapter": null,
-   "text": "His long limbs came from my sister's striped socks.",
+   "text": "Half of his face was green, cut from my brother's tall football sock.",
    "who": "nar",
-   "start": 134.933,
-   "end": 138.624
+   "start": 153.442,
+   "end": 158.559
   },
   {
    "i": 32,
-   "beat": 32,
+   "beat": 12,
    "chapter": null,
-   "text": "Half his bulbous face was green from my brother's football sock.",
+   "text": "His head was big and round.",
    "who": "nar",
-   "start": 138.984,
-   "end": 143.68
+   "start": 159.009,
+   "end": 161.024
   },
   {
    "i": 33,
-   "beat": 33,
+   "beat": 12,
    "chapter": null,
-   "text": "Across his mouth, Mom sewed white cloth in a sharp zigzag.",
+   "text": "And for a mouth, my mother sewed a strip of white cloth in a zigzag, into a wide grin of sharp teeth.",
    "who": "nar",
-   "start": 144.04,
-   "end": 148.905
+   "start": 161.324,
+   "end": 169.816
   },
   {
    "i": 34,
-   "beat": 34,
+   "beat": 12,
    "chapter": null,
-   "text": "It formed a wide grin of jagged fabric teeth.",
+   "text": "I loved him at once.",
    "who": "nar",
-   "start": 149.265,
-   "end": 153.196
+   "start": 170.116,
+   "end": 171.517
   },
   {
    "i": 35,
-   "beat": 35,
-   "chapter": null,
-   "text": "The moment Mom handed him over, I loved him at once.",
+   "beat": 13,
+   "chapter": "The Guard",
+   "text": "From then on, Ick never left my side.",
    "who": "nar",
-   "start": 153.556,
-   "end": 158.07
+   "start": 172.117,
+   "end": 175.328
   },
   {
    "i": 36,
-   "beat": 36,
+   "beat": 13,
    "chapter": null,
-   "text": "After sunset, Ickbarr never left my side for a second.",
+   "text": "After dark, that is.",
    "who": "nar",
-   "start": 158.43,
-   "end": 162.941
+   "start": 175.628,
+   "end": 177.039
   },
   {
    "i": 37,
-   "beat": 37,
+   "beat": 13,
    "chapter": null,
-   "text": "He hated sunlight and squirmed when packed for school.",
+   "text": "Ick did not like the sun, and he got upset if I tried to take him to school.",
    "who": "nar",
-   "start": 163.301,
-   "end": 167.019
+   "start": 177.339,
+   "end": 183.289
   },
   {
    "i": 38,
-   "beat": 38,
+   "beat": 14,
    "chapter": null,
-   "text": "So I kept him hidden indoors until dusk fell.",
+   "text": "That was fine.",
    "who": "nar",
-   "start": 167.379,
-   "end": 171.092
+   "start": 183.739,
+   "end": 184.763
   },
   {
    "i": 39,
-   "beat": 39,
-   "chapter": "The Night Watch",
-   "text": "Every night at bedtime, Ick knew where monsters hid.",
+   "beat": 14,
+   "chapter": null,
+   "text": "I only needed him at night, to keep the bogeymen away, and he was very good at it.",
    "who": "nar",
-   "start": 171.592,
-   "end": 175.594
+   "start": 185.063,
+   "end": 191.381
   },
   {
    "i": 40,
-   "beat": 40,
+   "beat": 14,
    "chapter": null,
-   "text": "I set him down facing whichever corner felt coldest.",
+   "text": "Every bedtime, Ick told me where the monsters were hiding, and I put him there.",
    "who": "nar",
-   "start": 175.954,
-   "end": 180.309
+   "start": 191.681,
+   "end": 197.922
   },
   {
    "i": 41,
-   "beat": 41,
+   "beat": 15,
    "chapter": null,
-   "text": "If claws scratched the closet, Ick blocked the door.",
+   "text": "If something was in the closet, Ick blocked the door.",
    "who": "nar",
-   "start": 180.669,
-   "end": 184.605
+   "start": 198.372,
+   "end": 202.236
   },
   {
    "i": 42,
-   "beat": 42,
+   "beat": 15,
    "chapter": null,
-   "text": "If dark shapes tapped the glass, I pressed him against the window.",
+   "text": "If something scratched at my window, Ick was pressed against the glass.",
    "who": "nar",
-   "start": 184.965,
-   "end": 189.741
+   "start": 202.536,
+   "end": 207.719
   },
   {
    "i": 43,
-   "beat": 43,
+   "beat": 15,
    "chapter": null,
-   "text": "If a beast growled beneath the box spring, under went Ick.",
+   "text": "If a big hairy beast was under my bed, under the bed he went.",
    "who": "nar",
-   "start": 190.101,
-   "end": 194.578
+   "start": 208.019,
+   "end": 212.855
   },
   {
    "i": 44,
-   "beat": 44,
-   "chapter": null,
-   "text": "Sometimes the monsters waited inside my dreams instead.",
+   "beat": 16,
+   "chapter": "In My Dreams",
+   "text": "Sometimes, the monsters hid inside my dreams.",
    "who": "nar",
-   "start": 194.938,
-   "end": 199.981
+   "start": 213.455,
+   "end": 217.277
   },
   {
    "i": 45,
-   "beat": 45,
+   "beat": 16,
    "chapter": null,
-   "text": "We stepped into my nightmare world together for hours.",
+   "text": "So Ick came with me, into my nightmares.",
    "who": "nar",
-   "start": 200.341,
-   "end": 203.614
+   "start": 217.577,
+   "end": 220.713
   },
   {
    "i": 46,
-   "beat": 46,
+   "beat": 16,
    "chapter": null,
-   "text": "Together we chased off creeping ghouls and dark shapes.",
+   "text": "It was fun.",
    "who": "nar",
-   "start": 203.974,
-   "end": 207.991
+   "start": 221.013,
+   "end": 221.896
   },
   {
    "i": 47,
-   "beat": 47,
+   "beat": 16,
    "chapter": null,
-   "text": "Best of all, inside dreams, Ick could speak.",
+   "text": "Together, we spent hours chasing off ghouls and demons.",
    "who": "nar",
-   "start": 208.351,
-   "end": 211.991
+   "start": 222.196,
+   "end": 226.385
   },
   {
    "i": 48,
-   "beat": 48,
+   "beat": 17,
    "chapter": null,
-   "text": "\"How much do you love me?\"",
-   "who": "creature",
-   "start": 212.351,
-   "end": 213.627
+   "text": "And the best part was, in my dreams, Ick could really talk.",
+   "who": "nar",
+   "start": 226.835,
+   "end": 231.862
   },
   {
    "i": 49,
-   "beat": 49,
-   "chapter": null,
-   "text": "\"More than anything.\"",
-   "who": "child",
-   "start": 213.987,
-   "end": 215.181
-  },
-  {
-   "i": 50,
-   "beat": 50,
-   "chapter": "The First Tooth",
-   "text": "One night in a dream, my first baby tooth fell out.",
-   "who": "nar",
-   "start": 215.681,
-   "end": 219.935
-  },
-  {
-   "i": 51,
-   "beat": 51,
-   "chapter": null,
-   "text": "Ick leaned closer and asked for a strange favor.",
-   "who": "nar",
-   "start": 220.295,
-   "end": 224.272
-  },
-  {
-   "i": 52,
-   "beat": 52,
-   "chapter": null,
-   "text": "\"Can I have your tooth?\"",
-   "who": "creature",
-   "start": 224.632,
-   "end": 225.752
-  },
-  {
-   "i": 53,
-   "beat": 53,
-   "chapter": null,
-   "text": "\"Why do you want it?\"",
-   "who": "child",
-   "start": 226.112,
-   "end": 227.208
-  },
-  {
-   "i": 54,
-   "beat": 54,
-   "chapter": null,
-   "text": "\"To help me kill the bad things.\"",
-   "who": "creature",
-   "start": 227.568,
-   "end": 229.065
-  },
-  {
-   "i": 55,
-   "beat": 55,
-   "chapter": null,
-   "text": "Next morning at breakfast, Mom asked where my tooth went.",
-   "who": "nar",
-   "start": 229.425,
-   "end": 234.165
-  },
-  {
-   "i": 56,
-   "beat": 56,
-   "chapter": null,
-   "text": "The tooth fairy had searched beneath my pillow and found nothing.",
-   "who": "nar",
-   "start": 234.525,
-   "end": 238.832
-  },
-  {
-   "i": 57,
-   "beat": 57,
-   "chapter": null,
-   "text": "I told her I gave the tooth to Ickbarr.",
-   "who": "nar",
-   "start": 239.192,
-   "end": 242.247
-  },
-  {
-   "i": 58,
-   "beat": 58,
-   "chapter": null,
-   "text": "Mom simply shrugged and went back to feeding my little sister.",
-   "who": "nar",
-   "start": 242.607,
-   "end": 247.097
-  },
-  {
-   "i": 59,
-   "beat": 59,
-   "chapter": null,
-   "text": "From then on, every baby tooth went straight to Ick.",
-   "who": "nar",
-   "start": 247.457,
-   "end": 251.4
-  },
-  {
-   "i": 60,
-   "beat": 60,
-   "chapter": null,
-   "text": "He always thanked me and whispered that he loved me.",
-   "who": "nar",
-   "start": 251.76,
-   "end": 255.401
-  },
-  {
-   "i": 61,
-   "beat": 61,
-   "chapter": null,
-   "text": "Eventually I ran out of baby teeth altogether.",
-   "who": "nar",
-   "start": 255.761,
-   "end": 259.776
-  },
-  {
-   "i": 62,
-   "beat": 62,
-   "chapter": null,
-   "text": "I was also growing too old to keep playing with dolls.",
-   "who": "nar",
-   "start": 260.136,
-   "end": 264.096
-  },
-  {
-   "i": 63,
-   "beat": 63,
-   "chapter": null,
-   "text": "So I left Ick sitting up on my wooden bookshelf.",
-   "who": "nar",
-   "start": 264.456,
-   "end": 268.266
-  },
-  {
-   "i": 64,
-   "beat": 64,
-   "chapter": null,
-   "text": "He gathered quiet dust while my attention drifted elsewhere.",
-   "who": "nar",
-   "start": 268.626,
-   "end": 272.951
-  },
-  {
-   "i": 65,
-   "beat": 65,
-   "chapter": null,
-   "text": "Yet the moment I forgot him, the nightmares came back worse.",
-   "who": "nar",
-   "start": 273.311,
-   "end": 277.818
-  },
-  {
-   "i": 66,
-   "beat": 66,
-   "chapter": null,
-   "text": "Soon those horrors spilled out into my waking life.",
-   "who": "nar",
-   "start": 278.178,
-   "end": 282.145
-  },
-  {
-   "i": 67,
-   "beat": 67,
-   "chapter": "Standing in the Moonlight",
-   "text": "Shadows seemed to crouch in every bush along the street.",
-   "who": "nar",
-   "start": 282.645,
-   "end": 286.79
-  },
-  {
-   "i": 68,
-   "beat": 68,
-   "chapter": null,
-   "text": "One late evening biking home, panic gripped me again.",
-   "who": "nar",
-   "start": 287.15,
-   "end": 291.427
-  },
-  {
-   "i": 69,
-   "beat": 69,
-   "chapter": null,
-   "text": "I swore a pack of rabid dogs chased my back tire.",
-   "who": "nar",
-   "start": 291.787,
-   "end": 295.941
-  },
-  {
-   "i": 70,
-   "beat": 70,
-   "chapter": null,
-   "text": "I burst inside the house and ran up to my room.",
-   "who": "nar",
-   "start": 296.301,
-   "end": 299.932
-  },
-  {
-   "i": 71,
-   "beat": 71,
-   "chapter": null,
-   "text": "Something impossible waited there in the pale moonlight.",
-   "who": "nar",
-   "start": 300.292,
-   "end": 304.426
-  },
-  {
-   "i": 72,
-   "beat": 72,
-   "chapter": null,
-   "text": "Standing fully upright on my bed was Ickbarr Bigelsteine.",
-   "who": "nar",
-   "start": 304.786,
-   "end": 309.416
-  },
-  {
-   "i": 73,
-   "beat": 73,
-   "chapter": null,
-   "text": "At first I thought exhaustion was playing tricks again.",
-   "who": "nar",
-   "start": 309.776,
-   "end": 313.888
-  },
-  {
-   "i": 74,
-   "beat": 74,
-   "chapter": null,
-   "text": "My trembling hand reached sideways for the bedroom light switch.",
-   "who": "nar",
-   "start": 314.248,
-   "end": 319.21
-  },
-  {
-   "i": 75,
-   "beat": 75,
-   "chapter": null,
-   "text": "I flicked the switch up and down.",
-   "who": "nar",
-   "start": 319.57,
-   "end": 321.852
-  },
-  {
-   "i": 76,
-   "beat": 76,
-   "chapter": null,
-   "text": "Nothing changed.",
-   "who": "nar",
-   "start": 322.212,
-   "end": 323.347
-  },
-  {
-   "i": 77,
-   "beat": 77,
-   "chapter": null,
-   "text": "Darkness swallowed the corners as cold fear locked my chest.",
-   "who": "nar",
-   "start": 323.707,
-   "end": 329.021
-  },
-  {
-   "i": 78,
-   "beat": 78,
-   "chapter": null,
-   "text": "I backed slowly toward the hallway door behind me.",
-   "who": "nar",
-   "start": 329.381,
-   "end": 332.917
-  },
-  {
-   "i": 79,
-   "beat": 79,
-   "chapter": null,
-   "text": "My eyes stayed pinned on Ick's tall silhouette across the mattress.",
-   "who": "nar",
-   "start": 333.277,
-   "end": 338.432
-  },
-  {
-   "i": 80,
-   "beat": 80,
-   "chapter": null,
-   "text": "My outstretched fingers finally grazed the brass doorknob.",
-   "who": "nar",
-   "start": 338.792,
-   "end": 343.167
-  },
-  {
-   "i": 81,
-   "beat": 81,
-   "chapter": null,
-   "text": "Just then, the heavy door slammed itself shut.",
-   "who": "nar",
-   "start": 343.527,
-   "end": 346.842
-  },
-  {
-   "i": 82,
-   "beat": 82,
-   "chapter": null,
-   "text": "It locked me inside absolute pitch blackness.",
-   "who": "nar",
-   "start": 347.202,
-   "end": 350.407
-  },
-  {
-   "i": 83,
-   "beat": 83,
-   "chapter": null,
-   "text": "I stood frozen without breathing in the crushing silence.",
-   "who": "nar",
-   "start": 350.767,
-   "end": 354.93
-  },
-  {
-   "i": 84,
-   "beat": 84,
-   "chapter": null,
-   "text": "After an endless chill, a shrill familiar voice spoke.",
-   "who": "nar",
-   "start": 355.29,
-   "end": 359.573
-  },
-  {
-   "i": 85,
-   "beat": 85,
-   "chapter": null,
-   "text": "\"You stopped feeding me, so why should I protect you?\"",
-   "who": "creature",
-   "start": 359.933,
-   "end": 362.428
-  },
-  {
-   "i": 86,
-   "beat": 86,
-   "chapter": null,
-   "text": "\"Protect me from what?\"",
-   "who": "you",
-   "start": 362.788,
-   "end": 364.019
-  },
-  {
-   "i": 87,
-   "beat": 87,
-   "chapter": null,
-   "text": "I barely managed to whisper.",
-   "who": "nar",
-   "start": 364.379,
-   "end": 366.178
-  },
-  {
-   "i": 88,
-   "beat": 88,
-   "chapter": null,
-   "text": "\"Let me show you.\"",
-   "who": "creature",
-   "start": 366.538,
-   "end": 367.518
-  },
-  {
-   "i": 89,
-   "beat": 89,
-   "chapter": null,
-   "text": "Everything vanished.",
-   "who": "nar",
-   "start": 367.878,
-   "end": 369.102
-  },
-  {
-   "i": 90,
-   "beat": 90,
-   "chapter": "The Chartreuse Sky",
-   "text": "I blinked once, and my bedroom disappeared completely.",
-   "who": "nar",
-   "start": 369.602,
-   "end": 373.673
-  },
-  {
-   "i": 91,
-   "beat": 91,
-   "chapter": null,
-   "text": "It was not quite hell, yet it felt close enough.",
-   "who": "nar",
-   "start": 374.033,
-   "end": 377.629
-  },
-  {
-   "i": 92,
-   "beat": 92,
-   "chapter": null,
-   "text": "I stood inside a rotting forest choked with thick fog.",
-   "who": "nar",
-   "start": 377.989,
-   "end": 382.23
-  },
-  {
-   "i": 93,
-   "beat": 93,
-   "chapter": null,
-   "text": "Twisted pale shapes hung motionless from the dead canopy above.",
-   "who": "nar",
-   "start": 382.59,
-   "end": 387.9
-  },
-  {
-   "i": 94,
-   "beat": 94,
-   "chapter": null,
-   "text": "Dark carnivorous insects swarmed across the ground at my feet.",
-   "who": "nar",
-   "start": 388.26,
-   "end": 393.597
-  },
-  {
-   "i": 95,
-   "beat": 95,
-   "chapter": null,
-   "text": "Sickly green lightning tore across the black sky.",
-   "who": "nar",
-   "start": 393.957,
-   "end": 397.509
-  },
-  {
-   "i": 96,
-   "beat": 96,
-   "chapter": null,
-   "text": "Far in the distance, something inhuman let out an agonizing scream.",
-   "who": "nar",
-   "start": 397.869,
-   "end": 403.621
-  },
-  {
-   "i": 97,
-   "beat": 97,
-   "chapter": null,
-   "text": "My head throbbed so hard that hot tears spilled down.",
-   "who": "nar",
-   "start": 403.981,
-   "end": 408.131
-  },
-  {
-   "i": 98,
-   "beat": 98,
-   "chapter": null,
-   "text": "Then Ickbarr's voice echoed inside my skull.",
-   "who": "nar",
-   "start": 408.491,
-   "end": 412.235
-  },
-  {
-   "i": 99,
-   "beat": 99,
-   "chapter": null,
-   "text": "\"This is what your reality would become without me.\"",
-   "who": "creature",
-   "start": 412.595,
-   "end": 414.923
-  },
-  {
-   "i": 100,
-   "beat": 100,
-   "chapter": null,
-   "text": "Earth-shaking footsteps began pounding closer through the trees.",
-   "who": "nar",
-   "start": 415.283,
-   "end": 419.77
-  },
-  {
-   "i": 101,
-   "beat": 101,
-   "chapter": null,
-   "text": "\"I am the only one who can stop it.\"",
-   "who": "creature",
-   "start": 420.13,
-   "end": 421.9
-  },
-  {
-   "i": 102,
-   "beat": 102,
-   "chapter": null,
-   "text": "Something massive halted right behind my back, breathing hot air.",
-   "who": "nar",
-   "start": 422.26,
-   "end": 427.396
-  },
-  {
-   "i": 103,
-   "beat": 103,
-   "chapter": null,
-   "text": "\"Bring me what I need, and I will.\"",
-   "who": "creature",
-   "start": 427.756,
-   "end": 429.369
-  },
-  {
-   "i": 104,
-   "beat": 104,
-   "chapter": null,
-   "text": "I jolted awake in my bed before turning around.",
-   "who": "nar",
-   "start": 429.729,
-   "end": 433.305
-  },
-  {
-   "i": 105,
-   "beat": 105,
-   "chapter": null,
-   "text": "My heart hammered violently inside my chest.",
-   "who": "nar",
-   "start": 433.665,
-   "end": 437.473
-  },
-  {
-   "i": 106,
-   "beat": 106,
-   "chapter": "The Price of Safety",
-   "text": "The next day I raided my parents' hall closet.",
-   "who": "nar",
-   "start": 437.973,
-   "end": 441.666
-  },
-  {
-   "i": 107,
-   "beat": 107,
-   "chapter": null,
-   "text": "Inside a box sat my brother's saved baby teeth.",
-   "who": "nar",
-   "start": 442.026,
-   "end": 446.228
-  },
-  {
-   "i": 108,
-   "beat": 108,
-   "chapter": null,
-   "text": "I dumped every single tooth out for Ickbarr.",
-   "who": "nar",
-   "start": 446.588,
-   "end": 450.003
-  },
-  {
-   "i": 109,
-   "beat": 109,
-   "chapter": null,
-   "text": "Almost immediately, the waking horrors vanished completely.",
-   "who": "nar",
-   "start": 450.363,
-   "end": 454.907
-  },
-  {
-   "i": 110,
-   "beat": 110,
-   "chapter": null,
-   "text": "Life felt almost normal again for a little while.",
-   "who": "nar",
-   "start": 455.267,
-   "end": 459.037
-  },
-  {
-   "i": 111,
-   "beat": 111,
-   "chapter": null,
-   "text": "Yet every few weeks, dark shadows crept back closer.",
-   "who": "nar",
-   "start": 459.397,
-   "end": 463.449
-  },
-  {
-   "i": 112,
-   "beat": 112,
-   "chapter": null,
-   "text": "So I sneaked into my sister's bedroom at night.",
-   "who": "nar",
-   "start": 463.809,
-   "end": 467.039
-  },
-  {
-   "i": 113,
-   "beat": 113,
-   "chapter": null,
-   "text": "I snatched the baby teeth meant for the tooth fairy.",
-   "who": "nar",
-   "start": 467.399,
-   "end": 470.83
-  },
-  {
-   "i": 114,
-   "beat": 114,
-   "chapter": null,
-   "text": "Other nights I scavenged sharp animal teeth in dark alleys.",
-   "who": "nar",
-   "start": 471.19,
-   "end": 476.39
-  },
-  {
-   "i": 115,
-   "beat": 115,
-   "chapter": null,
-   "text": "I bought shark tooth necklaces and chipped old bicuspids.",
-   "who": "nar",
-   "start": 476.75,
-   "end": 481.295
-  },
-  {
-   "i": 116,
-   "beat": 116,
-   "chapter": null,
-   "text": "I offered anything to keep that green forest away.",
-   "who": "nar",
-   "start": 481.655,
-   "end": 485.041
-  },
-  {
-   "i": 117,
-   "beat": 117,
-   "chapter": null,
-   "text": "Meanwhile, Ickbarr began moving around whenever I left home.",
-   "who": "nar",
-   "start": 485.401,
-   "end": 490.291
-  },
-  {
-   "i": 118,
-   "beat": 118,
-   "chapter": null,
-   "text": "He rearranged my desk and pinned extra curtains over glass.",
-   "who": "nar",
-   "start": 490.651,
-   "end": 495.913
-  },
-  {
-   "i": 119,
-   "beat": 119,
-   "chapter": null,
-   "text": "Worse still, his stitched body was becoming lifelike.",
-   "who": "nar",
-   "start": 496.273,
-   "end": 500.592
-  },
-  {
-   "i": 120,
-   "beat": 120,
-   "chapter": null,
-   "text": "In dim light, his jagged cloth teeth glistened wetly.",
-   "who": "nar",
-   "start": 500.952,
-   "end": 505.202
-  },
-  {
-   "i": 121,
-   "beat": 121,
-   "chapter": null,
-   "text": "When my hand brushed him, his fabric felt warm.",
-   "who": "nar",
-   "start": 505.562,
-   "end": 509.445
-  },
-  {
-   "i": 122,
-   "beat": 122,
-   "chapter": null,
-   "text": "He terrified me, yet I never dared destroy him.",
-   "who": "nar",
-   "start": 509.805,
-   "end": 513.757
-  },
-  {
-   "i": 123,
-   "beat": 123,
-   "chapter": null,
-   "text": "I knew exactly what waited behind the curtain if I did.",
-   "who": "nar",
-   "start": 514.117,
-   "end": 518.075
-  },
-  {
-   "i": 124,
-   "beat": 124,
-   "chapter": null,
-   "text": "So I collected teeth through high school and college.",
-   "who": "nar",
-   "start": 518.435,
-   "end": 522.268
-  },
-  {
-   "i": 125,
-   "beat": 125,
-   "chapter": null,
-   "text": "The more I feared, the hungrier Ickbarr became.",
-   "who": "nar",
-   "start": 522.628,
-   "end": 526.215
-  },
-  {
-   "i": 126,
-   "beat": 126,
-   "chapter": "A Mouth of Razors",
-   "text": "I am twenty-two now, with a steady job and apartment.",
-   "who": "nar",
-   "start": 526.715,
-   "end": 531.116
-  },
-  {
-   "i": 127,
-   "beat": 127,
-   "chapter": null,
-   "text": "On my nightstand sits a full set of dentures.",
-   "who": "nar",
-   "start": 531.476,
-   "end": 535.021
-  },
-  {
-   "i": 128,
-   "beat": 128,
-   "chapter": null,
-   "text": "Almost a month has passed since Ick's last meal.",
-   "who": "nar",
-   "start": 535.381,
-   "end": 539.037
-  },
-  {
-   "i": 129,
-   "beat": 129,
-   "chapter": null,
-   "text": "The creeping shadows are crowding around my life once more.",
-   "who": "nar",
-   "start": 539.397,
-   "end": 543.859
-  },
-  {
-   "i": 130,
-   "beat": 130,
-   "chapter": null,
-   "text": "Tonight after work, I walked through a concrete parking garage.",
-   "who": "nar",
-   "start": 544.219,
-   "end": 549.106
-  },
-  {
-   "i": 131,
-   "beat": 131,
-   "chapter": null,
-   "text": "Near a pillar, a tired man fumbled with his car keys.",
-   "who": "nar",
-   "start": 549.466,
-   "end": 553.974
-  },
-  {
-   "i": 132,
-   "beat": 132,
-   "chapter": null,
-   "text": "His teeth were stained yellow from coffee and cigarettes.",
-   "who": "nar",
-   "start": 554.334,
-   "end": 558.522
-  },
-  {
-   "i": 133,
-   "beat": 133,
-   "chapter": null,
-   "text": "His keys dropped onto concrete with a metallic ring.",
-   "who": "nar",
-   "start": 558.882,
-   "end": 562.788
-  },
-  {
-   "i": 134,
-   "beat": 134,
-   "chapter": null,
-   "text": "Stubborn molars never give up easily, even with a hammer.",
-   "who": "nar",
-   "start": 563.148,
-   "end": 568.024
-  },
-  {
-   "i": 135,
-   "beat": 135,
-   "chapter": null,
-   "text": "Minutes later, I walked out with heavy pockets.",
-   "who": "nar",
-   "start": 568.384,
-   "end": 571.958
-  },
-  {
-   "i": 136,
-   "beat": 136,
-   "chapter": null,
-   "text": "Back inside my dark apartment, he was already waiting.",
-   "who": "nar",
-   "start": 572.318,
-   "end": 576.386
-  },
-  {
-   "i": 137,
-   "beat": 137,
-   "chapter": null,
-   "text": "Perched high in the ceiling corner hung Ickbarr.",
-   "who": "nar",
-   "start": 576.746,
-   "end": 580.246
-  },
-  {
-   "i": 138,
-   "beat": 138,
-   "chapter": null,
-   "text": "Two bright white eyes stared down above a mouth of razors.",
-   "who": "nar",
-   "start": 580.606,
-   "end": 585.76
-  },
-  {
-   "i": 139,
-   "beat": 139,
+   "beat": 17,
    "chapter": null,
    "text": "\"How much do you love me?\"",
    "who": "creature",
-   "start": 586.12,
-   "end": 587.396
+   "start": 232.162,
+   "end": 233.287
   },
   {
-   "i": 140,
-   "beat": 140,
+   "i": 50,
+   "beat": 17,
    "chapter": null,
-   "text": "He asks softly.",
+   "text": "he would ask.",
    "who": "nar",
-   "start": 587.756,
-   "end": 589.047
+   "start": 233.587,
+   "end": 234.481
   },
   {
-   "i": 141,
-   "beat": 141,
+   "i": 51,
+   "beat": 17,
    "chapter": null,
    "text": "\"More than anything.\"",
-   "who": "you",
-   "start": 589.407,
-   "end": 590.599
+   "who": "child",
+   "start": 234.781,
+   "end": 235.98
   },
   {
-   "i": 142,
-   "beat": 142,
+   "i": 52,
+   "beat": 17,
    "chapter": null,
-   "text": "I whisper, sliding off my coat.",
+   "text": "I always told him.",
    "who": "nar",
-   "start": 590.959,
-   "end": 593.459
+   "start": 236.28,
+   "end": 237.556
   },
   {
-   "i": 143,
-   "beat": 143,
+   "i": 53,
+   "beat": 18,
+   "chapter": "The First Tooth",
+   "text": "One night, after I lost my very first tooth, Ick asked me for a favour.",
+   "who": "nar",
+   "start": 238.156,
+   "end": 244.498
+  },
+  {
+   "i": 54,
+   "beat": 18,
+   "chapter": null,
+   "text": "\"Can I have your tooth?\"",
+   "who": "creature",
+   "start": 244.798,
+   "end": 245.88
+  },
+  {
+   "i": 55,
+   "beat": 18,
+   "chapter": null,
+   "text": "I asked him why.",
+   "who": "nar",
+   "start": 246.18,
+   "end": 247.338
+  },
+  {
+   "i": 56,
+   "beat": 18,
+   "chapter": null,
+   "text": "\"To help me kill the bad things.\"",
+   "who": "creature",
+   "start": 247.638,
+   "end": 249.068
+  },
+  {
+   "i": 57,
+   "beat": 19,
+   "chapter": null,
+   "text": "The next morning at breakfast, my mom asked me where my tooth had gone.",
+   "who": "nar",
+   "start": 249.518,
+   "end": 254.946
+  },
+  {
+   "i": 58,
+   "beat": 19,
+   "chapter": null,
+   "text": "The tooth fairy had not found it under my pillow.",
+   "who": "nar",
+   "start": 255.246,
+   "end": 258.715
+  },
+  {
+   "i": 59,
+   "beat": 20,
+   "chapter": null,
+   "text": "When I told her I gave it to Ick, she just shrugged, and went back to feeding my baby sister.",
+   "who": "nar",
+   "start": 259.165,
+   "end": 266.513
+  },
+  {
+   "i": 60,
+   "beat": 20,
+   "chapter": null,
+   "text": "From then on, every tooth I lost went to Ick.",
+   "who": "nar",
+   "start": 266.813,
+   "end": 270.38
+  },
+  {
+   "i": 61,
+   "beat": 20,
+   "chapter": null,
+   "text": "He always thanked me.",
+   "who": "nar",
+   "start": 270.68,
+   "end": 271.892
+  },
+  {
+   "i": 62,
+   "beat": 20,
+   "chapter": null,
+   "text": "And he always told me that he loved me.",
+   "who": "nar",
+   "start": 272.192,
+   "end": 274.906
+  },
+  {
+   "i": 63,
+   "beat": 21,
+   "chapter": "Gathering Dust",
+   "text": "But one day, I ran out of baby teeth.",
+   "who": "nar",
+   "start": 275.506,
+   "end": 278.656
+  },
+  {
+   "i": 64,
+   "beat": 21,
+   "chapter": null,
+   "text": "I was getting too old to play with dolls.",
+   "who": "nar",
+   "start": 278.956,
+   "end": 281.743
+  },
+  {
+   "i": 65,
+   "beat": 21,
+   "chapter": null,
+   "text": "So Ick sat on my bookshelf, gathering dust, and slowly, I forgot about him.",
+   "who": "nar",
+   "start": 282.043,
+   "end": 288.766
+  },
+  {
+   "i": 66,
+   "beat": 22,
+   "chapter": null,
+   "text": "The nightmares did not forget about me.",
+   "who": "nar",
+   "start": 289.216,
+   "end": 291.739
+  },
+  {
+   "i": 67,
+   "beat": 22,
+   "chapter": null,
+   "text": "They came back worse than ever, and soon they followed me out of my sleep, into every dark corner, and every rustle in the bushes.",
+   "who": "nar",
+   "start": 292.039,
+   "end": 302.599
+  },
+  {
+   "i": 68,
+   "beat": 23,
+   "chapter": "He Was Standing",
+   "text": "One night, I rode my bike home from a friend's house, sure that a pack of wild dogs was chasing me the whole way.",
+   "who": "nar",
+   "start": 303.199,
+   "end": 312.737
+  },
+  {
+   "i": 69,
+   "beat": 24,
+   "chapter": null,
+   "text": "When I got to my room, something was waiting for me.",
+   "who": "nar",
+   "start": 313.187,
+   "end": 316.921
+  },
+  {
+   "i": 70,
+   "beat": 24,
+   "chapter": null,
+   "text": "There, on my bed, standing upright in the moonlight, was Ick.",
+   "who": "nar",
+   "start": 317.221,
+   "end": 322.05
+  },
+  {
+   "i": 71,
+   "beat": 25,
+   "chapter": null,
+   "text": "I told myself my eyes were playing tricks again.",
+   "who": "nar",
+   "start": 322.5,
+   "end": 326.256
+  },
+  {
+   "i": 72,
+   "beat": 25,
+   "chapter": null,
+   "text": "I flicked the light switch.",
+   "who": "nar",
+   "start": 326.556,
+   "end": 328.149
+  },
+  {
+   "i": 73,
+   "beat": 25,
+   "chapter": null,
+   "text": "Nothing.",
+   "who": "nar",
+   "start": 328.449,
+   "end": 329.152
+  },
+  {
+   "i": 74,
+   "beat": 25,
+   "chapter": null,
+   "text": "I flicked it again, and again.",
+   "who": "nar",
+   "start": 329.452,
+   "end": 331.679
+  },
+  {
+   "i": 75,
+   "beat": 25,
+   "chapter": null,
+   "text": "The room stayed dark.",
+   "who": "nar",
+   "start": 331.979,
+   "end": 333.339
+  },
+  {
+   "i": 76,
+   "beat": 26,
+   "chapter": null,
+   "text": "I backed slowly toward the door, my eyes never leaving his little shape, my hand reaching behind me for the doorknob.",
+   "who": "nar",
+   "start": 333.789,
+   "end": 343.775
+  },
+  {
+   "i": 77,
+   "beat": 26,
+   "chapter": null,
+   "text": "I was just about to get out, when the door slammed shut on its own, and locked me in the black.",
+   "who": "nar",
+   "start": 344.075,
+   "end": 351.59
+  },
+  {
+   "i": 78,
+   "beat": 27,
+   "chapter": null,
+   "text": "I stood frozen.",
+   "who": "nar",
+   "start": 352.04,
+   "end": 353.194
+  },
+  {
+   "i": 79,
+   "beat": 27,
+   "chapter": null,
+   "text": "I did not even breathe.",
+   "who": "nar",
+   "start": 353.494,
+   "end": 355.012
+  },
+  {
+   "i": 80,
+   "beat": 27,
+   "chapter": null,
+   "text": "Then, after what felt like a lifetime, I heard that shrill, familiar voice.",
+   "who": "nar",
+   "start": 355.312,
+   "end": 361.24
+  },
+  {
+   "i": 81,
+   "beat": 28,
+   "chapter": null,
+   "text": "\"You stopped feeding me. So why should I protect you?\"",
+   "who": "creature",
+   "start": 361.69,
+   "end": 364.104
+  },
+  {
+   "i": 82,
+   "beat": 28,
+   "chapter": null,
+   "text": "\"Protect me from what?\"",
+   "who": "child",
+   "start": 364.404,
+   "end": 365.623
+  },
+  {
+   "i": 83,
+   "beat": 28,
+   "chapter": null,
+   "text": "\"Let me show you.\"",
+   "who": "creature",
+   "start": 365.923,
+   "end": 366.837
+  },
+  {
+   "i": 84,
+   "beat": 29,
+   "chapter": "The Other Place",
+   "text": "I blinked once, and my bedroom was gone.",
+   "who": "nar",
+   "start": 367.437,
+   "end": 370.627
+  },
+  {
+   "i": 85,
+   "beat": 29,
+   "chapter": null,
+   "text": "I was standing in a forest.",
+   "who": "nar",
+   "start": 370.927,
+   "end": 372.686
+  },
+  {
+   "i": 86,
+   "beat": 29,
+   "chapter": null,
+   "text": "It was not hell, but it was close.",
+   "who": "nar",
+   "start": 372.986,
+   "end": 375.584
+  },
+  {
+   "i": 87,
+   "beat": 30,
+   "chapter": null,
+   "text": "Pale, wet shapes hung from the branches like empty cocoons, and the ground crawled with biting insects.",
+   "who": "nar",
+   "start": 376.034,
+   "end": 384.903
+  },
+  {
+   "i": 88,
+   "beat": 30,
+   "chapter": null,
+   "text": "Thick fog rolled through the trees, and it stank of rotting meat.",
+   "who": "nar",
+   "start": 385.203,
+   "end": 390.32
+  },
+  {
+   "i": 89,
+   "beat": 31,
+   "chapter": null,
+   "text": "Sickly green lightning crawled across the sky.",
+   "who": "nar",
+   "start": 390.77,
+   "end": 394.272
+  },
+  {
+   "i": 90,
+   "beat": 31,
+   "chapter": null,
+   "text": "Somewhere far away, something not quite human was screaming.",
+   "who": "nar",
+   "start": 394.572,
+   "end": 399.098
+  },
+  {
+   "i": 91,
+   "beat": 31,
+   "chapter": null,
+   "text": "My head throbbed, and tears poured down my face.",
+   "who": "nar",
+   "start": 399.398,
+   "end": 402.986
+  },
+  {
+   "i": 92,
+   "beat": 32,
+   "chapter": null,
+   "text": "Then, inside my head, I heard him again.",
+   "who": "nar",
+   "start": 403.436,
+   "end": 406.584
+  },
+  {
+   "i": 93,
+   "beat": 32,
+   "chapter": null,
+   "text": "\"This is what your world becomes, without me.\"",
+   "who": "creature",
+   "start": 406.884,
+   "end": 408.905
+  },
+  {
+   "i": 94,
+   "beat": 32,
+   "chapter": null,
+   "text": "The ground began to shake.",
+   "who": "nar",
+   "start": 409.205,
+   "end": 410.934
+  },
+  {
+   "i": 95,
+   "beat": 32,
+   "chapter": null,
+   "text": "Huge footsteps, coming fast.",
+   "who": "nar",
+   "start": 411.234,
+   "end": 413.48
+  },
+  {
+   "i": 96,
+   "beat": 33,
+   "chapter": null,
+   "text": "\"I am the only one who can stop it.\"",
+   "who": "creature",
+   "start": 413.93,
+   "end": 415.643
+  },
+  {
+   "i": 97,
+   "beat": 33,
+   "chapter": null,
+   "text": "Something was right behind me now, huge and angry.",
+   "who": "nar",
+   "start": 415.943,
+   "end": 420.275
+  },
+  {
+   "i": 98,
+   "beat": 33,
+   "chapter": null,
+   "text": "I felt its hot breath on my back.",
+   "who": "nar",
+   "start": 420.575,
+   "end": 422.785
+  },
+  {
+   "i": 99,
+   "beat": 33,
+   "chapter": null,
+   "text": "\"Bring me what I need, and I will.\"",
+   "who": "creature",
+   "start": 423.085,
+   "end": 424.567
+  },
+  {
+   "i": 100,
+   "beat": 33,
+   "chapter": null,
+   "text": "I woke up before I could turn around.",
+   "who": "nar",
+   "start": 424.867,
+   "end": 427.353
+  },
+  {
+   "i": 101,
+   "beat": 34,
+   "chapter": "Feeding Ick",
+   "text": "The next day, I searched my parents' closet, found the little box of my brother's baby teeth, and gave every single one to Ick.",
+   "who": "nar",
+   "start": 427.953,
+   "end": 438.761
+  },
+  {
+   "i": 102,
+   "beat": 34,
+   "chapter": null,
+   "text": "The night terrors stopped almost at once.",
+   "who": "nar",
+   "start": 439.061,
+   "end": 442.03
+  },
+  {
+   "i": 103,
+   "beat": 35,
+   "chapter": null,
+   "text": "Now and then, I crept into my little sister's room, and took what was meant for the tooth fairy.",
+   "who": "nar",
+   "start": 442.48,
+   "end": 449.678
+  },
+  {
+   "i": 104,
+   "beat": 35,
+   "chapter": null,
+   "text": "A shark tooth from a necklace.",
+   "who": "nar",
+   "start": 449.978,
+   "end": 451.835
+  },
+  {
+   "i": 105,
+   "beat": 35,
+   "chapter": null,
+   "text": "An old tooth from a jar.",
+   "who": "nar",
+   "start": 452.135,
+   "end": 453.934
+  },
+  {
+   "i": 106,
+   "beat": 35,
+   "chapter": null,
+   "text": "Anything, to keep the visions away.",
+   "who": "nar",
+   "start": 454.234,
+   "end": 456.523
+  },
+  {
+   "i": 107,
+   "beat": 36,
+   "chapter": null,
+   "text": "And Ick began to change.",
+   "who": "nar",
+   "start": 456.973,
+   "end": 458.767
+  },
+  {
+   "i": 108,
+   "beat": 36,
+   "chapter": null,
+   "text": "Whenever I left my room, he moved my things around, and hung extra curtains over my window.",
+   "who": "nar",
+   "start": 459.067,
+   "end": 466.648
+  },
+  {
+   "i": 109,
+   "beat": 37,
+   "chapter": null,
+   "text": "He started to look more alive.",
+   "who": "nar",
+   "start": 467.098,
+   "end": 469.11
+  },
+  {
+   "i": 110,
+   "beat": 37,
+   "chapter": null,
+   "text": "In the right light, his teeth would glisten.",
+   "who": "nar",
+   "start": 469.41,
+   "end": 472.334
+  },
+  {
+   "i": 111,
+   "beat": 37,
+   "chapter": null,
+   "text": "And he was warm to the touch.",
+   "who": "nar",
+   "start": 472.634,
+   "end": 474.195
+  },
+  {
+   "i": 112,
+   "beat": 38,
+   "chapter": null,
+   "text": "He scared me.",
+   "who": "nar",
+   "start": 474.645,
+   "end": 475.638
+  },
+  {
+   "i": 113,
+   "beat": 38,
+   "chapter": null,
+   "text": "But I could never bring myself to destroy him.",
+   "who": "nar",
+   "start": 475.938,
+   "end": 478.831
+  },
+  {
+   "i": 114,
+   "beat": 38,
+   "chapter": null,
+   "text": "I knew exactly where that would leave me.",
+   "who": "nar",
+   "start": 479.131,
+   "end": 481.807
+  },
+  {
+   "i": 115,
+   "beat": 38,
+   "chapter": null,
+   "text": "So I kept collecting teeth for Ick, all through high school, and all through college.",
+   "who": "nar",
+   "start": 482.107,
+   "end": 488.765
+  },
+  {
+   "i": 116,
+   "beat": 39,
+   "chapter": null,
+   "text": "The older I got, the more things I learned to fear.",
+   "who": "nar",
+   "start": 489.215,
+   "end": 492.997
+  },
+  {
+   "i": 117,
+   "beat": 39,
+   "chapter": null,
+   "text": "And the more I feared, the more teeth Ick needed to keep me safe.",
+   "who": "nar",
+   "start": 493.297,
+   "end": 498.02
+  },
+  {
+   "i": 118,
+   "beat": 40,
+   "chapter": "Twenty-Two",
+   "text": "I am twenty two years old now.",
+   "who": "nar",
+   "start": 498.62,
+   "end": 500.394
+  },
+  {
+   "i": 119,
+   "beat": 40,
+   "chapter": null,
+   "text": "I have a decent job, my own apartment, and a set of dentures.",
+   "who": "nar",
+   "start": 500.694,
+   "end": 505.808
+  },
+  {
+   "i": 120,
+   "beat": 40,
+   "chapter": null,
+   "text": "It has been almost a month since Ick's last meal, and the horrors are crowding around me again.",
+   "who": "nar",
+   "start": 506.108,
+   "end": 513.506
+  },
+  {
+   "i": 121,
+   "beat": 41,
+   "chapter": null,
+   "text": "Tonight, after work, I took the long way home, through a parking garage.",
+   "who": "nar",
+   "start": 513.956,
+   "end": 519.68
+  },
+  {
+   "i": 122,
+   "beat": 41,
+   "chapter": null,
+   "text": "I found a man there, fumbling with his car keys.",
+   "who": "nar",
+   "start": 519.98,
+   "end": 523.55
+  },
+  {
+   "i": 123,
+   "beat": 41,
+   "chapter": null,
+   "text": "His teeth were yellow from years of cigarettes and coffee.",
+   "who": "nar",
+   "start": 523.85,
+   "end": 528.523
+  },
+  {
+   "i": 124,
+   "beat": 42,
+   "chapter": null,
+   "text": "They would have to do.",
+   "who": "nar",
+   "start": 528.973,
+   "end": 530.105
+  },
+  {
+   "i": 125,
+   "beat": 42,
+   "chapter": null,
+   "text": "I had brought a hammer.",
+   "who": "nar",
+   "start": 530.405,
+   "end": 531.486
+  },
+  {
+   "i": 126,
+   "beat": 43,
+   "chapter": null,
+   "text": "When I got back to my apartment, he was waiting for me.",
+   "who": "nar",
+   "start": 531.936,
+   "end": 535.789
+  },
+  {
+   "i": 127,
+   "beat": 43,
+   "chapter": null,
+   "text": "On the ceiling.",
+   "who": "nar",
+   "start": 536.089,
+   "end": 536.988
+  },
+  {
+   "i": 128,
+   "beat": 43,
+   "chapter": null,
+   "text": "In the corner.",
+   "who": "nar",
+   "start": 537.288,
+   "end": 538.151
+  },
+  {
+   "i": 129,
+   "beat": 43,
+   "chapter": null,
+   "text": "Two white eyes, and a mouth of razors.",
+   "who": "nar",
+   "start": 538.451,
+   "end": 541.733
+  },
+  {
+   "i": 130,
+   "beat": 44,
+   "chapter": null,
+   "text": "\"How much do you love me?\"",
+   "who": "creature",
+   "start": 542.183,
+   "end": 543.308
+  },
+  {
+   "i": 131,
+   "beat": 44,
+   "chapter": null,
+   "text": "he asks.",
+   "who": "nar",
+   "start": 543.608,
+   "end": 544.437
+  },
+  {
+   "i": 132,
+   "beat": 44,
+   "chapter": null,
+   "text": "\"More than anything,\"",
+   "who": "nar",
+   "start": 544.737,
+   "end": 545.921
+  },
+  {
+   "i": 133,
+   "beat": 44,
+   "chapter": null,
+   "text": "I tell him, as I take off my coat.",
+   "who": "nar",
+   "start": 546.221,
+   "end": 549.032
+  },
+  {
+   "i": 134,
+   "beat": 44,
    "chapter": null,
    "text": "\"More than anything in the world.\"",
-   "who": "you",
-   "start": 593.819,
-   "end": 595.572
-  },
-  {
-   "i": 144,
-   "beat": 144,
-   "chapter": null,
-   "text": "This story was inspired by Ickbarr Bigelsteine by Stephan D. Harris, as published on Creepypasta.com.",
    "who": "nar",
-   "start": 595.932,
-   "end": 605.765
+   "start": 549.332,
+   "end": 551.268
   },
   {
-   "i": 145,
-   "beat": 145,
+   "i": 135,
+   "beat": 45,
+   "chapter": null,
+   "text": "This story was inspired by Ickbarr Bigelsteine, by Stephan D. Harris, as published on Creepypasta dot com.",
+   "who": "nar",
+   "start": 551.718,
+   "end": 561.752
+  },
+  {
+   "i": 136,
+   "beat": 45,
    "chapter": null,
    "text": "Now tell me.",
    "who": "nar",
-   "start": 606.125,
-   "end": 607.054
+   "start": 562.052,
+   "end": 562.973
   },
   {
-   "i": 146,
-   "beat": 146,
+   "i": 137,
+   "beat": 46,
    "chapter": null,
-   "text": "Would you have kept feeding Ickbarr?",
+   "text": "Would you have kept feeding Ick?",
    "who": "nar",
-   "start": 607.414,
-   "end": 609.324
+   "start": 563.423,
+   "end": 565.055
   }
  ]
 }
