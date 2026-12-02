@@ -29,11 +29,12 @@ export const apt_ceiling: Set3 = ({ t, v, tag }: SetP) => {
     tag({ at: [1.85, 2.55, -2.1], text: 'CEILING CORNER', side: -1, at2: 0.3 });
   }
   return (<>
-    <Night t={t} indoor density={0.03} amb={0.52} moonI={0.9} rim={0.5} fill={0.4} disc={null} stars={false} fog={KIT.fog} />
-    <Apartment22 t={t} lamp={v?.lamp ?? 0.55} dentures />
+    <Night t={t} indoor density={0.025} amb={0.92} hemi={0.95} moonI={1.35} rim={0.85} fill={0.68} disc={null} stars={false} fog={KIT.fog} />
+    <Apartment22 t={t} lamp={v?.lamp ?? 0.65} dentures />
+    <pointLight position={[0.7, 2.15, -1.0]} intensity={2.4} distance={7} decay={1.4} color={KIT.cold} />
     {hero && <Person s={v?.coat ? ADULT : ADULT_HOME} at={[-0.3, 0, 0.55]} rot={2.45} t={t} pose={v?.pose || 'look'} expr={v?.expr || 'fear'} seed={14} />}
     <Ickbarr at={[1.85, 2.45, -2.1]} rot={-0.68} rx={0.58} rz={0.22} t={t} form="elder" ceiling jaw={v?.jaw ?? 0.55} seed={15} />
-    <CreatureLight at={[1.85, 1.85, -2.1]} h={1.8} keyL={3.2} fillL={1.8} c={KIT.cold} c2="#3b6e44" />
+    <CreatureLight at={[1.85, 1.85, -2.1]} h={1.8} keyL={3.8} fillL={2.2} c={KIT.cold} c2="#3b6e44" />
   </>);
 };
 apt_ceiling.cam = (v): CamSpec => {
@@ -55,8 +56,8 @@ apt_ceiling.cam = (v): CamSpec => {
 export const apt_room: Set3 = ({ t, v, tag }: SetP) => {
   if (v?.tag === 'dentures') tag({ at: [-0.2, 0.85, -2.2], text: 'DENTURES', side: 1, at2: 0.35 });
   return (<>
-    <Night t={t} indoor density={0.028} amb={0.55} moonI={0.95} rim={0.5} fill={0.4} disc={null} stars={false} fog={KIT.fog} />
-    <Apartment22 t={t} lamp={v?.lamp ?? 0.65} dentures />
+    <Night t={t} indoor density={0.024} amb={0.92} hemi={0.95} moonI={1.35} rim={0.85} fill={0.65} disc={null} stars={false} fog={KIT.fog} />
+    <Apartment22 t={t} lamp={v?.lamp ?? 0.72} dentures />
     <Person s={v?.coat ? ADULT : ADULT_HOME} at={[0.7, 0, -0.5]} rot={v?.rot ?? -0.5} t={t} pose={v?.pose || 'idle'} expr={v?.expr || 'fear'} travel={false} seed={17} />
     {v?.ick && <Ickbarr at={[1.95, 2.45, -2.15]} rot={-0.7} rx={0.55} rz={0.2} t={t} form="elder" ceiling jaw={0.4} seed={18} />}
   </>);
@@ -75,7 +76,7 @@ export const apt_dentures: Set3 = ({ t, v, tag }: SetP) => {
   if (v?.tag === 'dentures') tag({ at: [-0.2, 0.82, -2.2], text: 'AGE 22 · DENTURES', side: 1, at2: 0.3 });
   if (v?.tag === 'month') tag({ at: [-0.36, 0.94, -2.2], text: 'ONE MONTH HUNGRY', side: -1, at2: 0.35 });
   return (<>
-    <Night t={t} indoor density={0.03} amb={0.62} moonI={0.9} rim={0.55} fill={0.45} disc={null} stars={false} fog={KIT.fog} />
+    <Night t={t} indoor density={0.024} amb={0.88} hemi={0.95} moonI={1.25} rim={0.8} fill={0.6} disc={null} stars={false} fog={KIT.fog} />
     <Apartment22 t={t} lamp={v?.lamp ?? 0.9} dentures />
     {v?.teeth && <ToothPile at={[-0.02, 0.74, -2.18]} n={8} />}
     {v?.hand && <Person s={ADULT} at={[0.35, 0, -1.75]} rot={-1.3} t={t} pose="reach" expr="fear" seed={19} />}
@@ -293,8 +294,8 @@ export const dream_world: Set3 = ({ t, v, tag }: SetP) => {
   if (v?.tag === 'dream') tag({ at: [0.45, 1.05, 0.0], text: 'IN MY DREAMS', side: 1, at2: 0.3 });
   if (v?.tag === 'tooth') tag({ at: [0.2, 0.68, 0.15], text: 'FIRST BABY TOOTH', side: 1, at2: 0.3 });
   return (<>
-    <Night t={t} sky="#0f1d1f" fog="#18302c" density={0.048} amb={0.65} moonI={1.8} moonC={KIT.cold} disc={[-12, 12, -38]} stars />
-    <Ground flat={14} c="#14201c" />
+    <Night t={t} sky="#182b2e" fog="#24423c" density={0.042} amb={0.85} hemi={0.95} moonI={2.1} moonC={KIT.cold} disc={[-12, 12, -38]} rim={0.95} fill={0.7} stars />
+    <Ground flat={14} c="#22322b" />
     <DeadTree at={[-3.0, 0, -4.5]} s={1.2} t={t} seed={2} c="#101816" />
     <DeadTree at={[3.2, 0, -5.2]} s={1.3} t={t} seed={5} c="#101816" />
     <Person s={BOY} at={[-0.65, 0, 0.3]} rot={0.45} t={t} pose={v?.pose || 'idle'} expr={v?.expr || 'calm'} seed={4} />
@@ -341,8 +342,9 @@ export const teen_reveal: Set3 = ({ t, len, v }: SetP) => {
   const beat: IntroBeat = v?.beat || 'loom';
   const hit = beat === 'lunge' ? flashK(t, len * 0.78, 0.9) : 0; // single smooth white hit, never strobe
   return (<>
-    <Night t={t} indoor density={0.032} amb={0.52} moonI={0.95} rim={0.5} fill={0.35} disc={null} stars={false} fog={KIT.fog} />
+    <Night t={t} indoor density={0.028} amb={0.78} hemi={0.9} moonI={1.2} rim={0.75} fill={0.55} disc={null} stars={false} fog={KIT.fog} />
     <ChildBedroom t={t} nightlight={0} lamp={0} bump={0} />
+    <pointLight position={[-1.4, 1.85, -1.6]} intensity={1.8} distance={7} decay={1.5} color={KIT.cold} />
     <Person s={TEEN} at={[-1.7, 0, 0.65]} rot={0.9} t={t} pose={beat === 'lunge' ? 'recoil' : 'cower'} expr="fear" seed={6} />
     <IckbarrIntro beat={beat} t={t} len={len} at={INTRO_AT} rot={INTRO_ROT} />
     {hit > 0 && <pointLight position={[0.0, 1.3, 1.4]} intensity={14 * hit} distance={9} decay={1.2} color="#ffffff" />}
@@ -355,8 +357,9 @@ export const teen_door: Set3 = ({ t, v, tag }: SetP) => {
   if (v?.tag === 'switch') tag({ at: [0.78, 1.25, -3.08], text: 'DEAD SWITCH', side: -1, at2: 0.25 });
   if (v?.tag === 'slam') tag({ at: [1.4, 1.1, -3.08], text: 'LOCKED IN DARK', side: -1, at2: 0.35 });
   return (<>
-    <Night t={t} indoor density={0.036} amb={0.54} moonI={0.95} rim={0.5} fill={0.36} disc={null} stars={false} fog={KIT.fog} />
+    <Night t={t} indoor density={0.028} amb={0.85} hemi={0.95} moonI={1.35} rim={0.82} fill={0.62} disc={null} stars={false} fog={KIT.fog} />
     <ChildBedroom t={t} nightlight={0} lamp={0} door={v?.door ?? 0.0} />
+    <pointLight position={[-1.2, 1.85, -1.4]} intensity={2.6} distance={7.5} decay={1.45} color={KIT.cold} />
     <Person s={TEEN} at={[1.25, 0, -2.15]} rot={0.15} t={t} pose={v?.pose || 'reach'} expr={v?.expr || 'shock'} seed={10} tremble={1.2} />
     {v?.ick && <Ickbarr at={[-0.8, 0, 0.4]} rot={2.4} t={t} form="awakened" pose="stand" jaw={0.25} seed={11} />}
   </>);
@@ -403,8 +406,8 @@ export const teeth_hunt: Set3 = ({ t, v, tag }: SetP) => {
   if (v?.tag === 'curtains') tag({ at: [-1.6, 1.65, -2.95], text: 'EXTRA CURTAINS', side: 1, at2: 0.3 });
   const mode = v?.mode || 'box';
   return (<>
-    <Night t={t} indoor density={0.03} amb={0.58} moonI={0.95} rim={0.55} fill={0.42} disc={null} stars={false} fog={KIT.fog} />
-    <ChildBedroom t={t} nightlight={mode === 'rearrange' ? 0.2 : 0.8} extraCurtains={mode === 'rearrange'} bump={0} />
+    <Night t={t} indoor density={0.026} amb={0.82} hemi={0.9} moonI={1.25} rim={0.75} fill={0.58} disc={null} stars={false} fog={KIT.fog} />
+    <ChildBedroom t={t} nightlight={mode === 'rearrange' ? 0.5 : 0.9} extraCurtains={mode === 'rearrange'} bump={0} />
     {mode === 'box' && <>
       <Table at={[0, 0, 0]} w={0.9} d={0.6} h={0.75} c="#4e4032" />
       <ToothPile at={[0, 0.78, 0]} n={10} box />
@@ -502,8 +505,8 @@ const EndOverlay: React.FC<SetP> = ({ t, v }) => {
 };
 
 export const end: Set3 = ({ t }: SetP) => (<>
-  <Night t={t} sky={KIT.night} fog={KIT.fog} density={0.04} amb={0.5} moonI={1.6} moonC={KIT.cold} disc={null} />
-  <Ground flat={12} c="#18201b" />
+  <Night t={t} sky={KIT.night} fog={KIT.fog} density={0.036} amb={0.82} hemi={0.95} moonI={2.1} moonC={KIT.cold} rim={0.95} fill={0.7} disc={null} />
+  <Ground flat={12} c="#26332c" />
   <Forest t={t} n={16} area={[-16, 4, -22, -6]} dead={0.5} />
   {/* Keep hero + faint Ickbarr cleanly on the LEFT half so right video boxes + subscribe zone stay unobstructed */}
   <Person s={ADULT} at={[-1.55, 0, 0.8]} rot={0.4} t={t} pose="look" expr="fear" side={-1} seed={3} />

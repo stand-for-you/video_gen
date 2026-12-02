@@ -23,14 +23,14 @@ import { CAST3, CREAT3 } from './Cast3D';
 // =============================================================================================================
 
 export const KIT = {
-  night: '#0d1213',      // midnight moss-slate (never pure black)
-  fog: '#172220',        // damp moss fog
+  night: '#182425',      // midnight moss-slate (never pure black)
+  fog: '#243532',        // damp moss fog
   wall: '#6e766b',       // muted moss-grey bedroom/apartment wall
   wall2: '#4d574e',      // darker sage/slate partner
   warm: '#d49a58',       // dim nightlight / sodium amber
   cold: '#87b89c',       // eerie moss-moonlight
   red: '#c62828',        // THE ONE RED ACCENT: red thread, pincushion, taillight
-  greenFog: '#172812',   // nightmare forest fog
+  greenFog: '#233b19',   // nightmare forest fog
   chartreuse: '#9ad63c', // sickly green lightning
 };
 
@@ -487,15 +487,15 @@ export const NightmareForest: React.FC<{ t: number; len?: number; lightning?: bo
     const bugs = useMemo(() => { const q = rng(31); return Array.from({ length: 48 }, () => [q(), q(), q()]); }, []);
     return (
       <group>
-        <Night t={t} sky={KIT.greenFog} fog="#203816" density={0.048} amb={0.7} moonI={1.9 + flash * 2.5} moonC={KIT.chartreuse} disc={null} stars={false} rim={0.95} />
-        <Ground flat={10} c="#25311c" hill={1.5} />
+        <Night t={t} sky={KIT.greenFog} fog="#335320" density={0.04} amb={1.08} hemi={1.0} moonI={2.5 + flash * 2.5} moonC={KIT.chartreuse} disc={[-16, 13, -44]} discR={6} discC="#b9e266" stars={false} rim={1.25} fill={0.85} />
+        <Ground flat={10} c="#40542c" hill={1.5} />
         <Forest t={t} n={26} area={[-18, 18, -22, -4]} clear={[[-3.5, 3.5, -14, 4]]} dead={0.75} />
-        {[-3.2, 2.9, -1.6, 1.8].map((x, i) => <DeadTree key={i} at={[x, 0, -4.5 - i * 1.4]} s={1.4 + (i % 2) * 0.4} t={t} seed={20 + i} c="#141810" />)}
+        {[-3.2, 2.9, -1.6, 1.8].map((x, i) => <DeadTree key={i} at={[x, 0, -4.5 - i * 1.4]} s={1.4 + (i % 2) * 0.4} t={t} seed={20 + i} c="#222a1b" />)}
         {/* Twisted pale shapes hanging motionless from dead canopy (softened non-graphic version) */}
         {[[-2.4, 3.4, -3.8], [2.2, 3.6, -4.4], [-0.9, 3.8, -5.8], [1.4, 3.3, -6.5]].map(([x, y, z], i) => (
           <group key={i} position={[x, y, z]} rotation={[0, i, sway(t, 4.5, 0.06, i)]}>
-            <mesh position={[0, 0.4, 0]} material={M('#22241c')}><cylinderGeometry args={[0.015, 0.015, 0.85, 4]} /></mesh>
-            <mesh position={[0, -0.18, 0]} scale={[0.14, 0.34, 0.14]} material={M('#b8c4a6')}><icosahedronGeometry args={[1, 1]} /></mesh>
+            <mesh position={[0, 0.4, 0]} material={M('#2e3326')}><cylinderGeometry args={[0.015, 0.015, 0.85, 4]} /></mesh>
+            <mesh position={[0, -0.18, 0]} scale={[0.14, 0.34, 0.14]} material={M('#d0dcba', { e: '#2d3b1e', ei: 0.28 })}><icosahedronGeometry args={[1, 1]} /></mesh>
           </group>
         ))}
         {/* Chartreuse lightning bolt in distant sky during single smooth pulse */}
@@ -510,32 +510,33 @@ export const NightmareForest: React.FC<{ t: number; len?: number; lightning?: bo
         {insects && bugs.map(([u, v, s], i) => {
           const x = (u - 0.5) * 4.2 + sway(t * 2.5, 1.4, 0.4, i);
           const z = -1.6 + (v - 0.5) * 3.6 + sway(t * 2.2, 1.6, 0.4, i + 9);
-          return <mesh key={i} position={[x, 0.05, z]} scale={[0.08 + s * 0.05, 0.04, 0.12]} material={M('#171c12', { r: 0.25 })}><icosahedronGeometry args={[1, 0]} /></mesh>;
+          return <mesh key={i} position={[x, 0.05, z]} scale={[0.08 + s * 0.05, 0.04, 0.12]} material={M('#1c2416', { r: 0.25 })}><icosahedronGeometry args={[1, 0]} /></mesh>;
         })}
-        {insects && <pointLight position={[0.1, 0.65, -1.5]} intensity={1.1} distance={3.8} decay={1.6} color="#8cb84c" />}
-        <Rock at={[-2.2, 0.25, -2.2]} s={0.9} seed={4} c="#262e22" />
-        <Rock at={[2.4, 0.2, -1.6]} s={0.8} seed={8} c="#242c20" />
-        <Mist t={t} n={8} area={[-10, 10, -10, 4]} y={0.35} o={0.22} c="#5a8238" size={7} />
+        {insects && <pointLight position={[0.1, 0.7, -1.5]} intensity={1.9} distance={5.2} decay={1.5} color="#a4d658" />}
+        <pointLight position={[0, 4.2, -3.5]} intensity={1.8} distance={14} decay={1.5} color="#8fc448" />
+        <Rock at={[-2.2, 0.25, -2.2]} s={0.9} seed={4} c="#343f2d" />
+        <Rock at={[2.4, 0.2, -1.6]} s={0.8} seed={8} c="#313b2b" />
+        <Mist t={t} n={8} area={[-10, 10, -10, 4]} y={0.35} o={0.28} c="#76a844" size={7} />
       </group>
     );
   };
 
 export const SuburbanStreet: React.FC<{ t: number; dogs?: boolean; bike?: boolean }> = ({ t, dogs = false, bike = true }) => (
   <group>
-    <Night t={t} sky={KIT.night} fog={KIT.fog} density={0.035} amb={0.55} moonI={1.8} moonC={KIT.cold} disc={[-18, 16, -60]} />
-    <Ground flat={18} c="#1a221d" hill={0.8} />
-    <Cobbles x0={-2.2} x1={2.2} z0={-28} z1={8} c="#2c3032" wet />
-    <Fence from={[-3.2, 0, -14]} to={[-3.2, 0, 6]} n={12} h={1.05} c="#3e3a32" />
-    <Bush at={[-3.8, 0, -2.5]} s={1.2} t={t} seed={3} c="#1d2d20" />
-    <Bush at={[3.6, 0, -4.0]} s={1.4} t={t} seed={7} c="#1b2a1e" />
-    <Bush at={[-3.9, 0, -7.2]} s={1.3} t={t} seed={11} c="#1d2d20" />
+    <Night t={t} sky={KIT.night} fog={KIT.fog} density={0.032} amb={0.92} hemi={0.95} moonI={2.4} moonC={KIT.cold} disc={[-18, 16, -60]} rim={1.0} fill={0.72} />
+    <Ground flat={18} c="#2b3830" hill={0.8} />
+    <Cobbles x0={-2.2} x1={2.2} z0={-28} z1={8} c="#444b4e" wet />
+    <Fence from={[-3.2, 0, -14]} to={[-3.2, 0, 6]} n={12} h={1.05} c="#4b463c" />
+    <Bush at={[-3.8, 0, -2.5]} s={1.2} t={t} seed={3} c="#263b29" />
+    <Bush at={[3.6, 0, -4.0]} s={1.4} t={t} seed={7} c="#243827" />
+    <Bush at={[-3.9, 0, -7.2]} s={1.3} t={t} seed={11} c="#263b29" />
     <Forest t={t} n={16} area={[-18, 18, -26, -12]} />
     {/* Streetlamp */}
     <group position={[2.6, 0, -3.5]}>
-      <mesh position={[0, 1.9, 0]} material={M('#262c2e')}><cylinderGeometry args={[0.06, 0.08, 3.8, 6]} /></mesh>
+      <mesh position={[0, 1.9, 0]} material={M('#2f3638')}><cylinderGeometry args={[0.06, 0.08, 3.8, 6]} /></mesh>
       <mesh position={[-0.25, 3.7, 0]} material={G(KIT.warm)}><icosahedronGeometry args={[0.16, 1]} /></mesh>
-      <pointLight position={[-0.25, 3.5, 0]} intensity={4.2} distance={12} decay={1.5} color={KIT.warm} />
-      <Halo at={[-0.25, 3.65, 0]} r={0.95} c={KIT.warm} o={0.2} t={t} />
+      <pointLight position={[-0.25, 3.5, 0]} intensity={5.6} distance={15} decay={1.45} color={KIT.warm} />
+      <Halo at={[-0.25, 3.65, 0]} r={0.95} c={KIT.warm} o={0.22} t={t} />
     </group>
     {bike && <Bicycle at={[0.3, 0, 0.5]} rot={0.25} />}
     {/* Glowing yellow eyes & dark dog silhouettes in the bushes */}
@@ -546,18 +547,18 @@ export const SuburbanStreet: React.FC<{ t: number; dogs?: boolean; bike?: boolea
         {[-0.05, 0.05].map((ex, j) => <mesh key={j} position={[ex, 0.25, 0.56]} scale={0.025} material={G('#e8d448')}><icosahedronGeometry args={[1, 0]} /></mesh>)}
       </group>
     ))}
-    <Mist t={t} n={5} area={[-8, 8, -12, 5]} y={0.3} o={0.1} c={KIT.fog} size={7} />
+    <Mist t={t} n={5} area={[-8, 8, -12, 5]} y={0.3} o={0.14} c="#3a524c" size={7} />
   </group>
 );
 
 export const ParkingGarage: React.FC<{ t: number; carLights?: number; keysFloor?: boolean }> = ({ t, carLights = 1, keysFloor = false }) => (
   <group>
-    <Night t={t} indoor sky="#101518" fog="#182022" density={0.028} amb={0.68} moonI={1.0} rim={0.75} fill={0.55} disc={null} stars={false} />
-    <Room w={10.5} d={10.5} h={3.3} wall="brick" wallC="#5a6260" floorC="#3c4244" stoneFloor beams={false} window={null} t={t} />
+    <Night t={t} indoor sky="#192225" fog="#253235" density={0.024} amb={1.0} hemi={0.95} moonI={1.5} rim={0.95} fill={0.75} disc={null} stars={false} />
+    <Room w={10.5} d={10.5} h={3.3} wall="brick" wallC="#747e7c" floorC="#50585a" stoneFloor beams={false} window={null} t={t} />
     {/* Heavy concrete garage pillars */}
     {[[-2.6, -2.2], [2.6, -2.2], [-2.6, 1.8], [2.6, 1.8]].map(([x, z], i) => (
       <group key={i} position={[x, 0, z]}>
-        <mesh position={[0, 1.65, 0]} material={M('#58605e')}><boxGeometry args={[0.62, 3.3, 0.62]} /></mesh>
+        <mesh position={[0, 1.65, 0]} material={M('#687270')}><boxGeometry args={[0.62, 3.3, 0.62]} /></mesh>
         <mesh position={[0, 1.0, 0]} material={M('#b89d40')}><boxGeometry args={[0.64, 0.16, 0.64]} /></mesh>
       </group>
     ))}
@@ -565,37 +566,39 @@ export const ParkingGarage: React.FC<{ t: number; carLights?: number; keysFloor?
     {[-2.2, 1.6].map((z, i) => (
       <group key={i} position={[0, 3.16, z]}>
         <mesh material={G('#e8d2a0', 0.9)}><boxGeometry args={[1.6, 0.08, 0.18]} /></mesh>
-        <pointLight position={[0, -0.3, 0]} intensity={4.0 * flick(t, i + 2, 0.08)} distance={10} decay={1.5} color={KIT.warm} />
+        <pointLight position={[0, -0.3, 0]} intensity={5.8 * flick(t, i + 2, 0.08)} distance={14} decay={1.4} color={KIT.warm} />
       </group>
     ))}
-    <CarSedan at={[1.3, 0, -2.8]} rot={0.22} c="#3e4950" lights={carLights} />
+    <pointLight position={[0, 1.9, 0]} intensity={1.2} distance={10} decay={1.4} color="#8aa4a8" />
+    <CarSedan at={[1.3, 0, -2.8]} rot={0.22} c="#46525a" lights={carLights} />
     {keysFloor && <CarKeys at={[0.05, 0.05, 0.35]} />}
-    <Mist t={t} n={4} area={[-4, 4, -4, 4]} y={0.25} o={0.06} c="#262e30" size={6} />
+    <Mist t={t} n={4} area={[-4, 4, -4, 4]} y={0.25} o={0.07} c="#313d40" size={6} />
   </group>
 );
 
 export const Apartment22: React.FC<{ t: number; lamp?: number; dentures?: boolean; coatRack?: boolean }> =
   ({ t, lamp = 0.6, dentures = true, coatRack = true }) => (
     <group>
-      <Room w={6.8} d={6.4} h={3.1} wall="plank" wallC="#4d5550" floorC="#383430" t={t} window={{ x: -1.8, moon: true, w: 1.1, h: 1.4 }} beams={false} />
-      <Bed at={[-1.7, 0, 0.7]} t={t} c="#2a2d2e" blanket="#36423d" bump={0} w={1.38} />
-      <Table at={[-0.2, 0, -2.2]} w={0.72} d={0.54} h={0.72} c="#3e3934" />
+      <Room w={6.8} d={6.4} h={3.1} wall="plank" wallC="#646e68" floorC="#48433e" t={t} window={{ x: -1.8, moon: true, w: 1.1, h: 1.4 }} beams={false} />
+      <Bed at={[-1.7, 0, 0.7]} t={t} c="#363a3b" blanket="#42514b" bump={0} w={1.38} />
+      <Table at={[-0.2, 0, -2.2]} w={0.72} d={0.54} h={0.72} c="#4e4841" />
       <Shelf at={[2.95, 0, -1.2]} rot={-Math.PI / 2} w={1.2} h={2.0} rows={3} seed={22} />
-      <Rug at={[0.2, 0, 1.0]} w={2.2} d={1.4} c="#2b3432" c2="#45524e" />
-      <Door at={[2.2, 0, -3.14]} open={0.05} lit={0.2} t={t} c="#323634" />
+      <Rug at={[0.2, 0, 1.0]} w={2.2} d={1.4} c="#35403d" c2="#52625d" />
+      <Door at={[2.2, 0, -3.14]} open={0.05} lit={0.2} t={t} c="#404643" />
       {dentures && <DentureGlass at={[-0.2, 0.75, -2.2]} />}
       {coatRack && (
         <group position={[1.55, 0, -2.65]}>
-          <mesh position={[0, 0.9, 0]} material={M('#2e2822')}><cylinderGeometry args={[0.03, 0.04, 1.8, 6]} /></mesh>
-          <mesh position={[0, 0.03, 0]} material={M('#2e2822')}><cylinderGeometry args={[0.24, 0.24, 0.05, 8]} /></mesh>
+          <mesh position={[0, 0.9, 0]} material={M('#3d352d')}><cylinderGeometry args={[0.03, 0.04, 1.8, 6]} /></mesh>
+          <mesh position={[0, 0.03, 0]} material={M('#3d352d')}><cylinderGeometry args={[0.24, 0.24, 0.05, 8]} /></mesh>
         </group>
       )}
       {lamp > 0 && <>
         <mesh position={[-0.36, 0.88, -2.2]} material={M('#d6cebc')}><cylinderGeometry args={[0.1, 0.14, 0.2, 7]} /></mesh>
-        <pointLight position={[-0.36, 1.04, -2.2]} intensity={2.4 * lamp} distance={6.5} decay={1.6} color={KIT.warm} />
+        <pointLight position={[-0.36, 1.04, -2.2]} intensity={3.0 * Math.max(0.45, lamp)} distance={8} decay={1.5} color={KIT.warm} />
         <Halo at={[-0.36, 0.96, -2.2]} r={0.5} c={KIT.warm} o={0.14 * lamp} t={t} />
       </>}
-      <Mist t={t} n={3} area={[-2.5, 2.5, -2.5, 2.5]} y={0.3} o={0.05} c={KIT.fog} size={5} />
+      <pointLight position={[-0.8, 1.95, -0.8]} intensity={1.9} distance={8} decay={1.4} color={KIT.cold} />
+      <Mist t={t} n={3} area={[-2.5, 2.5, -2.5, 2.5]} y={0.3} o={0.06} c={KIT.fog} size={5} />
     </group>
   );
 

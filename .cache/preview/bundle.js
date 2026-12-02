@@ -60481,9 +60481,9 @@ const castOf = (id) => CAST3[id] || CAST3.noah;
 
 
 const KIT = {
-  night: "#0d1213",
+  night: "#182425",
   // midnight moss-slate (never pure black)
-  fog: "#172220",
+  fog: "#243532",
   // damp moss fog
   wall: "#6e766b",
   // muted moss-grey bedroom/apartment wall
@@ -60495,7 +60495,7 @@ const KIT = {
   // eerie moss-moonlight
   red: "#c62828",
   // THE ONE RED ACCENT: red thread, pincushion, taillight
-  greenFog: "#172812",
+  greenFog: "#233b19",
   // nightmare forest fog
   chartreuse: "#9ad63c"
   // sickly green lightning
@@ -60847,13 +60847,13 @@ const NightmareForest = ({ t, len = 4, lightning = false, insects = true }) => {
     return Array.from({ length: 48 }, () => [q(), q(), q()]);
   }, []);
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: KIT.greenFog, fog: "#203816", density: 0.048, amb: 0.7, moonI: 1.9 + flash * 2.5, moonC: KIT.chartreuse, disc: null, stars: false, rim: 0.95 }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 10, c: "#25311c", hill: 1.5 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: KIT.greenFog, fog: "#335320", density: 0.04, amb: 1.08, hemi: 1, moonI: 2.5 + flash * 2.5, moonC: KIT.chartreuse, disc: [-16, 13, -44], discR: 6, discC: "#b9e266", stars: false, rim: 1.25, fill: 0.85 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 10, c: "#40542c", hill: 1.5 }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Forest, { t, n: 26, area: [-18, 18, -22, -4], clear: [[-3.5, 3.5, -14, 4]], dead: 0.75 }),
-    [-3.2, 2.9, -1.6, 1.8].map((x, i) => /* @__PURE__ */ (0,jsx_runtime.jsx)(DeadTree, { at: [x, 0, -4.5 - i * 1.4], s: 1.4 + i % 2 * 0.4, t, seed: 20 + i, c: "#141810" }, i)),
+    [-3.2, 2.9, -1.6, 1.8].map((x, i) => /* @__PURE__ */ (0,jsx_runtime.jsx)(DeadTree, { at: [x, 0, -4.5 - i * 1.4], s: 1.4 + i % 2 * 0.4, t, seed: 20 + i, c: "#222a1b" }, i)),
     [[-2.4, 3.4, -3.8], [2.2, 3.6, -4.4], [-0.9, 3.8, -5.8], [1.4, 3.3, -6.5]].map(([x, y, z], i) => /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { position: [x, y, z], rotation: [0, i, core_sway(t, 4.5, 0.06, i)], children: [
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 0.4, 0], material: core_M("#22241c"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("cylinderGeometry", { args: [0.015, 0.015, 0.85, 4] }) }),
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, -0.18, 0], scale: [0.14, 0.34, 0.14], material: core_M("#b8c4a6"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("icosahedronGeometry", { args: [1, 1] }) })
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 0.4, 0], material: core_M("#2e3326"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("cylinderGeometry", { args: [0.015, 0.015, 0.85, 4] }) }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, -0.18, 0], scale: [0.14, 0.34, 0.14], material: core_M("#d0dcba", { e: "#2d3b1e", ei: 0.28 }), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("icosahedronGeometry", { args: [1, 1] }) })
     ] }, i)),
     flash > 0.15 && /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { position: [1.5, 6.5, -18], children: [
       /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { rotation: [0, 0, 0.25], material: core_G(KIT.chartreuse, flash * 0.9), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("boxGeometry", { args: [0.16, 6, 0.1] }) }),
@@ -60863,28 +60863,29 @@ const NightmareForest = ({ t, len = 4, lightning = false, insects = true }) => {
     insects && bugs.map(([u, v, s], i) => {
       const x = (u - 0.5) * 4.2 + core_sway(t * 2.5, 1.4, 0.4, i);
       const z = -1.6 + (v - 0.5) * 3.6 + core_sway(t * 2.2, 1.6, 0.4, i + 9);
-      return /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [x, 0.05, z], scale: [0.08 + s * 0.05, 0.04, 0.12], material: core_M("#171c12", { r: 0.25 }), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("icosahedronGeometry", { args: [1, 0] }) }, i);
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [x, 0.05, z], scale: [0.08 + s * 0.05, 0.04, 0.12], material: core_M("#1c2416", { r: 0.25 }), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("icosahedronGeometry", { args: [1, 0] }) }, i);
     }),
-    insects && /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0.1, 0.65, -1.5], intensity: 1.1, distance: 3.8, decay: 1.6, color: "#8cb84c" }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Rock, { at: [-2.2, 0.25, -2.2], s: 0.9, seed: 4, c: "#262e22" }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Rock, { at: [2.4, 0.2, -1.6], s: 0.8, seed: 8, c: "#242c20" }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 8, area: [-10, 10, -10, 4], y: 0.35, o: 0.22, c: "#5a8238", size: 7 })
+    insects && /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0.1, 0.7, -1.5], intensity: 1.9, distance: 5.2, decay: 1.5, color: "#a4d658" }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0, 4.2, -3.5], intensity: 1.8, distance: 14, decay: 1.5, color: "#8fc448" }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Rock, { at: [-2.2, 0.25, -2.2], s: 0.9, seed: 4, c: "#343f2d" }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Rock, { at: [2.4, 0.2, -1.6], s: 0.8, seed: 8, c: "#313b2b" }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 8, area: [-10, 10, -10, 4], y: 0.35, o: 0.28, c: "#76a844", size: 7 })
   ] });
 };
 const SuburbanStreet = ({ t, dogs = false, bike = true }) => /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { children: [
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: KIT.night, fog: KIT.fog, density: 0.035, amb: 0.55, moonI: 1.8, moonC: KIT.cold, disc: [-18, 16, -60] }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 18, c: "#1a221d", hill: 0.8 }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Cobbles, { x0: -2.2, x1: 2.2, z0: -28, z1: 8, c: "#2c3032", wet: true }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Fence, { from: [-3.2, 0, -14], to: [-3.2, 0, 6], n: 12, h: 1.05, c: "#3e3a32" }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Bush, { at: [-3.8, 0, -2.5], s: 1.2, t, seed: 3, c: "#1d2d20" }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Bush, { at: [3.6, 0, -4], s: 1.4, t, seed: 7, c: "#1b2a1e" }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Bush, { at: [-3.9, 0, -7.2], s: 1.3, t, seed: 11, c: "#1d2d20" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: KIT.night, fog: KIT.fog, density: 0.032, amb: 0.92, hemi: 0.95, moonI: 2.4, moonC: KIT.cold, disc: [-18, 16, -60], rim: 1, fill: 0.72 }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 18, c: "#2b3830", hill: 0.8 }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Cobbles, { x0: -2.2, x1: 2.2, z0: -28, z1: 8, c: "#444b4e", wet: true }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Fence, { from: [-3.2, 0, -14], to: [-3.2, 0, 6], n: 12, h: 1.05, c: "#4b463c" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Bush, { at: [-3.8, 0, -2.5], s: 1.2, t, seed: 3, c: "#263b29" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Bush, { at: [3.6, 0, -4], s: 1.4, t, seed: 7, c: "#243827" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Bush, { at: [-3.9, 0, -7.2], s: 1.3, t, seed: 11, c: "#263b29" }),
   /* @__PURE__ */ (0,jsx_runtime.jsx)(Forest, { t, n: 16, area: [-18, 18, -26, -12] }),
   /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { position: [2.6, 0, -3.5], children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 1.9, 0], material: core_M("#262c2e"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("cylinderGeometry", { args: [0.06, 0.08, 3.8, 6] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 1.9, 0], material: core_M("#2f3638"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("cylinderGeometry", { args: [0.06, 0.08, 3.8, 6] }) }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [-0.25, 3.7, 0], material: core_G(KIT.warm), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("icosahedronGeometry", { args: [0.16, 1] }) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [-0.25, 3.5, 0], intensity: 4.2, distance: 12, decay: 1.5, color: KIT.warm }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(World_Halo, { at: [-0.25, 3.65, 0], r: 0.95, c: KIT.warm, o: 0.2, t })
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [-0.25, 3.5, 0], intensity: 5.6, distance: 15, decay: 1.45, color: KIT.warm }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(World_Halo, { at: [-0.25, 3.65, 0], r: 0.95, c: KIT.warm, o: 0.22, t })
   ] }),
   bike && /* @__PURE__ */ (0,jsx_runtime.jsx)(Bicycle, { at: [0.3, 0, 0.5], rot: 0.25 }),
   dogs && [-3.4, -4.1, 3.2].map((x, i) => /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { position: [x, 0.35, -3.2 - i * 1.4], rotation: [0, x < 0 ? 0.8 : -0.8, 0], children: [
@@ -60892,41 +60893,43 @@ const SuburbanStreet = ({ t, dogs = false, bike = true }) => /* @__PURE__ */ (0,
     /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 0.22, 0.45], scale: 0.14, material: core_M("#0d1012"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("icosahedronGeometry", { args: [1, 0] }) }),
     [-0.05, 0.05].map((ex, j) => /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [ex, 0.25, 0.56], scale: 0.025, material: core_G("#e8d448"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("icosahedronGeometry", { args: [1, 0] }) }, j))
   ] }, i)),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 5, area: [-8, 8, -12, 5], y: 0.3, o: 0.1, c: KIT.fog, size: 7 })
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 5, area: [-8, 8, -12, 5], y: 0.3, o: 0.14, c: "#3a524c", size: 7 })
 ] });
 const ParkingGarage = ({ t, carLights = 1, keysFloor = false }) => /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { children: [
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, sky: "#101518", fog: "#182022", density: 0.028, amb: 0.68, moonI: 1, rim: 0.75, fill: 0.55, disc: null, stars: false }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Room, { w: 10.5, d: 10.5, h: 3.3, wall: "brick", wallC: "#5a6260", floorC: "#3c4244", stoneFloor: true, beams: false, window: null, t }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, sky: "#192225", fog: "#253235", density: 0.024, amb: 1, hemi: 0.95, moonI: 1.5, rim: 0.95, fill: 0.75, disc: null, stars: false }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Room, { w: 10.5, d: 10.5, h: 3.3, wall: "brick", wallC: "#747e7c", floorC: "#50585a", stoneFloor: true, beams: false, window: null, t }),
   [[-2.6, -2.2], [2.6, -2.2], [-2.6, 1.8], [2.6, 1.8]].map(([x, z], i) => /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { position: [x, 0, z], children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 1.65, 0], material: core_M("#58605e"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("boxGeometry", { args: [0.62, 3.3, 0.62] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 1.65, 0], material: core_M("#687270"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("boxGeometry", { args: [0.62, 3.3, 0.62] }) }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 1, 0], material: core_M("#b89d40"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("boxGeometry", { args: [0.64, 0.16, 0.64] }) })
   ] }, i)),
   [-2.2, 1.6].map((z, i) => /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { position: [0, 3.16, z], children: [
     /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { material: core_G("#e8d2a0", 0.9), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("boxGeometry", { args: [1.6, 0.08, 0.18] }) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0, -0.3, 0], intensity: 4 * core_flick(t, i + 2, 0.08), distance: 10, decay: 1.5, color: KIT.warm })
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0, -0.3, 0], intensity: 5.8 * core_flick(t, i + 2, 0.08), distance: 14, decay: 1.4, color: KIT.warm })
   ] }, i)),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(CarSedan, { at: [1.3, 0, -2.8], rot: 0.22, c: "#3e4950", lights: carLights }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0, 1.9, 0], intensity: 1.2, distance: 10, decay: 1.4, color: "#8aa4a8" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(CarSedan, { at: [1.3, 0, -2.8], rot: 0.22, c: "#46525a", lights: carLights }),
   keysFloor && /* @__PURE__ */ (0,jsx_runtime.jsx)(CarKeys, { at: [0.05, 0.05, 0.35] }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 4, area: [-4, 4, -4, 4], y: 0.25, o: 0.06, c: "#262e30", size: 6 })
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 4, area: [-4, 4, -4, 4], y: 0.25, o: 0.07, c: "#313d40", size: 6 })
 ] });
 const Apartment22 = ({ t, lamp = 0.6, dentures = true, coatRack = true }) => /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { children: [
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Room, { w: 6.8, d: 6.4, h: 3.1, wall: "plank", wallC: "#4d5550", floorC: "#383430", t, window: { x: -1.8, moon: true, w: 1.1, h: 1.4 }, beams: false }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Bed, { at: [-1.7, 0, 0.7], t, c: "#2a2d2e", blanket: "#36423d", bump: 0, w: 1.38 }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Table, { at: [-0.2, 0, -2.2], w: 0.72, d: 0.54, h: 0.72, c: "#3e3934" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Room, { w: 6.8, d: 6.4, h: 3.1, wall: "plank", wallC: "#646e68", floorC: "#48433e", t, window: { x: -1.8, moon: true, w: 1.1, h: 1.4 }, beams: false }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Bed, { at: [-1.7, 0, 0.7], t, c: "#363a3b", blanket: "#42514b", bump: 0, w: 1.38 }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Table, { at: [-0.2, 0, -2.2], w: 0.72, d: 0.54, h: 0.72, c: "#4e4841" }),
   /* @__PURE__ */ (0,jsx_runtime.jsx)(Shelf, { at: [2.95, 0, -1.2], rot: -Math.PI / 2, w: 1.2, h: 2, rows: 3, seed: 22 }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Rug, { at: [0.2, 0, 1], w: 2.2, d: 1.4, c: "#2b3432", c2: "#45524e" }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Door, { at: [2.2, 0, -3.14], open: 0.05, lit: 0.2, t, c: "#323634" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Rug, { at: [0.2, 0, 1], w: 2.2, d: 1.4, c: "#35403d", c2: "#52625d" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Door, { at: [2.2, 0, -3.14], open: 0.05, lit: 0.2, t, c: "#404643" }),
   dentures && /* @__PURE__ */ (0,jsx_runtime.jsx)(DentureGlass, { at: [-0.2, 0.75, -2.2] }),
   coatRack && /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { position: [1.55, 0, -2.65], children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 0.9, 0], material: core_M("#2e2822"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("cylinderGeometry", { args: [0.03, 0.04, 1.8, 6] }) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 0.03, 0], material: core_M("#2e2822"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("cylinderGeometry", { args: [0.24, 0.24, 0.05, 8] }) })
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 0.9, 0], material: core_M("#3d352d"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("cylinderGeometry", { args: [0.03, 0.04, 1.8, 6] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [0, 0.03, 0], material: core_M("#3d352d"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("cylinderGeometry", { args: [0.24, 0.24, 0.05, 8] }) })
   ] }),
   lamp > 0 && /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
     /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { position: [-0.36, 0.88, -2.2], material: core_M("#d6cebc"), children: /* @__PURE__ */ (0,jsx_runtime.jsx)("cylinderGeometry", { args: [0.1, 0.14, 0.2, 7] }) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [-0.36, 1.04, -2.2], intensity: 2.4 * lamp, distance: 6.5, decay: 1.6, color: KIT.warm }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [-0.36, 1.04, -2.2], intensity: 3 * Math.max(0.45, lamp), distance: 8, decay: 1.5, color: KIT.warm }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(World_Halo, { at: [-0.36, 0.96, -2.2], r: 0.5, c: KIT.warm, o: 0.14 * lamp, t })
   ] }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 3, area: [-2.5, 2.5, -2.5, 2.5], y: 0.3, o: 0.05, c: KIT.fog, size: 5 })
+  /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [-0.8, 1.95, -0.8], intensity: 1.9, distance: 8, decay: 1.4, color: KIT.cold }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 3, area: [-2.5, 2.5, -2.5, 2.5], y: 0.3, o: 0.06, c: KIT.fog, size: 5 })
 ] });
 const FR = { wide: 1, waist: 0.62, bust: 0.44, close: 0.31, detail: 0.24 };
 const d = (v, base) => base * (FR[v == null ? void 0 : v.fr] ?? 1);
@@ -60951,11 +60954,12 @@ const apt_ceiling = ({ t, v, tag }) => {
     tag({ at: [1.85, 2.55, -2.1], text: "CEILING CORNER", side: -1, at2: 0.3 });
   }
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.03, amb: 0.52, moonI: 0.9, rim: 0.5, fill: 0.4, disc: null, stars: false, fog: KIT.fog }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Apartment22, { t, lamp: (v == null ? void 0 : v.lamp) ?? 0.55, dentures: true }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.025, amb: 0.92, hemi: 0.95, moonI: 1.35, rim: 0.85, fill: 0.68, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Apartment22, { t, lamp: (v == null ? void 0 : v.lamp) ?? 0.65, dentures: true }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0.7, 2.15, -1], intensity: 2.4, distance: 7, decay: 1.4, color: KIT.cold }),
     hero && /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: (v == null ? void 0 : v.coat) ? ADULT : ADULT_HOME, at: [-0.3, 0, 0.55], rot: 2.45, t, pose: (v == null ? void 0 : v.pose) || "look", expr: (v == null ? void 0 : v.expr) || "fear", seed: 14 }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Ickbarr, { at: [1.85, 2.45, -2.1], rot: -0.68, rx: 0.58, rz: 0.22, t, form: "elder", ceiling: true, jaw: (v == null ? void 0 : v.jaw) ?? 0.55, seed: 15 }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(CreatureLight, { at: [1.85, 1.85, -2.1], h: 1.8, keyL: 3.2, fillL: 1.8, c: KIT.cold, c2: "#3b6e44" })
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(CreatureLight, { at: [1.85, 1.85, -2.1], h: 1.8, keyL: 3.8, fillL: 2.2, c: KIT.cold, c2: "#3b6e44" })
   ] });
 };
 apt_ceiling.cam = (v) => {
@@ -60975,8 +60979,8 @@ apt_ceiling.cam = (v) => {
 const apt_room = ({ t, v, tag }) => {
   if ((v == null ? void 0 : v.tag) === "dentures") tag({ at: [-0.2, 0.85, -2.2], text: "DENTURES", side: 1, at2: 0.35 });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.028, amb: 0.55, moonI: 0.95, rim: 0.5, fill: 0.4, disc: null, stars: false, fog: KIT.fog }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Apartment22, { t, lamp: (v == null ? void 0 : v.lamp) ?? 0.65, dentures: true }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.024, amb: 0.92, hemi: 0.95, moonI: 1.35, rim: 0.85, fill: 0.65, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Apartment22, { t, lamp: (v == null ? void 0 : v.lamp) ?? 0.72, dentures: true }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: (v == null ? void 0 : v.coat) ? ADULT : ADULT_HOME, at: [0.7, 0, -0.5], rot: (v == null ? void 0 : v.rot) ?? -0.5, t, pose: (v == null ? void 0 : v.pose) || "idle", expr: (v == null ? void 0 : v.expr) || "fear", travel: false, seed: 17 }),
     (v == null ? void 0 : v.ick) && /* @__PURE__ */ (0,jsx_runtime.jsx)(Ickbarr, { at: [1.95, 2.45, -2.15], rot: -0.7, rx: 0.55, rz: 0.2, t, form: "elder", ceiling: true, jaw: 0.4, seed: 18 })
   ] });
@@ -60993,7 +60997,7 @@ const apt_dentures = ({ t, v, tag }) => {
   if ((v == null ? void 0 : v.tag) === "dentures") tag({ at: [-0.2, 0.82, -2.2], text: "AGE 22 \xB7 DENTURES", side: 1, at2: 0.3 });
   if ((v == null ? void 0 : v.tag) === "month") tag({ at: [-0.36, 0.94, -2.2], text: "ONE MONTH HUNGRY", side: -1, at2: 0.35 });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.03, amb: 0.62, moonI: 0.9, rim: 0.55, fill: 0.45, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.024, amb: 0.88, hemi: 0.95, moonI: 1.25, rim: 0.8, fill: 0.6, disc: null, stars: false, fog: KIT.fog }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Apartment22, { t, lamp: (v == null ? void 0 : v.lamp) ?? 0.9, dentures: true }),
     (v == null ? void 0 : v.teeth) && /* @__PURE__ */ (0,jsx_runtime.jsx)(ToothPile, { at: [-0.02, 0.74, -2.18], n: 8 }),
     (v == null ? void 0 : v.hand) && /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: ADULT, at: [0.35, 0, -1.75], rot: -1.3, t, pose: "reach", expr: "fear", seed: 19 })
@@ -61191,8 +61195,8 @@ const dream_world = ({ t, v, tag }) => {
   if ((v == null ? void 0 : v.tag) === "dream") tag({ at: [0.45, 1.05, 0], text: "IN MY DREAMS", side: 1, at2: 0.3 });
   if ((v == null ? void 0 : v.tag) === "tooth") tag({ at: [0.2, 0.68, 0.15], text: "FIRST BABY TOOTH", side: 1, at2: 0.3 });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: "#0f1d1f", fog: "#18302c", density: 0.048, amb: 0.65, moonI: 1.8, moonC: KIT.cold, disc: [-12, 12, -38], stars: true }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 14, c: "#14201c" }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: "#182b2e", fog: "#24423c", density: 0.042, amb: 0.85, hemi: 0.95, moonI: 2.1, moonC: KIT.cold, disc: [-12, 12, -38], rim: 0.95, fill: 0.7, stars: true }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 14, c: "#22322b" }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(DeadTree, { at: [-3, 0, -4.5], s: 1.2, t, seed: 2, c: "#101816" }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(DeadTree, { at: [3.2, 0, -5.2], s: 1.3, t, seed: 5, c: "#101816" }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: BOY, at: [-0.65, 0, 0.3], rot: 0.45, t, pose: (v == null ? void 0 : v.pose) || "idle", expr: (v == null ? void 0 : v.expr) || "calm", seed: 4 }),
@@ -61233,8 +61237,9 @@ const teen_reveal = ({ t, len, v }) => {
   const beat = (v == null ? void 0 : v.beat) || "loom";
   const hit = beat === "lunge" ? flashK(t, len * 0.78, 0.9) : 0;
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.032, amb: 0.52, moonI: 0.95, rim: 0.5, fill: 0.35, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.028, amb: 0.78, hemi: 0.9, moonI: 1.2, rim: 0.75, fill: 0.55, disc: null, stars: false, fog: KIT.fog }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(ChildBedroom, { t, nightlight: 0, lamp: 0, bump: 0 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [-1.4, 1.85, -1.6], intensity: 1.8, distance: 7, decay: 1.5, color: KIT.cold }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: TEEN, at: [-1.7, 0, 0.65], rot: 0.9, t, pose: beat === "lunge" ? "recoil" : "cower", expr: "fear", seed: 6 }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(IckbarrIntro, { beat, t, len, at: INTRO_AT, rot: INTRO_ROT }),
     hit > 0 && /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0, 1.3, 1.4], intensity: 14 * hit, distance: 9, decay: 1.2, color: "#ffffff" })
@@ -61245,8 +61250,9 @@ const teen_door = ({ t, v, tag }) => {
   if ((v == null ? void 0 : v.tag) === "switch") tag({ at: [0.78, 1.25, -3.08], text: "DEAD SWITCH", side: -1, at2: 0.25 });
   if ((v == null ? void 0 : v.tag) === "slam") tag({ at: [1.4, 1.1, -3.08], text: "LOCKED IN DARK", side: -1, at2: 0.35 });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.036, amb: 0.54, moonI: 0.95, rim: 0.5, fill: 0.36, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.028, amb: 0.85, hemi: 0.95, moonI: 1.35, rim: 0.82, fill: 0.62, disc: null, stars: false, fog: KIT.fog }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(ChildBedroom, { t, nightlight: 0, lamp: 0, door: (v == null ? void 0 : v.door) ?? 0 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [-1.2, 1.85, -1.4], intensity: 2.6, distance: 7.5, decay: 1.45, color: KIT.cold }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: TEEN, at: [1.25, 0, -2.15], rot: 0.15, t, pose: (v == null ? void 0 : v.pose) || "reach", expr: (v == null ? void 0 : v.expr) || "shock", seed: 10, tremble: 1.2 }),
     (v == null ? void 0 : v.ick) && /* @__PURE__ */ (0,jsx_runtime.jsx)(Ickbarr, { at: [-0.8, 0, 0.4], rot: 2.4, t, form: "awakened", pose: "stand", jaw: 0.25, seed: 11 })
   ] });
@@ -61289,8 +61295,8 @@ const teeth_hunt = ({ t, v, tag }) => {
   if ((v == null ? void 0 : v.tag) === "curtains") tag({ at: [-1.6, 1.65, -2.95], text: "EXTRA CURTAINS", side: 1, at2: 0.3 });
   const mode = (v == null ? void 0 : v.mode) || "box";
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.03, amb: 0.58, moonI: 0.95, rim: 0.55, fill: 0.42, disc: null, stars: false, fog: KIT.fog }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(ChildBedroom, { t, nightlight: mode === "rearrange" ? 0.2 : 0.8, extraCurtains: mode === "rearrange", bump: 0 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.026, amb: 0.82, hemi: 0.9, moonI: 1.25, rim: 0.75, fill: 0.58, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(ChildBedroom, { t, nightlight: mode === "rearrange" ? 0.5 : 0.9, extraCurtains: mode === "rearrange", bump: 0 }),
     mode === "box" && /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
       /* @__PURE__ */ (0,jsx_runtime.jsx)(Table, { at: [0, 0, 0], w: 0.9, d: 0.6, h: 0.75, c: "#4e4032" }),
       /* @__PURE__ */ (0,jsx_runtime.jsx)(ToothPile, { at: [0, 0.78, 0], n: 10, box: true }),
@@ -61373,8 +61379,8 @@ const EndOverlay = ({ t, v }) => {
   ] }) });
 };
 const end = ({ t }) => /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: KIT.night, fog: KIT.fog, density: 0.04, amb: 0.5, moonI: 1.6, moonC: KIT.cold, disc: null }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 12, c: "#18201b" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: KIT.night, fog: KIT.fog, density: 0.036, amb: 0.82, hemi: 0.95, moonI: 2.1, moonC: KIT.cold, rim: 0.95, fill: 0.7, disc: null }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 12, c: "#26332c" }),
   /* @__PURE__ */ (0,jsx_runtime.jsx)(Forest, { t, n: 16, area: [-16, 4, -22, -6], dead: 0.5 }),
   /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: ADULT, at: [-1.55, 0, 0.8], rot: 0.4, t, pose: "look", expr: "fear", side: -1, seed: 3 }),
   /* @__PURE__ */ (0,jsx_runtime.jsx)(Ickbarr, { at: [-0.65, 0, -2.5], rot: 0.15, t, form: "elder", pose: "stand", jaw: 0.35, seed: 9 }),
@@ -61423,11 +61429,12 @@ const rapt_ceiling = ({ t, v, tag }) => {
   if ((v == null ? void 0 : v.tag) === "eyes") tag({ at: [1.7, 2.48, -2], text: "WHITE BUTTON EYES", side: -1, at2: 0.25 });
   if ((v == null ? void 0 : v.tag) === "teeth") tag({ at: [1.75, 2.32, -1.92], text: "RAZOR TEETH", side: -1, at2: 0.45 });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.03, amb: 0.55, moonI: 0.95, rim: 0.55, fill: 0.42, disc: null, stars: false, fog: KIT.fog }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Apartment22, { t, lamp: (v == null ? void 0 : v.lamp) ?? 0.55, dentures: true }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.025, amb: 0.94, hemi: 0.95, moonI: 1.35, rim: 0.85, fill: 0.68, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Apartment22, { t, lamp: (v == null ? void 0 : v.lamp) ?? 0.72, dentures: true }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0.7, 2.15, -1], intensity: 2.8, distance: 7.5, decay: 1.4, color: KIT.cold }),
     (v == null ? void 0 : v.hero) !== false && /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: (v == null ? void 0 : v.coat) ? ADULT : ADULT_HOME, at: [-0.1, 0, 0.45], rot: 2.5, t, pose: (v == null ? void 0 : v.pose) || "look", expr: (v == null ? void 0 : v.expr) || "fear", seed: 14 }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Ickbarr, { at: [1.78, 2.48, -2.05], rot: -0.65, rx: 0.55, rz: 0.2, t, form: "elder", ceiling: true, jaw: 0.6, seed: 15 }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(CreatureLight, { at: [1.78, 1.85, -2.05], h: 1.8, keyL: 3.4, fillL: 1.8, c: KIT.cold, c2: "#3b6e44" })
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(CreatureLight, { at: [1.78, 1.85, -2.05], h: 1.8, keyL: 3.8, fillL: 2.2, c: KIT.cold, c2: "#3b6e44" })
   ] });
 };
 rapt_ceiling.cam = (v) => ({
@@ -61441,8 +61448,8 @@ rapt_ceiling.cam = (v) => ({
 const rapt_room = ({ t, v, tag }) => {
   if ((v == null ? void 0 : v.tag) === "dentures") tag({ at: [-0.2, 0.85, -2.2], text: "DENTURES", side: 1, at2: 0.3 });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.028, amb: 0.6, moonI: 0.95, rim: 0.55, fill: 0.42, disc: null, stars: false, fog: KIT.fog }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Apartment22, { t, lamp: 0.75, dentures: true }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.024, amb: 0.92, hemi: 0.95, moonI: 1.35, rim: 0.85, fill: 0.65, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Apartment22, { t, lamp: 0.85, dentures: true }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: (v == null ? void 0 : v.coat) ? ADULT : ADULT_HOME, at: [0.5, 0, -0.5], rot: -0.35, t, pose: (v == null ? void 0 : v.pose) || "idle", expr: (v == null ? void 0 : v.expr) || "fear", seed: 17 })
   ] });
 };
@@ -61502,8 +61509,8 @@ const rick_explain = ({ t, v, tag }) => {
     tag({ at: [0.18, h * 0.95, 0.05], text: "CAT EARS", side: 1, at2: 0.75 });
   }
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, density: 0.025, amb: 0.78, moonI: 2.1, rim: 0.85, fill: 0.65, disc: null, stars: false, fog: KIT.fog }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 16, c: "#1a221d" }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, density: 0.024, amb: 0.92, hemi: 0.95, moonI: 2.3, rim: 0.95, fill: 0.72, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 16, c: "#26332c" }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 5, area: [-4, 4, -4, 4], y: 0.25, o: 0.12, c: KIT.fog, size: 5 }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Ickbarr, { at: [0, 0.18, 0], rot: (v == null ? void 0 : v.rot) ?? 0.2, t, form, scale: sc, pose: (v == null ? void 0 : v.pose) || "stand", jaw: (v == null ? void 0 : v.jaw) ?? 0.45, seed: 7 }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(CreatureLight, { at: [0, 0.18, 0], h, keyL: 3.8, fillL: 2, c: KIT.cold, c2: KIT.warm })
@@ -61548,8 +61555,8 @@ rkid_guard.cam = (v) => {
 const rdream = ({ t, v, tag }) => {
   if ((v == null ? void 0 : v.tag) === "tooth") tag({ at: [0.35, 0.75, 0.1], text: "FIRST BABY TOOTH", side: 1, at2: 0.3 });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: "#0f1d1f", fog: "#18302c", density: 0.048, amb: 0.68, moonI: 1.8, moonC: KIT.cold, disc: [-10, 12, -36], stars: true }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 14, c: "#14201c" }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: "#182b2e", fog: "#24423c", density: 0.042, amb: 0.88, hemi: 0.95, moonI: 2.1, moonC: KIT.cold, disc: [-10, 12, -36], rim: 0.95, fill: 0.7, stars: true }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 14, c: "#22322b" }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(DeadTree, { at: [-2.6, 0, -4.4], s: 1.2, t, seed: 2, c: "#101816" }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: BOY, at: [-0.55, 0, 0.3], rot: 0.45, t, pose: (v == null ? void 0 : v.pose) || "idle", expr: (v == null ? void 0 : v.expr) || "calm", seed: 4 }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Ickbarr, { at: [0.35, 0, 0.1], rot: -0.35, t, form: "doll", scale: 1.35, pose: "reach", jaw: (v == null ? void 0 : v.jaw) ?? 0.45, seed: 9 }),
@@ -61571,8 +61578,9 @@ const rteen_reveal = ({ t, len, v }) => {
   const beat = (v == null ? void 0 : v.beat) || "loom";
   const hit = beat === "lunge" ? flashK(t, len * 0.78, 0.9) : 0;
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.032, amb: 0.55, moonI: 0.95, rim: 0.52, fill: 0.38, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.028, amb: 0.82, hemi: 0.95, moonI: 1.3, rim: 0.78, fill: 0.6, disc: null, stars: false, fog: KIT.fog }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(ChildBedroom, { t, nightlight: 0, lamp: 0, bump: 0 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [-1.4, 1.85, -1.6], intensity: 2, distance: 7, decay: 1.5, color: KIT.cold }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: TEEN, at: [-1.6, 0, 0.6], rot: 0.9, t, pose: beat === "lunge" ? "recoil" : "cower", expr: "fear", seed: 6 }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(IckbarrIntro, { beat, t, len, at: RINTRO_AT, rot: RINTRO_ROT }),
     hit > 0 && /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0, 1.3, 1.4], intensity: 14 * hit, distance: 9, decay: 1.2, color: "#ffffff" })
@@ -61585,8 +61593,9 @@ rteen_reveal.camR = (v) => {
 const rteen_door = ({ t, v, tag }) => {
   if ((v == null ? void 0 : v.tag) === "slam") tag({ at: [1.4, 1.15, -3.08], text: "DOOR SLAMMED", side: -1, at2: 0.3 });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.036, amb: 0.48, moonI: 0.85, rim: 0.48, fill: 0.34, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.028, amb: 0.88, hemi: 0.95, moonI: 1.38, rim: 0.85, fill: 0.65, disc: null, stars: false, fog: KIT.fog }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(ChildBedroom, { t, nightlight: 0, lamp: 0, door: 0 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [-1.2, 1.85, -1.4], intensity: 2.4, distance: 7.5, decay: 1.45, color: KIT.cold }),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(Person, { s: TEEN, at: [1.2, 0, -2.1], rot: 0.15, t, pose: "reach", expr: "shock", seed: 10, tremble: 1.2 })
   ] });
 };
@@ -61612,8 +61621,8 @@ const rteeth_hunt = ({ t, v, tag }) => {
   if ((v == null ? void 0 : v.tag) === "warmer") tag({ at: [0.3, 1.35, -0.3], text: "GROWING WARMER", side: -1, at2: 0.3 });
   const mode = (v == null ? void 0 : v.mode) || "box";
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.03, amb: 0.58, moonI: 0.95, rim: 0.55, fill: 0.42, disc: null, stars: false, fog: KIT.fog }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(ChildBedroom, { t, nightlight: 0.7, extraCurtains: mode === "rearrange", bump: 0 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, indoor: true, density: 0.026, amb: 0.84, hemi: 0.9, moonI: 1.25, rim: 0.75, fill: 0.58, disc: null, stars: false, fog: KIT.fog }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(ChildBedroom, { t, nightlight: 0.85, extraCurtains: mode === "rearrange", bump: 0 }),
     mode === "box" ? /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
       /* @__PURE__ */ (0,jsx_runtime.jsx)(Table, { at: [0, 0, 0], w: 0.9, d: 0.6, h: 0.75, c: "#4e4032" }),
       /* @__PURE__ */ (0,jsx_runtime.jsx)(ToothPile, { at: [0, 0.78, 0], n: 10, box: true }),
@@ -61661,12 +61670,13 @@ const RQOverlay = ({ t, v }) => {
   ] }) }) });
 };
 const rqcard = ({ t }) => /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: KIT.night, fog: KIT.fog, density: 0.045, amb: 0.48, moonI: 1.4, moonC: KIT.cold, disc: null, stars: false }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 12, c: "#18201b" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Night, { t, sky: KIT.night, fog: KIT.fog, density: 0.036, amb: 0.88, hemi: 0.95, moonI: 2.2, moonC: KIT.cold, rim: 1, fill: 0.75, disc: null, stars: false }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Ground, { flat: 12, c: "#29362e" }),
   /* @__PURE__ */ (0,jsx_runtime.jsx)(Forest, { t, n: 12, area: [-10, 10, -16, -6], dead: 0.6 }),
   /* @__PURE__ */ (0,jsx_runtime.jsx)(Ickbarr, { at: [0, -0.1, -1.2], rot: 0.08, t, form: "elder", pose: "loom", jaw: 0.5, seed: 9 }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(CreatureLight, { at: [0, 0, -1.2], h: 2, keyL: 2.8, fillL: 1.6, c: KIT.cold, c2: "#3b6e44" }),
-  /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 6, area: [-6, 6, -6, 4], y: 0.35, o: 0.18, c: KIT.fog, size: 6 })
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(CreatureLight, { at: [0, 0, -1.2], h: 2, keyL: 3, fillL: 1.8, c: KIT.cold, c2: "#3b6e44" }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)("pointLight", { position: [0, 3.6, 1.4], intensity: 1.8, distance: 10, decay: 1.4, color: KIT.cold }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(Mist, { t, n: 6, area: [-6, 6, -6, 4], y: 0.35, o: 0.22, c: "#2e423d", size: 6 })
 ] });
 rqcard.cam = () => ({ p: [0, 1.55, 4.4], l: [0, 1.35, -1.2], fov: 56, move: "hold", breath: 0.8 });
 rqcard.overlay = RQOverlay;
