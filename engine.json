@@ -1,0 +1,2 @@
+{ "fps": 30, "scale": 1.0, "dissolve": 8, "crf": 18,
+  "_note": "fps 30 = smooth motion (never below 24). scale 1.0 = crisp, no upscaling. dissolve = soft cut length in frames between shots inside one beat (0 = hard cuts). crf = x264 quality for the final encode. There is no 'parts' setting any more: how many PART VIDEOS a story becomes is worked out from its length by tools/split_plan.py (max 3 minutes each), and how many RENDER JOBS each video gets is always 20 (ci/plan.py)." }

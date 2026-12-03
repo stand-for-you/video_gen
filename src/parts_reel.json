@@ -1,0 +1,21 @@
+{
+ "name": "reel",
+ "fps": 30,
+ "total_s": 170.367,
+ "n": 1,
+ "max_part_s": 180.0,
+ "parts": [
+  {
+   "i": 1,
+   "of": 1,
+   "s": 0.0,
+   "e": 170.367,
+   "secs": 170.367,
+   "cut_reason": "whole video (under the 3 minute limit)",
+   "score": 0.0,
+   "unit": 0,
+   "a": 0,
+   "b": 5111
+  }
+ ]
+}
