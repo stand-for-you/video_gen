@@ -1,0 +1,77 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Lora,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,6,2,2,70,70,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.00,0:00:02.70,Cap,,0,0,0,,At home, I finished a\Nnovel in three
+Dialogue: 0,0:00:02.72,0:00:05.72,Cap,,0,0,0,,minutes, and two more\Nbooks in four.
+Dialogue: 0,0:00:05.74,0:00:07.21,Cap,,0,0,0,,I tried to sleep.
+Dialogue: 0,0:00:07.23,0:00:09.80,Cap,,0,0,0,,My body still thought\Nit was afternoon.
+Dialogue: 0,0:00:09.82,0:00:11.76,Cap,,0,0,0,,So I took a sleeping\Npill.
+Dialogue: 0,0:00:11.78,0:00:14.07,Cap,,0,0,0,,I threw a book across\Nthe room.
+Dialogue: 0,0:00:14.09,0:00:17.03,Cap,,0,0,0,,It spun like a leaf,\Nand sank to the
+Dialogue: 0,0:00:17.05,0:00:19.80,Cap,,0,0,0,,floor like a sandal in\Na pool.
+Dialogue: 0,0:00:19.82,0:00:22.31,Cap,,0,0,0,,By the way it fell, I\Nknew the drug
+Dialogue: 0,0:00:22.33,0:00:24.69,Cap,,0,0,0,,was still getting\Nstronger.
+Dialogue: 0,0:00:24.72,0:00:26.32,Cap,,0,0,0,,I decided to go back\Nto
+Dialogue: 0,0:00:26.34,0:00:28.04,Cap,,0,0,0,,the clinic for help.
+Dialogue: 0,0:00:28.06,0:00:30.87,Cap,,0,0,0,,I ran out without\Nlocking the door.
+Dialogue: 0,0:00:30.89,0:00:32.18,Cap,,0,0,0,,Down the street.
+Dialogue: 0,0:00:32.20,0:00:34.72,Cap,,0,0,0,,Down the first stairs\Nof the metro.
+Dialogue: 0,0:00:34.74,0:00:37.15,Cap,,0,0,0,,And on the second\Nflight of stairs,
+Dialogue: 0,0:00:37.17,0:00:38.90,Cap,,0,0,0,,the sleeping pill hit\Nme.
+Dialogue: 0,0:00:39.50,0:00:42.29,Cap,,0,0,0,,Last time: I ran back\Nto the metro,
+Dialogue: 0,0:00:42.31,0:00:44.46,Cap,,0,0,0,,and the sleeping pill\Nmixed
+Dialogue: 0,0:00:44.48,0:00:46.69,Cap,,0,0,0,,with the morning's\Ndrug.
+Dialogue: 0,0:00:46.71,0:00:48.13,Cap,,0,0,0,,Everything stopped.
+Dialogue: 0,0:00:48.15,0:00:49.62,Cap,,0,0,0,,Perfect silence.
+Dialogue: 0,0:00:49.64,0:00:52.57,Cap,,0,0,0,,Every second now felt\Nlike days.
+Dialogue: 0,0:00:52.59,0:00:55.40,Cap,,0,0,0,,I could not control my\Nbody any more.
+Dialogue: 0,0:00:55.42,0:00:58.13,Cap,,0,0,0,,I spent hours moving\None foot,
+Dialogue: 0,0:00:58.15,0:01:00.98,Cap,,0,0,0,,and still I turned my\Nankle.
+Dialogue: 0,0:01:01.00,0:01:04.41,Cap,,0,0,0,,Pain did not slow down\Nlike sound did.
+Dialogue: 0,0:01:04.43,0:01:05.96,Cap,,0,0,0,,It came in whole.
+Dialogue: 0,0:01:05.98,0:01:09.68,Cap,,0,0,0,,I fell for days, and\Nlanded on my shoulder,
+Dialogue: 0,0:01:09.70,0:01:13.09,Cap,,0,0,0,,and felt it slowly pop\Nout of place.
+Dialogue: 0,0:01:13.11,0:01:15.29,Cap,,0,0,0,,Lying there, I did the\Nmath.
+Dialogue: 0,0:01:15.31,0:01:19.10,Cap,,0,0,0,,If a second is a day,\Na minute is years.
+Dialogue: 0,0:01:19.12,0:01:21.34,Cap,,0,0,0,,This would last for\Ncenturies.
+Dialogue: 0,0:01:21.36,0:01:22.47,Cap,,0,0,0,,I crawled.
+Dialogue: 0,0:01:22.49,0:01:24.03,Cap,,0,0,0,,Under the turnstile.
+Dialogue: 0,0:01:24.05,0:01:27.57,Cap,,0,0,0,,Down the escalator,\Nslow as a glacier.
+Dialogue: 0,0:01:27.59,0:01:29.30,Cap,,0,0,0,,To a concrete bench.
+Dialogue: 0,0:01:29.32,0:01:31.30,Cap,,0,0,0,,The sign said the next\Ntrain
+Dialogue: 0,0:01:31.32,0:01:33.31,Cap,,0,0,0,,was twenty minutes\Naway.
+Dialogue: 0,0:01:33.33,0:01:34.84,Cap,,0,0,0,,A year, for me.
+Dialogue: 0,0:01:34.86,0:01:36.66,Cap,,0,0,0,,Then I blinked, and\Nyears
+Dialogue: 0,0:01:36.68,0:01:38.50,Cap,,0,0,0,,of darkness followed.
+Dialogue: 0,0:01:38.52,0:01:41.21,Cap,,0,0,0,,Voices sang to me in\Nlanguages
+Dialogue: 0,0:01:41.23,0:01:43.22,Cap,,0,0,0,,that never existed.
+Dialogue: 0,0:01:43.24,0:01:44.73,Cap,,0,0,0,,I forgot English.
+Dialogue: 0,0:01:44.75,0:01:46.24,Cap,,0,0,0,,I spoke to God.
+Dialogue: 0,0:01:46.26,0:01:48.85,Cap,,0,0,0,,I imagined whole\Nuniverses,
+Dialogue: 0,0:01:48.87,0:01:50.84,Cap,,0,0,0,,again and again.
+Dialogue: 0,0:01:50.86,0:01:53.04,Cap,,0,0,0,,My eyes opened as\Nslowly
+Dialogue: 0,0:01:53.06,0:01:54.99,Cap,,0,0,0,,as mountains rise.
+Dialogue: 0,0:01:55.01,0:01:56.03,Cap,,0,0,0,,Ankles.
+Dialogue: 0,0:01:56.05,0:01:57.62,Cap,,0,0,0,,An advertisement.
+Dialogue: 0,0:01:57.64,0:01:59.24,Cap,,0,0,0,,It never changes.
+Dialogue: 0,0:01:59.26,0:02:01.93,Cap,,0,0,0,,I have lived hundreds\Nof lifetimes
+Dialogue: 0,0:02:01.95,0:02:04.30,Cap,,0,0,0,,by this bench, and the\Nboredom
+Dialogue: 0,0:02:04.32,0:02:06.73,Cap,,0,0,0,,is heavier than the\Npain.
+Dialogue: 0,0:02:06.75,0:02:10.03,Cap,,0,0,0,,It took me decades to\Ntype this message.
+Dialogue: 0,0:02:10.05,0:02:12.54,Cap,,0,0,0,,If you are at the\NGlenmont metro,
+Dialogue: 0,0:02:12.56,0:02:15.04,Cap,,0,0,0,,find the man under the\Nbench.
+Dialogue: 0,0:02:15.06,0:02:16.05,Cap,,0,0,0,,Please.
+Dialogue: 0,0:02:16.06,0:02:17.58,Cap,,0,0,0,,End this for me.
+Dialogue: 0,0:02:17.60,0:02:19.63,Cap,,0,0,0,,Inspired by If You're\NArmed
+Dialogue: 0,0:02:19.65,0:02:21.90,Cap,,0,0,0,,and at the Glenmont\NMetro.
+Dialogue: 0,0:02:21.92,0:02:24.64,Cap,,0,0,0,,What would you do with\Nten thousand years?

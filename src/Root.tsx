@@ -12,7 +12,7 @@ import { CharSheet, CHAR_PLATES } from './CharSheet';
 import { ThumbA, ThumbB, ThumbC, ThumbR } from './ThumbsStory';
 import L from './shots_long.json';
 import RL from './shots_reel.json';
-// ===== THIS STORY ("Ickbarr Bigelsteine", kit u) USES THE 3D PLAYER (switched as described below).
+// ===== THIS STORY ("If You're Armed and at the Glenmont Metro", kit v) USES THE 3D PLAYER (switched as described below).
 // ===== CHOOSING THE ENGINE FOR A STORY (v0.5)
 // The characters and the animation style of the channel are 3D now: src/k3/* (the fixed 3D engine), src/Cast3D.ts (the
 // permanent cast), src/k3/Creature.tsx (the monster) and src/k3/Intro.tsx (the monster intro). Composition "Lab3" below shows

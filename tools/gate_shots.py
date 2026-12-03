@@ -51,7 +51,7 @@ def gate_one(name: str) -> int:
     need = MIN_SPM['reel'] if name.startswith('reel') else MIN_SPM['long']
     chk('pictures per minute', spm >= need, '%.1f' % spm, '>= %.0f' % need)
 
-    # the 20 s end screen and the one-still question cards are planned holds, not shots (channel policy section 4)
+    # the 20 s end screen and the one-still question cards are planned holds, not shots
     lens = [(s['e'] - s['s']) / fps for s in S if s.get('set') not in ('end', 'qcard', 'rqcard')]
     chk('longest shot', max(lens) <= MAX_SHOT_S, '%.1fs' % max(lens), '<= %.1f s' % MAX_SHOT_S)
 

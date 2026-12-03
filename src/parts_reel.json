@@ -1,21 +1,33 @@
 {
  "name": "reel",
  "fps": 30,
- "total_s": 170.367,
- "n": 1,
+ "total_s": 292.233,
+ "n": 2,
  "max_part_s": 180.0,
  "parts": [
   {
    "i": 1,
-   "of": 1,
+   "of": 2,
    "s": 0.0,
-   "e": 170.367,
-   "secs": 170.367,
-   "cut_reason": "whole video (under the 3 minute limit)",
+   "e": 146.364,
+   "secs": 146.364,
+   "cut_reason": "start",
    "score": 0.0,
    "unit": 0,
    "a": 0,
-   "b": 5111
+   "b": 4391
+  },
+  {
+   "i": 2,
+   "of": 2,
+   "s": 146.364,
+   "e": 292.233,
+   "secs": 145.869,
+   "cut_reason": "new beat, 0.45s pause, the place changes",
+   "score": 5.5,
+   "unit": 45,
+   "a": 4391,
+   "b": 8767
   }
  ]
 }

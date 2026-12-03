@@ -1,6 +1,7 @@
 """Narration with Kokoro-onnx. Usage (from the work folder): python3 tools/tts.py long|reel
 Story files: story/script_long.py or story/script_reel.py (BEATS), optional story/voices.py with
-  VOICES = {'nar': ('af_nicole', 1.1), '<tag>': ('<kokoro voice>', speed), ...}   # character voices, LONG video only
+  VOICES = {**voicecast.PERMANENT, '<tag>': ('<kokoro voice>', speed), ...}      # character voices, LONG video only
+         the six permanent voices (nar you man lady oldman oldlady) come from tools/voicecast.py and cannot be recast
   PITCH  = {'<tag>': 0.8}                                                       # creature/child voices: pitch change, same length
   SAY    = [('smile.jpg', 'smile dot J P G')]                                    # how tricky words are spoken (text on screen stays the same)
 A unit that starts with [tag] is spoken by that character. The REEL is always ONE speaker: every tag becomes the narrator.
@@ -9,7 +10,7 @@ All voices are level-matched to the narrator (median speech RMS). Model files: $
 import sys, os, json, importlib, hashlib
 import numpy as np
 import soundfile as sf
-sys.path[:0] = ['story', '.']
+sys.path[:0] = ['story', '.', os.path.dirname(os.path.abspath(__file__))]
 
 NAME = sys.argv[1]
 mod = importlib.import_module('script_long' if NAME == 'long' else 'script_reel')
@@ -18,10 +19,19 @@ OUT = f'audio/{NAME}'
 os.makedirs(f'{OUT}/units', exist_ok=True)
 SR = 24000
 GAP, BEAT_GAP, CHAP_GAP = 0.30, 0.45, 0.60
-VOICES, PITCH, SAY = {'nar': ('af_nicole', 1.1)}, {}, []
+# THE PERMANENT VOICE CAST is the default, so a story with no voices.py still speaks in the
+# channel's six voices (tools/voicecast.py). story/voices.py adds to it; it must not recast them.
+import voicecast  # noqa: E402
+VOICES = {**voicecast.PERMANENT, **voicecast.OPTIONAL}
+PITCH, SAY = dict(voicecast.PITCH), []
 try:
     _v = importlib.import_module('voices')
-    VOICES = {**VOICES, **getattr(_v, 'VOICES', {})}; PITCH = getattr(_v, 'PITCH', {}); SAY = getattr(_v, 'SAY', [])
+    VOICES = {**VOICES, **getattr(_v, 'VOICES', {})}
+    PITCH = {**PITCH, **getattr(_v, 'PITCH', {})}; SAY = getattr(_v, 'SAY', [])
+    # THE PERMANENT CAST IS NOT NEGOTIABLE: a story that recasts one of the six is stopped here,
+    # before a single line is spoken, because the whole narration would have to be thrown away.
+    _bad = voicecast.check(VOICES)
+    assert not _bad, 'story/voices.py breaks the permanent voice cast:\n  - ' + '\n  - '.join(_bad)
     # PACE: the gaps may be set per story in story/voices.py (the pace is most of the fear)
     GAP = float(getattr(_v, 'GAP', GAP)); BEAT_GAP = float(getattr(_v, 'BEAT_GAP', BEAT_GAP)); CHAP_GAP = float(getattr(_v, 'CHAP_GAP', CHAP_GAP))
 except ModuleNotFoundError:

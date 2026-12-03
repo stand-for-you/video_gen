@@ -1,446 +1,824 @@
 {
- "duration": 170.36404166666668,
+ "duration": 292.204,
  "units": [
   {
    "i": 0,
    "beat": 0,
    "chapter": "Intro",
-   "text": "There is something on my ceiling.",
+   "text": "If you are at the Glenmont metro right now, look under the bench by the escalator.",
    "who": "nar",
    "start": 0.0,
-   "end": 2.114
+   "end": 6.559
   },
   {
    "i": 1,
    "beat": 0,
    "chapter": null,
-   "text": "Two white button eyes, and a grin of sharp white teeth.",
+   "text": "The man curled on the floor is me.",
    "who": "nar",
-   "start": 2.414,
-   "end": 6.715
+   "start": 6.859,
+   "end": 9.279
   },
   {
    "i": 2,
    "beat": 0,
    "chapter": null,
-   "text": "Every night, it asks me how much I love it.",
+   "text": "To you, I have been there for minutes.",
    "who": "nar",
-   "start": 7.015,
-   "end": 10.331
+   "start": 9.579,
+   "end": 11.764
   },
   {
    "i": 3,
    "beat": 0,
    "chapter": null,
-   "text": "Let us go back to the beginning.",
+   "text": "To me, ten thousand years.",
    "who": "nar",
-   "start": 10.631,
-   "end": 12.394
+   "start": 12.064,
+   "end": 13.879
   },
   {
    "i": 4,
-   "beat": 1,
+   "beat": 0,
    "chapter": null,
-   "text": "When I was six, I was terrified of the dark.",
+   "text": "Let us go back to the beginning.",
    "who": "nar",
-   "start": 12.844,
-   "end": 16.243
+   "start": 14.179,
+   "end": 15.942
   },
   {
    "i": 5,
    "beat": 1,
-   "chapter": null,
-   "text": "I saw shapes in the corners and faces at my window, and some nights I ran screaming into my parents' room.",
+   "chapter": "The Pill",
+   "text": "This morning, at a quarter past ten, I swallowed a new pill.",
    "who": "nar",
-   "start": 16.543,
-   "end": 25.717
+   "start": 16.542,
+   "end": 21.247
   },
   {
    "i": 6,
-   "beat": 2,
+   "beat": 1,
    "chapter": null,
-   "text": "So my mother sat down at her sewing machine, and stitched me a bedtime friend.",
+   "text": "I test medicines for money, and none of them ever did anything to me.",
    "who": "nar",
-   "start": 26.167,
-   "end": 32.159
+   "start": 21.547,
+   "end": 27.003
   },
   {
    "i": 7,
-   "beat": 2,
+   "beat": 1,
    "chapter": null,
-   "text": "A sock monster.",
+   "text": "This one was meant to make the brain faster.",
    "who": "nar",
-   "start": 32.459,
-   "end": 33.566
+   "start": 27.303,
+   "end": 30.175
   },
   {
    "i": 8,
-   "beat": 2,
+   "beat": 1,
    "chapter": null,
-   "text": "I named him Mister Ickbarr Bigelsteine.",
+   "text": "This one worked.",
    "who": "nar",
-   "start": 33.866,
-   "end": 37.065
+   "start": 30.475,
+   "end": 31.519
   },
   {
    "i": 9,
    "beat": 2,
    "chapter": null,
-   "text": "Ick, for short.",
+   "text": "They told me to wait on the couch for thirty minutes.",
    "who": "nar",
-   "start": 37.365,
-   "end": 38.442
+   "start": 31.969,
+   "end": 35.654
   },
   {
    "i": 10,
-   "beat": 3,
+   "beat": 2,
    "chapter": null,
-   "text": "He had big white button eyes, floppy cat ears, arms and legs of black and white striped socks, a face that was half green, and a zigzag mouth of sharp cloth teeth.",
+   "text": "I read a magazine.",
    "who": "nar",
-   "start": 38.892,
-   "end": 53.676
+   "start": 35.954,
+   "end": 37.282
   },
   {
    "i": 11,
-   "beat": 3,
+   "beat": 2,
    "chapter": null,
-   "text": "I loved him at once.",
+   "text": "Then another.",
    "who": "nar",
-   "start": 53.976,
-   "end": 55.378
+   "start": 37.582,
+   "end": 38.408
   },
   {
    "i": 12,
-   "beat": 4,
+   "beat": 2,
    "chapter": null,
-   "text": "Every bedtime, Ick told me where the monsters were hiding, and I put him there.",
+   "text": "Then a third.",
    "who": "nar",
-   "start": 55.828,
-   "end": 62.068
+   "start": 38.708,
+   "end": 39.713
   },
   {
    "i": 13,
-   "beat": 4,
+   "beat": 2,
    "chapter": null,
-   "text": "In front of the closet.",
+   "text": "I looked at the clock.",
    "who": "nar",
-   "start": 62.368,
-   "end": 63.818
+   "start": 40.013,
+   "end": 41.244
   },
   {
    "i": 14,
-   "beat": 4,
+   "beat": 2,
    "chapter": null,
-   "text": "Against the window.",
+   "text": "Only eight minutes had passed.",
    "who": "nar",
-   "start": 64.118,
-   "end": 65.293
+   "start": 41.544,
+   "end": 43.502
   },
   {
    "i": 15,
-   "beat": 4,
+   "beat": 3,
    "chapter": null,
-   "text": "Under the bed.",
+   "text": "When I stood up, my legs barely moved.",
    "who": "nar",
-   "start": 65.593,
-   "end": 66.486
+   "start": 43.952,
+   "end": 46.917
   },
   {
    "i": 16,
-   "beat": 5,
+   "beat": 3,
    "chapter": null,
-   "text": "In my dreams, Ick could talk.",
+   "text": "Reaching for a book took so long that I got bored waiting for my own hand.",
    "who": "nar",
-   "start": 66.936,
-   "end": 69.166
+   "start": 47.217,
+   "end": 52.89
   },
   {
    "i": 17,
-   "beat": 5,
+   "beat": 3,
    "chapter": null,
-   "text": "How much do you love me, he would ask.",
+   "text": "I fell back onto the couch like an astronaut on the moon, and read thirty chapters of Moby Dick before they called me.",
    "who": "nar",
-   "start": 69.466,
-   "end": 71.932
+   "start": 53.19,
+   "end": 62.801
   },
   {
    "i": 18,
-   "beat": 5,
+   "beat": 4,
    "chapter": null,
-   "text": "More than anything, I told him.",
+   "text": "I said I felt slow.",
    "who": "nar",
-   "start": 72.232,
-   "end": 74.374
+   "start": 63.251,
+   "end": 64.687
   },
   {
    "i": 19,
-   "beat": 6,
+   "beat": 4,
    "chapter": null,
-   "text": "After I lost my first tooth, Ick asked for it.",
+   "text": "The assistant said it was the other way around.",
    "who": "nar",
-   "start": 74.824,
-   "end": 78.852
+   "start": 64.987,
+   "end": 68.34
   },
   {
    "i": 20,
-   "beat": 6,
+   "beat": 4,
    "chapter": null,
-   "text": "To help me kill the bad things, he said.",
+   "text": "My brain was running twenty times faster than normal.",
    "who": "nar",
-   "start": 79.152,
-   "end": 82.096
+   "start": 68.64,
+   "end": 72.366
   },
   {
    "i": 21,
-   "beat": 6,
+   "beat": 4,
    "chapter": null,
-   "text": "So every tooth I lost went to Ick.",
+   "text": "My body was not.",
    "who": "nar",
-   "start": 82.396,
-   "end": 85.009
+   "start": 72.666,
+   "end": 74.017
   },
   {
    "i": 22,
-   "beat": 7,
+   "beat": 5,
    "chapter": null,
-   "text": "Then I ran out of baby teeth.",
+   "text": "They made me juggle six balls.",
    "who": "nar",
-   "start": 85.459,
-   "end": 87.675
+   "start": 74.467,
+   "end": 76.377
   },
   {
    "i": 23,
-   "beat": 7,
+   "beat": 5,
    "chapter": null,
-   "text": "Ick sat on my shelf, gathering dust.",
+   "text": "Easy.",
    "who": "nar",
-   "start": 87.975,
-   "end": 90.866
+   "start": 76.677,
+   "end": 77.322
   },
   {
    "i": 24,
-   "beat": 7,
+   "beat": 5,
    "chapter": null,
-   "text": "And the nightmares came back, worse than ever.",
+   "text": "They hung in the air.",
    "who": "nar",
-   "start": 91.166,
-   "end": 94.321
+   "start": 77.622,
+   "end": 78.846
   },
   {
    "i": 25,
-   "beat": 8,
+   "beat": 5,
    "chapter": null,
-   "text": "One night, I came home and found Ick standing on my bed in the moonlight.",
+   "text": "I caught cereal with chopsticks.",
    "who": "nar",
-   "start": 94.771,
-   "end": 100.783
+   "start": 79.146,
+   "end": 81.21
   },
   {
    "i": 26,
-   "beat": 8,
+   "beat": 5,
    "chapter": null,
-   "text": "The lights would not turn on.",
+   "text": "I counted a handful of falling coins before they hit the floor.",
    "who": "nar",
-   "start": 101.083,
-   "end": 102.953
+   "start": 81.51,
+   "end": 86.586
   },
   {
    "i": 27,
-   "beat": 8,
+   "beat": 5,
    "chapter": null,
-   "text": "The door slammed shut behind me.",
+   "text": "They said my score was superhuman.",
    "who": "nar",
-   "start": 103.253,
-   "end": 105.595
+   "start": 86.886,
+   "end": 89.421
   },
   {
    "i": 28,
-   "beat": 9,
+   "beat": 6,
    "chapter": null,
-   "text": "You stopped feeding me, he said.",
+   "text": "Then they sent me home.",
    "who": "nar",
-   "start": 106.045,
-   "end": 107.998
+   "start": 89.871,
+   "end": 91.24
   },
   {
    "i": 29,
-   "beat": 9,
+   "beat": 6,
    "chapter": null,
-   "text": "So why should I protect you?",
+   "text": "It will wear off in a few hours, they said.",
    "who": "nar",
-   "start": 108.298,
-   "end": 109.966
+   "start": 91.54,
+   "end": 94.594
   },
   {
    "i": 30,
-   "beat": 9,
+   "beat": 6,
    "chapter": null,
-   "text": "I blinked, and I was in a rotten forest under green lightning.",
+   "text": "Which will feel like days.",
    "who": "nar",
-   "start": 110.266,
-   "end": 114.91
+   "start": 94.894,
+   "end": 96.448
   },
   {
    "i": 31,
-   "beat": 9,
+   "beat": 6,
    "chapter": null,
-   "text": "Something huge was right behind me, breathing on my neck.",
+   "text": "They had no idea how wrong they were.",
    "who": "nar",
-   "start": 115.21,
-   "end": 119.999
+   "start": 96.748,
+   "end": 99.302
   },
   {
    "i": 32,
-   "beat": 10,
-   "chapter": null,
-   "text": "Bring me what I need, Ick said.",
+   "beat": 7,
+   "chapter": "The Long Way Home",
+   "text": "Last time: a pill made my mind twenty times faster than my body.",
    "who": "nar",
-   "start": 120.449,
-   "end": 122.465
+   "start": 99.902,
+   "end": 105.475
   },
   {
    "i": 33,
-   "beat": 10,
+   "beat": 7,
    "chapter": null,
-   "text": "So I did.",
+   "text": "Now I had to get home.",
    "who": "nar",
-   "start": 122.765,
-   "end": 123.604
+   "start": 105.775,
+   "end": 107.26
   },
   {
    "i": 34,
-   "beat": 10,
+   "beat": 7,
    "chapter": null,
-   "text": "My brother's baby teeth.",
+   "text": "Three metro stops.",
    "who": "nar",
-   "start": 123.904,
-   "end": 125.538
+   "start": 107.56,
+   "end": 108.934
   },
   {
    "i": 35,
-   "beat": 10,
+   "beat": 7,
    "chapter": null,
-   "text": "My sister's teeth, from under her pillow.",
+   "text": "To me, it felt like days.",
    "who": "nar",
-   "start": 125.838,
-   "end": 128.557
+   "start": 109.234,
+   "end": 111.075
   },
   {
    "i": 36,
-   "beat": 10,
+   "beat": 8,
    "chapter": null,
-   "text": "Anything to make the visions stop.",
+   "text": "I misjudged my speed, and ran into the wall by the elevator.",
    "who": "nar",
-   "start": 128.857,
-   "end": 131.017
+   "start": 111.525,
+   "end": 116.605
   },
   {
    "i": 37,
-   "beat": 11,
+   "beat": 8,
    "chapter": null,
-   "text": "Ick began to change.",
+   "text": "I jammed my finger, and a pain that should last thirty seconds lasted an hour.",
    "who": "nar",
-   "start": 131.467,
-   "end": 133.002
+   "start": 116.905,
+   "end": 123.482
   },
   {
    "i": 38,
-   "beat": 11,
+   "beat": 8,
    "chapter": null,
-   "text": "He moved my things, and hung curtains over my window.",
+   "text": "The elevator ride took five hours.",
    "who": "nar",
-   "start": 133.302,
-   "end": 137.38
+   "start": 123.782,
+   "end": 126.611
   },
   {
    "i": 39,
-   "beat": 11,
+   "beat": 9,
    "chapter": null,
-   "text": "His teeth began to glisten.",
+   "text": "On the street, it was almost fun.",
    "who": "nar",
-   "start": 137.68,
-   "end": 139.569
+   "start": 127.061,
+   "end": 129.61
   },
   {
    "i": 40,
-   "beat": 12,
+   "beat": 9,
    "chapter": null,
-   "text": "I am twenty two now, with a set of dentures.",
+   "text": "I danced between people and slipped past cars with inches to spare.",
    "who": "nar",
-   "start": 140.019,
-   "end": 143.594
+   "start": 129.91,
+   "end": 135.707
   },
   {
    "i": 41,
-   "beat": 12,
+   "beat": 9,
    "chapter": null,
-   "text": "Tonight, Ick had not eaten for a month.",
+   "text": "But on the train, every sound sank.",
    "who": "nar",
-   "start": 143.894,
-   "end": 146.477
+   "start": 136.007,
+   "end": 138.763
   },
   {
    "i": 42,
-   "beat": 12,
+   "beat": 9,
    "chapter": null,
-   "text": "In a parking garage, I found a man with yellow teeth.",
+   "text": "The brakes became a tuba.",
    "who": "nar",
-   "start": 146.777,
-   "end": 150.992
+   "start": 139.063,
+   "end": 140.673
   },
   {
    "i": 43,
-   "beat": 12,
+   "beat": 9,
    "chapter": null,
-   "text": "I had brought a hammer.",
+   "text": "A crying baby became whale song.",
    "who": "nar",
-   "start": 151.292,
-   "end": 152.373
+   "start": 140.973,
+   "end": 143.735
   },
   {
    "i": 44,
-   "beat": 13,
+   "beat": 9,
    "chapter": null,
-   "text": "When I got home, Ick was waiting on the ceiling.",
+   "text": "Voices vanished completely.",
    "who": "nar",
-   "start": 152.823,
-   "end": 156.517
+   "start": 144.035,
+   "end": 145.914
   },
   {
    "i": 45,
-   "beat": 13,
+   "beat": 10,
    "chapter": null,
-   "text": "How much do you love me, he asked.",
+   "text": "At home, I finished a novel in three minutes, and two more books in four.",
    "who": "nar",
-   "start": 156.817,
-   "end": 158.992
+   "start": 146.364,
+   "end": 151.805
   },
   {
    "i": 46,
-   "beat": 13,
+   "beat": 10,
    "chapter": null,
-   "text": "More than anything in the world, I said.",
+   "text": "I tried to sleep.",
    "who": "nar",
-   "start": 159.292,
-   "end": 161.821
+   "start": 152.105,
+   "end": 153.288
   },
   {
    "i": 47,
-   "beat": 14,
+   "beat": 10,
    "chapter": null,
-   "text": "Inspired by Ickbarr Bigelsteine, by Stephan D. Harris.",
+   "text": "My body still thought it was afternoon.",
    "who": "nar",
-   "start": 162.271,
-   "end": 167.232
+   "start": 153.588,
+   "end": 155.876
   },
   {
    "i": 48,
+   "beat": 10,
+   "chapter": null,
+   "text": "So I took a sleeping pill.",
+   "who": "nar",
+   "start": 156.176,
+   "end": 157.686
+  },
+  {
+   "i": 49,
+   "beat": 11,
+   "chapter": null,
+   "text": "I threw a book across the room.",
+   "who": "nar",
+   "start": 158.136,
+   "end": 160.146
+  },
+  {
+   "i": 50,
+   "beat": 11,
+   "chapter": null,
+   "text": "It spun like a leaf, and sank to the floor like a sandal in a pool.",
+   "who": "nar",
+   "start": 160.446,
+   "end": 165.882
+  },
+  {
+   "i": 51,
+   "beat": 11,
+   "chapter": null,
+   "text": "By the way it fell, I knew the drug was still getting stronger.",
+   "who": "nar",
+   "start": 166.182,
+   "end": 170.625
+  },
+  {
+   "i": 52,
+   "beat": 12,
+   "chapter": null,
+   "text": "I decided to go back to the clinic for help.",
+   "who": "nar",
+   "start": 171.075,
+   "end": 174.118
+  },
+  {
+   "i": 53,
+   "beat": 12,
+   "chapter": null,
+   "text": "I ran out without locking the door.",
+   "who": "nar",
+   "start": 174.418,
+   "end": 176.949
+  },
+  {
+   "i": 54,
+   "beat": 12,
+   "chapter": null,
+   "text": "Down the street.",
+   "who": "nar",
+   "start": 177.249,
+   "end": 178.257
+  },
+  {
+   "i": 55,
+   "beat": 12,
+   "chapter": null,
+   "text": "Down the first stairs of the metro.",
+   "who": "nar",
+   "start": 178.557,
+   "end": 180.802
+  },
+  {
+   "i": 56,
+   "beat": 12,
+   "chapter": null,
+   "text": "And on the second flight of stairs, the sleeping pill hit me.",
+   "who": "nar",
+   "start": 181.102,
+   "end": 185.26
+  },
+  {
+   "i": 57,
+   "beat": 13,
+   "chapter": "The Stairs",
+   "text": "Last time: I ran back to the metro, and the sleeping pill mixed with the morning's drug.",
+   "who": "nar",
+   "start": 185.86,
+   "end": 192.768
+  },
+  {
+   "i": 58,
+   "beat": 13,
+   "chapter": null,
+   "text": "Everything stopped.",
+   "who": "nar",
+   "start": 193.068,
+   "end": 194.206
+  },
+  {
+   "i": 59,
+   "beat": 13,
+   "chapter": null,
+   "text": "Perfect silence.",
+   "who": "nar",
+   "start": 194.506,
+   "end": 195.701
+  },
+  {
+   "i": 60,
+   "beat": 13,
+   "chapter": null,
+   "text": "Every second now felt like days.",
+   "who": "nar",
+   "start": 196.001,
+   "end": 198.502
+  },
+  {
+   "i": 61,
    "beat": 14,
    "chapter": null,
-   "text": "Would you have kept feeding Ick?",
+   "text": "I could not control my body any more.",
    "who": "nar",
-   "start": 167.532,
-   "end": 169.164
+   "start": 198.952,
+   "end": 201.476
+  },
+  {
+   "i": 62,
+   "beat": 14,
+   "chapter": null,
+   "text": "I spent hours moving one foot, and still I turned my ankle.",
+   "who": "nar",
+   "start": 201.776,
+   "end": 207.065
+  },
+  {
+   "i": 63,
+   "beat": 14,
+   "chapter": null,
+   "text": "Pain did not slow down like sound did.",
+   "who": "nar",
+   "start": 207.365,
+   "end": 210.486
+  },
+  {
+   "i": 64,
+   "beat": 14,
+   "chapter": null,
+   "text": "It came in whole.",
+   "who": "nar",
+   "start": 210.786,
+   "end": 211.891
+  },
+  {
+   "i": 65,
+   "beat": 15,
+   "chapter": null,
+   "text": "I fell for days, and landed on my shoulder, and felt it slowly pop out of place.",
+   "who": "nar",
+   "start": 212.341,
+   "end": 219.167
+  },
+  {
+   "i": 66,
+   "beat": 15,
+   "chapter": null,
+   "text": "Lying there, I did the math.",
+   "who": "nar",
+   "start": 219.467,
+   "end": 221.369
+  },
+  {
+   "i": 67,
+   "beat": 15,
+   "chapter": null,
+   "text": "If a second is a day, a minute is years.",
+   "who": "nar",
+   "start": 221.669,
+   "end": 225.185
+  },
+  {
+   "i": 68,
+   "beat": 15,
+   "chapter": null,
+   "text": "This would last for centuries.",
+   "who": "nar",
+   "start": 225.485,
+   "end": 227.27
+  },
+  {
+   "i": 69,
+   "beat": 16,
+   "chapter": null,
+   "text": "I crawled.",
+   "who": "nar",
+   "start": 227.72,
+   "end": 228.552
+  },
+  {
+   "i": 70,
+   "beat": 16,
+   "chapter": null,
+   "text": "Under the turnstile.",
+   "who": "nar",
+   "start": 228.852,
+   "end": 230.114
+  },
+  {
+   "i": 71,
+   "beat": 16,
+   "chapter": null,
+   "text": "Down the escalator, slow as a glacier.",
+   "who": "nar",
+   "start": 230.414,
+   "end": 233.651
+  },
+  {
+   "i": 72,
+   "beat": 16,
+   "chapter": null,
+   "text": "To a concrete bench.",
+   "who": "nar",
+   "start": 233.951,
+   "end": 235.379
+  },
+  {
+   "i": 73,
+   "beat": 16,
+   "chapter": null,
+   "text": "The sign said the next train was twenty minutes away.",
+   "who": "nar",
+   "start": 235.679,
+   "end": 239.392
+  },
+  {
+   "i": 74,
+   "beat": 16,
+   "chapter": null,
+   "text": "A year, for me.",
+   "who": "nar",
+   "start": 239.692,
+   "end": 240.766
+  },
+  {
+   "i": 75,
+   "beat": 17,
+   "chapter": null,
+   "text": "Then I blinked, and years of darkness followed.",
+   "who": "nar",
+   "start": 241.216,
+   "end": 244.578
+  },
+  {
+   "i": 76,
+   "beat": 17,
+   "chapter": null,
+   "text": "Voices sang to me in languages that never existed.",
+   "who": "nar",
+   "start": 244.878,
+   "end": 249.301
+  },
+  {
+   "i": 77,
+   "beat": 17,
+   "chapter": null,
+   "text": "I forgot English.",
+   "who": "nar",
+   "start": 249.601,
+   "end": 250.813
+  },
+  {
+   "i": 78,
+   "beat": 17,
+   "chapter": null,
+   "text": "I spoke to God.",
+   "who": "nar",
+   "start": 251.113,
+   "end": 252.32
+  },
+  {
+   "i": 79,
+   "beat": 17,
+   "chapter": null,
+   "text": "I imagined whole universes, again and again.",
+   "who": "nar",
+   "start": 252.62,
+   "end": 256.774
+  },
+  {
+   "i": 80,
+   "beat": 18,
+   "chapter": null,
+   "text": "My eyes opened as slowly as mountains rise.",
+   "who": "nar",
+   "start": 257.224,
+   "end": 261.069
+  },
+  {
+   "i": 81,
+   "beat": 18,
+   "chapter": null,
+   "text": "Ankles.",
+   "who": "nar",
+   "start": 261.369,
+   "end": 262.109
+  },
+  {
+   "i": 82,
+   "beat": 18,
+   "chapter": null,
+   "text": "An advertisement.",
+   "who": "nar",
+   "start": 262.409,
+   "end": 263.698
+  },
+  {
+   "i": 83,
+   "beat": 18,
+   "chapter": null,
+   "text": "It never changes.",
+   "who": "nar",
+   "start": 263.998,
+   "end": 265.315
+  },
+  {
+   "i": 84,
+   "beat": 18,
+   "chapter": null,
+   "text": "I have lived hundreds of lifetimes by this bench, and the boredom is heavier than the pain.",
+   "who": "nar",
+   "start": 265.615,
+   "end": 272.659
+  },
+  {
+   "i": 85,
+   "beat": 19,
+   "chapter": null,
+   "text": "It took me decades to type this message.",
+   "who": "nar",
+   "start": 273.109,
+   "end": 276.113
+  },
+  {
+   "i": 86,
+   "beat": 19,
+   "chapter": null,
+   "text": "If you are at the Glenmont metro, find the man under the bench.",
+   "who": "nar",
+   "start": 276.413,
+   "end": 281.117
+  },
+  {
+   "i": 87,
+   "beat": 19,
+   "chapter": null,
+   "text": "Please.",
+   "who": "nar",
+   "start": 281.417,
+   "end": 282.125
+  },
+  {
+   "i": 88,
+   "beat": 19,
+   "chapter": null,
+   "text": "End this for me.",
+   "who": "nar",
+   "start": 282.425,
+   "end": 283.514
+  },
+  {
+   "i": 89,
+   "beat": 20,
+   "chapter": null,
+   "text": "Inspired by If You're Armed and at the Glenmont Metro.",
+   "who": "nar",
+   "start": 283.964,
+   "end": 287.982
+  },
+  {
+   "i": 90,
+   "beat": 20,
+   "chapter": null,
+   "text": "What would you do with ten thousand years?",
+   "who": "nar",
+   "start": 288.282,
+   "end": 291.004
   }
  ]
 }

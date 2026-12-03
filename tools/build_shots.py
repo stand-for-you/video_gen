@@ -5,6 +5,10 @@ A scene shown a SECOND time becomes a close-up AND a later moment (+5 s of anima
 Re-shows should be rare: write at least as many scenes per beat as shots (tools/quality_gate.py shots fails above 10 % re-shows).
 Scene keys read by the engine: 'fr' = framing class (wide | waist | bust | close | detail; default wide), 'cm' = camera move override
 (push | pull | truck | rise | still | orbit), 'fc' = close-up focus [x, y, zoom], 'last' = always the final shot of its beat, 'hard' = hard cut in.
+Scene keys the SOUND reads (tools/ambience.py): 'mood' = calm | unease | dread | terror (default unease - a horror video is
+never truly calm), 'scare' = a cue fired at the start of this shot (jumpscare | stab | hit | drop | riser | knock | door | breath |
+whisper | footstep | scream | glass | metal | bell | silence), 'scareAt' = seconds into the shot, 'scareDb' = level against the voice,
+'beat' = one of the seven monster-intro beats, which fires its own sting and lifts the mood by itself.
 Frame rate comes from engine.json (30 fps)."""
 import sys, json, math, importlib, os
 sys.path[:0] = ['story', '.', os.path.dirname(__file__)]
@@ -35,16 +39,14 @@ for b in range(nb):
     t0, t1 = bstart[b], bend[b]
     if NAME == 'long' and b == nb - 1: t1 = t0 + ENDS  # end screen: last 20 s, narration ends inside its first 3 s
     d = t1 - t0
-    # picture change: long video about 2.7 s, Reel about 2.4 s (video-template section 4: vertical 2.2-2.5 s), teaser 2.2 s
+    # picture change: long video about 2.7 s, Reel about 2.4 s (video-template: vertical 2.2-2.5 s), teaser 2.2 s
     n = max(1, round(d / (2.2 if b <= TEASER else (2.4 if NAME == 'reel' else 2.7)))); Lall = table[b]
     card = len(Lall) == 1 and Lall[0][0] in CARD_SETS
     lasts = [x for x in Lall if x[1].get('last')]; L = [x for x in Lall if not x[1].get('last')]; m = len(L)
     if card:
         cuts = [t0, t1]
     else:
-        # THE SYNC LAW (video-template 3.7): every spoken sentence starts on a cut, so no picture is still on screen when the
-        # next sentence begins. Sentence starts are hard cuts; the remaining shots go to the longest stretches, split evenly,
-        # until there are at least round(seconds / 2.7) shots (teaser / 2.2) and no stretch is longer than the cap.
+        # THE SYNC LAW: every spoken sentence starts on a cut; extra shots split the longest stretches evenly
         ustarts = [u['start'] for u in units if u['beat'] == b]
         bnd = sorted(set(round(us - 0.1, 3) for us in ustarts if us - 0.1 > t0 + 0.6 and t1 - (us - 0.1) > 0.6))
         segs = list(zip([t0] + bnd, bnd + [t1])); k = [1] * len(segs)

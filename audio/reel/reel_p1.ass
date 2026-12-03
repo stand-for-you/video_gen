@@ -1,0 +1,74 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Lora,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,6,2,2,70,70,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.00,0:00:02.60,Cap,,0,0,0,,If you are at the\NGlenmont metro
+Dialogue: 0,0:00:02.62,0:00:04.65,Cap,,0,0,0,,right now, look under\Nthe
+Dialogue: 0,0:00:04.67,0:00:06.84,Cap,,0,0,0,,bench by the\Nescalator.
+Dialogue: 0,0:00:06.86,0:00:09.56,Cap,,0,0,0,,The man curled on the\Nfloor is me.
+Dialogue: 0,0:00:09.58,0:00:12.04,Cap,,0,0,0,,To you, I have been\Nthere for minutes.
+Dialogue: 0,0:00:12.06,0:00:14.16,Cap,,0,0,0,,To me, ten thousand\Nyears.
+Dialogue: 0,0:00:14.18,0:00:15.94,Cap,,0,0,0,,Let us go back to the\Nbeginning.
+Dialogue: 0,0:00:16.54,0:00:18.99,Cap,,0,0,0,,This morning, at a\Nquarter past
+Dialogue: 0,0:00:19.01,0:00:21.53,Cap,,0,0,0,,ten, I swallowed a new\Npill.
+Dialogue: 0,0:00:21.55,0:00:24.42,Cap,,0,0,0,,I test medicines for\Nmoney, and none
+Dialogue: 0,0:00:24.44,0:00:27.28,Cap,,0,0,0,,of them ever did\Nanything to me.
+Dialogue: 0,0:00:27.30,0:00:30.46,Cap,,0,0,0,,This one was meant to\Nmake the brain faster.
+Dialogue: 0,0:00:30.48,0:00:31.95,Cap,,0,0,0,,This one worked.
+Dialogue: 0,0:00:31.97,0:00:33.86,Cap,,0,0,0,,They told me to wait\Non the
+Dialogue: 0,0:00:33.88,0:00:35.93,Cap,,0,0,0,,couch for thirty\Nminutes.
+Dialogue: 0,0:00:35.95,0:00:37.56,Cap,,0,0,0,,I read a magazine.
+Dialogue: 0,0:00:37.58,0:00:38.69,Cap,,0,0,0,,Then another.
+Dialogue: 0,0:00:38.71,0:00:39.99,Cap,,0,0,0,,Then a third.
+Dialogue: 0,0:00:40.01,0:00:41.52,Cap,,0,0,0,,I looked at the clock.
+Dialogue: 0,0:00:41.54,0:00:43.93,Cap,,0,0,0,,Only eight minutes had\Npassed.
+Dialogue: 0,0:00:43.95,0:00:47.20,Cap,,0,0,0,,When I stood up, my\Nlegs barely moved.
+Dialogue: 0,0:00:47.22,0:00:50.07,Cap,,0,0,0,,Reaching for a book\Ntook so long that
+Dialogue: 0,0:00:50.09,0:00:53.17,Cap,,0,0,0,,I got bored waiting\Nfor my own hand.
+Dialogue: 0,0:00:53.19,0:00:55.76,Cap,,0,0,0,,I fell back onto the\Ncouch like
+Dialogue: 0,0:00:55.78,0:00:58.18,Cap,,0,0,0,,an astronaut on the\Nmoon, and
+Dialogue: 0,0:00:58.20,0:01:00.52,Cap,,0,0,0,,read thirty chapters\Nof Moby
+Dialogue: 0,0:01:00.54,0:01:03.23,Cap,,0,0,0,,Dick before they\Ncalled me.
+Dialogue: 0,0:01:03.25,0:01:04.97,Cap,,0,0,0,,I said I felt slow.
+Dialogue: 0,0:01:04.99,0:01:06.79,Cap,,0,0,0,,The assistant said it\Nwas
+Dialogue: 0,0:01:06.81,0:01:08.62,Cap,,0,0,0,,the other way around.
+Dialogue: 0,0:01:08.64,0:01:10.55,Cap,,0,0,0,,My brain was running\Ntwenty
+Dialogue: 0,0:01:10.57,0:01:12.65,Cap,,0,0,0,,times faster than\Nnormal.
+Dialogue: 0,0:01:12.67,0:01:14.45,Cap,,0,0,0,,My body was not.
+Dialogue: 0,0:01:14.47,0:01:16.66,Cap,,0,0,0,,They made me juggle\Nsix balls.
+Dialogue: 0,0:01:16.68,0:01:17.60,Cap,,0,0,0,,Easy.
+Dialogue: 0,0:01:17.62,0:01:19.13,Cap,,0,0,0,,They hung in the air.
+Dialogue: 0,0:01:19.15,0:01:21.49,Cap,,0,0,0,,I caught cereal with\Nchopsticks.
+Dialogue: 0,0:01:21.51,0:01:24.44,Cap,,0,0,0,,I counted a handful of\Nfalling coins
+Dialogue: 0,0:01:24.46,0:01:26.87,Cap,,0,0,0,,before they hit the\Nfloor.
+Dialogue: 0,0:01:26.89,0:01:29.85,Cap,,0,0,0,,They said my score was\Nsuperhuman.
+Dialogue: 0,0:01:29.87,0:01:31.52,Cap,,0,0,0,,Then they sent me\Nhome.
+Dialogue: 0,0:01:31.54,0:01:34.87,Cap,,0,0,0,,It will wear off in a\Nfew hours, they said.
+Dialogue: 0,0:01:34.89,0:01:36.73,Cap,,0,0,0,,Which will feel like\Ndays.
+Dialogue: 0,0:01:36.75,0:01:39.30,Cap,,0,0,0,,They had no idea how\Nwrong they were.
+Dialogue: 0,0:01:39.90,0:01:43.16,Cap,,0,0,0,,Last time: a pill made\Nmy mind twenty
+Dialogue: 0,0:01:43.18,0:01:45.76,Cap,,0,0,0,,times faster than my\Nbody.
+Dialogue: 0,0:01:45.78,0:01:47.54,Cap,,0,0,0,,Now I had to get home.
+Dialogue: 0,0:01:47.56,0:01:49.21,Cap,,0,0,0,,Three metro stops.
+Dialogue: 0,0:01:49.23,0:01:51.51,Cap,,0,0,0,,To me, it felt like\Ndays.
+Dialogue: 0,0:01:51.52,0:01:54.43,Cap,,0,0,0,,I misjudged my speed,\Nand ran into
+Dialogue: 0,0:01:54.45,0:01:56.88,Cap,,0,0,0,,the wall by the\Nelevator.
+Dialogue: 0,0:01:56.90,0:02:00.47,Cap,,0,0,0,,I jammed my finger,\Nand a pain that should
+Dialogue: 0,0:02:00.49,0:02:03.76,Cap,,0,0,0,,last thirty seconds\Nlasted an hour.
+Dialogue: 0,0:02:03.78,0:02:07.04,Cap,,0,0,0,,The elevator ride took\Nfive hours.
+Dialogue: 0,0:02:07.06,0:02:09.89,Cap,,0,0,0,,On the street, it was\Nalmost fun.
+Dialogue: 0,0:02:09.91,0:02:12.96,Cap,,0,0,0,,I danced between\Npeople and slipped
+Dialogue: 0,0:02:12.98,0:02:15.99,Cap,,0,0,0,,past cars with inches\Nto spare.
+Dialogue: 0,0:02:16.01,0:02:19.04,Cap,,0,0,0,,But on the train,\Nevery sound sank.
+Dialogue: 0,0:02:19.06,0:02:20.95,Cap,,0,0,0,,The brakes became a\Ntuba.
+Dialogue: 0,0:02:20.97,0:02:24.01,Cap,,0,0,0,,A crying baby became\Nwhale song.
+Dialogue: 0,0:02:24.04,0:02:26.34,Cap,,0,0,0,,Voices vanished\Ncompletely.

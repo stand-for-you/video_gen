@@ -1,21 +1,30 @@
-# Reel retelling of "Ickbarr Bigelsteine" (Stephan D. Harris, Creepypasta.com). ONE speaker only: the narrator.
-# Same beats and twist as the long video, shortened. Target 2:40-2:55.
+# Reel retelling of the WHOLE story (one speaker: the narrator). Delivered in parts under 3:00 each.
+# Breaks are written in: Part 2 and Part 3 open with "Last time:" and every part but the last ends on a hook.
 BEATS = [
-("Intro", "There is something on my ceiling. Two white button eyes, and a grin of sharp white teeth. Every night, it asks me how much I love it. Let us go back to the beginning."),
-(None, "When I was six, I was terrified of the dark. I saw shapes in the corners and faces at my window, and some nights I ran screaming into my parents' room."),
-(None, "So my mother sat down at her sewing machine, and stitched me a bedtime friend. A sock monster. I named him Mister Ickbarr Bigelsteine. Ick, for short."),
-(None, "He had big white button eyes, floppy cat ears, arms and legs of black and white striped socks, a face that was half green, and a zigzag mouth of sharp cloth teeth. I loved him at once."),
-(None, "Every bedtime, Ick told me where the monsters were hiding, and I put him there. In front of the closet. Against the window. Under the bed."),
-(None, "In my dreams, Ick could talk. How much do you love me, he would ask. More than anything, I told him."),
-(None, "After I lost my first tooth, Ick asked for it. To help me kill the bad things, he said. So every tooth I lost went to Ick."),
-(None, "Then I ran out of baby teeth. Ick sat on my shelf, gathering dust. And the nightmares came back, worse than ever."),
-(None, "One night, I came home and found Ick standing on my bed in the moonlight. The lights would not turn on. The door slammed shut behind me."),
-(None, "You stopped feeding me, he said. So why should I protect you? I blinked, and I was in a rotten forest under green lightning. Something huge was right behind me, breathing on my neck."),
-(None, "Bring me what I need, Ick said. So I did. My brother's baby teeth. My sister's teeth, from under her pillow. Anything to make the visions stop."),
-(None, "Ick began to change. He moved my things, and hung curtains over my window. His teeth began to glisten."),
-(None, "I am twenty two now, with a set of dentures. Tonight, Ick had not eaten for a month. In a parking garage, I found a man with yellow teeth. I had brought a hammer."),
-(None, "When I got home, Ick was waiting on the ceiling. How much do you love me, he asked. More than anything in the world, I said."),
-(None, "Inspired by Ickbarr Bigelsteine, by Stephan D. Harris. Would you have kept feeding Ick?"),
+# ---- PART 1
+("Intro", "If you are at the Glenmont metro right now, look under the bench by the escalator. The man curled on the floor is me. To you, I have been there for minutes. To me, ten thousand years. Let us go back to the beginning."),
+("The Pill", "This morning, at a quarter past ten, I swallowed a new pill. I test medicines for money, and none of them ever did anything to me. This one was meant to make the brain faster. This one worked."),
+(None, "They told me to wait on the couch for thirty minutes. I read a magazine. Then another. Then a third. I looked at the clock. Only eight minutes had passed."),
+(None, "When I stood up, my legs barely moved. Reaching for a book took so long that I got bored waiting for my own hand. I fell back onto the couch like an astronaut on the moon, and read thirty chapters of Moby Dick before they called me."),
+(None, "I said I felt slow. The assistant said it was the other way around. My brain was running twenty times faster than normal. My body was not."),
+(None, "They made me juggle six balls. Easy. They hung in the air. I caught cereal with chopsticks. I counted a handful of falling coins before they hit the floor. They said my score was superhuman."),
+(None, "Then they sent me home. It will wear off in a few hours, they said. Which will feel like days. They had no idea how wrong they were."),
+# ---- PART 2
+("The Long Way Home", "Last time: a pill made my mind twenty times faster than my body. Now I had to get home. Three metro stops. To me, it felt like days."),
+(None, "I misjudged my speed, and ran into the wall by the elevator. I jammed my finger, and a pain that should last thirty seconds lasted an hour. The elevator ride took five hours."),
+(None, "On the street, it was almost fun. I danced between people and slipped past cars with inches to spare. But on the train, every sound sank. The brakes became a tuba. A crying baby became whale song. Voices vanished completely."),
+(None, "At home, I finished a novel in three minutes, and two more books in four. I tried to sleep. My body still thought it was afternoon. So I took a sleeping pill."),
+(None, "I threw a book across the room. It spun like a leaf, and sank to the floor like a sandal in a pool. By the way it fell, I knew the drug was still getting stronger."),
+(None, "I decided to go back to the clinic for help. I ran out without locking the door. Down the street. Down the first stairs of the metro. And on the second flight of stairs, the sleeping pill hit me."),
+# ---- PART 3
+("The Stairs", "Last time: I ran back to the metro, and the sleeping pill mixed with the morning's drug. Everything stopped. Perfect silence. Every second now felt like days."),
+(None, "I could not control my body any more. I spent hours moving one foot, and still I turned my ankle. Pain did not slow down like sound did. It came in whole."),
+(None, "I fell for days, and landed on my shoulder, and felt it slowly pop out of place. Lying there, I did the math. If a second is a day, a minute is years. This would last for centuries."),
+(None, "I crawled. Under the turnstile. Down the escalator, slow as a glacier. To a concrete bench. The sign said the next train was twenty minutes away. A year, for me."),
+(None, "Then I blinked, and years of darkness followed. Voices sang to me in languages that never existed. I forgot English. I spoke to God. I imagined whole universes, again and again."),
+(None, "My eyes opened as slowly as mountains rise. Ankles. An advertisement. It never changes. I have lived hundreds of lifetimes by this bench, and the boredom is heavier than the pain."),
+(None, "It took me decades to type this message. If you are at the Glenmont metro, find the man under the bench. Please. End this for me."),
+(None, "Inspired by If You're Armed and at the Glenmont Metro. What would you do with ten thousand years?"),
 ]
 TEASER_LAST_BEAT = 0
-QUESTION = "Would you have kept feeding Ick?"
+QUESTION = "What would you do with ten thousand years?"

@@ -1,40 +1,59 @@
-# VOICE CAST - who speaks, and how.  STORY SLOT: change the voice names, keep the tags.
+# VOICE CAST - who speaks, and how.
 #
-# The tags on the LEFT (nar, you, creature, ...) are what the script keys off: a narration unit that
-# starts with [creature] is spoken by the creature voice. Keep the tags and change only the voice
-# names on the right, so a script written for one story still works in the next.
+# THE SIX PERMANENT VOICES ARE NOT IN THIS FILE. They live in tools/voicecast.py, because they belong
+# to the channel and not to this story - the same law that keeps the cast's faces fixed (policy 1A):
+#
+#     nar      af_nicole   the narrator, a woman - in every single video
+#     you      af_bella    the main lady character; the person the story happens to
+#     man      am_echo     the main male character
+#     lady     af_nova     the second adult woman
+#     oldman   am_santa    the channel's old man
+#     oldlady  bf_lily     the channel's old woman
+#
+# This file is the STORY SLOT on top of them: add the voices this story needs, and recast the free
+# layer (creature, child, ally, family, stranger, official) as the story requires.
+#
+# DO NOT overwrite one of the six. tools/selftest.py fails if you do, and so does
+# `python3 tools/voices_list.py --check`.
+#
+# The tags on the LEFT are what the script keys off: a narration unit that starts with [oldman] is
+# spoken by the old man. Keep the tags and change only what is around them, so a script written for
+# one story still works in the next.
 #
 # THE REEL IS ALWAYS ONE SPEAKER. tools/tts.py forces every tag to `nar` for the vertical video.
 # That is an Instagram/Shorts rule, not a style choice - do not try to work around it.
 #
-# List the voices actually installed on this machine before editing:
-#   python3 tools/voices_list.py
-#
-# VOICES[tag] = (kokoro voice name, speed).  Speed 1.0 is the model's own pace; the narrator sits a
-# little above it because a horror narration that is too slow reads as bored rather than calm.
+# Hear the whole menu before adding anybody:  python3 tools/voice_audition.py
+# Check what is actually installed:           python3 tools/voices_list.py --check
+import os
+import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
+from voicecast import PERMANENT, OPTIONAL                      # noqa: E402
+from voicecast import PITCH as BASE_PITCH                      # noqa: E402
+from voicecast import SPEAKER_NAMES as BASE_NAMES              # noqa: E402
+
+# VOICES[tag] = (kokoro voice name, speed). The six come first and are not to be touched; put this
+# story's own people after them.
 VOICES = {
-    # tag          voice         speed   who this is
-    'nar':        ('af_nicole',   1.10),  # the narrator - the channel's voice, in every video
-    'you':        ('af_bella',    1.04),  # the person the story happens to; close, frightened, quiet
-    'creature':   ('am_puck',     0.98),  # ICK - the sock monster: a shrill little voice, pitched UP (story: "shrill, familiar voice")
-    'child':      ('af_sky',      1.12),  # the girl as a child (age 6 and about 11): short lines only
-    'ally':       ('am_adam',     1.12),  # a friend who is panicking: rushed, breathless
-    'family':     ('af_heart',    1.06),  # a parent, a brother or a sister - warm, then afraid
-    'stranger':   ('bm_george',   1.02),  # a neighbour, a doctor, a voice on a phone - older, careful
+    **PERMANENT,
+    **OPTIONAL,
+    # ---- this story's extra voices go here, e.g.
+    # 'radio': ('bm_daniel', 1.00),
 }
 
 # PITCH shifts a voice WITHOUT changing how long it takes to say the line, so the timing that
 # tools/build_shots.py and tools/words.py measured stays exactly right. This is what makes the
 # creature wrong: a voice that is calm, and too low for the body it is coming out of.
-PITCH = {
-    'creature': 1.16,   # ICK: up, shrill and doll-like - the story calls it "that shrill, familiar voice"
-    'child': 1.08,      # up, into a child's band
-}
+PITCH = {**BASE_PITCH}
+
+# What a speaker is called on screen, when a caption shows who is talking.
+# The narrator and the protagonist are left blank on purpose: a badge on every single line is noise.
+SPEAKER_NAMES = {**BASE_NAMES}
 
 # SAY: how tricky written things are SPOKEN. The text on screen and in the .srt never changes.
 SAY = [
-    ('Ickbarr Bigelsteine', 'Ick-bar Biggle-stine'),
+    ('Glenmont', 'Glenmont'),
 ]
 
 # PACE - the gaps, in seconds, that tools/tts.py puts between spoken units.
@@ -43,10 +62,3 @@ SAY = [
 #   CHAP_GAP  at a chapter card
 # The pace is most of the fear: loosening these makes a frightening script sound like a documentary.
 GAP, BEAT_GAP, CHAP_GAP = 0.30, 0.45, 0.60
-
-# What a speaker is called on screen, when a caption shows who is talking.
-# The narrator and the protagonist are left blank on purpose: a badge on every single line is noise.
-SPEAKER_NAMES = {
-    'nar': '', 'you': '', 'creature': 'ICK',
-    'ally': 'ALLY', 'family': 'FAMILY', 'child': 'CHILD', 'stranger': 'VOICE',
-}
