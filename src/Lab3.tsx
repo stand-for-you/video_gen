@@ -12,6 +12,7 @@ import { Creature, MONSTER, MONSTER_LIVING } from './k3/Creature';
 import { MonsterIntro, introCam, INTRO_BEATS, flashK } from './k3/Intro';
 import { jawAt, Words } from './k3/Lips';
 import { CAST3, CREAT3, GHOST3 } from './Cast3D';
+import { KIT, GARY, RECEPTIONIST, DENIZEN, ClinicWaiting, YellowMaze, BackroomsJunction, TerminalDesk, IndustrialLevel, BlueSchoolChair } from './BackroomsKit';
 // ===== KIT LAB 3D (engine v0.5). Plate i is at frame i*100:
 //     npx remotion still src/index.ts Lab3 qa/lab3/pN.png --frame=N*100
 // Plates 0-5 are the FIXED inherited material (the permanent cast, the ghosts, the creature, the pose and expression sheets)
@@ -114,6 +115,38 @@ const plates: Plate[] = [
       {k > 0 && <pointLight position={[0.1, 1.3, 1.4]} intensity={14 * k} distance={9} decay={1.2} color="#ffffff" />}
     </> };
   }),
+  // 14 Backrooms cast + creature scale plate inside BackroomsJunction
+  (t) => ({ cam: { p: [0.3, 1.45, 4.6], l: [0, 1.15, -0.4], fov: 44, move: 'push', amt: 0.2 }, node: <>
+    <Night t={t} indoor density={0.025} amb={0.75} moonI={1.0} rim={0.5} fill={0.45} disc={null} stars={false} fog={KIT.fog} sky={KIT.night} />
+    <BackroomsJunction t={t} />
+    <Person s={GARY} at={[-1.5, 0, 0.3]} rot={0.25} t={t} pose="idle" expr="fear" seed={3} />
+    <Person s={RECEPTIONIST} at={[-0.2, 0, -0.4]} rot={-0.1} t={t} pose="idle" expr="calm" seed={7} />
+    <Creature c={DENIZEN} at={[1.2, 0.06, -0.5]} rot={-0.25} t={t} pose="stand" seed={9} />
+  </> }),
+  // 15 Johnson County Community Health Clinic waiting room
+  (t) => ({ cam: { p: [0.6, 1.55, 3.0], l: [-0.2, 1.15, -2.0], fov: 48, move: 'truck', amt: 0.9 }, node: <>
+    <Night t={t} indoor density={0.018} amb={0.85} moonI={0.9} rim={0.45} fill={0.45} disc={null} stars={false} fog="#2b2a22" sky="#1e1e18" />
+    <ClinicWaiting t={t} />
+    <Person s={GARY} at={[-1.65, 0, -2.55]} rot={0} t={t} pose="sit" expr="sleepy" seed={3} />
+    <Person s={RECEPTIONIST} at={[1.95, 0, -2.45]} rot={-0.3} t={t} pose="sit" expr="calm" seed={7} />
+  </> }),
+  // 16 Yellow Maze off-center one-point corridor + lone blue school chair
+  (t) => ({ cam: { p: [0.45, 1.38, 3.9], l: [0.15, 1.25, -4.5], fov: 46, move: 'dolly', p2: [0.3, 1.38, 2.8], l2: [0.1, 1.25, -5.8] }, node: <>
+    <Night t={t} indoor density={0.032} amb={0.7} moonI={0.9} rim={0.4} fill={0.4} disc={null} stars={false} fog={KIT.fog} sky={KIT.night} />
+    <YellowMaze t={t} exit />
+    <Person s={GARY} at={[0.3, 0, -1.5]} rot={Math.PI} t={t} pose="walk" travel={false} expr="fear" seed={3} />
+  </> }),
+  // 17 Terminal Desk + Industrial Level 2 preview
+  (t) => ({ cam: { p: [0.5, 1.45, 2.2], l: [0, 1.1, -0.9], fov: 46, move: 'arc', amt: 0.25 }, node: <>
+    <Night t={t} indoor density={0.025} amb={0.65} moonI={0.8} rim={0.45} fill={0.4} disc={null} stars={false} fog="#201e14" sky="#14130c" />
+    <TerminalDesk t={t} mode="noclip" />
+  </> }),
+  // 18 Industrial Level 2 corridor
+  (t) => ({ cam: { p: [0.35, 1.4, 3.2], l: [0, 1.25, -5.0], fov: 46, move: 'push', amt: 0.45 }, node: <>
+    <Night t={t} indoor density={0.04} amb={0.6} moonI={0.8} rim={0.4} fill={0.35} disc={null} stars={false} fog="#252722" sky="#171814" />
+    <IndustrialLevel t={t} />
+    <BlueSchoolChair at={[0.6, 0, -2.5]} rot={0.3} />
+  </> }),
 ];
 export const Lab3: React.FC = () => {
   const i = useCurrentFrame(); const p = Math.min(Math.floor(i / 100), plates.length - 1); const f = i % 100;

@@ -1,45 +1,133 @@
-# Scene table for the REEL (9:16, its own vertical artwork in src/SetsR.tsx). One list per beat of script_reel.BEATS (15 beats).
-# Same keys as the long table. Close-up focus points stay above the burned-in captions (y < 1420 of 1920).
-CASTS = {
- 'rceil': 'woman,ick-ceiling', 'rkid': 'girl6-bed', 'rwin': 'window-shadow', 'rparents': 'mom,dad,girl6', 'rsew': 'mom-sewing', 'rick': 'ick-doll-table',
- 'rhug': 'girl6-hugs-ick', 'rguard': 'ick-guards', 'rdream': 'girl6,dream-ick,ghouls', 'rtalk': 'girl6,dream-ick-talks', 'rtooth': 'girl6,ick,envelope',
- 'rshelf': 'ick-shelf', 'rnight': 'girl11-nightmare', 'rbike': 'girl11-bike,dogs', 'rmoon': 'girl11,ick-stands', 'rslam': 'girl11-door',
- 'rforest': 'girl11-forest', 'rfeed': 'girl11-takes-teeth', 'rnest': 'ick-nest', 'rtin': 'student,tin', 'rapt': 'woman-home', 'rgarage': 'woman,man-garage',
-}
-def S(st, **v):
-    if st != 'rqcard':
-        extra = v.get('spot') or v.get('where') or ('giant-shadow' if v.get('giant') else 'breath' if v.get('breath') else '')
-        v.setdefault('cast', CASTS[st] + ('-' + extra if extra else ''))
-    return (st, v)
+# Scene table for the REEL (9:16, src/SetsR.tsx): 20 lists matching script_reel.BEATS (0..19).
+# Meets per-beat shot counts (0% re-shows), >=2 buckets changed per repeat (0 repeats), and faces above captions.
+def S(st, **v): return (st, v)
+
 SC = [
- # 0 TEASER: the ceiling first, then back to the beginning
- [S('rceil', a=0), S('rceil', a=1, fr='close', woman=0), S('rceil', a=2, fr='waist', expr='fear'), S('rceil', a=3, fr='bust', expr='sad', coat=0), S('rkid', a=2, ick=1, sit=0, m='night'), S('rwin', a=0, fr='wide')],
- # 1 afraid of the dark
- [S('rkid', a=0, sit=1, expr='fear'), S('rkid', a=1, fr='bust', expr='scream', tremble=0.6, shade=1), S('rwin', a=1, fr='waist'), S('rwin', a=0, fr='bust', m='dark'), S('rparents', a=0), S('rparents', a=1, fr='waist')],
- # 2 mother sews a sock monster
- [S('rsew', a=0), S('rsew', a=1, fr='detail'), S('rick', a=0, tags=4), S('rsew', a=2, fr='bust', mexpr='smile'), S('rick', a=1, fr='bust', ipose='sit'), S('rick', a=2, fr='waist', irot=0.6)],
- # 3 what he looked like
- [S('rick', a=2, tags=1), S('rick', a=3, tags=2, fr='waist'), S('rick', a=1, tags=3, fr='close'), S('rick', a=0, fr='detail', irot=0.5, ipose='limp'), S('rhug', a=0), S('rhug', a=1, fr='bust'), S('rhug', a=0, fr='waist', expr='calm', m='dark')],
- # 4 the guard
- [S('rguard', spot='closet'), S('rguard', spot='window'), S('rguard', spot='bed'), S('rkid', a=1, sit=0, ick=1, fr='waist', expr='sleepy'), S('rguard', spot='closet', fr='close', ipose='reach')],
- # 5 in my dreams he could talk
- [S('rdream', a=0), S('rtalk', a=0), S('rtalk', a=1, fr='bust'), S('rtalk', a=2, fr='bust', expr='smile')],
- # 6 the first tooth
- [S('rtalk', a=0, tooth=1, fr='waist'), S('rdream', a=1, pose='point', ipose='reach', gh=4, sd=5), S('rtooth', a=0), S('rtooth', a=1, many=1, fr='detail'), S('rtalk', a=1, tooth=1, fr='close', ipose='reach')],
- # 7 gathering dust, nightmares
- [S('rshelf', a=0, m='dust'), S('rshelf', a=1, m='dust', fr='wide'), S('rnight', a=0), S('rnight', a=1, fr='waist'), S('rshelf', a=0, m='night', fr='bust')],
- # 8 Ick standing on the bed, the lights, the door
- [S('rbike', a=0), S('rmoon', a=0), S('rmoon', a=1, fr='close', girl=0), S('rslam', a=1, sw=1), S('rslam', a=0), S('rbike', a=1, back=1)],
- # 9 "You stopped feeding me" - the other place
- [S('rmoon', a=1, fr='bust', girl=0, ipose='talk'), S('rmoon', a=2, fr='waist', expr='fear'), S('rforest', a=0, flash=1), S('rforest', a=1, fr='bust', breath=1, expr='scream'), S('rforest', a=2, giant=1), S('rforest', a=0, giant=1, fr='waist', breath=1, sd=6, cast='girl11-forest-giant-breath')],
- # 10 feeding Ick
- [S('rmoon', a=0, fr='waist', girl=0, ipose='talk', ix=0.2), S('rfeed', where='closet', a=0), S('rfeed', where='closet', a=1, fr='detail'), S('rfeed', where='sister', a=0), S('rfeed', where='sister', a=1, fr='detail'), S('rfeed', where='bed', a=1)],
- # 11 Ick began to change
- [S('rnest', a=0), S('rnest', a=2, fr='waist'), S('rnest', a=1, fr='close', girl=1), S('rtin', a=1, dorm=1, who2='woman', fill=0.9)],
- # 12 twenty two: dentures, the garage
- [S('rapt', a=0, woman=0), S('rapt', a=1, expr='sad'), S('rgarage', a=0), S('rgarage', a=1, keys=1, walk=0, woman=0), S('rgarage', a=2, bag=1, walk=0), S('rgarage', a=3, gone=1, cdoor=1, woman=0, cast='aftermath-keys')],
- # 13 home: Ick on the ceiling, "how much do you love me?"
- [S('rceil', a=0, fr='waist', expr='shock'), S('rceil', a=1, fr='bust', woman=0, ix=0.2), S('rceil', a=3, fr='waist', expr='smile', coat=0), S('rceil', a=2, fr='bust', expr='smile')],
- # 14 credit + the closing question (one still card, the question is the last on-screen text)
- [S('rqcard')],
+    # ---- TEASER (0..2)
+    # 0 Slip out of reality -> creepy opening frame!
+    [
+        S('rmaze', fr='wide', cm='push', angle='corridor', lurk=True, dim=True, cpose='stand', mood='terror', scare='breath', tag='MONO-YELLOW'),
+        S('rreveal', fr='bust', cm='arc', beat='sockets', mood='terror', tag='HEARD YOU'),
+    ],
+    # 1 Something already heard you breathing, wet footsteps closer
+    [
+        S('rmaze', fr='waist', cm='truck', angle='corner', hero=True, pose='look', expr='fear', exit=True, mood='terror'),
+        S('rwallclip', fr='bust', cm='push', phase='hand', expr='shock', mood='terror', tag='NO CLIP'),
+        S('rmaze', fr='detail', cm='orbit', angle='chair', chair=True, mood='dread', tag='BLUE CHAIR'),
+        S('rjunction', fr='wide', cm='orbit', state='run', hero=True, pose='recoil', expr='fear', lurk=True, mood='terror'),
+    ],
+    # 2 Let us go back to the beginning
+    [
+        S('rclinic', fr='wide', cm='truck', view='lobby', hero=True, pose='idle', expr='calm', mood='calm', tag='12:15 PM'),
+    ],
+
+    # ---- BODY (3..18)
+    # 3 At 12:15 Gary walked into quiet community clinic
+    [
+        S('rclinic', fr='waist', cm='push', view='desk', hero=True, pose='idle', expr='determined', mood='calm', tag='WINDOWS XP'),
+        S('rclinic', fr='wide', cm='pull', view='lobby', hero=True, pose='walk', expr='calm', mood='unease'),
+        S('rclinic', fr='bust', cm='arc', view='chairs', hero=True, pose='sit', expr='sleepy', mood='unease'),
+    ],
+    # 4 White tiles, humming lights, receptionist on 2008 XP computer
+    [
+        S('rterminal', fr='waist', cm='push', mode='board', hero=False, mood='unease'),
+        S('rclinic', fr='close', cm='push', view='chairs', hero=True, pose='sit', expr='calm', mood='unease'),
+        S('rclinic', fr='waist', cm='truck', view='desk', hero=True, pose='point', expr='calm', mood='calm', tag='2008 XP'),
+        S('rclinic', fr='wide', cm='orbit', view='lobby', hero=False, mood='unease'),
+    ],
+    # 5 Clipboard, blue chair, slumped tired head back
+    [
+        S('rwallclip', fr='waist', cm='push', phase='lean', expr='sleepy', mood='unease'),
+        S('rclinic', fr='bust', cm='pull', view='chairs', hero=True, pose='sit', expr='sad', mood='unease'),
+        S('rwallclip', fr='close', cm='drop', phase='lean', expr='shock', mood='terror', scare='drop'),
+    ],
+    # 6 Skull sank straight through solid drywall, no dent, no hole
+    [
+        S('rwallclip', fr='wide', cm='pull', phase='inspect', expr='shock', mood='terror', tag='NO DENT'),
+        S('rwallclip', fr='bust', cm='arc', phase='inspect', expr='fear', mood='dread'),
+        S('rclinic', fr='wide', cm='orbit', view='chairs', hero=True, pose='recoil', expr='shock', mood='dread'),
+    ],
+    # 7 Pushed fingers inside, lost balance, tumbled headfirst
+    [
+        S('rwallclip', fr='bust', cm='truck', phase='lean', expr='pain', mood='dread'),
+        S('rwallclip', fr='waist', cm='push', phase='hand', expr='fear', mood='terror', scare='jumpscare'),
+        S('rwallclip', fr='wide', cm='vertigo', phase='fall', expr='scream', mood='terror'),
+        S('rmaze', fr='wide', cm='crane', angle='corridor', hero=True, pose='fall', expr='pain', mood='terror'),
+    ],
+    # 8 Crashed onto damp foul tan carpet inside endless mono-yellow maze
+    [
+        S('rmaze', fr='wide', cm='drop', angle='corridor', hero=True, pose='crouch', expr='pain', mood='dread', tag='DAMP CARPET'),
+        S('rmaze', fr='waist', cm='crane', angle='corridor', hero=True, pose='kneel', expr='shock', mood='dread'),
+        S('rjunction', fr='wide', cm='pull', state='empty', hero=True, pose='look', expr='fear', mood='dread'),
+        S('rmaze', fr='bust', cm='orbit', angle='corner', hero=True, pose='crouch', expr='fear', mood='dread'),
+    ],
+    # 9 No doors, gross patterned wallpaper, single blue chair
+    [
+        S('rmaze', fr='wide', cm='pan', angle='corridor', hero=False, chair=True, exit=True, mood='dread', tag='NO EXIT'),
+        S('rmaze', fr='waist', cm='orbit', angle='chair', chair=True, mood='dread', tag='BLUE WALLS'),
+        S('rjunction', fr='wide', cm='truck', state='empty', hero=False, dim=True, mood='dread'),
+    ],
+    # 10 Shoved wall behind him — rock solid again
+    [
+        S('rwallclip', fr='wide', cm='push', phase='sealed', expr='shock', mood='terror', scare='knock'),
+        S('rwallclip', fr='bust', cm='pull', phase='sealed', expr='fear', mood='terror', tag='SEALED SHUT'),
+    ],
+    # 11 Panic run until heavy unnatural footsteps echoed
+    [
+        S('rmaze', fr='wide', cm='follow', angle='corridor', hero=True, pose='run', expr='fear', chair=False, mood='terror', scare='footstep'),
+        S('rreveal', fr='wide', cm='hold', beat='dark', mood='dread'),
+        S('rreveal', fr='wide', cm='push', beat='wrong', mood='dread', tag='NOT HUMAN'),
+        S('rmaze', fr='waist', cm='dolly', angle='deadend', hero=True, pose='cover', expr='fear', exit=True, mood='terror'),
+    ],
+    # 12 Angry wet gurgling snarl from something tall and wrong
+    [
+        S('rreveal', fr='wide', cm='arc', beat='loom', mood='terror', scare='breath', tag='WET SNARL'),
+        S('rjunction', fr='waist', cm='orbit', state='run', hero=True, pose='run', expr='shock', mood='terror'),
+        S('rreveal', fr='bust', cm='arc', beat='over', mood='terror'),
+    ],
+    # 13 Sprinted corner after corner, returned beside blue chair (sockets + scale)
+    [
+        S('rreveal', fr='close', cm='push', beat='sockets', mood='terror', tag='HOLLOW EYES'),
+        S('rjunction', fr='wide', cm='pull', state='defeat', hero=True, pose='recoil', expr='shock', mood='terror', tag='TRAPPED LOOP'),
+        S('rreveal', fr='wide', cm='push', beat='scale', mood='dread', tag='2.4 METRES'),
+    ],
+    # 14 Defeated, sank weeping, footsteps closer in yellow hum
+    [
+        S('rjunction', fr='bust', cm='drop', state='defeat', hero=True, pose='cower', expr='sad', dim=True, mood='terror'),
+        S('rjunction', fr='close', cm='push', state='defeat', hero=True, pose='cower', expr='pain', mood='dread'),
+        S('rreveal', fr='wide', cm='push', beat='lunge', mood='terror'),
+    ],
+    # 15 Anonymous 4chan cursed image 2018 & May 12, 2019 warning
+    [
+        S('rterminal', fr='wide', cm='push', mode='board', hero=True, expr='calm', mood='unease', tag='MAY 12, 2019'),
+        S('rterminal', fr='detail', cm='arc', mode='board', hero=True, expr='determined', mood='dread', tag='APRIL 21, 2018'),
+        S('rmaze', fr='bust', cm='pull', angle='deadend', hero=True, pose='sit', expr='sad', exit=True, mood='dread'),
+        S('rterminal', fr='waist', cm='pull', mode='camp', hero=True, expr='determined', mood='unease'),
+        S('rmaze', fr='wide', cm='hold', angle='corridor', hero=False, chair=False, dim=True, mood='dread', tag='4CHAN 2018'),
+    ],
+    # 16 600M sq mi moist carpet, mono-yellow madness
+    [
+        S('rmaze', fr='wide', cm='crane', angle='corridor', hero=False, chair=False, exit=True, dim=True, mood='dread', tag='600M SQ MI'),
+        S('rmaze', fr='waist', cm='push', angle='corner', hero=False, lurk=True, cpose='stalk', dim=True, mood='terror', scare='stab'),
+        S('rleveltwo', fr='wide', cm='push', hero=False, lurk=True, mood='dread'),
+    ],
+    # 17 Mythos split, industrial levels, labyrinth, purgatory, noclip glitch
+    [
+        S('rterminal', fr='wide', cm='truck', mode='camp', hero=False, mood='unease', tag='3 CAMPS'),
+        S('rleveltwo', fr='wide', cm='dolly', hero=True, pose='walk', expr='fear', mood='dread', tag='LEVEL 2'),
+        S('rleveltwo', fr='waist', cm='orbit', hero=True, pose='run', expr='fear', lurk=True, mood='terror'),
+        S('rterminal', fr='waist', cm='push', mode='noclip', hero=True, expr='determined', mood='unease', tag='NOCLIP'),
+        S('rterminal', fr='detail', cm='pull', mode='noclip', hero=False, mood='unease'),
+        S('rjunction', fr='wide', cm='crane', state='empty', hero=False, dim=False, mood='dread', tag='PURGATORY'),
+        S('rmaze', fr='wide', cm='dolly', angle='corridor', hero=True, pose='idle', expr='sad', chair=True, mood='dread'),
+    ],
+    # 18 Credit
+    [
+        S('rleveltwo', fr='bust', cm='pull', hero=True, pose='idle', expr='sad', mood='dread'),
+        S('rterminal', fr='wide', cm='pull', mode='board', hero=False, mood='dread'),
+    ],
+    # 19 Closing question -> rqcard
+    [
+        S('rqcard'),
+    ],
 ]

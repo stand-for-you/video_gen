@@ -1,21 +1,33 @@
-# Reel retelling of "Ickbarr Bigelsteine" (Stephan D. Harris, Creepypasta.com). ONE speaker only: the narrator.
-# Same beats and twist as the long video, shortened. Target 2:40-2:55.
+# REEL SCRIPT: "The Backrooms" (1080x1920, ONE speaker only, ~2:45-2:55 to stay strictly under 3:00).
+# One sentence per beat (20 beats = 20 units) so shot cuts never spill across sentence boundaries.
+# Retells the WHOLE story: hook -> Gary Johnston noclip -> endless yellow maze & creature -> origins, three camps & noclip meaning -> closing question.
 BEATS = [
-("Intro", "There is something on my ceiling. Two white button eyes, and a grin of sharp white teeth. Every night, it asks me how much I love it. Let us go back to the beginning."),
-(None, "When I was six, I was terrified of the dark. I saw shapes in the corners and faces at my window, and some nights I ran screaming into my parents' room."),
-(None, "So my mother sat down at her sewing machine, and stitched me a bedtime friend. A sock monster. I named him Mister Ickbarr Bigelsteine. Ick, for short."),
-(None, "He had big white button eyes, floppy cat ears, arms and legs of black and white striped socks, a face that was half green, and a zigzag mouth of sharp cloth teeth. I loved him at once."),
-(None, "Every bedtime, Ick told me where the monsters were hiding, and I put him there. In front of the closet. Against the window. Under the bed."),
-(None, "In my dreams, Ick could talk. How much do you love me, he would ask. More than anything, I told him."),
-(None, "After I lost my first tooth, Ick asked for it. To help me kill the bad things, he said. So every tooth I lost went to Ick."),
-(None, "Then I ran out of baby teeth. Ick sat on my shelf, gathering dust. And the nightmares came back, worse than ever."),
-(None, "One night, I came home and found Ick standing on my bed in the moonlight. The lights would not turn on. The door slammed shut behind me."),
-(None, "You stopped feeding me, he said. So why should I protect you? I blinked, and I was in a rotten forest under green lightning. Something huge was right behind me, breathing on my neck."),
-(None, "Bring me what I need, Ick said. So I did. My brother's baby teeth. My sister's teeth, from under her pillow. Anything to make the visions stop."),
-(None, "Ick began to change. He moved my things, and hung curtains over my window. His teeth began to glisten."),
-(None, "I am twenty two now, with a set of dentures. Tonight, Ick had not eaten for a month. In a parking garage, I found a man with yellow teeth. I had brought a hammer."),
-(None, "When I got home, Ick was waiting on the ceiling. How much do you love me, he asked. More than anything in the world, I said."),
-(None, "Inspired by Ickbarr Bigelsteine, by Stephan D. Harris. Would you have kept feeding Ick?"),
+    # ---- TEASER (0..2)
+    ("Intro", "If you slip out of reality in the wrong place, you will never come back."),
+    (None, "Something in the yellow rooms has already heard you breathing, and its wet footsteps are getting closer."),
+    (None, "Let us go back to the beginning."),
+
+    # ---- BODY (3..18)
+    (None, "At twelve fifteen in the afternoon, Gary Johnston walked into a quiet community clinic for a routine checkup."),
+    (None, "White tiles gleamed under humming fluorescent lights while a receptionist typed on an old two thousand eight Windows XP computer."),
+    (None, "Gary took a clipboard, sat down in a blue chair, and slumped his tired head backward against the wall."),
+    (None, "His skull did not hit plaster; it sank straight through solid drywall with no dent and no hole."),
+    (None, "Shocked, he pushed his fingers inside, lost his balance on the slick tile, and tumbled headfirst through the wall."),
+    (None, "He crashed onto damp, foul-smelling tan carpet inside a windowless maze of endless mono-yellow rooms."),
+    (None, "There were no doors anywhere, only gross patterned wallpaper and a single blue plastic school chair."),
+    (None, "When he shoved the wall behind him, it had turned rock solid again."),
+    (None, "Panic drove him running through identical open archways, until heavy, unnatural footsteps echoed down the corridor."),
+    (None, "Alongside them came an angry, wet gurgling snarl from something tall and wrong."),
+    (None, "Gary sprinted corner after corner, yet every turn dropped him straight back beside that lone blue school chair."),
+    (None, "Defeated, he sank to the floor weeping, still listening as wet footsteps draw closer in the yellow hum."),
+    (None, "This nightmare began as an anonymous cursed image posted on 4chan in twenty eighteen and paired on May twelfth, twenty nineteen with a viral warning."),
+    (None, "Six hundred million square miles of moist carpet, mono-yellow madness, and buzzing lights."),
+    (None, "Soon the mythos split between purists keeping the horror nameless and creators building infinite industrial levels, echoing Greek labyrinths, purgatory, corporate prisons, and John Carmack's noclip glitch."),
+    (None, "Inspired by The Backrooms folklore and Gary Johnston's creepypasta."),
+
+    # ---- CLOSING QUESTION (19)
+    (None, "Would you run, or stay hidden?"),
 ]
-TEASER_LAST_BEAT = 0
-QUESTION = "Would you have kept feeding Ick?"
+
+QUESTION = "Would you run, or stay hidden?"
+TEASER_LAST_BEAT = 2

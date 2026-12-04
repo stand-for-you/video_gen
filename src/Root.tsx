@@ -1,8 +1,6 @@
 import React from 'react';
 import { Composition, Still, staticFile } from 'remotion';
 import { makeVideo3 as makeVideo, makeQA3 as makeQA, FPS } from './Player3';
-import WL from './words_long.json';
-import WR from './words_reel.json';
 import { SETS as SL } from './SetsL';
 import { SETS as SR } from './SetsR';
 import { Gal, GalR, GAL_N, GALR_N } from './Gal';
@@ -12,7 +10,8 @@ import { CharSheet, CHAR_PLATES } from './CharSheet';
 import { ThumbA, ThumbB, ThumbC, ThumbR } from './ThumbsStory';
 import L from './shots_long.json';
 import RL from './shots_reel.json';
-// ===== THIS STORY ("Ickbarr Bigelsteine", kit u) USES THE 3D PLAYER (switched as described below).
+import WL from './words_long.json';
+import WRL from './words_reel.json';
 // ===== CHOOSING THE ENGINE FOR A STORY (v0.5)
 // The characters and the animation style of the channel are 3D now: src/k3/* (the fixed 3D engine), src/Cast3D.ts (the
 // permanent cast), src/k3/Creature.tsx (the monster) and src/k3/Intro.tsx (the monster intro). Composition "Lab3" below shows
@@ -34,8 +33,8 @@ if (typeof document !== 'undefined' && !document.getElementById('sk-lora')) {
 }
 const Long = makeVideo(L as any, 1920, 1080, SL, false, WL as any);
 const QAL = makeQA(L as any, 1920, 1080, SL, false, WL as any);
-const Reel = makeVideo(RL as any, 1080, 1920, SR, true, WR as any);
-const QAR = makeQA(RL as any, 1080, 1920, SR, true, WR as any);
+const Reel = makeVideo(RL as any, 1080, 1920, SR, true, WRL as any);
+const QAR = makeQA(RL as any, 1080, 1920, SR, true, WRL as any);
 export const Root: React.FC = () => (<>
   <Composition id="Long" component={Long} width={1920} height={1080} fps={FPS} durationInFrames={(L as any).frames} />
   <Composition id="QAL" component={QAL} width={1920} height={1080} fps={FPS} durationInFrames={(L as any).shots.length} />

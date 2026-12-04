@@ -1,92 +1,82 @@
 {
- "title": "Ickbarr Bigelsteine",
- "question": "Would you have kept feeding Ick?",
- "titles": {
-  "A": {
-   "angle": "the story name people search for + a short hook",
-   "text": "Ickbarr Bigelsteine | The Sock Monster That Eats Teeth"
+  "title": "The Backrooms",
+  "question": "Would you run, or stay hidden?",
+  "titles": {
+    "A": {"angle": "the legend name people search for + a short hook", "text": "The Backrooms | Trapped Behind a Waiting-Room Wall"},
+    "B": {"angle": "a time, place and scale fact", "text": "May 12, 2019: 600 Million Square Miles of Yellow Halls"},
+    "C": {"angle": "a short warning", "text": "Don't Lean on That Wall | The Backrooms Horror Story"}
   },
-  "B": {
-   "angle": "a time and age fact",
-   "text": "I Was 6 When My Mom Sewed Him. Now I'm 22."
+  "hindi_title": "द बैकरूम्स | वह पीला कमरा जहाँ से कोई बाहर नहीं आता",
+  "thumbs": {
+    "A": "Main: tall gaunt Backrooms creature on the right, title \"THE BACKROOMS\" on the left, tiny Gary from behind beside the lone blue chair, big red moon",
+    "B": "Much closer skull crop (hollow dark eye sockets and toothed maw huge), 2-word title \"NO EXIT\", smaller red moon upper-left",
+    "C": "Key story objects big and glowing: the mono-yellow wall rift with the lone blue school chair and glowing red EXIT sign, the creature smaller further away, title \"DON'T CLIP THROUGH\" on top"
   },
-  "C": {
-   "angle": "a short warning",
-   "text": "Never Stop Feeding Him | A Sock Monster Horror Story"
+  "description": [
+    "If you slip out of reality in the wrong place, you will never come back. Heavy footsteps are already crossing the wet carpet behind you.",
+    "At 12:15 PM, Gary Johnston leaned back in a clinic waiting chair and felt his head sink straight through solid drywall. When he lost his balance and tumbled through, he landed in an endless maze of mono-yellow wallpaper, humming fluorescent lights, and one blue plastic school chair—followed by the full history of how a 2018 4chan photograph became internet folklore.",
+    "A Scroll Kaos paper-cutout 3D horror story. Watch until the very end."
+  ],
+  "credit_long": "Inspired by The Backrooms internet folklore (4chan /x/ paranormal board, April 2018 / May 2019, and yourdndguy's creepypasta) alongside Gary Johnston's Johnson County Community Health Clinic story as published online. This is a non-graphic retelling in our own words with original 3D artwork.",
+  "hashtags_long": "#horrorstories #thebackrooms #scarystories #creepypasta",
+  "tags_story": "the backrooms, backrooms, backrooms creepypasta, gary johnston backrooms, noclip, mono yellow, level 0 backrooms, liminal space horror, 4chan backrooms, yourdndguy, truebackrooms, animated horror story, 3d low poly horror, paper cutout horror",
+  "short_title": "Don't Lean on That Wall | The Backrooms #shorts",
+  "short_hook": "12:15 PM in a quiet clinic. Gary leaned back in a blue waiting chair, and his head sank straight through solid drywall into six hundred million square miles of yellow halls.",
+  "short_credit": "Inspired by The Backrooms internet folklore and Gary Johnston's creepypasta. AI narration, original animation.",
+  "short_hashtags": "#shorts #horrorstories #thebackrooms #scarystories",
+  "ig_caption": [
+    "Gary leaned back against the clinic wall at 12:15 PM… and fell straight into six hundred million square miles of wet carpet and humming fluorescent lights. 🟨🚪",
+    "No windows. No doors. Just one blue plastic chair—and heavy, uneven footsteps closing in behind him.",
+    "And the real horror? This legend started from one anonymous photo that nobody can still trace."
+  ],
+  "ig_credit": "Inspired by The Backrooms internet folklore and Gary Johnston's creepypasta. AI narration, original 3D paper-cutout animation by Scroll Kaos.",
+  "ig_hashtags": "#horrorstories #scarystories #creepypasta #thebackrooms #backrooms #liminalspace #noclip #horrorreels #scaryreels #animation #3danimation #storytime #scrollkaos",
+  "hindi_caption": [
+    "दोपहर 12:15 बजे गैरी क्लिनिक की दीवार से टिका… और सीधे गीले कालीन और भिनभिनाती रोशनी के छह सौ मिलियन वर्ग मील के जाल में जा गिरा। 🟨🚪",
+    "न कोई खिड़की, न कोई दरवाज़ा—बस एक नीली प्लास्टिक कुर्सी और पीछे आते भारी कदमों की आवाज़।",
+    "",
+    "बैकरूम्स लोककथा और गैरी जॉनसन की कहानी से प्रेरित। AI आवाज़, ओरिजिनल 3D पेपर-कटआउट एनिमेशन।",
+    "",
+    "क्या आप भागते, या छिपे रहते?"
+  ],
+  "facebook": [
+    "At 12:15 PM, Gary Johnston leaned back in a clinic chair and clipped straight through solid drywall into an endless mono-yellow labyrinth with one blue plastic chair—and heavy footsteps that are not quite human."
+  ],
+  "facebook_credit": "Our new 3D paper-cutout horror story, inspired by The Backrooms internet folklore and Gary Johnston's creepypasta. AI narration, original animation.",
+  "threads": [
+    "600 million square miles of damp carpet and humming yellow walls.",
+    "No windows. No exit. And something just heard you breathe.",
+    "New Scroll Kaos story, inspired by The Backrooms folklore and Gary Johnston's creepypasta."
+  ],
+  "pinterest_title": "The Backrooms - Mono-Yellow Labyrinth Paper-Cutout Horror Story",
+  "pinterest_description": "A man slips through a clinic waiting-room wall into an endless maze of damp tan carpet, humming fluorescent lights, and something hunting in the dark—plus the origins and meaning of The Backrooms mythos. Original 3D paper-cutout animation by Scroll Kaos. AI narration.",
+  "community": {
+    "teaser": [
+      "12:15 PM. You lean your head back against a quiet clinic wall.",
+      "Your skull doesn't hit plaster. It goes straight inside.",
+      "Tomorrow's story takes you inside The Backrooms."
+    ],
+    "long_first_line": "New story is live: \"The Backrooms\" 🟨🚪",
+    "long_second_line": "One noclip through solid drywall, six hundred million square miles of mono-yellow halls, and footsteps behind you.",
+    "short_line": "One slip through a clinic wall drops Gary into an endless yellow maze.",
+    "poll_options": [
+      "The skull sinking into solid drywall",
+      "The lone blue plastic school chair",
+      "The wet gurgling snarl in the yellow hall",
+      "The corporate cubicle prison theory"
+    ]
+  },
+  "flags": {
+    "top": [
+      "- **Story rights (important):** The Backrooms grew from collaborative internet folklore on 4chan (April 21, 2018 / May 12, 2019, original poster anonymous) alongside the Gary Johnston clinic creepypasta (also referencing `yourdndguy` and online creepypasta postings). Original authors for the anonymous 4chan post and clinic narrative are not formally verified here; check rights and request permission from identifiable creators before monetising (UNVERIFIED).",
+      "- Famous image not used: the original 2018/2019 photograph is NOT copied, downloaded, or traced. All environments and the creature are original 3D low-poly artwork."
+    ],
+    "age_restriction": "- Age-restriction risk: tense horror stalking, dark atmosphere, and a gaunt skeletal creature with teeth, though zero gore, zero blood, and zero on-screen injury. YouTube may still limit ads or restrict horror themes (UNVERIFIED).",
+    "bottom": [
+      "- Non-graphic / language softening: mild profanity from the original Gary Johnston clinic text ('what the fuck', 'sure as hell') was softened to 'What on earth was that?' and 'Heaven save you'. No blood or gore is shown.",
+      "- Photosensitive safety: fluorescent lights breathe smoothly at +-2% with zero flashing or strobing.",
+      "- Estimated word times: Kokoro-82M outputs sentence start/end times; per-word timings in words_long.json and words_reel.json are estimated by letter weight (UNVERIFIED).",
+      "- Reel shortening: the Reel (~2:54) keeps every core beat—the teaser, Gary's clinic noclip, the yellow maze, the blue chair, the stalking footsteps/snarl, the 2018/2019 4chan origins, the mythos split, Carmack's noclip, and the closing question—while compressing the literary comparisons (King, Lovecraft, Minos) to fit cleanly under 3:00."
+    ]
   }
- },
- "hindi_title": "इकबार बिगलस्टाइन | दाँत खाने वाला मोज़े का राक्षस",
- "thumbs": {
-  "A": "Main: giant stitched sock-monster face (button eyes, zigzag teeth) on the right, title \"FEED HIM\" on the left, tiny girl from behind, big red moon",
-  "B": "Much closer face crop (only the button eyes and the zigzag grin huge), short 2-word title \"MORE TEETH\", smaller red moon",
-  "C": "Key story object big and glowing: the red tooth tin full of teeth, Ick smaller and further away, title \"ICK\" on top"
- },
- "description": [
-  "When I was six, I was terrified of the dark. So my mother sat down at her sewing machine and stitched me a bedtime friend: a sock monster with big white button eyes, floppy cat ears, striped sock arms and a zigzag grin of sharp cloth teeth. I named him Mister Ickbarr Bigelsteine. Ick, for short.",
-  "Ick kept every monster away. In my dreams, he could even talk. And one night, after I lost my first tooth, he asked me for it.",
-  "That was sixteen years ago. I am twenty-two now. And Ick is hungry again."
- ],
- "credit_long": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris, as published on Creepypasta.com. This is a non-graphic retelling in our own words, with AI narration and original 3D animation by Scroll Kaos.",
- "hashtags_long": "#horrorstories #creepypasta #scarystories #sockmonster",
- "tags_story": "ickbarr bigelsteine, ickbarr bigelsteine creepypasta, ick creepypasta, sock monster, sock monster story, creepy doll story, haunted doll, doll horror story, tooth fairy horror, baby teeth horror, nightmare protector, imaginary friend horror, stephan d harris",
- "short_title": "The Sock Monster That Eats Teeth #shorts",
- "short_hook": "My mom sewed me a sock monster to keep the monsters away. It worked. But every protector has to eat.",
- "short_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (as published on Creepypasta.com). AI narration, original animation.",
- "short_hashtags": "#shorts #horrorstories #creepypasta #scarystories",
- "ig_caption": [
-  "My mom stitched me a sock monster when I was six. Button eyes. Cat ears. A zigzag grin. 🧦🦷",
-  "He kept every nightmare out of my room. All he ever wanted was my teeth.",
-  "Would you have kept feeding Ick?"
- ],
- "ig_credit": "Inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (as published on Creepypasta.com). AI narration, original 3D animation by Scroll Kaos.",
- "ig_hashtags": "#horrorstories #scarystories #creepypasta #sockmonster #creepydoll #hauntedoll #horrorreels #scaryreels #animation #3danimation #storytime #latenightstories #scrollkaos",
- "hindi_caption": [
-  "जब मैं छह साल की थी, मेरी माँ ने मेरे लिए एक मोज़े का राक्षस सिला। 🧦",
-  "बटन जैसी आँखें, बिल्ली जैसे कान, टेढ़ी-मेढ़ी मुस्कान।",
-  "उसने हर बुरे सपने को मेरे कमरे से दूर रखा।",
-  "बदले में उसे बस एक चीज़ चाहिए थी — मेरे दाँत।",
-  "अब मैं बाईस साल की हूँ।",
-  "और वह फिर से भूखा है।",
-  "क्या आप इक को खिलाते रहते?"
- ],
- "facebook": [
-  "When she was six, her mother sewed her a sock monster to scare away the monsters under the bed. His name was Mister Ickbarr Bigelsteine, and he worked. But one night, after she lost her first tooth, he asked for it. Sixteen years later, he is still asking."
- ],
- "facebook_credit": "Our new 3D horror story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris (as published on Creepypasta.com). AI narration, original animation by Scroll Kaos.",
- "threads": [
-  "Button eyes. Cat ears. A zigzag grin of cloth teeth.",
-  "He kept the monsters away. All he wanted were her teeth.",
-  "New Scroll Kaos story, inspired by \"Ickbarr Bigelsteine\" by Stephan D. Harris. Would you have kept feeding Ick?"
- ],
- "pinterest_title": "Ickbarr Bigelsteine - Sock Monster 3D Horror Story",
- "pinterest_description": "A mother sews her daughter a sock monster to keep the nightmares away. It works, but it wants teeth. Original 3D horror animation by Scroll Kaos, inspired by the creepypasta by Stephan D. Harris.",
- "community": {
-  "teaser": [
-   "Her mother sewed her a sock monster to keep the monsters away.",
-   "It worked. For sixteen years.",
-   "Tomorrow's story is about what it ate."
-  ],
-  "long_first_line": "New story is live: \"Ickbarr Bigelsteine\" 🧦🦷",
-  "long_second_line": "A sock monster, a box of baby teeth, and a promise she can never break.",
-  "short_line": "Every protector has to eat.",
-  "poll_options": [
-   "Ick standing on the bed in the moonlight",
-   "The rotten green forest",
-   "The parking garage",
-   "Ick on the ceiling"
-  ]
- },
- "flags": {
-  "top": [
-   "- **Story rights (important):** the story is by **Stephan D. Harris** (some podcast pages spell it \"Stephen\"), published on Creepypasta.com. Authors on that site usually keep their rights. **Before you monetise, contact the author and ask about narration rights.** Whether permission is needed, and who can give it, is UNVERIFIED.",
-   "- Ick is an original 3D design built only from the story's own words (button eyes, cat ears, striped socks, green sock half, zigzag grin). No fan art or other video was copied."
-  ],
-  "age_restriction": "- Age-restriction risk: a creepy doll, a nightmare forest, and an attack that is only implied (\"I had brought a hammer\"); nothing is shown and there is no blood. YouTube may still age-restrict it or limit ads (UNVERIFIED).",
-  "bottom": [
-   "- Non-graphic changes: the forest's \"embryonic\" shapes became empty cocoons; the line about hurting neighbourhood cats was removed; the parking-garage attack is never shown (only the man alive from far away, then his dropped keys); swearing was removed.",
-   "- Photosensitive safety: no flashing or strobe; the green lightning is one slow, soft brighten, never repeated fast.",
-   "- The long video is longer than 3 minutes, so it is delivered as part videos (each part under 3:00, cut at a story break). Upload the parts in order and link them in the descriptions.",
-   "- Reel shortening: the Reel keeps every main beat and the ending, but shortens the parents' nights, the school rule, the breakfast scene, the forest description and the high-school years."
-  ]
- }
 }

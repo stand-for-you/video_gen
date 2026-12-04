@@ -1,0 +1,6 @@
+[
+  {"match": "tumbled headfirst", "kind": "thud", "at": "end", "db": -18},
+  {"match": "crashed face-first", "kind": "thud", "at": "start", "db": -18},
+  {"match": "rock solid once more", "kind": "knock", "at": "start", "db": -20},
+  {"match": "six hundred million square miles", "kind": "rumble", "at": "start", "db": -24}
+]

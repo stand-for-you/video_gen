@@ -122,6 +122,11 @@ def cut_audio(src: str, dst: str, s: float, e: float) -> None:
 
 # ---------------------------------------------------------------- main
 def do_base(base: str) -> None:
+    # The long video is delivered WHOLE (tools/targets.py MERGED), so cutting its sound and subtitles into
+    # parts would be work nobody uses - assemble.py takes the master audio and the master .srt for it.
+    if base in targets.MERGED:
+        print('%s: delivered whole - no sound or caption cutting needed' % base)
+        return
     names = targets.part_names(base)
     if not names:
         print('%s: one whole video (under the 3 minute limit) - nothing to cut' % base)

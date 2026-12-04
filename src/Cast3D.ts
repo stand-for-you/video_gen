@@ -49,9 +49,5 @@ export const GHOST3: Record<string, P3> = {
   grinner: { id: 'ggrin', name: 'The Grinner', sex: 'm', age: 1, h: 1.86, skin: '#e2e8ec', hair: '#101014', hairStyle: 'messy', ghost: 'grin', jaw: 'square', nose: 'small', top: 'workshirt', topC: '#7f9168', inner: '#e8e8e0', bottom: 'trousers', botC: '#3b4048' },
   child: { id: 'gchild', name: 'The Drenched Child', sex: 'm', age: 0, kid: true, h: 1.14, skin: '#dfe8ee', hair: '#101014', hairStyle: 'messy', ghost: 'child', jaw: 'round', nose: 'button', top: 'shift', topC: '#c6a042', bottom: 'dressKnee', botC: '#c6a042' },
 };
-// ---- NEW CAST MEMBERS (added by a story; from then on they belong to every video)
-// june: a mother in her thirties. Added for "Ickbarr Bigelsteine" (kit u), where Mira plays the narrator grown up and the
-// cast had no second young woman to be her mother. Warm brown hair in a bun, soft jaw, straight nose.
-CAST3.june = { id: 'june', name: 'June', sex: 'f', age: 1, h: 1.65, skin: '#d4a888', hair: '#6b4528', hairStyle: 'bun', eyeC: '#3e2c1e', jaw: 'soft', nose: 'straight', lip: '#93585a', top: 'cardigan', topC: '#7a6a8a', inner: '#e2d6c2', bottom: 'skirtLong', botC: '#4a4560', shoeC: '#2a2020' };
 export type CastId = keyof typeof CAST3;
 export const castOf = (id: string): P3 => CAST3[id] || CAST3.noah;

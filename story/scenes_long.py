@@ -1,88 +1,397 @@
-# Scene table for the LONG video (16:9, src/SetsL.tsx): one list per beat of script_long.BEATS (47 beats).
-# Each scene = (set, options). fr = framing (wide|waist|bust|close|detail), a = camera angle of the set, cm = camera move override.
-# Cast keys (pose, expr, who2, ipose...) and state keys (m, lamp, door, st, spot...) make every picture different (the one-use law).
-# At least one scene per shot in every beat (build_shots.py: about one shot per 2.7 s, teaser one per 2.2 s).
-# WHO IS IN EACH SET (the "cast" bucket of the one-use law): the real people / creature each set shows, so two sets with
-# different people never read as the same picture. Changing pose / expression in a scene adds to this.
-CASTS = {
- 'ceil': 'woman,ick-ceiling', 'apdoor': 'ick-ceiling,doorway', 'kidbed': 'girl6-bed', 'check': 'girl6,parent-checks', 'closet6': 'closet-shadow',
- 'win6': 'window-shadow', 'nlight': 'nightlight-shadow', 'underbed': 'beast-shadow', 'comfort': 'girl6,parent-comforts', 'loom6': 'shadow-over-bed',
- 'hall': 'girl6-runs', 'parents': 'mom,dad,girl6', 'sisroom': 'sister', 'kitchn': 'mom,girl6,baby', 'tired': 'mom,dad-tired', 'housex': 'house-night',
- 'sew': 'mom-sewing', 'scraps': 'socks-scraps', 'ickshow': 'ick-doll-table', 'gift': 'mom,girl6,ick-gift', 'hug': 'girl6-hugs-ick', 'brokit': 'brother,sister',
- 'school': 'girl6,mom,ick-school', 'sill': 'ick-day', 'bedtime': 'girl6-carries-ick', 'ickguard': 'ick-guards,shadow', 'dream': 'girl6,dream-ick,ghouls',
- 'dreamtalk': 'girl6,dream-ick-talks', 'pillow': 'pillow-envelope', 'toothgive': 'girl6,ick,envelope', 'shelf': 'ick-shelf', 'nightmare': 'girl11-nightmare',
- 'street': 'girl11-bike,dogs', 'moonroom': 'girl11,ick-stands', 'switchcu': 'girl11-switch', 'slam': 'girl11-door-slam', 'forest': 'girl11-forest',
- 'cocoons': 'forest-cocoons', 'wake': 'girl11-wakes', 'closetx': 'girl11-parents-closet', 'teethbed': 'girl11,ick,tin', 'sleepok': 'girl11-sleeps,ick',
- 'trinkets': 'teeth-trinkets', 'nest': 'ick-nest', 'touch': 'girl11-touches-ick', 'bin': 'girl11-bin-ick', 'study': 'student,tin', 'apt': 'woman-home',
- 'garage': 'woman,man-garage', 'keys': 'man-keys', 'bag': 'woman-bag', 'dent': 'dentures', 'end': 'end',
-}
-def S(st, **v):
-    if st != 'end':
-        extra = v.get('spot') or ('giant-shadow' if v.get('giant') else 'breath' if v.get('breath') else '')
-        v.setdefault('cast', CASTS[st] + ('-' + extra if extra else ''))
-    return (st, v)
+# Scene table for the LONG video (16:9, src/SetsL.tsx): exactly 54 lists matching script_long.BEATS (0..53).
+# Every shot meets its beat's shot budget (0% re-shows), changes >=2 of place/cam/cast/state (gate_shots = 0 repeats),
+# and mixes framings cleanly with zero consecutive close-ups of the same set.
+def S(st, **v): return (st, v)
+
 SC = [
- # ---- TEASER
- # 0 something on my ceiling: the creepiest picture first
- [S('ceil', fr='wide', a=0), S('ceil', fr='bust', a=3, woman=0), S('ceil', fr='waist', a=1, expr='fear'), S('apdoor', fr='wide', a=1, lamp=0.2), S('ceil', fr='waist', a=2, ix=0.2, expr='calm')],
- # 1 "How much do you love me?" - my mother sewed it when I was six
- [S('ceil', fr='close', a=3, woman=0, ix=-0.25), S('ceil', fr='bust', a=1, expr='sad', coat=0), S('sew', fr='wide', a=2, peek=1, cast='mom-sewing,girl-peeks'), S('hug', fr='waist', a=0, sit=1, expr='smile'), S('kidbed', fr='wide', a=0, sit=0, ick=1, shade=1)],
- # 2 it kept them away, never free, hungry again ... back to the beginning
- [S('ickguard', spot='closet', a=0, fr='waist'), S('kidbed', a=3, sit=0, ick=1, m='night', fr='waist', expr='sleepy'), S('toothgive', a=2, many=1, fr='detail'), S('teethbed', a=1, ist='alive', girl=0, fr='close'), S('ceil', fr='detail', a=3, woman=0, lamp=0.2, ix=0.3), S('ickshow', a=4, fr='detail', irot=0.4), S('housex', a=1)],
- # ---- 1 Afraid of the Dark
- [S('kidbed', sit=1, expr='fear', a=0), S('kidbed', sit=1, expr='scream', a=1, fr='bust', tremble=0.6), S('check', who2='dad', a=0), S('check', who2='dad', a=2, fr='detail'), S('check', who2='mom', a=1), S('closet6', a=0, closet=0.7)],
- [S('nlight', a=0, fr='detail'), S('nlight', a=1, shade=1), S('win6', a=0, face=1), S('win6', a=1, face=1, girl=1, expr='fear', lookY=0.6)],
- [S('comfort', who2='mom', a=0), S('comfort', who2='dad', a=2), S('kidbed', sit=0, expr='fear', a=3, fr='bust', m='dark'), S('loom6', a=0)],
- [S('loom6', a=1, fr='waist'), S('hall', a=0), S('parents', a=0), S('parents', a=1, fr='waist', pose='cower'), S('hall', a=2, bro=1, girl=0, fr='waist'), S('sisroom', a=0, sexpr='scream')],
- [S('tired', a=0), S('parents', a=2, fr='waist', girl=0, up=1, expr='sad'), S('kidbed', sit=1, a=2, expr='sad'), S('tired', a=1, fr='bust', mexpr='determined'), S('housex', a=0), S('scraps', a=2, fr='bust')],
- # ---- 2 The Sock Monster
- [S('sew', a=0), S('scraps', a=0, fr='detail'), S('sew', a=1, fr='detail', run=1), S('scraps', a=1, fr='waist'), S('sew', a=3, fr='bust', mexpr='smile')],
- [S('ickshow', a=0, tags=4), S('gift', a=0), S('gift', a=1, fr='waist', pose='hug'), S('hug', a=2, sit=0), S('ickshow', a=1, fr='bust', ipose='sit')],
- [S('ickshow', a=2, tags=1), S('ickshow', a=1, fr='detail', irot=0.0), S('ickshow', a=3, fr='close'), S('sew', a=2, fr='waist', mexpr='smile', run=0, ick=1), S('ickshow', a=4, fr='bust', ipose='limp')],
- [S('ickshow', a=3, tags=2, fr='waist'), S('brokit', a=0), S('brokit', a=1, fr='waist', sis=0), S('ickshow', a=2, fr='detail', ipose='reach', irot=0.5)],
- [S('ickshow', a=1, fr='close', tags=3), S('ickshow', a=4, fr='detail', ipose='talk'), S('gift', a=2, fr='bust', expr='smile', pose='hug'), S('hug', a=0, sit=1, expr='smile', fr='wide', cm='orbit', lookY=0.4), S('hug', a=1, sit=0, fr='waist')],
- # ---- 3 The Guard
- [S('bedtime', spot='bed', a=0), S('school', a=0), S('school', a=1, fr='waist', expr='angry'), S('sill', a=0)],
- [S('bedtime', spot='closet', a=1), S('bedtime', spot='window', a=2, fr='waist'), S('kidbed', sit=1, a=1, fr='close', expr='determined', ick=1, lookY=-0.6), S('bedtime', spot='bed', a=3, shade=1), S('closet6', a=2, fr='waist', shade=1)],
- [S('ickguard', spot='closet', a=1, fr='wide'), S('closet6', a=1, fr='detail', closet=0.4), S('ickguard', spot='window', a=0), S('ickguard', spot='window', a=1, fr='waist'), S('ickguard', spot='bed', a=0), S('ickguard', spot='bed', a=1, fr='waist', girl=1)],
- # ---- 4 In My Dreams
- [S('dream', a=0, pose='idle'), S('dream', a=1, pose='run'), S('dream', a=2, pose='run', fr='waist', sd=2), S('dream', a=3, fr='bust', ipose='reach', gh=2), S('dream', a=0, fr='waist', expr='smile', pose='cheer', gh=0, sd=3), S('dream', a=1, fr='bust', pose='point', gh=2, sd=4, expr='determined')],
- [S('dreamtalk', a=1), S('dreamtalk', a=1, fr='bust', ipose='reach'), S('dreamtalk', a=2, fr='bust'), S('dreamtalk', a=0, fr='wide', ipose='stand'), S('dreamtalk', a=3, fr='close'), S('dreamtalk', a=0, fr='waist', expr='smile', ipose='talk')],
- # ---- 5 The First Tooth
- [S('dreamtalk', a=0, tooth=1, fr='waist'), S('dreamtalk', a=3, tooth=1, fr='detail'), S('dreamtalk', a=1, tooth=1, ipose='reach', fr='close'), S('dreamtalk', a=2, tooth=1, fr='wide', expr='fear'), S('dream', a=2, gh=4, pose='point', ipose='reach', sd=5)],
- [S('kitchn', a=0, mtalk=1), S('kitchn', a=1, fr='waist', mtalk=1, mlook=0.3), S('pillow', a=0), S('kitchn', a=2, fr='bust', gexpr='sad')],
- [S('kitchn', a=2, fr='wide', mpose='reach'), S('kitchn', a=0, fr='waist', mlook=0.8, mpose='hold'), S('toothgive', a=0, fr='wide'), S('toothgive', a=1, fr='detail'), S('toothgive', a=2, fr='waist', ipose='limp'), S('dreamtalk', a=2, ipose='talk', fr='wide', expr='smile')],
- # ---- 6 Gathering Dust
- [S('shelf', a=1, m='dust'), S('shelf', a=0, fr='detail', m='dust'), S('shelf', a=1, fr='waist', girl=1, m='day'), S('shelf', a=2, fr='close', m='dust'), S('shelf', a=2, m='day', fr='bust')],
- [S('nightmare', a=0), S('nightmare', a=1, fr='waist', sx=2.2, sz=-1.0), S('street', a=3, bush=1, bike=0, dogs=0, cast='street-bushes'), S('shelf', a=0, m='night', fr='waist'), S('street', a=1, bike=1, dogs=0, back=1, fr='waist')],
- # ---- 7 He Was Standing
- [S('street', a=0), S('street', a=1, cm='dolly'), S('street', a=2, cm='follow'), S('street', a=0, fr='bust', back=1, dogs=1)],
- [S('moonroom', a=2, girl=1), S('moonroom', a=0), S('moonroom', a=1, fr='close', girl=0), S('moonroom', a=3, fr='waist', girl=0, ix=-0.1)],
- [S('switchcu', a=0), S('switchcu', a=0, fr='detail', expr='shock'), S('switchcu', a=1, fr='waist', expr='scream'), S('moonroom', a=1, fr='waist', girl=0, sw=1, ix=0.1), S('moonroom', a=4, sw=1, fr='wide', expr='shock'), S('moonroom', a=3, fr='bust', girl=0, ix=0.2)],
- [S('moonroom', a=2, back=1, fr='wide', pose='recoil'), S('moonroom', a=2, fr='detail', pose='reach', back=1), S('moonroom', a=1, fr='bust', girl=0, iy=0.6), S('moonroom', a=2, fr='bust', expr='fear', tremble=0.6), S('slam', a=0), S('slam', a=1, fr='waist'), S('moonroom', a=0, fr='waist', expr='scream', door=0)],
- [S('moonroom', a=4, fr='waist', door=0, tremble=1, expr='fear'), S('moonroom', a=3, fr='close', door=0, ix=-0.2), S('moonroom', a=1, fr='detail', door=0, girl=0), S('switchcu', a=1, fr='bust', expr='shock')],
- [S('moonroom', a=1, fr='bust', door=0, ipose='talk'), S('moonroom', a=2, fr='close', door=0, expr='fear'), S('moonroom', a=0, fr='bust', door=0, girl=0, ipose='talk', ix=0.15)],
- # ---- 8 The Other Place
- [S('forest', a=0), S('forest', a=2, fr='waist'), S('cocoons', a=2)],
- [S('cocoons', a=0), S('cocoons', a=1, fr='detail'), S('forest', a=0, sd=6, pose='cover'), S('forest', a=1, fr='bust', pose='cover'), S('cocoons', a=0, fr='waist', sd=8)],
- [S('forest', a=3, flash=1, cm='crane'), S('forest', a=1, fr='close', pose='cower', expr='pain'), S('cocoons', a=2, sd=9, fr='waist'), S('forest', a=2, fr='bust', expr='pain', tremble=1), S('forest', a=0, fr='waist', expr='sad', look=1)],
- [S('forest', a=1, look=1), S('forest', a=4, giant=1, gs=0.7), S('forest', a=3, fr='waist', giant=1), S('forest', a=2, fr='detail', giant=1)],
- [S('forest', a=4, giant=1, fr='waist', breath=1, cast='girl11-forest-giant-breath'), S('forest', a=1, breath=1, fr='bust', expr='scream'), S('forest', a=0, giant=1, gs=1.3, sd=7), S('forest', a=2, breath=1, fr='close', expr='shock'), S('forest', a=3, fr='bust', breath=1, expr='fear'), S('wake', a=0)],
- # ---- 9 Feeding Ick
- [S('closetx', a=0), S('closetx', a=1, fr='detail'), S('teethbed', a=0), S('teethbed', a=1, fr='detail', girl=0), S('sleepok', a=0)],
- [S('sisroom', a=0, girl=1, baby=0, spose='sleep'), S('sisroom', a=1, fr='detail', env=1, baby=0, spose='sleep'), S('trinkets', a=0, shark=1), S('trinkets', a=1, jar=1, shark=0, fr='detail'), S('sisroom', a=2, girl=1, pose='reach', baby=0, spose='sleep', fr='waist')],
- [S('nest', a=0), S('nest', a=1, ion='shelf', fr='waist'), S('nest', a=0, girl=1, door=0.8, fr='waist', ion='shelf'), S('nest', a=2, fr='bust')],
- [S('touch', a=0), S('touch', a=1, fr='bust', expr='shock'), S('nest', a=2, fr='close', ix=0.3)],
- [S('bin', a=0), S('bin', a=1, fr='bust'), S('study', a=0), S('study', a=1, fr='detail', fill=0.6), S('study', a=2, dorm=1, who2='woman', fill=0.8)],
- [S('study', a=1, dorm=1, who2='woman', fill=0.95, fr='detail'), S('study', a=0, dorm=1, who2='woman', fill=0.9, fr='waist'), S('study', a=2, dorm=1, who2='woman', fr='bust', fill=0.95), S('study', a=1, dorm=1, who2='woman', fill=1.0, fr='waist')],
- # ---- 10 Twenty-Two
- [S('apt', a=0), S('dent', a=0), S('apt', a=2, fr='bust', expr='sad'), S('apt', a=3), S('apt', a=0, shades=1, fr='waist', expr='fear'), S('dent', a=1, fr='waist')],
- [S('garage', a=0), S('garage', a=1), S('garage', a=2, walk=0, woman=0), S('keys', a=0), S('garage', a=4, walk=0, fr='bust', wlook=0.6), S('garage', a=3, walk=0, woman=0, fr='waist')],
- [S('garage', a=4, walk=0, fr='close', wlook=-0.3, expr='calm'), S('bag', a=0, fr='detail')],
- [S('apdoor', a=0, woman=1), S('ceil', a=0, expr='shock', pose='idle'), S('ceil', a=1, fr='detail', woman=0, cm='vertigo'), S('ceil', a=2, fr='bust', coat=0), S('ceil', a=3, fr='close', woman=0, ix=-0.1, lamp=0.6, cm='push')],
- [S('ceil', a=3, fr='waist', ix=0.1), S('ceil', a=0, fr='bust', expr='smile', coat=0), S('apt', a=2, fr='waist', expr='smile', pose='hold', ick=0), S('ceil', a=0, fr='close', expr='smile', coat=0, lamp=0.2), S('ceil', a=1, fr='waist', expr='smile', coat=0, pose='hold')],
- # credit line: the aftermath (keys on the concrete, the car door open, nobody), the full tin
- [S('keys', a=1, gone=1, cdoor=1, cast='aftermath-keys'), S('keys', a=2, gone=1, cdoor=1, fr='wide', cast='aftermath-car'), S('apdoor', a=1, lamp=0, fr='waist'), S('trinkets', a=1, fill=1.0, shark=0, jar=0, fr='waist'), S('apt', a=0, fr='bust', woman=0, ick=0, lamp=1, cast='empty-apartment', last=True)],
- # closing question -> end screen (last 20 s)
- [S('end')],
+    # ---- TEASER (0..5)
+    # 0 Intro: slip out of reality
+    [
+        S('maze', fr='wide', cm='push', angle='corridor', lurk=True, dim=True, cpose='stand', mood='terror', scare='breath', tag='MONO-YELLOW'),
+        S('wallclip', fr='bust', cm='arc', phase='hand', expr='shock', mood='terror'),
+    ],
+    # 1 Something in yellow rooms already heard you breathing (last=True x2 ensures n=3 <= 1.81s teaser cuts!)
+    [
+        S('reveal', fr='bust', cm='push', beat='sockets', mood='terror', tag='HEARD YOU'),
+        S('maze', fr='waist', cm='truck', angle='corner', hero=True, pose='look', expr='fear', exit=True, mood='terror', last=True),
+        S('junction', fr='wide', cm='orbit', state='run', hero=True, pose='recoil', expr='fear', lurk=True, mood='terror', last=True),
+    ],
+    # 2 Heavy footsteps + wet snarl
+    [
+        S('maze', fr='wide', cm='dolly', angle='corridor', hero=True, pose='run', expr='fear', chair=False, mood='terror', scare='footstep'),
+        S('reveal', fr='close', cm='push', beat='over', mood='terror', tag='WET SNARL'),
+        S('junction', fr='waist', cm='pull', state='run', hero=True, pose='cower', expr='shock', lurk=True, mood='dread'),
+        S('maze', fr='bust', cm='pan', angle='deadend', hero=True, pose='recoil', expr='scream', dim=True, mood='terror'),
+        S('leveltwo', fr='wide', cm='push', hero=False, lurk=True, cpose='stalk', mood='terror'),
+    ],
+    # 3 Six hundred million sq mi, no windows, no exit
+    [
+        S('maze', fr='wide', cm='crane', angle='corridor', hero=False, dim=True, chair=False, exit=True, mood='dread', tag='600M SQ MI'),
+        S('maze', fr='waist', cm='pull', angle='deadend', hero=True, pose='cover', expr='fear', exit=True, mood='terror', tag='NO EXIT'),
+        S('maze', fr='detail', cm='orbit', angle='chair', chair=True, exit=False, mood='dread', tag='LEVEL 0'),
+        S('junction', fr='wide', cm='crane', state='empty', hero=False, dim=True, mood='dread'),
+    ],
+    # 4 How could a waiting room wall swallow a man whole?
+    [
+        S('wallclip', fr='wide', cm='vertigo', phase='fall', expr='shock', mood='terror'),
+        S('clinic', fr='bust', cm='push', view='chairs', hero=True, pose='sit', expr='sleepy', mood='unease'),
+    ],
+    # 5 Let us go back to the beginning
+    [
+        S('clinic', fr='wide', cm='truck', view='lobby', hero=True, pose='walk', expr='calm', mood='calm', tag='12:15 PM'),
+    ],
+
+    # ---- CHAPTER 1: 12:15 PM (6..11)
+    # 6 Twelve fifteen at Johnson County Community Health Clinic
+    [
+        S('clinic', fr='wide', cm='push', view='lobby', hero=True, pose='idle', expr='calm', mood='calm', tag='HEALTH CLINIC'),
+        S('clinic', fr='waist', cm='pull', view='chairs', hero=True, pose='sit', expr='determined', mood='unease'),
+        S('clinic', fr='detail', cm='arc', view='toys', hero=False, mood='calm', tag='CLINIC WAITING'),
+        S('clinic', fr='bust', cm='truck', view='desk', hero=True, pose='walk', expr='calm', mood='unease'),
+    ],
+    # 7 Deja vu on white tile floor
+    [
+        S('clinic', fr='bust', cm='orbit', view='lobby', hero=True, pose='look', expr='fear', mood='unease', tag='DEJA VU'),
+        S('clinic', fr='wide', cm='dolly', view='lobby', hero=True, pose='walk', expr='sad', mood='unease'),
+        S('clinic', fr='close', cm='push', view='chairs', hero=True, pose='sit', expr='sad', mood='unease'),
+        S('clinic', fr='waist', cm='pan', view='lobby', hero=True, pose='recoil', expr='fear', mood='dread'),
+        S('maze', fr='wide', cm='hold', angle='corridor', hero=False, chair=True, dim=False, mood='unease'),
+    ],
+    # 8 Fluorescent strip lights, muted beige walls, corner TV slides
+    [
+        S('clinic', fr='detail', cm='hold', view='tv', hero=False, mood='unease', tag='CLINIC TV'),
+        S('clinic', fr='wide', cm='arc', view='lobby', hero=False, mood='unease'),
+        S('clinic', fr='waist', cm='push', view='chairs', hero=True, pose='look', expr='calm', mood='unease'),
+        S('clinic', fr='bust', cm='pull', view='tv', hero=True, pose='idle', expr='sleepy', mood='calm'),
+    ],
+    # 9 Blue cushioned chairs, magazines, toys, 2008 Windows XP desktop
+    [
+        S('clinic', fr='waist', cm='truck', view='toys', hero=True, pose='idle', expr='sad', mood='unease'),
+        S('clinic', fr='detail', cm='push', view='toys', hero=False, mood='unease', tag='WAITING AREA'),
+        S('clinic', fr='wide', cm='push', view='desk', hero=True, pose='idle', expr='calm', mood='calm', tag='WINDOWS XP 2008'),
+        S('clinic', fr='bust', cm='arc', view='desk', hero=True, pose='idle', expr='determined', mood='calm'),
+        S('terminal', fr='detail', cm='pull', angle='screen', mode='board', hero=False, mood='unease', tag='XP SPREADSHEET'),
+        S('clinic', fr='waist', cm='orbit', view='chairs', hero=False, mood='calm'),
+    ],
+    # 10 [man] Appointment with Dr. Pebins at 12:30?
+    [
+        S('clinic', fr='waist', cm='arc', view='desk', hero=True, pose='point', expr='calm', who='man', mood='calm', tag='12:30 PM'),
+    ],
+    # 11 [lady] Ah, yes, Gary Johnston...
+    [
+        S('clinic', fr='bust', cm='truck', view='desk', hero=True, pose='hold', expr='smile', who='lady', lpose='point', mood='calm'),
+        S('clinic', fr='wide', cm='pull', view='desk', hero=True, pose='idle', expr='calm', who='lady', lexpr='smile', mood='unease'),
+    ],
+
+    # ---- CHAPTER 2: Through the Wall (12..19)
+    # 12 Clipboard back to blue chair
+    [
+        S('clinic', fr='wide', cm='orbit', view='chairs', hero=True, pose='sit', expr='sleepy', mood='calm', tag='FILL FORM'),
+        S('clinic', fr='bust', cm='arc', view='lobby', hero=True, pose='walk', expr='sleepy', mood='dread'),
+        S('clinic', fr='waist', cm='pull', view='lobby', hero=True, pose='sit', expr='sleepy', mood='calm'),
+    ],
+    # 13 Exhausted, slumped backward against wall
+    [
+        S('wallclip', fr='waist', cm='push', phase='lean', expr='sleepy', mood='unease'),
+        S('wallclip', fr='close', cm='push', phase='lean', expr='sleepy', mood='dread'),
+        S('clinic', fr='detail', cm='pull', view='chairs', hero=False, mood='dread'),
+    ],
+    # 14 Skull never touched plaster
+    [
+        S('wallclip', fr='waist', cm='drop', phase='lean', expr='shock', mood='terror', scare='drop'),
+    ],
+    # 15 Head sank straight into solid wall
+    [
+        S('wallclip', fr='bust', cm='pull', phase='lean', expr='pain', mood='dread', tag='NO RESISTANCE'),
+        S('wallclip', fr='close', cm='hold', phase='lean', expr='fear', mood='terror'),
+    ],
+    # 16 Sprang to feet, smooth beige paint, no dent, no hole
+    [
+        S('wallclip', fr='wide', cm='pull', phase='inspect', expr='shock', mood='terror', tag='NO DENT'),
+        S('wallclip', fr='bust', cm='truck', phase='inspect', expr='fear', mood='dread'),
+        S('wallclip', fr='close', cm='hold', phase='inspect', expr='shock', mood='terror'),
+        S('wallclip', fr='detail', cm='push', phase='inspect', expr='pain', mood='dread', tag='SOLID PAINT'),
+    ],
+    # 17 Pressed fingertips, watching hand clip cleanly inside
+    [
+        S('wallclip', fr='waist', cm='push', phase='hand', expr='fear', mood='terror', tag='NOCLIPPING'),
+        S('wallclip', fr='close', cm='pull', phase='hand', expr='pain', mood='terror'),
+        S('wallclip', fr='wide', cm='arc', phase='hand', expr='fear', mood='dread'),
+        S('wallclip', fr='bust', cm='drop', phase='hand', expr='shock', mood='dread'),
+    ],
+    # 18 [man] What on earth was that?
+    [
+        S('wallclip', fr='close', cm='push', phase='hand', expr='shock', who='man', mood='terror', scare='jumpscare'),
+    ],
+    # 19 Pulled back, lost balance, tumbled headfirst into wall
+    [
+        S('wallclip', fr='waist', cm='vertigo', phase='fall', expr='fear', mood='terror'),
+        S('wallclip', fr='bust', cm='drop', phase='fall', expr='scream', mood='terror'),
+        S('wallclip', fr='close', cm='orbit', phase='fall', expr='pain', mood='dread'),
+        S('maze', fr='wide', cm='crane', angle='corridor', hero=True, pose='fall', expr='pain', mood='terror'),
+        S('wallclip', fr='wide', cm='push', phase='fall', expr='scream', mood='dread', tag='FALLEN THROUGH'),
+    ],
+
+    # ---- CHAPTER 3: Mono Yellow (20..26)
+    # 20 Crashed face-first onto damp tan carpet
+    [
+        S('maze', fr='wide', cm='drop', angle='corridor', hero=True, pose='crouch', expr='pain', mood='dread', tag='DAMP CARPET'),
+        S('maze', fr='waist', cm='crane', angle='corridor', hero=True, pose='kneel', expr='shock', mood='dread'),
+        S('maze', fr='detail', cm='push', angle='corridor', hero=True, pose='crouch', expr='fear', mood='terror'),
+        S('maze', fr='bust', cm='pull', angle='corridor', hero=True, pose='kneel', expr='pain', mood='terror'),
+    ],
+    # 21 Clinic gone, endless empty rooms connected by archways
+    [
+        S('maze', fr='bust', cm='orbit', angle='corner', hero=True, pose='look', expr='fear', mood='dread'),
+        S('junction', fr='wide', cm='truck', state='empty', hero=True, pose='idle', expr='shock', mood='dread'),
+        S('maze', fr='wide', cm='dolly', angle='corridor', hero=False, chair=False, mood='unease'),
+        S('junction', fr='waist', cm='push', state='empty', hero=True, pose='recoil', expr='fear', mood='dread'),
+    ],
+    # 22 Sickly tan wallpaper, nonstop drone ceiling lights
+    [
+        S('maze', fr='wide', cm='pan', angle='corridor', hero=False, chair=True, exit=True, mood='dread', tag='MONO-YELLOW'),
+        S('maze', fr='bust', cm='push', angle='corner', hero=False, chair=False, exit=True, mood='dread'),
+        S('maze', fr='waist', cm='pull', angle='corridor', hero=True, pose='look', expr='sad', mood='dread'),
+        S('maze', fr='wide', cm='arc', angle='corner', hero=False, chair=True, exit=False, dim=True, mood='dread'),
+    ],
+    # 23 No windows, no exit doors, one blue school chair
+    [
+        S('maze', fr='waist', cm='orbit', angle='chair', hero=False, chair=True, mood='dread', tag='BLUE CHAIR'),
+        S('junction', fr='wide', cm='pull', state='empty', hero=True, pose='look', expr='fear', dim=True, mood='dread'),
+        S('maze', fr='detail', cm='push', angle='chair', hero=False, chair=True, exit=True, mood='unease'),
+        S('maze', fr='wide', cm='truck', angle='deadend', hero=True, pose='idle', expr='sad', exit=True, mood='dread'),
+    ],
+    # 24 Shoved palms against wall — rock solid once more
+    [
+        S('wallclip', fr='wide', cm='push', phase='sealed', expr='shock', mood='terror', scare='knock'),
+        S('wallclip', fr='bust', cm='arc', phase='sealed', expr='pain', mood='terror', tag='SEALED SHUT'),
+        S('wallclip', fr='waist', cm='pull', phase='sealed', expr='fear', mood='dread'),
+        S('maze', fr='close', cm='push', angle='corner', hero=True, pose='scream', expr='scream', mood='terror'),
+    ],
+    # 25 [man] I need to leave.
+    [
+        S('wallclip', fr='close', cm='hold', phase='sealed', expr='scream', who='man', mood='terror'),
+    ],
+    # 26 Panic sprint through open doorway after another
+    [
+        S('maze', fr='wide', cm='follow', angle='corridor', hero=True, pose='run', expr='fear', chair=False, mood='terror'),
+        S('junction', fr='waist', cm='truck', state='run', hero=True, pose='run', expr='determined', mood='terror'),
+        S('maze', fr='bust', cm='dolly', angle='corner', hero=True, pose='run', expr='pain', mood='terror'),
+        S('junction', fr='wide', cm='pull', state='run', hero=True, pose='run', expr='fear', mood='dread'),
+    ],
+
+    # ---- CHAPTER 4: Footsteps (27..33 — 7-beat Monster Intro + Climax)
+    # 27 Something shifted beneath the buzz -> dark
+    [
+        S('reveal', fr='wide', cm='hold', beat='dark', mood='dread', scare='footstep'),
+        S('maze', fr='waist', cm='hold', angle='corridor', hero=True, pose='recoil', expr='fear', dim=True, mood='dread', tag='SOMETHING'),
+        S('reveal', fr='bust', cm='push', beat='dark', mood='terror'),
+    ],
+    # 28 Heavy footsteps echoed, uneven and too slow -> wrong
+    [
+        S('reveal', fr='wide', cm='push', beat='wrong', mood='dread', tag='NOT HUMAN'),
+        S('maze', fr='bust', cm='truck', angle='corner', hero=True, pose='look', expr='shock', lurk=True, cpose='stand', mood='terror'),
+        S('reveal', fr='waist', cm='pull', beat='wrong', mood='terror'),
+        S('junction', fr='wide', cm='hold', state='empty', hero=False, lurk=True, dim=True, mood='terror'),
+    ],
+    # 29 Wet gurgling snarl -> loom
+    [
+        S('reveal', fr='wide', cm='arc', beat='loom', mood='terror', scare='breath', tag='WET SNARL'),
+        S('junction', fr='wide', cm='push', state='empty', hero=True, pose='cower', expr='fear', lurk=True, mood='terror'),
+        S('reveal', fr='bust', cm='orbit', beat='loom', mood='dread'),
+    ],
+    # 30 Gary bolted as gaunt silhouette unfolded -> over
+    [
+        S('maze', fr='wide', cm='dolly', angle='corridor', hero=True, pose='run', expr='shock', lurk=True, cpose='run', mood='terror'),
+        S('reveal', fr='bust', cm='arc', beat='over', mood='terror'),
+        S('junction', fr='wide', cm='orbit', state='run', hero=True, pose='run', expr='pain', lurk=True, mood='terror'),
+        S('reveal', fr='wide', cm='drop', beat='over', mood='dread', tag='BEHIND YOU'),
+    ],
+    # 31 Ran until chest burned, dropped right back by blue chair -> sockets
+    [
+        S('junction', fr='wide', cm='pull', state='defeat', hero=True, pose='recoil', expr='shock', mood='terror', tag='TRAPPED LOOP'),
+        S('reveal', fr='close', cm='push', beat='sockets', mood='terror', tag='HOLLOW EYES'),
+        S('maze', fr='waist', cm='orbit', angle='chair', hero=True, pose='kneel', expr='sad', chair=True, mood='terror'),
+        S('reveal', fr='waist', cm='pull', beat='sockets', mood='dread'),
+    ],
+    # 32 No one came, sank weeping -> scale
+    [
+        S('reveal', fr='wide', cm='push', beat='scale', mood='dread', tag='2.4 METRES'),
+        S('junction', fr='waist', cm='drop', state='defeat', hero=True, pose='cower', expr='sad', dim=True, mood='terror'),
+        S('junction', fr='close', cm='push', state='defeat', hero=True, pose='cower', expr='pain', mood='dread'),
+        S('reveal', fr='bust', cm='pull', beat='scale', mood='terror'),
+    ],
+    # 33 Never left, wet footsteps drawing closer -> lunge
+    [
+        S('junction', fr='bust', cm='push', state='defeat', hero=True, pose='look', expr='fear', lurk=True, mood='terror', tag='FOOTSTEPS'),
+        S('reveal', fr='wide', cm='push', beat='lunge', mood='terror', scare='jumpscare'),
+        S('maze', fr='wide', cm='pull', angle='deadend', hero=False, chair=True, exit=True, dim=True, mood='dread'),
+        S('reveal', fr='close', cm='arc', beat='lunge', mood='dread'),
+    ],
+
+    # ---- CHAPTER 5: May 2019 (34..40)
+    # 34 Ekphrastic horror born from a single photograph
+    [
+        S('terminal', fr='wide', cm='push', angle='front', mode='board', hero=True, expr='calm', mood='unease', tag='4CHAN ARCHIVE'),
+        S('terminal', fr='detail', cm='hold', angle='screen', mode='board', hero=False, mood='unease'),
+        S('maze', fr='waist', cm='dolly', angle='corner', hero=False, chair=False, exit=True, dim=True, mood='unease'),
+        S('terminal', fr='waist', cm='arc', angle='over', mode='board', hero=True, expr='determined', mood='dread'),
+    ],
+    # 35 Slenderman, The Rake, Russian Sleep parallel
+    [
+        S('terminal', fr='bust', cm='truck', angle='over', mode='board', hero=True, expr='fear', mood='unease', tag='EKPHRASTIC'),
+        S('leveltwo', fr='wide', cm='push', hero=False, lurk=True, mood='dread'),
+        S('maze', fr='waist', cm='dolly', angle='corner', hero=False, lurk=True, cpose='hide', mood='dread'),
+        S('terminal', fr='wide', cm='pull', angle='front', mode='camp', hero=False, mood='dread'),
+    ],
+    # 36 April 21, 2018 cursed images thread
+    [
+        S('terminal', fr='detail', cm='push', angle='screen', mode='board', hero=True, expr='calm', mood='unease', tag='APRIL 21, 2018'),
+        S('maze', fr='wide', cm='orbit', angle='corridor', hero=False, exit=True, chair=False, mood='unease'),
+        S('terminal', fr='waist', cm='pull', angle='front', mode='board', hero=True, expr='sad', mood='unease'),
+        S('maze', fr='bust', cm='push', angle='deadend', hero=False, chair=True, exit=True, mood='dread'),
+        S('junction', fr='waist', cm='arc', state='empty', hero=False, dim=False, mood='unease'),
+        S('terminal', fr='wide', cm='truck', angle='over', mode='board', hero=False, mood='dread', tag='ORIGINAL POST'),
+    ],
+    # 37 May 12, 2019 paranormal board /x/
+    [
+        S('terminal', fr='waist', cm='truck', angle='over', mode='board', hero=True, expr='shock', mood='dread', tag='MAY 12, 2019'),
+        S('maze', fr='wide', cm='dolly', angle='corridor', hero=True, pose='look', expr='fear', chair=False, exit=False, mood='dread'),
+        S('junction', fr='waist', cm='dolly', state='empty', hero=True, pose='cower', expr='shock', dim=False, mood='dread'),
+        S('terminal', fr='detail', cm='arc', angle='screen', mode='board', hero=True, expr='fear', mood='dread', tag='/X/ THREAD'),
+        S('maze', fr='bust', cm='pull', angle='corner', hero=False, chair=False, dim=True, mood='terror'),
+        S('clinic', fr='waist', cm='push', view='tv', hero=True, pose='idle', expr='calm', mood='dread'),
+    ],
+    # 38 [stranger] Famous warning quote part 1 (600M sq mi)
+    [
+        S('maze', fr='wide', cm='dolly', angle='corridor', hero=False, lurk=True, cpose='stand', chair=True, mood='dread', tag='600M SQ MI'),
+        S('maze', fr='waist', cm='push', angle='deadend', hero=False, chair=False, exit=True, dim=True, mood='dread'),
+        S('junction', fr='wide', cm='pull', state='empty', hero=False, lurk=True, mood='terror'),
+        S('maze', fr='detail', cm='arc', angle='chair', chair=True, dim=True, mood='dread'),
+        S('leveltwo', fr='wide', cm='push', hero=False, lurk=False, mood='dread'),
+    ],
+    # 39 [stranger] Famous warning quote part 2 (heard you)
+    [
+        S('maze', fr='waist', cm='push', angle='corner', hero=False, lurk=True, cpose='stalk', dim=True, mood='terror', scare='stab', tag='HEARD YOU'),
+        S('leveltwo', fr='bust', cm='pull', hero=False, lurk=True, cpose='loom', mood='terror'),
+    ],
+    # 40 /x/, /r/Greentext, yourdndguy May 18, 3D animations
+    [
+        S('terminal', fr='wide', cm='truck', angle='front', mode='noclip', hero=True, expr='determined', mood='unease', tag='MAY 18, 2019'),
+        S('clinic', fr='wide', cm='push', view='lobby', hero=True, pose='walk', expr='fear', mood='unease'),
+        S('maze', fr='wide', cm='follow', angle='corridor', hero=True, pose='walk', expr='fear', chair=True, mood='dread'),
+        S('terminal', fr='waist', cm='pull', angle='over', mode='noclip', hero=True, expr='calm', mood='unease'),
+        S('wallclip', fr='wide', cm='orbit', phase='inspect', expr='fear', mood='unease'),
+        S('junction', fr='waist', cm='dolly', state='run', hero=True, pose='walk', expr='fear', mood='dread'),
+        S('terminal', fr='bust', cm='push', angle='screen', mode='noclip', hero=True, expr='determined', mood='dread', tag='YOURDNDGUY'),
+    ],
+
+    # ---- CHAPTER 6: Three Camps (41..46)
+    # 41 Three distinct camps
+    [
+        S('terminal', fr='waist', cm='truck', angle='front', mode='camp', hero=True, expr='determined', mood='unease', tag='3 CAMPS'),
+        S('terminal', fr='detail', cm='arc', angle='screen', mode='camp', hero=False, mood='unease'),
+        S('leveltwo', fr='wide', cm='truck', hero=True, pose='idle', expr='fear', mood='dread'),
+        S('maze', fr='waist', cm='arc', angle='deadend', hero=False, chair=True, dim=True, mood='unease'),
+    ],
+    # 42 Orthodox purists r/Truebackrooms
+    [
+        S('maze', fr='wide', cm='orbit', angle='corridor', hero=False, chair=False, dim=True, mood='dread', tag='TRUEBACKROOMS'),
+        S('junction', fr='wide', cm='push', state='empty', hero=False, dim=False, mood='dread'),
+        S('maze', fr='waist', cm='pull', angle='deadend', hero=False, exit=False, dim=True, mood='dread'),
+        S('maze', fr='wide', cm='hold', angle='corner', hero=True, pose='idle', expr='sad', chair=False, exit=False, mood='unease'),
+        S('junction', fr='bust', cm='orbit', state='empty', hero=False, dim=True, mood='terror'),
+    ],
+    # 43 Infinite mono-yellow uniformity & classic yellow horror
+    [
+        S('maze', fr='bust', cm='push', angle='corridor', hero=True, pose='look', expr='sad', chair=False, mood='dread', tag='MONO-YELLOW'),
+        S('wallclip', fr='wide', cm='pull', phase='sealed', expr='sad', mood='dread'),
+        S('junction', fr='bust', cm='arc', state='defeat', hero=True, pose='sit', expr='fear', mood='dread'),
+        S('maze', fr='wide', cm='pan', angle='deadend', hero=False, chair=True, exit=False, dim=True, mood='dread'),
+        S('maze', fr='waist', cm='dolly', angle='corridor', hero=True, pose='idle', expr='sad', chair=False, mood='terror'),
+    ],
+    # 44 Second camp: June 2019 three-level system (industrial concrete & pipes)
+    [
+        S('leveltwo', fr='wide', cm='push', hero=True, pose='walk', expr='determined', mood='dread', tag='LEVEL 2'),
+        S('leveltwo', fr='waist', cm='dolly', hero=True, pose='look', expr='fear', lurk=False, mood='dread', tag='PIPES & CONCRETE'),
+        S('leveltwo', fr='close', cm='push', hero=True, pose='recoil', expr='pain', lurk=True, mood='dread'),
+        S('leveltwo', fr='wide', cm='arc', hero=False, lurk=True, mood='terror'),
+        S('leveltwo', fr='waist', cm='orbit', hero=True, pose='cower', expr='pain', lurk=False, mood='dread'),
+    ],
+    # 45 Third camp: extended lore, infinite levels, groups & monsters
+    [
+        S('leveltwo', fr='wide', cm='orbit', hero=True, pose='run', expr='fear', lurk=True, mood='terror', tag='INFINITE LEVELS'),
+        S('junction', fr='waist', cm='truck', state='run', hero=True, pose='idle', expr='determined', lurk=True, mood='dread'),
+        S('terminal', fr='wide', cm='arc', angle='over', mode='camp', hero=True, expr='fear', mood='unease'),
+        S('leveltwo', fr='bust', cm='dolly', hero=True, pose='idle', expr='determined', lurk=False, mood='dread'),
+        S('terminal', fr='waist', cm='push', angle='front', mode='camp', hero=False, mood='dread', tag='EXTENDED LORE'),
+    ],
+    # 46 Location unverified: Montana building or computer algorithm
+    [
+        S('terminal', fr='bust', cm='arc', angle='over', mode='noclip', hero=True, expr='sad', mood='unease', tag='ORIGIN UNKNOWN'),
+        S('maze', fr='wide', cm='pull', angle='deadend', hero=False, chair=True, exit=False, mood='dread'),
+        S('clinic', fr='bust', cm='truck', view='toys', hero=False, mood='calm', tag='MONTANA?'),
+        S('terminal', fr='waist', cm='arc', angle='screen', mode='board', hero=False, mood='dread'),
+        S('maze', fr='bust', cm='pan', angle='chair', hero=False, chair=True, exit=True, mood='dread'),
+        S('leveltwo', fr='waist', cm='pull', hero=False, lurk=False, mood='unease'),
+    ],
+
+    # ---- CHAPTER 7: No Clip (47..51)
+    # 47 Greek myth, King Minos's labyrinth, Minotaur
+    [
+        S('leveltwo', fr='wide', cm='push', hero=False, lurk=True, cpose='loom', mood='dread', tag='LABYRINTH'),
+        S('junction', fr='wide', cm='orbit', state='empty', hero=True, pose='look', expr='fear', lurk=True, mood='dread'),
+        S('maze', fr='waist', cm='pull', angle='corner', hero=True, pose='cower', expr='fear', mood='dread'),
+        S('junction', fr='bust', cm='push', state='run', hero=True, pose='recoil', expr='pain', lurk=True, mood='terror'),
+        S('maze', fr='wide', cm='pan', angle='corridor', hero=True, pose='look', expr='fear', lurk=True, cpose='stalk', mood='terror'),
+    ],
+    # 48 Stephen King (Shining, 1408), Matrix, Blair Witch
+    [
+        S('maze', fr='wide', cm='dolly', angle='corridor', hero=True, pose='walk', expr='sad', exit=True, mood='dread', tag='ENDLESS HALLS'),
+        S('terminal', fr='wide', cm='push', angle='front', mode='noclip', hero=False, mood='unease'),
+        S('leveltwo', fr='wide', cm='pull', hero=True, pose='walk', expr='sad', mood='dread'),
+        S('maze', fr='bust', cm='orbit', angle='chair', hero=True, pose='look', expr='shock', mood='dread'),
+        S('junction', fr='waist', cm='pan', state='empty', hero=True, pose='walk', expr='sad', mood='dread'),
+        S('wallclip', fr='bust', cm='pull', phase='sealed', expr='determined', mood='dread'),
+    ],
+    # 49 Purgatory or limbo between heaven and hell
+    [
+        S('clinic', fr='wide', cm='pull', view='chairs', hero=True, pose='sit', expr='sad', mood='dread', tag='PURGATORY'),
+        S('junction', fr='waist', cm='push', state='empty', hero=True, pose='sit', expr='sad', dim=True, mood='unease', tag='LIMBO'),
+        S('maze', fr='waist', cm='push', angle='deadend', hero=True, pose='idle', expr='sad', dim=True, mood='dread'),
+        S('clinic', fr='waist', cm='orbit', view='lobby', hero=True, pose='sit', expr='pain', mood='dread'),
+        S('maze', fr='bust', cm='orbit', angle='corridor', hero=True, pose='idle', expr='sad', chair=True, exit=False, mood='unease'),
+    ],
+    # 50 John Carmack noclip command & simulation theory
+    [
+        S('terminal', fr='wide', cm='push', angle='over', mode='noclip', hero=True, expr='determined', mood='unease', tag='NOCLIP'),
+        S('wallclip', fr='waist', cm='arc', phase='hand', expr='calm', mood='dread'),
+        S('terminal', fr='detail', cm='pull', angle='screen', mode='noclip', hero=False, mood='unease'),
+        S('wallclip', fr='wide', cm='push', phase='fall', expr='determined', mood='unease', tag='COLLISION OFF'),
+        S('terminal', fr='bust', cm='orbit', angle='front', mode='noclip', hero=True, expr='shock', mood='dread'),
+        S('wallclip', fr='waist', cm='dolly', phase='inspect', expr='determined', mood='unease'),
+    ],
+    # 51 Bleakest theory: wasted life trapped in corporate cubicle prison
+    [
+        S('maze', fr='wide', cm='pull', angle='corridor', hero=True, pose='sit', expr='sad', chair=True, mood='dread', scare='jumpscare', tag='NO ESCAPE'),
+        S('clinic', fr='waist', cm='push', view='desk', hero=False, mood='unease'),
+        S('junction', fr='wide', cm='crane', state='defeat', hero=True, pose='sit', expr='sad', dim=True, mood='dread'),
+        S('maze', fr='bust', cm='pull', angle='chair', chair=True, exit=True, mood='dread'),
+        S('clinic', fr='detail', cm='orbit', view='desk', hero=False, mood='dread', tag='CUBICLE PRISON'),
+        S('maze', fr='wide', cm='crane', angle='deadend', hero=True, pose='cower', expr='sad', chair=True, dim=True, mood='dread'),
+    ],
+
+    # ---- CREDIT + CLOSING QUESTION (52..53)
+    # 52 Credit line
+    [
+        S('terminal', fr='wide', cm='pull', angle='front', mode='board', hero=False, mood='unease'),
+        S('maze', fr='wide', cm='push', angle='corridor', hero=True, pose='idle', expr='fear', chair=True, mood='dread'),
+        S('junction', fr='bust', cm='hold', state='defeat', hero=True, pose='look', expr='fear', mood='dread'),
+        S('leveltwo', fr='waist', cm='orbit', hero=True, pose='idle', expr='determined', lurk=False, mood='unease'),
+        S('clinic', fr='wide', cm='pan', view='chairs', hero=False, mood='unease'),
+    ],
+    # 53 Closing question -> 20 s End Screen
+    [
+        S('end'),
+    ],
 ]
