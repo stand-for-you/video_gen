@@ -1,57 +1,45 @@
 {
  "name": "long",
  "fps": 30,
- "total_s": 583.333,
- "n": 4,
+ "total_s": 497.552,
+ "n": 3,
  "max_part_s": 180.0,
  "parts": [
   {
    "i": 1,
-   "of": 4,
+   "of": 3,
    "s": 0.0,
-   "e": 172.117,
-   "secs": 172.117,
+   "e": 154.946,
+   "secs": 154.946,
    "cut_reason": "start",
    "score": 0.0,
    "unit": 0,
    "a": 0,
-   "b": 5164
+   "b": 4648
   },
   {
    "i": 2,
-   "of": 4,
-   "s": 172.117,
-   "e": 303.199,
-   "secs": 131.082,
-   "cut_reason": "chapter 'The Guard' starts, 0.60s pause, the place changes",
-   "score": 8.6,
-   "unit": 35,
-   "a": 5164,
-   "b": 9096
+   "of": 3,
+   "s": 154.946,
+   "e": 322.827,
+   "secs": 167.881,
+   "cut_reason": "chapter 'No Eyes' starts, 0.50s pause, the place changes",
+   "score": 8.2,
+   "unit": 19,
+   "a": 4648,
+   "b": 9685
   },
   {
    "i": 3,
-   "of": 4,
-   "s": 303.199,
-   "e": 427.953,
-   "secs": 124.754,
-   "cut_reason": "chapter 'He Was Standing' starts, 0.60s pause",
-   "score": 7.4,
-   "unit": 68,
-   "a": 9096,
-   "b": 12839
-  },
-  {
-   "i": 4,
-   "of": 4,
-   "s": 427.953,
-   "e": 583.333,
-   "secs": 155.38,
-   "cut_reason": "chapter 'Feeding Ick' starts, 0.60s pause, suspense word at the end, next line opens a new time",
-   "score": 10.4,
-   "unit": 101,
-   "a": 12839,
-   "b": 17500
+   "of": 3,
+   "s": 322.827,
+   "e": 497.552,
+   "secs": 174.725,
+   "cut_reason": "new beat",
+   "score": 4.02,
+   "unit": 36,
+   "a": 9685,
+   "b": 14927
   }
  ]
 }

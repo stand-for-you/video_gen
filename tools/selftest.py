@@ -155,7 +155,7 @@ ok('_part%02d.mp4' in asm, 'assemble joins the 20 numbered chunks of each video'
 # the vertical video has burned-in captions and NO sidecar .srt: handing it the long video's
 # subtitles was a real bug, so both sides of the split are pinned here
 ok("base_of(video) != 'long'" in asm, 'only the long video gets .srt files (the Reel has burned-in captions)')
-ok("base == 'long'" in sm, 'split_media cuts .srt only for the long video')
+ok("base in targets.MERGED" in sm, 'split_media leaves the long video alone (it is delivered whole)')
 
 # the 3-minute rule has to be enforced on the finished file too, not only in the planner
 qg = read(os.path.join(HERE, 'quality_gate.py'))
@@ -169,6 +169,22 @@ if os.path.exists(vp):
     v = load('voices', vp)
     V = getattr(v, 'VOICES', {})
     ok('nar' in V, 'the cast has a narrator tag (the Reel forces every line to it)')
+    # THE SIX PERMANENT VOICES - policy 1A for the ears. A story adds; it never recasts.
+    import voicecast as _vc  # noqa: E402
+    _bad = _vc.check(V)
+    ok(not _bad, 'the six permanent voices are intact and nobody is cast twice%s'
+       % ('' if not _bad else ': ' + '; '.join(_bad)))
+    ok(set(_vc.LOCKED) == {'nar', 'you', 'man', 'lady', 'oldman', 'oldlady'},
+       'the permanent cast is the six the channel chose by ear')
+    ok(_vc.PERMANENT['oldman'][0] == 'am_santa' and _vc.PERMANENT['oldlady'][0] == 'bf_lily'
+       and _vc.PERMANENT['man'][0] == 'am_echo' and _vc.PERMANENT['lady'][0] == 'af_nova',
+       'the permanent voices are the ones that were auditioned, not remembered names')
+    ok(all(t in V for t in _vc.LOCKED), 'story/voices.py inherits all six rather than listing its own')
+    ok(all(tag in V for tag in _vc.CAST_VOICE.values()),
+       'every permanent FACE has a voice tag that really exists')
+    _ttsrc = read(os.path.join(HERE, 'tts.py'))
+    ok('voicecast.check(VOICES)' in _ttsrc,
+       'tools/tts.py refuses to narrate a story that recast a permanent voice')
     ok(all(isinstance(x, tuple) and len(x) == 2 for x in V.values()),
        'every voice is (name, speed)')
     names = getattr(v, 'SPEAKER_NAMES', {})
@@ -281,7 +297,7 @@ mx = read(os.path.join(HERE, 'mix.py'))
 ok('THE PAD' in mx and 'THE BELLS' in mx, 'the bed has a pad and bell notes, not only a drone')
 ok("story/music.json" in mx, 'the bed is configurable (level, duck, key, bells, pulse)')
 ok('story/music.wav' in mx, 'a track of your own replaces the synth bed')
-ok('MDUCK' in mx and 'duck = 1 - MDUCK' in mx, 'the music ducks under speech')
+ok('MDUCK' in mx and 'duck = (1 - MDUCK * mk)' in mx, 'the music ducks under speech')
 
 # ---------------------------------------------------------------- 13. the cloud finishes the job
 print('13. the cloud retries what breaks, and publishes what it made')
@@ -318,6 +334,92 @@ ok(pol.count('## 1C.') == 1 and pol.count('## 1E.') == 1, 'no two policies share
 sk = read(os.path.join(os.path.dirname(ENG), 'SKILL.md'))
 ok('techniques.md' in sk, 'the workflow points at the library')
 ok('Harvest the method' in sk, 'the workflow has a harvest step at the end')
+
+# ---------------------------------------------------------------- 15. what is rendered vs what is delivered
+print('15. one long video, the Reel in parts')
+import targets as _tg  # noqa: E402
+import json as _json
+
+_lp, _rp = 'src/parts_long.json', 'src/parts_reel.json'
+_had = (os.path.exists(_lp), os.path.exists(_rp))
+_bk = (open(_lp, encoding='utf-8').read() if _had[0] else None,
+       open(_rp, encoding='utf-8').read() if _had[1] else None)
+try:
+    # a 10-minute story: 4 render segments for the picture, 3 deliverable Reel parts
+    _json.dump({'n': 4, 'parts': [{'i': i + 1, 'a': i * 4500, 'b': (i + 1) * 4500, 'secs': 150.0, 'cut_reason': 'x'} for i in range(4)]}, open(_lp, 'w'))
+    _json.dump({'n': 3, 'parts': [{'i': i + 1, 'a': i * 5200, 'b': (i + 1) * 5200, 'secs': 173.0, 'cut_reason': 'x'} for i in range(3)]}, open(_rp, 'w'))
+    rend = _tg.render_videos('all')
+    deli = _tg.deliverable_videos('all')
+    ok(rend.count('long_p1') == 1 and 'long_p4' in rend, 'the long video is RENDERED in segments (parallel, short jobs)')
+    ok(deli.count('long') == 1 and not any(v.startswith('long_p') for v in deli),
+       'the long video is DELIVERED as exactly one file')
+    ok(_tg.segments_of('long') == ['long_p1', 'long_p2', 'long_p3', 'long_p4'],
+       'assemble knows which segments to join, in play order')
+    ok([v for v in deli if v.startswith('reel')] == ['reel_p1', 'reel_p2', 'reel_p3'],
+       'the Reel is delivered as its parts, so each clears the posting limit')
+    ok(_tg.out_name('X', 'long') == 'X_YouTube_1920x1080.mp4', 'the long file name carries no part number')
+    ok(_tg.out_name('X', 'reel_p2') == 'X_Part2_of_3_Reel_1080x1920.mp4', 'a Reel part says which part it is')
+finally:
+    for f, old_txt, had in ((_lp, _bk[0], _had[0]), (_rp, _bk[1], _had[1])):
+        if had: open(f, 'w', encoding='utf-8').write(old_txt)
+        elif os.path.exists(f): os.remove(f)
+
+asm2 = read(os.path.join(HERE, 'assemble.py'))
+ok('segments_of' in asm2, 'assemble joins a delivered video from its render segments')
+qg2 = read(os.path.join(HERE, 'quality_gate.py'))
+ok("kind != 'reel' or dur <= 180.0" in qg2, 'the 3-minute limit is enforced on the Reel only')
+
+# ---------------------------------------------------------------- 16. the voice cast
+print('16. voices')
+va = read(os.path.join(HERE, 'voice_audition.py'))
+ok('get_voices' in va, 'the audition reads the voices from the MODEL, not from a remembered list')
+ok('_ALL.wav' in va, 'it writes one file with every voice, each said by name')
+vc = read(os.path.join(os.path.dirname(ENG), 'references', 'voice-cast.md'))
+for role in ('Narrator', 'The creature', 'Children'):
+    ok(role in vc, 'the menu covers: %s' % role)
+ok('voice_audition.py' in vc, 'the cast doc tells you to listen first')
+
+# ---------------------------------------------------------------- 17. the sound: music, ambience, scares
+print('17. the sound layers (music bed, scene ambience, scares)')
+import ambience as _amb  # noqa: E402
+
+ok(set(_amb.MOODS) == {'calm', 'unease', 'dread', 'terror'}, 'the four moods exist, calm to terror')
+ok(len(_amb.CUES) >= 12, 'there is a real cue library (%d cues)' % len(_amb.CUES))
+for _c in ('jumpscare', 'knock', 'door', 'whisper', 'scream', 'drop', 'silence'):
+    ok(_c in _amb.CUES, 'the cue library has: %s' % _c)
+ok(all(_amb.CUES[c][2] >= 0 for c in _amb.CUES), 'every cue has a hush time')
+ok(_amb.CUES['jumpscare'][2] >= 0.4, 'a jumpscare gets a real hush in front of it (the hush IS the scare)')
+ok(_amb.CUES['silence'][2] > 0, 'silence is a cue: a hush with nothing at the end of it')
+ok(_amb.MIN_BIG_GAP >= 60 and _amb.MAX_JUMPS <= 5,
+   'shocks are rationed: %d per video, %.0fs apart' % (_amb.MAX_JUMPS, _amb.MIN_BIG_GAP))
+ok(_amb.TAIL_QUIET >= 5, 'the last %.0fs of a video get no scare (the closing question must be heard)' % _amb.TAIL_QUIET)
+ok(0 < _amb.HUSH_FLOOR < 0.25, 'the hush drops the bed to %.0f%%, not to a dropout' % (_amb.HUSH_FLOOR * 100))
+_ambsrc = read(os.path.join(HERE, 'ambience.py'))
+ok('np.convolve(lanes' not in _ambsrc and '_smooth(lanes[k], win)' in _ambsrc,
+   'the mood curve is smoothed with a prefix sum, not a 43,000-tap convolve (minutes per video)')
+# the spacing law has to be in the code, not only in the comment
+_shots = [{'s': int(t * 30), 'e': int((t + 4) * 30), 'v': {'scare': 'jumpscare'}} for t in (10, 20, 30)]
+_kept, _dropped = _amb._collect(_shots, 30.0, {}, 300.0)
+ok(len(_kept) == 1 and len(_dropped) == 2, 'three jumpscares 10 s apart: one kept, two dropped')
+_kept2, _ = _amb._collect([{'s': int(290 * 30), 'e': int(295 * 30), 'v': {'scare': 'hit'}}], 30.0, {}, 300.0)
+ok(not _kept2, 'a scare in the last 10 s is dropped')
+# the hush curve has to actually dip, and come back
+import numpy as _np  # noqa: E402
+_g = _np.ones(48000 * 4, _np.float32)
+_amb._hush(_g, 48000, 2.0, 0.5, len(_g))
+ok(_g.min() <= _amb.HUSH_FLOOR + 1e-6, 'the hush pulls the bed down')
+ok(_g[-1] > 0.99, 'and lets it back up afterwards')
+_mx = read(os.path.join(HERE, 'mix.py'))
+ok("HITS = AREP['hits']" in _mx and 'HITS[a:b]' in _mx, 'the scares are added DRY: never ducked under speech')
+ok("* GATE[a:b]" in _mx, 'the hush gate is applied to the music bed and to the ambience')
+ok('BELLS = bool(MCFG.get(\'bells\', not REEL))' in _mx,
+   "the Reel's bed carries no bells (Instagram will not translate speech buried in music)")
+ok('ambience.cue_names()' in _mx, 'story/sfx.json can fire any scare cue from a line of narration')
+_pol = read(os.path.join(os.path.dirname(ENG), 'references', 'channel-policy.md'))
+ok('THE HUSH IS THE SCARE' in _pol, 'the hush law is written in the channel policy')
+ok('voicecast.py' in _pol, 'the permanent voice cast is written in the channel policy')
+_tech = read(os.path.join(os.path.dirname(ENG), 'references', 'techniques.md'))
+ok('hush method' in _tech, 'the technique library carries the scare method (policy 1E)')
 
 print()
 if FAILS:

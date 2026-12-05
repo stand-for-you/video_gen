@@ -1,88 +1,344 @@
-# Scene table for the LONG video (16:9, src/SetsL.tsx): one list per beat of script_long.BEATS (47 beats).
-# Each scene = (set, options). fr = framing (wide|waist|bust|close|detail), a = camera angle of the set, cm = camera move override.
-# Cast keys (pose, expr, who2, ipose...) and state keys (m, lamp, door, st, spot...) make every picture different (the one-use law).
-# At least one scene per shot in every beat (build_shots.py: about one shot per 2.7 s, teaser one per 2.2 s).
-# WHO IS IN EACH SET (the "cast" bucket of the one-use law): the real people / creature each set shows, so two sets with
-# different people never read as the same picture. Changing pose / expression in a scene adds to this.
-CASTS = {
- 'ceil': 'woman,ick-ceiling', 'apdoor': 'ick-ceiling,doorway', 'kidbed': 'girl6-bed', 'check': 'girl6,parent-checks', 'closet6': 'closet-shadow',
- 'win6': 'window-shadow', 'nlight': 'nightlight-shadow', 'underbed': 'beast-shadow', 'comfort': 'girl6,parent-comforts', 'loom6': 'shadow-over-bed',
- 'hall': 'girl6-runs', 'parents': 'mom,dad,girl6', 'sisroom': 'sister', 'kitchn': 'mom,girl6,baby', 'tired': 'mom,dad-tired', 'housex': 'house-night',
- 'sew': 'mom-sewing', 'scraps': 'socks-scraps', 'ickshow': 'ick-doll-table', 'gift': 'mom,girl6,ick-gift', 'hug': 'girl6-hugs-ick', 'brokit': 'brother,sister',
- 'school': 'girl6,mom,ick-school', 'sill': 'ick-day', 'bedtime': 'girl6-carries-ick', 'ickguard': 'ick-guards,shadow', 'dream': 'girl6,dream-ick,ghouls',
- 'dreamtalk': 'girl6,dream-ick-talks', 'pillow': 'pillow-envelope', 'toothgive': 'girl6,ick,envelope', 'shelf': 'ick-shelf', 'nightmare': 'girl11-nightmare',
- 'street': 'girl11-bike,dogs', 'moonroom': 'girl11,ick-stands', 'switchcu': 'girl11-switch', 'slam': 'girl11-door-slam', 'forest': 'girl11-forest',
- 'cocoons': 'forest-cocoons', 'wake': 'girl11-wakes', 'closetx': 'girl11-parents-closet', 'teethbed': 'girl11,ick,tin', 'sleepok': 'girl11-sleeps,ick',
- 'trinkets': 'teeth-trinkets', 'nest': 'ick-nest', 'touch': 'girl11-touches-ick', 'bin': 'girl11-bin-ick', 'study': 'student,tin', 'apt': 'woman-home',
- 'garage': 'woman,man-garage', 'keys': 'man-keys', 'bag': 'woman-bag', 'dent': 'dentures', 'end': 'end',
-}
-def S(st, **v):
-    if st != 'end':
-        extra = v.get('spot') or ('giant-shadow' if v.get('giant') else 'breath' if v.get('breath') else '')
-        v.setdefault('cast', CASTS[st] + ('-' + extra if extra else ''))
-    return (st, v)
+# Scene table for LONG video (1920x1080): Eyeless Jack (50 beats, 0 re-shows, all 7 MonsterIntro beats in Ch3).
+# Valid Pose: idle|walk|run|point|cover|recoil|kneel|sit|reach|crouch|lie|scream|raise|hold|cower|look|hug|pray|fall|sleep
+# Valid Expr: calm|fear|scream|sad|angry|shock|smile|sleepy|pain|determined
+# Valid CPose: stand|stalk|crawl|reach|loom|run|crouch|bend|lunge|hide|carry|sit
+# Valid Move (cm): push|pull|orbit|arc|crane|drop|truck|tilt|pan|vertigo|follow|dolly|hold
+
 SC = [
- # ---- TEASER
- # 0 something on my ceiling: the creepiest picture first
- [S('ceil', fr='wide', a=0), S('ceil', fr='bust', a=3, woman=0), S('ceil', fr='waist', a=1, expr='fear'), S('apdoor', fr='wide', a=1, lamp=0.2), S('ceil', fr='waist', a=2, ix=0.2, expr='calm')],
- # 1 "How much do you love me?" - my mother sewed it when I was six
- [S('ceil', fr='close', a=3, woman=0, ix=-0.25), S('ceil', fr='bust', a=1, expr='sad', coat=0), S('sew', fr='wide', a=2, peek=1, cast='mom-sewing,girl-peeks'), S('hug', fr='waist', a=0, sit=1, expr='smile'), S('kidbed', fr='wide', a=0, sit=0, ick=1, shade=1)],
- # 2 it kept them away, never free, hungry again ... back to the beginning
- [S('ickguard', spot='closet', a=0, fr='waist'), S('kidbed', a=3, sit=0, ick=1, m='night', fr='waist', expr='sleepy'), S('toothgive', a=2, many=1, fr='detail'), S('teethbed', a=1, ist='alive', girl=0, fr='close'), S('ceil', fr='detail', a=3, woman=0, lamp=0.2, ix=0.3), S('ickshow', a=4, fr='detail', irot=0.4), S('housex', a=1)],
- # ---- 1 Afraid of the Dark
- [S('kidbed', sit=1, expr='fear', a=0), S('kidbed', sit=1, expr='scream', a=1, fr='bust', tremble=0.6), S('check', who2='dad', a=0), S('check', who2='dad', a=2, fr='detail'), S('check', who2='mom', a=1), S('closet6', a=0, closet=0.7)],
- [S('nlight', a=0, fr='detail'), S('nlight', a=1, shade=1), S('win6', a=0, face=1), S('win6', a=1, face=1, girl=1, expr='fear', lookY=0.6)],
- [S('comfort', who2='mom', a=0), S('comfort', who2='dad', a=2), S('kidbed', sit=0, expr='fear', a=3, fr='bust', m='dark'), S('loom6', a=0)],
- [S('loom6', a=1, fr='waist'), S('hall', a=0), S('parents', a=0), S('parents', a=1, fr='waist', pose='cower'), S('hall', a=2, bro=1, girl=0, fr='waist'), S('sisroom', a=0, sexpr='scream')],
- [S('tired', a=0), S('parents', a=2, fr='waist', girl=0, up=1, expr='sad'), S('kidbed', sit=1, a=2, expr='sad'), S('tired', a=1, fr='bust', mexpr='determined'), S('housex', a=0), S('scraps', a=2, fr='bust')],
- # ---- 2 The Sock Monster
- [S('sew', a=0), S('scraps', a=0, fr='detail'), S('sew', a=1, fr='detail', run=1), S('scraps', a=1, fr='waist'), S('sew', a=3, fr='bust', mexpr='smile')],
- [S('ickshow', a=0, tags=4), S('gift', a=0), S('gift', a=1, fr='waist', pose='hug'), S('hug', a=2, sit=0), S('ickshow', a=1, fr='bust', ipose='sit')],
- [S('ickshow', a=2, tags=1), S('ickshow', a=1, fr='detail', irot=0.0), S('ickshow', a=3, fr='close'), S('sew', a=2, fr='waist', mexpr='smile', run=0, ick=1), S('ickshow', a=4, fr='bust', ipose='limp')],
- [S('ickshow', a=3, tags=2, fr='waist'), S('brokit', a=0), S('brokit', a=1, fr='waist', sis=0), S('ickshow', a=2, fr='detail', ipose='reach', irot=0.5)],
- [S('ickshow', a=1, fr='close', tags=3), S('ickshow', a=4, fr='detail', ipose='talk'), S('gift', a=2, fr='bust', expr='smile', pose='hug'), S('hug', a=0, sit=1, expr='smile', fr='wide', cm='orbit', lookY=0.4), S('hug', a=1, sit=0, fr='waist')],
- # ---- 3 The Guard
- [S('bedtime', spot='bed', a=0), S('school', a=0), S('school', a=1, fr='waist', expr='angry'), S('sill', a=0)],
- [S('bedtime', spot='closet', a=1), S('bedtime', spot='window', a=2, fr='waist'), S('kidbed', sit=1, a=1, fr='close', expr='determined', ick=1, lookY=-0.6), S('bedtime', spot='bed', a=3, shade=1), S('closet6', a=2, fr='waist', shade=1)],
- [S('ickguard', spot='closet', a=1, fr='wide'), S('closet6', a=1, fr='detail', closet=0.4), S('ickguard', spot='window', a=0), S('ickguard', spot='window', a=1, fr='waist'), S('ickguard', spot='bed', a=0), S('ickguard', spot='bed', a=1, fr='waist', girl=1)],
- # ---- 4 In My Dreams
- [S('dream', a=0, pose='idle'), S('dream', a=1, pose='run'), S('dream', a=2, pose='run', fr='waist', sd=2), S('dream', a=3, fr='bust', ipose='reach', gh=2), S('dream', a=0, fr='waist', expr='smile', pose='cheer', gh=0, sd=3), S('dream', a=1, fr='bust', pose='point', gh=2, sd=4, expr='determined')],
- [S('dreamtalk', a=1), S('dreamtalk', a=1, fr='bust', ipose='reach'), S('dreamtalk', a=2, fr='bust'), S('dreamtalk', a=0, fr='wide', ipose='stand'), S('dreamtalk', a=3, fr='close'), S('dreamtalk', a=0, fr='waist', expr='smile', ipose='talk')],
- # ---- 5 The First Tooth
- [S('dreamtalk', a=0, tooth=1, fr='waist'), S('dreamtalk', a=3, tooth=1, fr='detail'), S('dreamtalk', a=1, tooth=1, ipose='reach', fr='close'), S('dreamtalk', a=2, tooth=1, fr='wide', expr='fear'), S('dream', a=2, gh=4, pose='point', ipose='reach', sd=5)],
- [S('kitchn', a=0, mtalk=1), S('kitchn', a=1, fr='waist', mtalk=1, mlook=0.3), S('pillow', a=0), S('kitchn', a=2, fr='bust', gexpr='sad')],
- [S('kitchn', a=2, fr='wide', mpose='reach'), S('kitchn', a=0, fr='waist', mlook=0.8, mpose='hold'), S('toothgive', a=0, fr='wide'), S('toothgive', a=1, fr='detail'), S('toothgive', a=2, fr='waist', ipose='limp'), S('dreamtalk', a=2, ipose='talk', fr='wide', expr='smile')],
- # ---- 6 Gathering Dust
- [S('shelf', a=1, m='dust'), S('shelf', a=0, fr='detail', m='dust'), S('shelf', a=1, fr='waist', girl=1, m='day'), S('shelf', a=2, fr='close', m='dust'), S('shelf', a=2, m='day', fr='bust')],
- [S('nightmare', a=0), S('nightmare', a=1, fr='waist', sx=2.2, sz=-1.0), S('street', a=3, bush=1, bike=0, dogs=0, cast='street-bushes'), S('shelf', a=0, m='night', fr='waist'), S('street', a=1, bike=1, dogs=0, back=1, fr='waist')],
- # ---- 7 He Was Standing
- [S('street', a=0), S('street', a=1, cm='dolly'), S('street', a=2, cm='follow'), S('street', a=0, fr='bust', back=1, dogs=1)],
- [S('moonroom', a=2, girl=1), S('moonroom', a=0), S('moonroom', a=1, fr='close', girl=0), S('moonroom', a=3, fr='waist', girl=0, ix=-0.1)],
- [S('switchcu', a=0), S('switchcu', a=0, fr='detail', expr='shock'), S('switchcu', a=1, fr='waist', expr='scream'), S('moonroom', a=1, fr='waist', girl=0, sw=1, ix=0.1), S('moonroom', a=4, sw=1, fr='wide', expr='shock'), S('moonroom', a=3, fr='bust', girl=0, ix=0.2)],
- [S('moonroom', a=2, back=1, fr='wide', pose='recoil'), S('moonroom', a=2, fr='detail', pose='reach', back=1), S('moonroom', a=1, fr='bust', girl=0, iy=0.6), S('moonroom', a=2, fr='bust', expr='fear', tremble=0.6), S('slam', a=0), S('slam', a=1, fr='waist'), S('moonroom', a=0, fr='waist', expr='scream', door=0)],
- [S('moonroom', a=4, fr='waist', door=0, tremble=1, expr='fear'), S('moonroom', a=3, fr='close', door=0, ix=-0.2), S('moonroom', a=1, fr='detail', door=0, girl=0), S('switchcu', a=1, fr='bust', expr='shock')],
- [S('moonroom', a=1, fr='bust', door=0, ipose='talk'), S('moonroom', a=2, fr='close', door=0, expr='fear'), S('moonroom', a=0, fr='bust', door=0, girl=0, ipose='talk', ix=0.15)],
- # ---- 8 The Other Place
- [S('forest', a=0), S('forest', a=2, fr='waist'), S('cocoons', a=2)],
- [S('cocoons', a=0), S('cocoons', a=1, fr='detail'), S('forest', a=0, sd=6, pose='cover'), S('forest', a=1, fr='bust', pose='cover'), S('cocoons', a=0, fr='waist', sd=8)],
- [S('forest', a=3, flash=1, cm='crane'), S('forest', a=1, fr='close', pose='cower', expr='pain'), S('cocoons', a=2, sd=9, fr='waist'), S('forest', a=2, fr='bust', expr='pain', tremble=1), S('forest', a=0, fr='waist', expr='sad', look=1)],
- [S('forest', a=1, look=1), S('forest', a=4, giant=1, gs=0.7), S('forest', a=3, fr='waist', giant=1), S('forest', a=2, fr='detail', giant=1)],
- [S('forest', a=4, giant=1, fr='waist', breath=1, cast='girl11-forest-giant-breath'), S('forest', a=1, breath=1, fr='bust', expr='scream'), S('forest', a=0, giant=1, gs=1.3, sd=7), S('forest', a=2, breath=1, fr='close', expr='shock'), S('forest', a=3, fr='bust', breath=1, expr='fear'), S('wake', a=0)],
- # ---- 9 Feeding Ick
- [S('closetx', a=0), S('closetx', a=1, fr='detail'), S('teethbed', a=0), S('teethbed', a=1, fr='detail', girl=0), S('sleepok', a=0)],
- [S('sisroom', a=0, girl=1, baby=0, spose='sleep'), S('sisroom', a=1, fr='detail', env=1, baby=0, spose='sleep'), S('trinkets', a=0, shark=1), S('trinkets', a=1, jar=1, shark=0, fr='detail'), S('sisroom', a=2, girl=1, pose='reach', baby=0, spose='sleep', fr='waist')],
- [S('nest', a=0), S('nest', a=1, ion='shelf', fr='waist'), S('nest', a=0, girl=1, door=0.8, fr='waist', ion='shelf'), S('nest', a=2, fr='bust')],
- [S('touch', a=0), S('touch', a=1, fr='bust', expr='shock'), S('nest', a=2, fr='close', ix=0.3)],
- [S('bin', a=0), S('bin', a=1, fr='bust'), S('study', a=0), S('study', a=1, fr='detail', fill=0.6), S('study', a=2, dorm=1, who2='woman', fill=0.8)],
- [S('study', a=1, dorm=1, who2='woman', fill=0.95, fr='detail'), S('study', a=0, dorm=1, who2='woman', fill=0.9, fr='waist'), S('study', a=2, dorm=1, who2='woman', fr='bust', fill=0.95), S('study', a=1, dorm=1, who2='woman', fill=1.0, fr='waist')],
- # ---- 10 Twenty-Two
- [S('apt', a=0), S('dent', a=0), S('apt', a=2, fr='bust', expr='sad'), S('apt', a=3), S('apt', a=0, shades=1, fr='waist', expr='fear'), S('dent', a=1, fr='waist')],
- [S('garage', a=0), S('garage', a=1), S('garage', a=2, walk=0, woman=0), S('keys', a=0), S('garage', a=4, walk=0, fr='bust', wlook=0.6), S('garage', a=3, walk=0, woman=0, fr='waist')],
- [S('garage', a=4, walk=0, fr='close', wlook=-0.3, expr='calm'), S('bag', a=0, fr='detail')],
- [S('apdoor', a=0, woman=1), S('ceil', a=0, expr='shock', pose='idle'), S('ceil', a=1, fr='detail', woman=0, cm='vertigo'), S('ceil', a=2, fr='bust', coat=0), S('ceil', a=3, fr='close', woman=0, ix=-0.1, lamp=0.6, cm='push')],
- [S('ceil', a=3, fr='waist', ix=0.1), S('ceil', a=0, fr='bust', expr='smile', coat=0), S('apt', a=2, fr='waist', expr='smile', pose='hold', ick=0), S('ceil', a=0, fr='close', expr='smile', coat=0, lamp=0.2), S('ceil', a=1, fr='waist', expr='smile', coat=0, pose='hold')],
- # credit line: the aftermath (keys on the concrete, the car door open, nobody), the full tin
- [S('keys', a=1, gone=1, cdoor=1, cast='aftermath-keys'), S('keys', a=2, gone=1, cdoor=1, fr='wide', cast='aftermath-car'), S('apdoor', a=1, lamp=0, fr='waist'), S('trinkets', a=1, fill=1.0, shark=0, jar=0, fr='waist'), S('apt', a=0, fr='bust', woman=0, ick=0, lamp=1, cast='empty-apartment', last=True)],
- # closing question -> end screen (last 20 s)
- [S('end')],
+    # ---- 0 (6.73s, need=3): wake alone in the dark, faint noise beside bed
+    [
+        ('bedroom', {'fr': 'wide', 'cm': 'orbit', 'view': 'bed', 'pose': 'sleep', 'expr': 'sleepy', 'lamp': 0, 'mood': 'dread'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'push', 'view': 'window', 'pose': 'sleep', 'expr': 'fear', 'winOpen': True, 'mood': 'dread', 'scare': 'door', 'scareAt': 0.4}),
+        ('bedroom', {'fr': 'bust', 'cm': 'pull', 'view': 'room', 'pose': 'sit', 'expr': 'fear', 'lurk': False, 'tag': 'BEDSIDE SOUND', 'mood': 'dread'}),
+    ],
+    # ---- 1 (9.68s, need=4): strain ears through dead silence, something hunting
+    [
+        ('bedroom', {'fr': 'close', 'cm': 'hold', 'view': 'bed', 'pose': 'cower', 'expr': 'fear', 'tremble': 1.1, 'mood': 'dread', 'scare': 'silence'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'truck', 'view': 'room', 'pose': 'look', 'expr': 'fear', 'lurk': True, 'cpose': 'hide', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'tilt', 'view': 'window', 'pose': 'look', 'expr': 'shock', 'lurk': True, 'cpose': 'crouch', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'arc', 'view': 'tar', 'pose': 'cower', 'expr': 'fear', 'tar': True, 'tag': 'DEAD SILENCE', 'mood': 'terror'}),
+    ],
+    # ---- 2 (7.96s, need=4): staring upward into empty blackness of ceiling
+    [
+        ('bedroom', {'fr': 'wide', 'cm': 'crane', 'view': 'room', 'pose': 'sleep', 'expr': 'calm', 'lamp': 0, 'mood': 'dread'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'tilt', 'view': 'bed', 'pose': 'sleep', 'expr': 'calm', 'lamp': 0, 'winOpen': False, 'mood': 'dread'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'pan', 'view': 'room', 'pose': 'sleep', 'expr': 'sleepy', 'lurk': True, 'cpose': 'hide', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'detail', 'cm': 'push', 'view': 'tar', 'hero': False, 'tar': True, 'lamp': 0, 'mood': 'dread'}),
+    ],
+    # ---- 3 (13.23s, need=6): eyes adjust -> empty void inside two hollow eye sockets leaning over bed
+    [
+        ('bedroom', {'fr': 'wide', 'cm': 'dolly', 'view': 'room', 'pose': 'sit', 'expr': 'fear', 'lurk': True, 'cpose': 'stand', 'tar': True, 'mood': 'terror'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'vertigo', 'view': 'window', 'pose': 'look', 'expr': 'shock', 'lurk': True, 'cpose': 'loom', 'mood': 'terror', 'scare': 'jumpscare', 'scareAt': 0.3}),
+        ('bedroom', {'fr': 'close', 'cm': 'push', 'view': 'room', 'pose': 'recoil', 'expr': 'shock', 'lurk': True, 'cpose': 'reach', 'tag': 'NO EYES', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'orbit', 'view': 'bed', 'pose': 'cower', 'expr': 'shock', 'winOpen': True, 'tar': True, 'tremble': 1.6, 'mood': 'terror'}),
+        ('bedroom', {'fr': 'detail', 'cm': 'drop', 'view': 'room', 'pose': 'recoil', 'expr': 'fear', 'lurk': True, 'cpose': 'bend', 'lamp': 0, 'mood': 'terror'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'pull', 'view': 'tar', 'pose': 'sit', 'expr': 'shock', 'tar': True, 'flash': 1, 'mood': 'terror'}),
+    ],
+    # ---- 4 (6.72s, need=3): thick dark substance drips down featureless blue mask beneath black hoodie
+    [
+        ('bedroom', {'fr': 'close', 'cm': 'push', 'view': 'tar', 'hero': False, 'tar': True, 'tag': 'BLACK TAR', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'arc', 'view': 'room', 'pose': 'cower', 'expr': 'shock', 'lurk': True, 'cpose': 'stalk', 'tar': True, 'mood': 'terror'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'pull', 'view': 'window', 'pose': 'look', 'expr': 'shock', 'lurk': True, 'cpose': 'stand', 'tar': True, 'mood': 'terror'}),
+    ],
+    # ---- 5 (2.15s, need=1): Let us go back to the beginning.
+    [
+        ('bedroom', {'fr': 'wide', 'cm': 'pull', 'view': 'bed', 'pose': 'sit', 'expr': 'calm', 'lamp': 0.85, 'winOpen': False, 'mood': 'calm'}),
+    ],
+    # ---- 6 (8.90s, need=3): Ch1 My name is Mitch, never believed in paranormal
+    [
+        ('kitchen', {'fr': 'wide', 'cm': 'arc', 'view': 'table', 'pose': 'sit', 'expr': 'calm', 'spill': False, 'epose': 'idle', 'eexpr': 'calm', 'mood': 'calm'}),
+        ('kitchen', {'fr': 'bust', 'cm': 'push', 'view': 'table', 'pose': 'look', 'expr': 'calm', 'spill': False, 'epose': 'sit', 'eexpr': 'calm', 'tag': 'MITCH', 'mood': 'calm'}),
+        ('archive', {'fr': 'waist', 'cm': 'truck', 'mode': 'folklore', 'angle': 'front', 'hero': True, 'expr': 'calm', 'mood': 'unease'}),
+    ],
+    # ---- 7 (8.08s, need=3): foreclosed house, unpacked boxes at Edwin's home
+    [
+        ('hallway', {'fr': 'wide', 'cm': 'dolly', 'angle': 'corridor', 'blood': False, 'pose': 'idle', 'expr': 'sad', 'mood': 'calm'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'truck', 'view': 'room', 'pose': 'idle', 'expr': 'calm', 'lamp': 0.9, 'winOpen': False, 'tag': "EDWIN'S HOUSE", 'mood': 'calm'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'push', 'view': 'mantel', 'pose': 'look', 'expr': 'calm', 'lamp': 0.9, 'winOpen': False, 'mood': 'calm'}),
+    ],
+    # ---- 8 (9.02s, need=3): hadn't lived together for 10 years, Edwin welcomed Mitch
+    [
+        ('kitchen', {'fr': 'wide', 'cm': 'orbit', 'view': 'table', 'pose': 'sit', 'expr': 'calm', 'spill': False, 'epose': 'sit', 'eexpr': 'smile', 'tag': 'EDWIN', 'mood': 'calm'}),
+        ('kitchen', {'fr': 'waist', 'cm': 'truck', 'view': 'table', 'pose': 'look', 'expr': 'smile', 'spill': False, 'epose': 'look', 'eexpr': 'calm', 'mood': 'calm'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'hold', 'view': 'bed', 'pose': 'sleep', 'expr': 'sleepy', 'lamp': 0.35, 'winOpen': False, 'mood': 'calm'}),
+    ],
+    # ---- 9 (9.32s, need=3): 1 AM sharp rustling noises outside wall and window
+    [
+        ('bedroom', {'fr': 'waist', 'cm': 'push', 'view': 'bed', 'pose': 'sleep', 'expr': 'fear', 'winOpen': False, 'tag': '01:00 AM', 'mood': 'unease', 'scare': 'knock', 'scareAt': 0.8}),
+        ('bedroom', {'fr': 'wide', 'cm': 'pan', 'view': 'window', 'pose': 'look', 'expr': 'fear', 'winOpen': False, 'lurk': True, 'cpose': 'hide', 'mood': 'unease'}),
+        ('woods', {'fr': 'wide', 'cm': 'pull', 'view': 'house', 'hero': False, 'porch': 1, 'lurk': True, 'cpose': 'stalk', 'mood': 'dread'}),
+    ],
+    # ---- 10 (8.85s, need=3): thought it was a raccoon, mentioned lightly at breakfast
+    [
+        ('bedroom', {'fr': 'bust', 'cm': 'pull', 'view': 'bed', 'pose': 'sleep', 'expr': 'sleepy', 'lamp': 0.1, 'winOpen': False, 'mood': 'calm'}),
+        ('kitchen', {'fr': 'waist', 'cm': 'arc', 'view': 'table', 'pose': 'sit', 'expr': 'calm', 'spill': False, 'epose': 'idle', 'eexpr': 'sad', 'mood': 'calm'}),
+        ('kitchen', {'fr': 'close', 'cm': 'push', 'view': 'table', 'pose': 'look', 'expr': 'calm', 'spill': False, 'epose': 'idle', 'eexpr': 'calm', 'mood': 'unease'}),
+    ],
+    # ---- 11 (9.24s, need=3): Ch2 window slid open + heavy thump on wooden floor
+    [
+        ('bedroom', {'fr': 'wide', 'cm': 'push', 'view': 'window', 'pose': 'sleep', 'expr': 'fear', 'winOpen': True, 'lamp': 0, 'mood': 'dread', 'scare': 'door'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'tilt', 'view': 'window', 'pose': 'look', 'expr': 'shock', 'winOpen': True, 'lamp': 0, 'lurk': False, 'mood': 'dread'}),
+        ('bedroom', {'fr': 'detail', 'cm': 'drop', 'view': 'tar', 'hero': False, 'winOpen': True, 'tar': True, 'mood': 'dread'}),
+    ],
+    # ---- 12 (7.55s, need=3): bolted upright, scanned darkened room, nobody inside
+    [
+        ('bedroom', {'fr': 'waist', 'cm': 'orbit', 'view': 'bed', 'pose': 'sit', 'expr': 'shock', 'lamp': 0, 'winOpen': True, 'mood': 'dread'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'pan', 'view': 'room', 'pose': 'look', 'expr': 'fear', 'lamp': 0.4, 'winOpen': True, 'mood': 'dread'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'truck', 'view': 'mantel', 'pose': 'look', 'expr': 'fear', 'lamp': 0.6, 'winOpen': True, 'mood': 'dread'}),
+    ],
+    # ---- 13 (9.01s, need=3): breakfast morning, Edwin dropped his coffee mug
+    [
+        ('kitchen', {'fr': 'wide', 'cm': 'pull', 'view': 'table', 'pose': 'sit', 'expr': 'shock', 'spill': True, 'epose': 'recoil', 'eexpr': 'shock', 'mood': 'dread'}),
+        ('kitchen', {'fr': 'detail', 'cm': 'drop', 'view': 'spill', 'hero': False, 'spill': True, 'epose': 'recoil', 'eexpr': 'shock', 'mood': 'dread'}),
+        ('kitchen', {'fr': 'close', 'cm': 'push', 'view': 'spill', 'pose': 'look', 'expr': 'shock', 'spill': True, 'epose': 'point', 'eexpr': 'shock', 'mood': 'dread'}),
+    ],
+    # ---- 14 (7.16s, need=3): hallway mirror showed long crimson cut across left cheek
+    [
+        ('kitchen', {'fr': 'wide', 'cm': 'push', 'view': 'mirror', 'pose': 'recoil', 'expr': 'shock', 'spill': True, 'mood': 'dread'}),
+        ('kitchen', {'fr': 'close', 'cm': 'vertigo', 'view': 'mirror', 'pose': 'recoil', 'expr': 'shock', 'spill': True, 'tag': 'CHEEK GASH', 'mood': 'terror', 'scare': 'stab'}),
+        ('kitchen', {'fr': 'waist', 'cm': 'pull', 'view': 'mirror', 'pose': 'look', 'expr': 'fear', 'spill': False, 'mood': 'dread'}),
+    ],
+    # ---- 15 (12.68s, need=5): hospital doctor lifted shirt, surgical stitches
+    [
+        ('hospital', {'fr': 'wide', 'cm': 'orbit', 'view': 'exam', 'pose': 'sit', 'expr': 'sad', 'dpose': 'idle', 'dexpr': 'calm', 'mood': 'unease'}),
+        ('hospital', {'fr': 'waist', 'cm': 'push', 'view': 'doc', 'pose': 'sit', 'expr': 'fear', 'dpose': 'look', 'dexpr': 'shock', 'mood': 'dread'}),
+        ('hospital', {'fr': 'bust', 'cm': 'arc', 'view': 'exam', 'pose': 'cower', 'expr': 'shock', 'dpose': 'point', 'dexpr': 'shock', 'mood': 'dread'}),
+        ('hospital', {'fr': 'detail', 'cm': 'pull', 'view': 'monitor', 'pose': 'sit', 'expr': 'fear', 'doc': True, 'dpose': 'look', 'dexpr': 'sad', 'mood': 'dread'}),
+        ('hospital', {'fr': 'close', 'cm': 'push', 'view': 'scan', 'pose': 'sit', 'expr': 'shock', 'doc': False, 'mood': 'dread'}),
+    ],
+    # ---- 16 (5.18s, need=2): [oldman] "You somehow lost your left kidney last night, Mitch..."
+    [
+        ('hospital', {'fr': 'bust', 'cm': 'push', 'view': 'doc', 'who': 'oldman', 'pose': 'sit', 'expr': 'shock', 'dpose': 'look', 'dexpr': 'sad', 'mood': 'dread'}),
+        ('hospital', {'fr': 'waist', 'cm': 'pull', 'view': 'scan', 'who': 'oldman', 'pose': 'cower', 'expr': 'shock', 'dpose': 'idle', 'dexpr': 'sad', 'tag': 'MISSING KIDNEY', 'mood': 'dread'}),
+    ],
+    # ---- 17 (4.82s, need=2): [man] "How could anyone open a window..."
+    [
+        ('hospital', {'fr': 'bust', 'cm': 'orbit', 'view': 'exam', 'who': 'man', 'pose': 'recoil', 'expr': 'fear', 'dpose': 'idle', 'dexpr': 'sad', 'mood': 'dread'}),
+        ('hospital', {'fr': 'waist', 'cm': 'truck', 'view': 'monitor', 'who': 'man', 'pose': 'look', 'expr': 'shock', 'dpose': 'look', 'dexpr': 'calm', 'mood': 'dread'}),
+    ],
+    # ---- 18 (8.25s, need=3): nothing felt safe back at Edwin's that evening
+    [
+        ('hallway', {'fr': 'wide', 'cm': 'dolly', 'angle': 'corridor', 'blood': False, 'pose': 'idle', 'expr': 'fear', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'arc', 'view': 'room', 'pose': 'idle', 'expr': 'fear', 'lamp': 0.25, 'winOpen': True, 'mood': 'dread', 'scare': 'whisper'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'pull', 'view': 'mantel', 'pose': 'look', 'expr': 'fear', 'lamp': 0.25, 'winOpen': False, 'mood': 'dread'}),
+    ],
+    # ---- 19 (6.21s, need=2): Ch3 wet chill pulled me out of sleep (MonsterIntro beat 1: dark)
+    [
+        ('bedroom', {'fr': 'wide', 'cm': 'hold', 'view': 'bed', 'pose': 'sleep', 'expr': 'fear', 'lamp': 0, 'winOpen': True, 'tar': True, 'mood': 'dread'}),
+        ('reveal', {'fr': 'wide', 'cm': 'push', 'beat': 'dark', 'mood': 'dread'}),
+    ],
+    # ---- 20 (9.84s, need=4): Something in black hoodie beside window, tilts head (beat 2: wrong)
+    [
+        ('bedroom', {'fr': 'wide', 'cm': 'pan', 'view': 'window', 'pose': 'sit', 'expr': 'fear', 'lurk': True, 'cpose': 'hide', 'winOpen': True, 'mood': 'dread'}),
+        ('reveal', {'fr': 'waist', 'cm': 'push', 'beat': 'wrong', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'orbit', 'view': 'room', 'pose': 'cower', 'expr': 'shock', 'lurk': True, 'cpose': 'bend', 'winOpen': True, 'mood': 'terror'}),
+        ('bedroom', {'fr': 'close', 'cm': 'push', 'view': 'window', 'pose': 'look', 'expr': 'shock', 'lurk': True, 'cpose': 'stand', 'winOpen': True, 'mood': 'terror'}),
+    ],
+    # ---- 21 (8.12s, need=3): rose smoothly above foot of bed, silhouette blocks moonlight (beat 3: loom)
+    [
+        ('reveal', {'fr': 'wide', 'cm': 'tilt', 'beat': 'loom', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'crane', 'view': 'room', 'pose': 'cower', 'expr': 'shock', 'lurk': True, 'cpose': 'loom', 'lamp': 0, 'mood': 'terror'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'push', 'view': 'bed', 'pose': 'cower', 'expr': 'shock', 'tar': True, 'tremble': 1.5, 'mood': 'terror'}),
+    ],
+    # ---- 22 (11.26s, need=4): masked face bent down inches from mine, no nose/mouth (beat 4: over)
+    [
+        ('reveal', {'fr': 'bust', 'cm': 'drop', 'beat': 'over', 'tag': 'EYELESS JACK', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'close', 'cm': 'hold', 'view': 'bed', 'pose': 'cower', 'expr': 'scream', 'tremble': 1.8, 'winOpen': True, 'mood': 'terror'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'tilt', 'view': 'window', 'hero': False, 'lurk': True, 'cpose': 'bend', 'tar': True, 'mood': 'terror'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'pull', 'view': 'room', 'pose': 'recoil', 'expr': 'shock', 'lurk': True, 'cpose': 'reach', 'tar': True, 'mood': 'terror'}),
+    ],
+    # ---- 23 (8.31s, need=3): thick black fluid welled inside hollow eye holes (beat 5: sockets)
+    [
+        ('reveal', {'fr': 'close', 'cm': 'push', 'beat': 'sockets', 'tag': 'BLACK TAR', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'close', 'cm': 'drop', 'view': 'tar', 'pose': 'cower', 'expr': 'shock', 'tar': True, 'tag': 'BLACK TAR', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'pull', 'view': 'tar', 'pose': 'recoil', 'expr': 'shock', 'tar': True, 'lamp': 0, 'mood': 'terror'}),
+    ],
+    # ---- 24 (10.84s, need=4): fingers brushed camera on mantel, white glare flash (beat 6: scale)
+    [
+        ('bedroom', {'fr': 'detail', 'cm': 'push', 'view': 'mantel', 'pose': 'look', 'expr': 'fear', 'lamp': 0, 'mood': 'dread'}),
+        ('bedroom', {'fr': 'close', 'cm': 'orbit', 'view': 'mantel', 'pose': 'recoil', 'expr': 'shock', 'flash': 1, 'mood': 'terror'}),
+        ('reveal', {'fr': 'wide', 'cm': 'vertigo', 'beat': 'scale', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'pull', 'view': 'room', 'pose': 'recoil', 'expr': 'shock', 'lurk': True, 'cpose': 'stand', 'flash': 1, 'mood': 'terror'}),
+    ],
+    # ---- 25 (10.81s, need=4): creature lunged forward with claws, kicked its mask (beat 7: lunge + Shock #3!)
+    [
+        ('reveal', {'fr': 'waist', 'cm': 'vertigo', 'beat': 'lunge', 'tag': 'CLAWS', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'drop', 'view': 'room', 'pose': 'fall', 'expr': 'scream', 'lurk': True, 'cpose': 'lunge', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'arc', 'view': 'room', 'pose': 'recoil', 'expr': 'angry', 'lurk': True, 'cpose': 'lunge', 'flash': 1, 'mood': 'terror', 'scare': 'scream', 'scareAt': 0.2}),
+        ('bedroom', {'fr': 'wide', 'cm': 'truck', 'view': 'room', 'pose': 'run', 'expr': 'fear', 'winOpen': True, 'tar': True, 'mood': 'terror'}),
+    ],
+    # ---- 26 (8.19s, need=3): snatched wallet off dresser and sprinted into freezing woods
+    [
+        ('bedroom', {'fr': 'waist', 'cm': 'pan', 'view': 'mantel', 'pose': 'reach', 'expr': 'fear', 'lamp': 0.3, 'mood': 'terror'}),
+        ('hallway', {'fr': 'wide', 'cm': 'follow', 'angle': 'corridor', 'blood': False, 'pose': 'run', 'expr': 'fear', 'mood': 'terror'}),
+        ('woods', {'fr': 'wide', 'cm': 'follow', 'view': 'run', 'pose': 'run', 'expr': 'fear', 'lurk': True, 'cpose': 'stalk', 'mood': 'terror'}),
+    ],
+    # ---- 27 (10.49s, need=4): running between pine trunks, foot caught root, blacked out
+    [
+        ('woods', {'fr': 'waist', 'cm': 'follow', 'view': 'run', 'pose': 'run', 'expr': 'shock', 'lurk': False, 'porch': 1, 'mood': 'terror'}),
+        ('woods', {'fr': 'wide', 'cm': 'truck', 'view': 'trip', 'pose': 'fall', 'expr': 'pain', 'porch': 0.4, 'tag': 'WOODS FLIGHT', 'mood': 'terror'}),
+        ('woods', {'fr': 'bust', 'cm': 'drop', 'view': 'trip', 'pose': 'crouch', 'expr': 'pain', 'porch': 0.2, 'mood': 'dread'}),
+        ('woods', {'fr': 'close', 'cm': 'tilt', 'view': 'trip', 'pose': 'lie', 'expr': 'sleepy', 'lurk': True, 'cpose': 'stand', 'porch': 0.2, 'mood': 'dread'}),
+    ],
+    # ---- 28 (10.15s, need=4): woke again in hospital bed, doctor warned parents coming
+    [
+        ('hospital', {'fr': 'wide', 'cm': 'pull', 'view': 'exam', 'pose': 'lie', 'expr': 'pain', 'dpose': 'idle', 'dexpr': 'sad', 'mood': 'dread'}),
+        ('hospital', {'fr': 'waist', 'cm': 'orbit', 'view': 'exam', 'pose': 'sit', 'expr': 'sad', 'dpose': 'look', 'dexpr': 'sad', 'mood': 'dread'}),
+        ('hospital', {'fr': 'close', 'cm': 'push', 'view': 'doc', 'pose': 'sit', 'expr': 'fear', 'dpose': 'idle', 'dexpr': 'sad', 'mood': 'dread'}),
+        ('hospital', {'fr': 'waist', 'cm': 'pull', 'view': 'monitor', 'pose': 'sit', 'expr': 'sad', 'dpose': 'idle', 'dexpr': 'calm', 'mood': 'dread'}),
+    ],
+    # ---- 29 (5.49s, need=2): [oldman] "Your brother Edwin was attacked... did not survive."
+    [
+        ('hospital', {'fr': 'waist', 'cm': 'push', 'view': 'doc', 'who': 'oldman', 'pose': 'cower', 'expr': 'shock', 'dpose': 'look', 'dexpr': 'sad', 'tag': 'EDWIN GONE', 'mood': 'terror'}),
+        ('hospital', {'fr': 'close', 'cm': 'hold', 'view': 'exam', 'who': 'oldman', 'pose': 'cover', 'expr': 'sad', 'dpose': 'idle', 'dexpr': 'sad', 'mood': 'terror'}),
+    ],
+    # ---- 30 (8.75s, need=3): Ch4 parents drove back to Edwin's silent house for bags/camera
+    [
+        ('woods', {'fr': 'wide', 'cm': 'push', 'view': 'house', 'hero': True, 'pose': 'walk', 'expr': 'sad', 'porch': 0, 'mood': 'dread'}),
+        ('hallway', {'fr': 'wide', 'cm': 'dolly', 'angle': 'corridor', 'blood': False, 'mom': True, 'pose': 'walk', 'expr': 'sad', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'pull', 'view': 'mantel', 'pose': 'idle', 'expr': 'sad', 'lamp': 0.5, 'winOpen': True, 'mood': 'dread'}),
+    ],
+    # ---- 31 (10.25s, need=4): upstairs hallway, dark glistening trails on floorboards
+    [
+        ('hallway', {'fr': 'wide', 'cm': 'push', 'angle': 'corridor', 'blood': True, 'pose': 'look', 'expr': 'shock', 'mood': 'terror', 'scare': 'footstep'}),
+        ('hallway', {'fr': 'waist', 'cm': 'drop', 'angle': 'floor', 'blood': True, 'pose': 'cower', 'expr': 'fear', 'tag': 'EDWIN GONE', 'mood': 'terror'}),
+        ('hallway', {'fr': 'detail', 'cm': 'push', 'angle': 'floor', 'hero': False, 'blood': True, 'mood': 'terror'}),
+        ('hallway', {'fr': 'bust', 'cm': 'orbit', 'angle': 'corridor', 'blood': True, 'mom': True, 'pose': 'recoil', 'expr': 'sad', 'mood': 'terror'}),
+    ],
+    # ---- 32 (13.68s, need=5): picked up small dark-stained wrapper beside bedroom door
+    [
+        ('hallway', {'fr': 'waist', 'cm': 'drop', 'angle': 'corridor', 'blood': True, 'pose': 'crouch', 'expr': 'shock', 'mood': 'terror'}),
+        ('hallway', {'fr': 'close', 'cm': 'push', 'angle': 'face', 'blood': True, 'pose': 'hold', 'expr': 'fear', 'mood': 'terror'}),
+        ('hallway', {'fr': 'detail', 'cm': 'pull', 'angle': 'floor', 'blood': True, 'pose': 'kneel', 'expr': 'shock', 'tag': 'STAINED WRAPPER', 'mood': 'terror'}),
+        ('hallway', {'fr': 'bust', 'cm': 'truck', 'angle': 'corridor', 'blood': True, 'pose': 'walk', 'expr': 'fear', 'mood': 'terror'}),
+        ('woods', {'fr': 'waist', 'cm': 'follow', 'view': 'house', 'pose': 'run', 'expr': 'fear', 'porch': 0.2, 'mood': 'terror'}),
+    ],
+    # ---- 33 (10.65s, need=4): behind locked car door realized half-eaten kidney in black tar
+    [
+        ('woods', {'fr': 'bust', 'cm': 'orbit', 'view': 'house', 'pose': 'cower', 'expr': 'scream', 'porch': 0, 'mood': 'terror'}),
+        ('hallway', {'fr': 'close', 'cm': 'drop', 'angle': 'floor', 'hero': False, 'blood': True, 'tag': 'BLACK TAR', 'mood': 'terror'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'push', 'view': 'tar', 'hero': False, 'tar': True, 'winOpen': True, 'mood': 'terror'}),
+        ('woods', {'fr': 'close', 'cm': 'pull', 'view': 'house', 'pose': 'cover', 'expr': 'shock', 'porch': 0.1, 'mood': 'terror'}),
+    ],
+    # ---- 34 (10.40s, need=4): Ch5 long before story circulated, began with chilling photograph
+    [
+        ('archive', {'fr': 'wide', 'cm': 'orbit', 'mode': 'portrait', 'angle': 'front', 'hero': True, 'expr': 'determined', 'tag': 'DARK ORIGIN', 'mood': 'unease'}),
+        ('archive', {'fr': 'waist', 'cm': 'push', 'mode': 'portrait', 'angle': 'over', 'hero': True, 'expr': 'calm', 'mood': 'unease'}),
+        ('archive', {'fr': 'bust', 'cm': 'pull', 'mode': 'portrait', 'angle': 'front', 'hero': True, 'expr': 'fear', 'tag': 'ONE PHOTO', 'mood': 'unease'}),
+        ('archive', {'fr': 'close', 'cm': 'vertigo', 'mode': 'portrait', 'angle': 'screen', 'hero': True, 'expr': 'shock', 'mood': 'dread'}),
+    ],
+    # ---- 35 (14.55s, need=5): organ-hunting entity in dark blue mask, ekphrastic story (Shock #4!)
+    [
+        ('archive', {'fr': 'wide', 'cm': 'crane', 'mode': 'portrait', 'angle': 'front', 'hero': True, 'expr': 'fear', 'tag': 'CREEPYPASTA', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'vertigo', 'view': 'room', 'pose': 'sleep', 'expr': 'fear', 'lurk': True, 'cpose': 'stalk', 'winOpen': True, 'mood': 'terror', 'scare': 'hit', 'scareAt': 0.3}),
+        ('archive', {'fr': 'detail', 'cm': 'orbit', 'mode': 'portrait', 'angle': 'screen', 'hero': True, 'expr': 'shock', 'tag': 'BLUE MASK', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'orbit', 'view': 'window', 'hero': False, 'lurk': True, 'cpose': 'stand', 'winOpen': True, 'mood': 'dread'}),
+        ('archive', {'fr': 'bust', 'cm': 'truck', 'mode': 'forum', 'angle': 'front', 'mood': 'dread'}),
+    ],
+    # ---- 36 (14.54s, need=5): DeviantArt creators Pirate-Cashoo & nickteezy408 Nov 19 2009
+    [
+        ('archive', {'fr': 'wide', 'cm': 'pan', 'mode': 'portrait', 'angle': 'over', 'hero': True, 'expr': 'determined', 'tag': 'NOV 19 2009', 'mood': 'unease'}),
+        ('archive', {'fr': 'waist', 'cm': 'truck', 'mode': 'portrait', 'angle': 'front', 'hero': False, 'mood': 'unease'}),
+        ('archive', {'fr': 'detail', 'cm': 'push', 'mode': 'portrait', 'angle': 'screen', 'hero': True, 'expr': 'calm', 'mood': 'unease'}),
+        ('archive', {'fr': 'bust', 'cm': 'orbit', 'mode': 'portrait', 'angle': 'over', 'hero': False, 'tag': 'DEVIANTART', 'mood': 'unease'}),
+        ('archive', {'fr': 'close', 'cm': 'pull', 'mode': 'portrait', 'angle': 'screen', 'hero': False, 'mood': 'dread'}),
+    ],
+    # ---- 37 (13.33s, need=5): June 7 2010 Arnon posted on 4chan /v/ nightmare fuel
+    [
+        ('archive', {'fr': 'wide', 'cm': 'truck', 'mode': 'forum', 'angle': 'front', 'tag': 'JUNE 7 2010', 'mood': 'unease'}),
+        ('archive', {'fr': 'waist', 'cm': 'tilt', 'mode': 'forum', 'angle': 'over', 'hero': True, 'expr': 'determined', 'mood': 'unease'}),
+        ('archive', {'fr': 'close', 'cm': 'push', 'mode': 'forum', 'angle': 'screen', 'tag': '4CHAN /V/', 'mood': 'dread'}),
+        ('archive', {'fr': 'bust', 'cm': 'pull', 'mode': 'forum', 'angle': 'front', 'hero': False, 'mood': 'dread'}),
+        ('archive', {'fr': 'detail', 'cm': 'arc', 'mode': 'forum', 'angle': 'screen', 'mood': 'dread'}),
+    ],
+    # ---- 38 (14.27s, need=5): Feb 25 2012 Azelf5000 attached first-person Mitch & Edwin story
+    [
+        ('archive', {'fr': 'waist', 'cm': 'crane', 'mode': 'forum', 'angle': 'over', 'hero': True, 'expr': 'shock', 'tag': 'FEB 25 2012', 'mood': 'dread'}),
+        ('archive', {'fr': 'waist', 'cm': 'arc', 'mode': 'forum', 'angle': 'front', 'hero': True, 'expr': 'fear', 'tag': 'AZELF5000', 'mood': 'dread'}),
+        ('kitchen', {'fr': 'waist', 'cm': 'push', 'view': 'table', 'pose': 'idle', 'expr': 'fear', 'spill': True, 'epose': 'idle', 'eexpr': 'fear', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'orbit', 'view': 'room', 'pose': 'sit', 'expr': 'shock', 'lurk': True, 'cpose': 'crouch', 'mood': 'dread'}),
+        ('archive', {'fr': 'bust', 'cm': 'pull', 'mode': 'forum', 'angle': 'screen', 'hero': True, 'expr': 'calm', 'mood': 'dread'}),
+    ],
+    # ---- 39 (11.98s, need=4): March 2012 Mrcreepypasta brought tale to YouTube
+    [
+        ('archive', {'fr': 'wide', 'cm': 'orbit', 'mode': 'folklore', 'angle': 'front', 'tag': 'MARCH 2012', 'mood': 'dread', 'scare': 'drop'}),
+        ('archive', {'fr': 'waist', 'cm': 'drop', 'mode': 'folklore', 'angle': 'over', 'hero': True, 'expr': 'fear', 'mood': 'dread'}),
+        ('archive', {'fr': 'bust', 'cm': 'pull', 'mode': 'forum', 'angle': 'over', 'tag': 'MRCREEPYPASTA', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'tilt', 'view': 'window', 'hero': False, 'lurk': True, 'cpose': 'reach', 'winOpen': True, 'mood': 'dread'}),
+    ],
+    # ---- 40 (13.79s, need=5): years later Azelf5000 voluntarily deleted post after Jeff the Killer
+    [
+        ('archive', {'fr': 'wide', 'cm': 'orbit', 'mode': 'forum', 'angle': 'front', 'hero': True, 'expr': 'sad', 'tag': 'DELETED POST', 'mood': 'unease'}),
+        ('archive', {'fr': 'detail', 'cm': 'drop', 'mode': 'forum', 'angle': 'over', 'hero': False, 'mood': 'unease'}),
+        ('archive', {'fr': 'bust', 'cm': 'truck', 'mode': 'portrait', 'angle': 'front', 'hero': True, 'expr': 'sad', 'mood': 'dread'}),
+        ('woods', {'fr': 'wide', 'cm': 'pull', 'view': 'run', 'hero': False, 'lurk': True, 'cpose': 'stand', 'porch': 0, 'mood': 'dread'}),
+        ('archive', {'fr': 'close', 'cm': 'hold', 'mode': 'portrait', 'angle': 'over', 'tag': 'STILL REMEMBERED', 'mood': 'dread'}),
+    ],
+    # ---- 41 (10.97s, need=4): Ch6 Hooded prowlers echo European folklore & El Cucoy
+    [
+        ('archive', {'fr': 'wide', 'cm': 'push', 'mode': 'folklore', 'angle': 'over', 'tag': 'EL CUCOY', 'mood': 'dread'}),
+        ('woods', {'fr': 'wide', 'cm': 'orbit', 'view': 'run', 'hero': False, 'lurk': True, 'cpose': 'hide', 'porch': 0.3, 'mood': 'dread'}),
+        ('archive', {'fr': 'waist', 'cm': 'arc', 'mode': 'folklore', 'angle': 'front', 'hero': False, 'tag': 'FOLKLORE', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'push', 'view': 'window', 'hero': False, 'lurk': True, 'cpose': 'hide', 'winOpen': False, 'mood': 'dread'}),
+    ],
+    # ---- 42 (9.82s, need=4): Francisco Goya painted El Coco peering over sleepers
+    [
+        ('archive', {'fr': 'bust', 'cm': 'push', 'mode': 'folklore', 'angle': 'screen', 'tag': 'GOYA EL COCO', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'crane', 'view': 'bed', 'pose': 'sleep', 'expr': 'sleepy', 'lurk': True, 'cpose': 'loom', 'mood': 'dread'}),
+        ('archive', {'fr': 'waist', 'cm': 'truck', 'mode': 'folklore', 'angle': 'screen', 'hero': False, 'mood': 'dread'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'tilt', 'view': 'bed', 'pose': 'sleep', 'expr': 'fear', 'lurk': True, 'cpose': 'bend', 'mood': 'dread'}),
+    ],
+    # ---- 43 (13.27s, need=5): stitched incisions & black-market organ theft urban legends
+    [
+        ('hospital', {'fr': 'wide', 'cm': 'truck', 'view': 'scan', 'pose': 'lie', 'expr': 'pain', 'doc': False, 'tag': 'ORGAN THEFT', 'mood': 'dread', 'scare': 'bell'}),
+        ('hospital', {'fr': 'waist', 'cm': 'push', 'view': 'exam', 'pose': 'lie', 'expr': 'shock', 'dpose': 'point', 'dexpr': 'calm', 'mood': 'dread'}),
+        ('hospital', {'fr': 'close', 'cm': 'drop', 'view': 'monitor', 'hero': False, 'doc': False, 'mood': 'dread'}),
+        ('archive', {'fr': 'waist', 'cm': 'arc', 'mode': 'folklore', 'angle': 'front', 'hero': True, 'expr': 'shock', 'mood': 'dread'}),
+        ('hospital', {'fr': 'bust', 'cm': 'pull', 'view': 'scan', 'hero': False, 'doc': True, 'dpose': 'look', 'dexpr': 'sad', 'mood': 'dread'}),
+    ],
+    # ---- 44 (13.94s, need=5): cannibalistic appetite recalls Hannibal Lecter & X-Files Tooms
+    [
+        ('archive', {'fr': 'wide', 'cm': 'arc', 'mode': 'folklore', 'angle': 'over', 'hero': False, 'tag': 'TOOMS & LECTER', 'mood': 'dread'}),
+        ('archive', {'fr': 'bust', 'cm': 'push', 'mode': 'folklore', 'angle': 'screen', 'hero': True, 'expr': 'fear', 'mood': 'dread'}),
+        ('kitchen', {'fr': 'wide', 'cm': 'truck', 'view': 'table', 'hero': False, 'spill': True, 'epose': 'idle', 'eexpr': 'calm', 'mood': 'dread'}),
+        ('hallway', {'fr': 'waist', 'cm': 'push', 'angle': 'floor', 'pose': 'cower', 'expr': 'shock', 'blood': True, 'mood': 'dread'}),
+        ('archive', {'fr': 'detail', 'cm': 'pull', 'mode': 'folklore', 'angle': 'front', 'hero': False, 'mood': 'dread'}),
+    ],
+    # ---- 45 (11.55s, need=4): Jack & surgical skill linked to Jack the Ripper
+    [
+        ('hospital', {'fr': 'wide', 'cm': 'pull', 'view': 'doc', 'hero': False, 'doc': True, 'dpose': 'hold', 'dexpr': 'angry', 'tag': 'WHITECHAPEL 1888', 'mood': 'dread'}),
+        ('archive', {'fr': 'waist', 'cm': 'push', 'mode': 'folklore', 'angle': 'over', 'hero': True, 'expr': 'sad', 'tag': 'JACK THE RIPPER', 'mood': 'dread'}),
+        ('hallway', {'fr': 'wide', 'cm': 'orbit', 'angle': 'corridor', 'hero': False, 'blood': True, 'mood': 'dread'}),
+        ('hospital', {'fr': 'bust', 'cm': 'orbit', 'view': 'doc', 'hero': False, 'doc': True, 'dpose': 'look', 'dexpr': 'calm', 'mood': 'dread'}),
+    ],
+    # ---- 46 (12.38s, need=5): Court of Owls debuted after 2009, shaped only later fan art
+    [
+        ('archive', {'fr': 'wide', 'cm': 'push', 'mode': 'portrait', 'angle': 'front', 'hero': True, 'expr': 'determined', 'mood': 'unease'}),
+        ('archive', {'fr': 'bust', 'cm': 'arc', 'mode': 'portrait', 'angle': 'screen', 'tag': 'NOT COURT OF OWLS', 'mood': 'unease'}),
+        ('archive', {'fr': 'waist', 'cm': 'pull', 'mode': 'forum', 'angle': 'over', 'hero': False, 'tag': 'AFTER 2009', 'mood': 'unease'}),
+        ('bedroom', {'fr': 'waist', 'cm': 'push', 'view': 'mantel', 'hero': False, 'lamp': 0.5, 'tar': True, 'mood': 'dread'}),
+        ('archive', {'fr': 'detail', 'cm': 'orbit', 'mode': 'folklore', 'angle': 'over', 'hero': False, 'mood': 'unease'}),
+    ],
+    # ---- 47 (12.58s, need=5): sloping shoulders & hollow sockets trace to Jack Skellington & grey aliens
+    [
+        ('woods', {'fr': 'wide', 'cm': 'crane', 'view': 'house', 'hero': False, 'lurk': True, 'cpose': 'stand', 'porch': 0.5, 'mood': 'dread'}),
+        ('archive', {'fr': 'bust', 'cm': 'orbit', 'mode': 'portrait', 'angle': 'front', 'hero': False, 'tag': 'SHAPING THE MASK', 'mood': 'dread'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'tilt', 'view': 'room', 'hero': False, 'lurk': True, 'cpose': 'loom', 'lamp': 0, 'mood': 'dread'}),
+        ('woods', {'fr': 'waist', 'cm': 'pull', 'view': 'run', 'hero': False, 'lurk': True, 'cpose': 'stalk', 'porch': 0.1, 'mood': 'dread'}),
+        ('archive', {'fr': 'waist', 'cm': 'drop', 'mode': 'portrait', 'angle': 'screen', 'hero': True, 'expr': 'calm', 'mood': 'dread'}),
+    ],
+    # ---- 48 (18.90s, need=7): Ch7 credit line (Azelf5000 & Pirate-Cashoo/nickteezy408)
+    [
+        ('archive', {'fr': 'wide', 'cm': 'orbit', 'mode': 'portrait', 'angle': 'front', 'tag': 'STORY CREDIT', 'mood': 'unease'}),
+        ('bedroom', {'fr': 'wide', 'cm': 'pull', 'view': 'bed', 'pose': 'idle', 'expr': 'calm', 'lamp': 0.7, 'winOpen': False, 'mood': 'unease'}),
+        ('kitchen', {'fr': 'wide', 'cm': 'arc', 'view': 'table', 'pose': 'idle', 'expr': 'sad', 'spill': False, 'epose': 'idle', 'eexpr': 'sad', 'mood': 'unease'}),
+        ('hospital', {'fr': 'wide', 'cm': 'push', 'view': 'exam', 'pose': 'idle', 'expr': 'sad', 'doc': False, 'mood': 'unease'}),
+        ('hallway', {'fr': 'waist', 'cm': 'dolly', 'angle': 'corridor', 'blood': False, 'mom': True, 'pose': 'idle', 'expr': 'sad', 'mood': 'unease'}),
+        ('woods', {'fr': 'wide', 'cm': 'crane', 'view': 'house', 'hero': False, 'lurk': False, 'porch': 0.8, 'mood': 'unease'}),
+        ('bedroom', {'fr': 'bust', 'cm': 'push', 'view': 'window', 'hero': False, 'winOpen': True, 'lamp': 0.15, 'mood': 'dread'}),
+    ],
+    # ---- 49 (end screen 20s): Would you open your eyes, or run?
+    [
+        ('end', {'mood': 'dread'}),
+    ],
 ]

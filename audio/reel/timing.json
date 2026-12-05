@@ -1,446 +1,149 @@
 {
- "duration": 170.36404166666668,
+ "duration": 165.94083333333333,
  "units": [
   {
    "i": 0,
    "beat": 0,
    "chapter": "Intro",
-   "text": "There is something on my ceiling.",
+   "text": "You wake alone in the dark to a quiet rustle beside your bed.",
    "who": "nar",
    "start": 0.0,
-   "end": 2.114
+   "end": 4.393
   },
   {
    "i": 1,
-   "beat": 0,
+   "beat": 1,
    "chapter": null,
-   "text": "Two white button eyes, and a grin of sharp white teeth.",
+   "text": "Your eyes adjust, and you realize that blackness is not the room, but hollow empty eye sockets leaning inches above your pillow.",
    "who": "nar",
-   "start": 2.414,
-   "end": 6.715
+   "start": 4.773,
+   "end": 15.948
   },
   {
    "i": 2,
-   "beat": 0,
-   "chapter": null,
-   "text": "Every night, it asks me how much I love it.",
-   "who": "nar",
-   "start": 7.015,
-   "end": 10.331
-  },
-  {
-   "i": 3,
-   "beat": 0,
+   "beat": 2,
    "chapter": null,
    "text": "Let us go back to the beginning.",
    "who": "nar",
-   "start": 10.631,
-   "end": 12.394
+   "start": 16.328,
+   "end": 18.101
+  },
+  {
+   "i": 3,
+   "beat": 3,
+   "chapter": null,
+   "text": "A week after Mitch moved in with his brother Edwin, midnight scratching brushed his bedroom window, followed the next night by a heavy thump on the floor.",
+   "who": "nar",
+   "start": 18.481,
+   "end": 30.897
   },
   {
    "i": 4,
-   "beat": 1,
+   "beat": 4,
    "chapter": null,
-   "text": "When I was six, I was terrified of the dark.",
+   "text": "By morning, Edwin dropped his coffee cup in terror at a fresh slash across Mitch's left cheek.",
    "who": "nar",
-   "start": 12.844,
-   "end": 16.243
+   "start": 31.277,
+   "end": 39.236
   },
   {
    "i": 5,
-   "beat": 1,
+   "beat": 5,
    "chapter": null,
-   "text": "I saw shapes in the corners and faces at my window, and some nights I ran screaming into my parents' room.",
+   "text": "At the hospital, a baffled doctor pulled back Mitch's shirt, revealing neat stitches where his left kidney had quietly vanished overnight.",
    "who": "nar",
-   "start": 16.543,
-   "end": 25.717
+   "start": 39.616,
+   "end": 51.247
   },
   {
    "i": 6,
-   "beat": 2,
+   "beat": 6,
    "chapter": null,
-   "text": "So my mother sat down at her sewing machine, and stitched me a bedtime friend.",
+   "text": "Around midnight back in that room, Mitch woke face-to-face with a tall prowler in a black hoodie and featureless cobalt blue mask.",
    "who": "nar",
-   "start": 26.167,
-   "end": 32.159
+   "start": 51.627,
+   "end": 62.345
   },
   {
    "i": 7,
-   "beat": 2,
+   "beat": 7,
    "chapter": null,
-   "text": "A sock monster.",
+   "text": "Two hollow black eye holes wept dark tar onto the blankets until Mitch grabbed his camera and flashed the bedroom white.",
    "who": "nar",
-   "start": 32.459,
-   "end": 33.566
+   "start": 62.725,
+   "end": 73.496
   },
   {
    "i": 8,
-   "beat": 2,
+   "beat": 8,
    "chapter": null,
-   "text": "I named him Mister Ickbarr Bigelsteine.",
+   "text": "As the creature lunged for his chest, Mitch kicked it back, seized his wallet, and bolted blindly into the midnight woods.",
    "who": "nar",
-   "start": 33.866,
-   "end": 37.065
+   "start": 73.876,
+   "end": 83.705
   },
   {
    "i": 9,
-   "beat": 2,
+   "beat": 9,
    "chapter": null,
-   "text": "Ick, for short.",
+   "text": "Tripping hard over a buried rock, he woke once more in a hospital bed to devastating news that his brother Edwin had been killed back home.",
    "who": "nar",
-   "start": 37.365,
-   "end": 38.442
+   "start": 84.085,
+   "end": 96.304
   },
   {
    "i": 10,
-   "beat": 3,
+   "beat": 10,
    "chapter": null,
-   "text": "He had big white button eyes, floppy cat ears, arms and legs of black and white striped socks, a face that was half green, and a zigzag mouth of sharp cloth teeth.",
+   "text": "Returning quietly with his parents to fetch his camera, Mitch froze beside dark stains in the hall and found his half-eaten kidney smeared in black tar.",
    "who": "nar",
-   "start": 38.892,
-   "end": 53.676
+   "start": 96.684,
+   "end": 109.512
   },
   {
    "i": 11,
-   "beat": 3,
+   "beat": 11,
    "chapter": null,
-   "text": "I loved him at once.",
+   "text": "Eyeless Jack began not with fiction, but with a blank-masked photograph created on DeviantArt in November two thousand nine by Pirate-Cashoo and nickteezy408.",
    "who": "nar",
-   "start": 53.976,
-   "end": 55.378
+   "start": 109.892,
+   "end": 125.533
   },
   {
    "i": 12,
-   "beat": 4,
+   "beat": 12,
    "chapter": null,
-   "text": "Every bedtime, Ick told me where the monsters were hiding, and I put him there.",
+   "text": "Posted to 4chan in two thousand ten, it gained its organ-hunting legend from writer Azelf5000 in February two thousand twelve.",
    "who": "nar",
-   "start": 55.828,
-   "end": 62.068
+   "start": 125.913,
+   "end": 138.885
   },
   {
    "i": 13,
-   "beat": 4,
+   "beat": 13,
    "chapter": null,
-   "text": "In front of the closet.",
+   "text": "That nightmare blends hooded El Cucoy bogeymen, organ-theft urban legends, Silence of the Lambs, and X-Files monster lore into modern internet horror.",
    "who": "nar",
-   "start": 62.368,
-   "end": 63.818
+   "start": 139.265,
+   "end": 153.126
   },
   {
    "i": 14,
-   "beat": 4,
+   "beat": 14,
    "chapter": null,
-   "text": "Against the window.",
+   "text": "Inspired by the Eyeless Jack legend and Azelf5000's creepypasta as published online.",
    "who": "nar",
-   "start": 64.118,
-   "end": 65.293
+   "start": 153.506,
+   "end": 161.969
   },
   {
    "i": 15,
-   "beat": 4,
+   "beat": 15,
    "chapter": null,
-   "text": "Under the bed.",
+   "text": "Would you open your eyes, or run?",
    "who": "nar",
-   "start": 65.593,
-   "end": 66.486
-  },
-  {
-   "i": 16,
-   "beat": 5,
-   "chapter": null,
-   "text": "In my dreams, Ick could talk.",
-   "who": "nar",
-   "start": 66.936,
-   "end": 69.166
-  },
-  {
-   "i": 17,
-   "beat": 5,
-   "chapter": null,
-   "text": "How much do you love me, he would ask.",
-   "who": "nar",
-   "start": 69.466,
-   "end": 71.932
-  },
-  {
-   "i": 18,
-   "beat": 5,
-   "chapter": null,
-   "text": "More than anything, I told him.",
-   "who": "nar",
-   "start": 72.232,
-   "end": 74.374
-  },
-  {
-   "i": 19,
-   "beat": 6,
-   "chapter": null,
-   "text": "After I lost my first tooth, Ick asked for it.",
-   "who": "nar",
-   "start": 74.824,
-   "end": 78.852
-  },
-  {
-   "i": 20,
-   "beat": 6,
-   "chapter": null,
-   "text": "To help me kill the bad things, he said.",
-   "who": "nar",
-   "start": 79.152,
-   "end": 82.096
-  },
-  {
-   "i": 21,
-   "beat": 6,
-   "chapter": null,
-   "text": "So every tooth I lost went to Ick.",
-   "who": "nar",
-   "start": 82.396,
-   "end": 85.009
-  },
-  {
-   "i": 22,
-   "beat": 7,
-   "chapter": null,
-   "text": "Then I ran out of baby teeth.",
-   "who": "nar",
-   "start": 85.459,
-   "end": 87.675
-  },
-  {
-   "i": 23,
-   "beat": 7,
-   "chapter": null,
-   "text": "Ick sat on my shelf, gathering dust.",
-   "who": "nar",
-   "start": 87.975,
-   "end": 90.866
-  },
-  {
-   "i": 24,
-   "beat": 7,
-   "chapter": null,
-   "text": "And the nightmares came back, worse than ever.",
-   "who": "nar",
-   "start": 91.166,
-   "end": 94.321
-  },
-  {
-   "i": 25,
-   "beat": 8,
-   "chapter": null,
-   "text": "One night, I came home and found Ick standing on my bed in the moonlight.",
-   "who": "nar",
-   "start": 94.771,
-   "end": 100.783
-  },
-  {
-   "i": 26,
-   "beat": 8,
-   "chapter": null,
-   "text": "The lights would not turn on.",
-   "who": "nar",
-   "start": 101.083,
-   "end": 102.953
-  },
-  {
-   "i": 27,
-   "beat": 8,
-   "chapter": null,
-   "text": "The door slammed shut behind me.",
-   "who": "nar",
-   "start": 103.253,
-   "end": 105.595
-  },
-  {
-   "i": 28,
-   "beat": 9,
-   "chapter": null,
-   "text": "You stopped feeding me, he said.",
-   "who": "nar",
-   "start": 106.045,
-   "end": 107.998
-  },
-  {
-   "i": 29,
-   "beat": 9,
-   "chapter": null,
-   "text": "So why should I protect you?",
-   "who": "nar",
-   "start": 108.298,
-   "end": 109.966
-  },
-  {
-   "i": 30,
-   "beat": 9,
-   "chapter": null,
-   "text": "I blinked, and I was in a rotten forest under green lightning.",
-   "who": "nar",
-   "start": 110.266,
-   "end": 114.91
-  },
-  {
-   "i": 31,
-   "beat": 9,
-   "chapter": null,
-   "text": "Something huge was right behind me, breathing on my neck.",
-   "who": "nar",
-   "start": 115.21,
-   "end": 119.999
-  },
-  {
-   "i": 32,
-   "beat": 10,
-   "chapter": null,
-   "text": "Bring me what I need, Ick said.",
-   "who": "nar",
-   "start": 120.449,
-   "end": 122.465
-  },
-  {
-   "i": 33,
-   "beat": 10,
-   "chapter": null,
-   "text": "So I did.",
-   "who": "nar",
-   "start": 122.765,
-   "end": 123.604
-  },
-  {
-   "i": 34,
-   "beat": 10,
-   "chapter": null,
-   "text": "My brother's baby teeth.",
-   "who": "nar",
-   "start": 123.904,
-   "end": 125.538
-  },
-  {
-   "i": 35,
-   "beat": 10,
-   "chapter": null,
-   "text": "My sister's teeth, from under her pillow.",
-   "who": "nar",
-   "start": 125.838,
-   "end": 128.557
-  },
-  {
-   "i": 36,
-   "beat": 10,
-   "chapter": null,
-   "text": "Anything to make the visions stop.",
-   "who": "nar",
-   "start": 128.857,
-   "end": 131.017
-  },
-  {
-   "i": 37,
-   "beat": 11,
-   "chapter": null,
-   "text": "Ick began to change.",
-   "who": "nar",
-   "start": 131.467,
-   "end": 133.002
-  },
-  {
-   "i": 38,
-   "beat": 11,
-   "chapter": null,
-   "text": "He moved my things, and hung curtains over my window.",
-   "who": "nar",
-   "start": 133.302,
-   "end": 137.38
-  },
-  {
-   "i": 39,
-   "beat": 11,
-   "chapter": null,
-   "text": "His teeth began to glisten.",
-   "who": "nar",
-   "start": 137.68,
-   "end": 139.569
-  },
-  {
-   "i": 40,
-   "beat": 12,
-   "chapter": null,
-   "text": "I am twenty two now, with a set of dentures.",
-   "who": "nar",
-   "start": 140.019,
-   "end": 143.594
-  },
-  {
-   "i": 41,
-   "beat": 12,
-   "chapter": null,
-   "text": "Tonight, Ick had not eaten for a month.",
-   "who": "nar",
-   "start": 143.894,
-   "end": 146.477
-  },
-  {
-   "i": 42,
-   "beat": 12,
-   "chapter": null,
-   "text": "In a parking garage, I found a man with yellow teeth.",
-   "who": "nar",
-   "start": 146.777,
-   "end": 150.992
-  },
-  {
-   "i": 43,
-   "beat": 12,
-   "chapter": null,
-   "text": "I had brought a hammer.",
-   "who": "nar",
-   "start": 151.292,
-   "end": 152.373
-  },
-  {
-   "i": 44,
-   "beat": 13,
-   "chapter": null,
-   "text": "When I got home, Ick was waiting on the ceiling.",
-   "who": "nar",
-   "start": 152.823,
-   "end": 156.517
-  },
-  {
-   "i": 45,
-   "beat": 13,
-   "chapter": null,
-   "text": "How much do you love me, he asked.",
-   "who": "nar",
-   "start": 156.817,
-   "end": 158.992
-  },
-  {
-   "i": 46,
-   "beat": 13,
-   "chapter": null,
-   "text": "More than anything in the world, I said.",
-   "who": "nar",
-   "start": 159.292,
-   "end": 161.821
-  },
-  {
-   "i": 47,
-   "beat": 14,
-   "chapter": null,
-   "text": "Inspired by Ickbarr Bigelsteine, by Stephan D. Harris.",
-   "who": "nar",
-   "start": 162.271,
-   "end": 167.232
-  },
-  {
-   "i": 48,
-   "beat": 14,
-   "chapter": null,
-   "text": "Would you have kept feeding Ick?",
-   "who": "nar",
-   "start": 167.532,
-   "end": 169.164
+   "start": 162.349,
+   "end": 164.741
   }
  ]
 }

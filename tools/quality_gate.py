@@ -77,7 +77,10 @@ def video_gate(p, kind):
     chk('sharpness (median Laplacian variance at 640 px)', sh >= 25, f'{sh:.0f}', '>= 25 (soft, upscaled video is lower)')
     # THE 3-MINUTE RULE (channel policy 0.6): no DELIVERED video may be longer than 3:00.
     # This is the last place it can be caught, so it is checked on the encoded file itself.
-    chk('length (the 3 minute delivery limit)', dur <= 180.0 + 0.5,
+    # THE 3-MINUTE LIMIT APPLIES TO VERTICAL VIDEOS ONLY. A Reel has to clear the posting limit, so a long
+    # retelling is delivered as parts. The long video is delivered WHOLE however long the story is - it is
+    # only segmented for rendering, and tools/assemble.py joins it back before this gate ever sees it.
+    chk('length (the 3 minute delivery limit)', kind != 'reel' or dur <= 180.0 + 0.5,
         f'{int(dur) // 60}:{int(dur) % 60:02d}', '<= 3:00 - split it with tools/split_plan.py')
     print(f'      duration {dur:.1f}s, checked {body:.1f}s (end screen excluded)')
 

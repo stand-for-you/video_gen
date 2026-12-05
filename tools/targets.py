@@ -4,11 +4,24 @@ The old engine knew exactly two videos: `long` and `reel`. This version keeps bo
 adds the PART videos that tools/split_plan.py works out from the narration length, so the number
 of videos is decided by the story, never hardcoded.
 
+TWO DIFFERENT QUESTIONS, and they no longer have the same answer:
+    render_videos()       what the CLOUD RENDERS  - always segments, for speed
+    deliverable_videos()  what the VIEWER GETS    - one long video, and the Reel in parts
+
+THE LONG VIDEO IS DELIVERED WHOLE. However long the story is, the audience gets ONE file. It is still
+RENDERED in segments, because that is the only way to keep each GitHub job under the runner's 180-minute
+timeout - a 10-minute video rendered as 20 jobs would be about 3 hours of work per job and every job
+would be killed. The segments are joined back into one file by tools/assemble.py before delivery, so
+the split is an internal detail of the renderer and never reaches the viewer.
+
+THE REEL IS DELIVERED IN PARTS. A vertical video must stay under 3 minutes to post, so a Reel that
+retells the whole story is delivered as Part 1, Part 2, ... each under the limit.
+
 Names used everywhere (tools, ci/plan.py, the workflow):
-    long                 the full-length master (1920x1080). Always rendered; it is what the parts are cut from.
-    long_p1 .. long_pN    the part videos (1920x1080), N = ceil(total / 180 s). Only when the master is over 3 minutes.
-    reel                 the vertical video (1080x1920), one speaker.
-    reel_p1 .. reel_pN    part videos for a vertical cut longer than 3 minutes (rare: a Reel is normally 2:40-2:55).
+    long                 the delivered long video (1920x1080) - ONE file, always.
+    long_p1 .. long_pN    its RENDER SEGMENTS. Internal: joined back together, never delivered on their own.
+    reel                 the vertical video (1080x1920), one speaker, when the whole retelling fits in one.
+    reel_p1 .. reel_pN    the delivered Reel parts when it does not.
 
 Every one of those is a VIDEO, and ci/plan.py gives every video EXACTLY 20 GitHub Actions jobs.
 
@@ -77,9 +90,14 @@ def has_shots(base: str) -> bool:
     return os.path.exists('src/shots_%s.json' % base)
 
 
-def deliverable_videos(arg: str = 'all') -> list[str]:
-    """What gets DELIVERED. When a master is split, the parts are the deliverable and the
-    master is only an intermediate - so it is not listed twice."""
+# Bases whose segments are joined back into ONE delivered file. The long video is delivered whole;
+# the Reel is not, because a vertical post has a hard length limit.
+MERGED = ('long',)
+
+
+def render_videos(arg: str = 'all') -> list[str]:
+    """What the cloud actually RENDERS: the segments. Each is a frame range of its master composition,
+    which is what keeps every GitHub job comfortably under the runner timeout."""
     out = []
     for b in BASES:
         if arg not in ('all', b) and base_of(arg) != b:
@@ -91,10 +109,31 @@ def deliverable_videos(arg: str = 'all') -> list[str]:
     return out
 
 
-def render_videos(arg: str = 'all') -> list[str]:
-    """What the cloud actually RENDERS. A split master is rendered as its parts (each part is a
-    frame range), so the master itself is never rendered twice."""
-    return deliverable_videos(arg)
+def deliverable_videos(arg: str = 'all') -> list[str]:
+    """What the VIEWER GETS. The long video is ONE file however many segments it was rendered in;
+    the Reel is delivered as its parts."""
+    out = []
+    for b in BASES:
+        if arg not in ('all', b) and base_of(arg) != b:
+            continue
+        if not has_shots(b):
+            continue
+        if b in MERGED:
+            out.append(b)                       # one file, segments joined by tools/assemble.py
+        else:
+            pn = part_names(b)
+            out.extend(pn if pn else [b])
+    return out
+
+
+def segments_of(video: str) -> list[str]:
+    """The render segments that make up one DELIVERED video, in play order.
+    'long' -> ['long_p1', 'long_p2', ...] when it was segmented, else ['long'].
+    A Reel part is delivered as itself, so it is its own only segment."""
+    if part_num(video) is not None:
+        return [video]
+    pn = part_names(base_of(video))
+    return pn if pn else [video]
 
 
 def resolve(arg: str = 'all') -> list[str]:
@@ -108,7 +147,8 @@ def resolve(arg: str = 'all') -> list[str]:
 
 
 def label(name: str) -> str:
-    """Human label used in file names: '' for a master, '_Part2_of_3' for a part."""
+    """Label used in file names: '' for a whole delivered video, '_Part2_of_3' for a delivered Reel part.
+    A long video never carries one, because its segments are joined before delivery."""
     n = part_num(name)
     if n is None:
         return ''

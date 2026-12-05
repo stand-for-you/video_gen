@@ -1,219 +1,223 @@
 import React from 'react';
 import { Set3, SetP } from './Stage3';
 import { CamSpec } from './k3/Cam';
-import { V3, sway, ss } from './k3/core';
-import { Night, Mist, Halo } from './k3/World';
-import { Person, Expr } from './k3/Person';
-import { flashK } from './k3/Intro';
-import { withTags } from './TagOv';
-import ST from './story.json';
+import { V3, M, G, sway } from './k3/core';
+import { Night } from './k3/World';
+import { Person, headTop } from './k3/Person';
+import { Creature, cAnchors } from './k3/Creature';
+import { MonsterIntro, introCam, IntroBeat, flashK } from './k3/Intro';
 import {
-  KIT, Ick, IckLight, Shade, KidRoom, ParentsRoom, SewCorner, DreamLand, Street, OtherPlace, Closet, SisterRoom, StudyDesk, Apartment, Garage,
-  PatchQuilt, ToothEnvelope, ToothTin, Bicycle, DogShadow, Hammer, Keys,
-  GIRL6, GIRL11, GIRL11_PJ, WOMAN, WOMAN_HOME, MOM, MOM_ROBE, DAD, SISTER, MAN, IckState, IckPose,
-} from './IckKit';
-// ===== STORY SLOT: REEL sets (1080x1920), drawn AGAIN for the vertical frame (policy 4): no import from SetsL.tsx.
-// Each vertical set has its own tall camera (camR): subject centred, depth running UP the frame, faces kept between
-// y 180 and 1420 so the burned-in captions (around y 1450) never cover them. Names start with "r" (the gallery reads them as Reel sets).
-const FR: Record<string, number> = { wide: 1, waist: 0.68, bust: 0.5, close: 0.38, detail: 0.3 };
-type Ang = [V3, V3, Partial<CamSpec>?];
-const P = (v: any, k: string, d: any) => (v && v[k] !== undefined ? v[k] : d);
-const C = (p: V3, l: V3, v: any, o: Partial<CamSpec> = {}): CamSpec => { const k = FR[v?.fr as string] ?? 1; return { p: [l[0] + (p[0] - l[0]) * k, l[1] + (p[1] - l[1]) * k, l[2] + (p[2] - l[2]) * k], l, fov: 58, move: 'push', amt: 0.26, dir: v?.dir ?? 1, breath: 1, ...o, ...(v?.cm ? { move: v.cm } : {}) }; };
-const mk = (S: Set3, angs: Ang[] | ((v: any) => Ang[])): Set3 => { const f = (v: any) => { const A = typeof angs === 'function' ? angs(v) : angs; const g = A[(v?.a ?? 0) % A.length]; return C(g[0], g[1], v, g[2] || {}); }; S.cam = f; S.camR = f; return S; };
-const NightIn = ({ t, amb = 0.62 }: { t: number; amb?: number }) => <Night t={t} indoor density={0.028} amb={amb} moonI={0.9} rim={0.5} fill={0.42} disc={null} stars={false} sky={KIT.night} fog={KIT.fog} />;
-const DayIn = ({ t }: { t: number }) => <Night t={t} indoor density={0.012} amb={0.8} ambC="#b8a890" moonI={1.15} moonC="#ffe8c8" hemi={1.0} rim={0.4} fill={0.6} disc={null} stars={false} sky="#d8cbb0" fog="#cfc2a6" />;
-const GarageAir = ({ t }: { t: number }) => <Night t={t} indoor density={0.045} amb={0.6} ambC="#6a8078" moonI={0.4} rim={0.5} fill={0.4} disc={null} stars={false} sky="#101418" fog="#1c2624" />;
-const IckAt: React.FC<{ t: number; v: any; at: V3; rot?: number; st?: IckState; pose?: IckPose; tilt?: V3; light?: number; scale?: number }> = ({ t, v, at, rot = 0, st, pose, tilt, light = 1, scale }) => {
-  const S: IckState = P(v, 'ist', st || 'doll'); const k = scale ?? (S === 'dream' || S === 'fed' ? 2.4 : 1);
-  return <><Ick at={at} rot={rot} t={t + (v?.off ?? 0)} state={S} pose={P(v, 'ipose', pose || 'sit')} tilt={tilt} scale={scale} look={[P(v, 'iy', 0), P(v, 'ix', 0)]} />{light > 0 && <IckLight at={at} h={0.46 * k} k={light} />}</>;
-};
-const Room6: React.FC<{ t: number; v: any }> = ({ t, v }) => { const m = P(v, 'm', 'night'); return (<>{m === 'dawn' || m === 'day' || m === 'dust' ? <DayIn t={t} /> : <NightIn t={t} amb={m === 'dark' ? 0.45 : 0.62} />}<KidRoom t={t} mode={m} closet={P(v, 'closet', 0)} door={P(v, 'door', 0)} switchUp={P(v, 'sw', 0) > 0} /></>); };
-const InBed: React.FC<{ t: number; v: any; sit?: boolean; expr?: Expr; s?: typeof GIRL6; scale?: number }> = ({ t, v, sit, expr, s = GIRL6, scale = 1 }) => sit
-  ? <><Person s={s} scale={scale} at={[-2.1, scale > 1 ? 0.27 : 0.31, -0.55]} rot={Math.PI / 2} t={t} pose="sit" expr={expr || P(v, 'expr', 'fear')} seed={3} tremble={P(v, 'tremble', 0)} rig={{ shLf: 0.9, elL: 1.4, shRf: 0.9, elR: 1.4 }} /><PatchQuilt at={[-1.55, 0, -0.55]} rot={Math.PI / 2} t={t} w={1.15} lump={0.7} fold={0} lz={0.35} ll={0.55} /></>
-  : <><Person s={s} scale={scale} at={[-1.85, 0, -0.55]} rot={Math.PI / 2} t={t} pose="sleep" expr={expr || P(v, 'expr', 'sleepy')} seed={3} /><PatchQuilt at={[-1.55, 0, -0.55]} rot={Math.PI / 2} t={t} w={1.15} lump={1} fold={0.15} lz={0.05} ll={0.66} /></>;
-const CEIL: V3 = [-2.75, 2.6, -2.55];
-// ---- the ceiling (teaser + the end)
-export const rceil = mk(({ t, v }: SetP) => (<>
-  <NightIn t={t} amb={0.55} />
-  <Apartment t={t} lamp={P(v, 'lamp', 0.5)} dark />
-  <IckAt t={t} v={v} at={CEIL} rot={0.75} st="fed" pose="cling" tilt={[0.25, 0, Math.PI]} light={2.6} />
-  <Halo at={[CEIL[0] + 0.3, 2.05, CEIL[2] + 0.3]} r={0.9} c="#b8c6ff" o={0.1} t={t} />
-  {P(v, 'woman', 1) > 0 && <Person s={P(v, 'coat', 1) ? WOMAN : WOMAN_HOME} at={[-0.35, 0, -0.45]} rot={2.5} t={t} pose={P(v, 'pose', 'idle')} expr={P(v, 'expr', 'calm')} look={[0, -0.45]} seed={5} />}
-</>), [[[0.2, 0.9, 1.1], [-2.0, 1.75, -2.0], { move: 'vertigo', amt: 0.3 }], [[-1.6, 1.2, -0.5], [-2.5, 2.0, -2.4], { fov: 54 }], [[-0.2, 1.7, 0.5], [-1.6, 1.3, -1.4], { fov: 56 }], [[-0.9, 1.3, 0.6], [-1.4, 1.35, -1.2], { fov: 50 }]]);
-// ---- the bedroom at six
-export const rkid = mk(({ t, v }: SetP) => (<>
-  <Room6 t={t} v={v} />
-  <InBed t={t} v={v} sit={P(v, 'sit', 1) > 0} />
-  {P(v, 'shade', 0) > 0 && <Shade at={[-0.6, 0, -1.9]} t={t} kind="tall" o={0.72} seed={4} />}
-  {P(v, 'ick', 0) > 0 && <IckAt t={t} v={v} at={[-2.36, 0.62, -1.58]} rot={0.9} />}
-</>), [[[0.2, 1.4, 1.4], [-1.7, 0.95, -0.7]], [[-1.1, 1.0, 0.4], [-2.0, 0.95, -0.6], { fov: 50 }], [[-0.6, 2.4, 0.8], [-1.8, 0.6, -0.7], { fov: 56 }]]);
-export const rwin = mk(({ t, v }: SetP) => (<>
-  <Room6 t={t} v={v} />
-  {P(v, 'face', 1) > 0 && <Shade at={[-1.3 + sway(t, 7, 0.05, 2), 1.5, -2.6]} t={t} kind="head" s={0.85} o={0.82} />}
-</>), [[[-0.9, 1.2, -0.6], [-1.3, 1.35, -2.6]], [[-1.7, 0.9, -1.2], [-1.2, 1.4, -2.6], { fov: 54 }]]);
-export const rparents = mk(({ t, v }: SetP) => (<>
-  <NightIn t={t} amb={0.55} />
-  <ParentsRoom t={t} lamp={1} />
-  <Person s={MOM_ROBE} at={[-0.9, 0.18, -1.85]} rot={0} t={t} pose="sit" expr="shock" seed={9} />
-  <Person s={DAD} at={[0.1, 0, -1.45]} rot={0} t={t} pose="sleep" expr="sleepy" seed={8} />
-  <PatchQuilt at={[-0.4, 0, -1.4]} t={t} w={2.0} lump={0.8} fold={0.1} lz={0.45} ll={0.6} />
-  <Person s={GIRL6} at={[0.7, 0, 0.1]} rot={-2.6} t={t} pose={P(v, 'pose', 'scream')} expr="scream" seed={3} />
-</>), [[[1.4, 1.4, 1.9], [-0.1, 0.9, -0.9], { shake: 0.08 }], [[-1.3, 1.3, 0.9], [0.4, 0.9, -0.5]]]);
-// ---- the sock monster is made
-export const rsew = mk(({ t, v }: SetP) => (<>
-  <NightIn t={t} amb={0.55} />
-  <SewCorner t={t} run={P(v, 'run', 1)} />
-  <Person s={MOM} at={[0.0, 0, -0.45]} rot={Math.PI} t={t} pose="sit" expr={P(v, 'mexpr', 'determined')} seed={9} rig={{ shLf: 1.15, elL: 0.9, shRf: 1.15, elR: 0.9 }} look={[0, 0.25]} />
-</>), [[[1.0, 1.5, 0.9], [0, 0.95, -1.0]], [[0.4, 1.15, -0.65], [0.05, 0.85, -1.3], { fov: 50 }], [[-0.9, 1.4, 0.4], [-0.05, 1.15, -0.5], { fov: 52 }]]);
-export const rick = mk(({ t, v }: SetP) => (<>
-  <NightIn t={t} amb={0.62} />
-  <SewCorner t={t} run={0} />
-  <IckAt t={t} v={v} at={[0, 0.78, -1.0]} rot={P(v, 'irot', 0.15)} pose={P(v, 'ipose', 'stand')} light={1.2} />
-</>), [[[0.3, 1.05, -0.1], [0.0, 1.0, -1.0], { fov: 48, move: 'vertigo', amt: 0.3 }], [[0.0, 1.12, -0.45], [0.0, 1.12, -1.0], { fov: 46 }], [[0.45, 1.0, -0.6], [0.0, 1.02, -1.0], { fov: 46 }], [[-0.4, 0.9, -0.6], [0.0, 1.0, -1.0], { fov: 46 }]]);
-withTags(rick, (v) => {
-  const tg = P(v, 'tags', 0); const y = 0.78;
-  if (tg === 1) return [{ at: [0.05, y + 0.38, -0.91], text: 'BUTTON EYES', at2: 0.3, side: -1 }, { at: [0.14, y + 0.42, -1.0], text: 'CAT EARS', at2: 0.9, side: 1 }];
-  if (tg === 2) return [{ at: [-0.11, y + 0.2, -0.98], text: 'STRIPED SOCKS', at2: 0.3, side: -1 }, { at: [0.08, y + 0.39, -0.93], text: 'GREEN SOCK', at2: 0.9, side: 1 }];
-  if (tg === 3) return [{ at: [0.0, y + 0.31, -0.91], text: 'ZIGZAG TEETH', at2: 0.3, side: 1 }];
-  if (tg === 4) return [{ at: [0.0, y + 0.47, -1.0], text: 'ICK', at2: 0.4, big: true, side: 1 }];
-  return [];
-});
-export const rhug = mk(({ t, v }: SetP) => (<>
-  <Room6 t={t} v={v} />
-  <InBed t={t} v={v} sit expr={P(v, 'expr', 'smile')} />
-  <IckAt t={t} v={v} at={[-1.75, 0.66, -0.55]} rot={-Math.PI / 2} pose="sit" light={0.6} />
-</>), [[[-1.0, 1.3, 0.6], [-1.9, 0.95, -0.55]], [[-0.7, 1.0, -0.4], [-1.9, 0.9, -0.55], { fov: 50 }]]);
-// ---- the guard
-export const rguard = mk(({ t, v }: SetP) => {
-  const spot = P(v, 'spot', 'closet');
-  return (<>
-    <Room6 t={t} v={{ ...v, closet: spot === 'closet' ? 0.9 : 0 }} />
-    {spot === 'closet' && <><IckAt t={t} v={v} at={[1.45, 0, -2.0]} rot={0.05} pose="stand" /><Shade at={[1.6, 0, -2.6]} t={t} kind="tall" s={0.9} o={0.85} seed={5} /></>}
-    {spot === 'window' && <><IckAt t={t} v={v} at={[-1.3, 0.97, -2.5]} rot={Math.PI} pose="press" /><Shade at={[-1.25, 1.5, -2.6]} t={t} kind="head" s={0.8} o={0.8} /></>}
-    {spot === 'bed' && <><Halo at={[-1.7, 0.25, -0.75]} r={0.8} c={KIT.peach} o={0.4} t={t} /><IckAt t={t} v={v} at={[-1.0, 0.0, 0.35]} rot={-2.4} pose="stand" /><Shade at={[-1.5, 0.02, -0.05]} t={t} kind="beast" s={0.6} o={0.92} /></>}
-  </>);
-}, (v) => { const s = P(v, 'spot', 'closet'); return s === 'closet' ? [[[1.85, 0.6, -0.8], [1.45, 0.7, -2.2], { move: 'vertigo', amt: 0.25 }]] : s === 'window' ? [[[-0.95, 1.3, -1.3], [-1.3, 1.3, -2.55]]] : [[[-0.4, 0.5, 1.4], [-1.25, 0.35, 0.0], { fov: 54 }]]; });
-// ---- dreams
-const DreamSky = ({ t }: { t: number }) => <Night t={t} density={0.035} amb={0.85} ambC="#9a8ad0" moonI={1.4} moonC="#e8d8ff" rim={0.7} fill={0.6} sky="#3a2a5a" fog="#5a4880" disc={null} stars />;
-export const rdream = mk(({ t, v }: SetP) => (<>
-  <DreamSky t={t} />
-  <DreamLand t={t} ghouls={P(v, 'gh', 3)} sd={P(v, 'sd', 1)} />
-  <Person s={GIRL6} at={[-0.45, 0, 0.5]} rot={P(v, 'grot', Math.PI)} t={t} pose={P(v, 'pose', 'idle')} travel={false} expr={P(v, 'expr', 'smile')} seed={3} />
-  <IckAt t={t} v={v} at={[0.45, 0, 0.3]} rot={P(v, 'irot', Math.PI)} st="dream" pose={P(v, 'pose', 'idle') === 'run' ? 'walk' : P(v, 'ipose', 'stand')} light={0.8} />
-</>), [[[0.6, 1.3, 3.6], [0, 1.1, -1.0]], [[1.2, 0.9, 1.6], [0.1, 0.95, 0.3], { fov: 54 }], [[-1.4, 0.8, -1.2], [0, 1.0, 0.5], { fov: 56 }]]);
-export const rtalk = mk(({ t, v }: SetP) => (<>
-  <DreamSky t={t} />
-  <DreamLand t={t} ghouls={0} sd={4} />
-  <mesh position={[-0.5, 0.25, 0.2]}><boxGeometry args={[0.6, 0.5, 0.6]} /><meshStandardMaterial color="#c8a040" /></mesh>
-  <Person s={GIRL6} at={[-0.5, 0.25, 0.2]} rot={1.2} t={t} pose="sit" expr={P(v, 'expr', 'smile')} seed={3} />
-  <IckAt t={t} v={v} at={[0.55, 0, 0.35]} rot={-1.4} st="dream" pose={P(v, 'ipose', 'talk')} light={0.9} />
-  {P(v, 'tooth', 0) > 0 && <mesh position={[0.0, 0.75 + 0.03 * Math.sin(t * 2), 0.35]}><boxGeometry args={[0.03, 0.04, 0.03]} /><meshStandardMaterial color="#fbf7ee" emissive="#fff4e0" emissiveIntensity={0.4} /></mesh>}
-</>), [[[0.05, 1.0, 2.9], [0.05, 0.95, 0.25]], [[-0.9, 1.05, 1.0], [0.55, 1.05, 0.3], { fov: 52 }], [[1.2, 0.95, 1.0], [-0.5, 0.8, 0.2], { fov: 52 }]]);
-export const rtooth = mk(({ t, v }: SetP) => (<>
-  <Room6 t={t} v={{ m: 'night' }} />
-  <Person s={GIRL6} at={[-2.0, 0, -1.15]} rot={-2.2} t={t} pose="reach" expr="smile" seed={3} />
-  <IckAt t={t} v={v} at={[-2.36, 0.62, -1.58]} rot={0.9} pose="sit" light={1} />
-  <ToothEnvelope at={[-2.2, 0.62, -1.42]} s={1.2} />
-  {P(v, 'many', 0) > 0 && [0, 1, 2, 3].map((i) => <ToothEnvelope key={i} at={[-2.55 + i * 0.04, 0.6 + i * 0.006, -1.95 + i * 0.05]} rot={[-Math.PI / 2, 0, i * 0.7]} s={1.1} />)}
-</>), [[[-1.1, 1.25, -2.6], [-2.3, 0.85, -1.6]], [[-1.9, 0.95, -1.0], [-2.4, 0.78, -1.85], { fov: 48 }]]);
-// ---- dust and nightmares
-export const rshelf = mk(({ t, v }: SetP) => (<>
-  <Room6 t={t} v={{ m: P(v, 'm', 'dust') }} />
-  <IckAt t={t} v={v} at={[2.5, 1.07, 0.15]} rot={-Math.PI / 2} pose="limp" light={P(v, 'm', 'dust') === 'dust' ? 0 : 0.8} />
-</>), [[[1.7, 1.25, 0.3], [2.5, 1.22, 0.15], { fov: 50 }], [[1.0, 1.0, 0.9], [2.4, 1.2, 0.0], { fov: 54 }]]);
-export const rnight = mk(({ t, v }: SetP) => (<>
-  <Room6 t={t} v={{ m: 'dark' }} />
-  <InBed t={t * 1.6} v={v} s={GIRL11_PJ} scale={1.2} expr="pain" />
-  <Shade at={[-0.5, 0, -1.4]} t={t} kind="tall" s={1.25} o={0.7} seed={9} />
-</>), [[[0.4, 1.9, 1.2], [-1.6, 0.7, -0.7], { shake: 0.1 }], [[0.6, 1.0, 0.6], [-0.7, 1.2, -1.3]]]);
-export const rbike = mk(({ t, v }: SetP) => {
-  const z = -6 + 2.2 * t; const ph = Math.sin(t * 7);
-  return (<>
-    <Night t={t} density={0.03} amb={0.7} moonI={1.6} rim={0.6} fill={0.5} sky={KIT.sky} fog={KIT.fog} disc={[-30, 26, -90]} />
-    <Street t={t} />
-    <Bicycle at={[0.9, 0, z]} rot={0} t={t} speed={1.4} />
-    <Person s={GIRL11} scale={1.2} at={[0.9, 0.42, z - 0.12]} rot={0} t={t} pose="sit" expr="fear" seed={3} look={[P(v, 'back', 0) ? 1.4 : 0, 0]} rig={{ hpLf: 1.1 + 0.45 * ph, hpRf: 1.1 - 0.45 * ph, knL: 1.2 - 0.4 * ph, knR: 1.2 + 0.4 * ph, shLf: 1.1, shRf: 1.1, elL: 0.3, elR: 0.3, spX: 0.35 }} />
-    {[0, 1, 2].map((i) => <DogShadow key={i} at={[0.2 + i * 0.7, 0, z - 3.0 - i * 1.3 + sway(t, 1.3, 0.3, i)]} t={t} s={1.0 + i * 0.15} seed={i} />)}
-  </>);
-}, [[[1.6, 1.4, -0.2], [0.9, 1.0, -6], { move: 'follow', l2: [0.9, 1.0, 0.6], p2: [1.6, 1.4, 6.4] }], [[-0.6, 0.5, -3.2], [0.9, 0.8, -5.6], { fov: 56, move: 'follow', l2: [0.9, 0.8, 1.0], p2: [-0.6, 0.5, 3.4] }]]);
-// ---- he was standing
-export const rmoon = mk(({ t, v }: SetP) => (<>
-  <Room6 t={t} v={{ m: 'moon', door: P(v, 'door', 0.9) }} />
-  <PatchQuilt at={[-1.55, 0, -0.55]} rot={Math.PI / 2} t={t} w={1.15} lump={0} fold={0.3} />
-  <IckAt t={t} v={v} at={[-1.4, 0.6, -0.55]} rot={Math.PI / 2 - 0.25} st={P(v, 'ist', 'alive')} pose={P(v, 'ipose', 'stand')} light={1.3} />
-  {P(v, 'girl', 1) > 0 && <Person s={GIRL11} scale={1.2} at={[1.5, 0, 1.0]} rot={-2.05} t={t} pose={P(v, 'pose', 'idle')} expr={P(v, 'expr', 'fear')} seed={3} tremble={P(v, 'tremble', 0)} />}
-</>), [[[0.9, 1.3, 1.6], [-1.2, 0.95, -0.6], { move: 'vertigo', amt: 0.32 }], [[-0.65, 0.85, 0.2], [-1.4, 0.95, -0.55], { fov: 50, move: 'vertigo', amt: 0.3 }], [[0.2, 1.3, 2.2], [1.5, 1.2, 1.0], { fov: 54 }]]);
-export const rslam = mk(({ t, v }: SetP) => {
-  const k = ss((t - 0.4) / 0.35); const sw = P(v, 'sw', 0) > 0;
-  return (<>
-    <Room6 t={t} v={{ m: sw ? 'moon' : 'dark', door: sw ? 0.9 : 0.9 * (1 - k), sw: sw ? (Math.sin(t * 2.2) > 0 ? 1 : 0) : 0 }} />
-    <Person s={GIRL11} scale={1.2} at={[2.15, 0, 1.4]} rot={sw ? -1.2 : -1.9} t={t} pose={sw ? 'reach' : k > 0.5 ? 'cower' : 'recoil'} expr={sw ? 'fear' : 'scream'} seed={3} />
-  </>);
-}, [[[1.0, 1.2, 0.2], [2.4, 1.05, 1.5], { shake: 0.3 }], [[1.7, 1.35, 0.4], [2.7, 1.15, 1.35], { fov: 48 }]]);
-withTags(rslam, (v) => (P(v, 'sw', 0) && P(v, 'a', 0) === 1 ? [{ at: [2.73, 1.15, 1.35], text: 'LIGHT SWITCH', at2: 0.4, side: -1 }] : []));
-// ---- the other place
-const Sick = ({ t, flash = 0 }: { t: number; flash?: number }) => <Night t={t} density={0.06} amb={0.62 + 0.4 * flash} ambC="#7a8a5a" moonI={0.8} moonC="#c8f070" rim={0.6} fill={0.45} sky="#1a1428" fog="#3a4a1c" disc={null} stars={false} />;
-export const rforest = mk(({ t, v }: SetP) => {
-  const fl = P(v, 'flash', 0) ? flashK(t, 0.6, 1.4) : 0;
-  return (<>
-    <Sick t={t} flash={fl} />
-    <OtherPlace t={t} flash={fl} sd={P(v, 'sd', 3)} />
-    <Person s={GIRL11_PJ} scale={1.2} at={[0, 0, 0.6]} rot={Math.PI} t={t} pose={P(v, 'pose', 'idle')} expr={P(v, 'expr', 'fear')} seed={3} tremble={0.5} />
-    {P(v, 'giant', 0) > 0 && <Shade at={[0.2, 0, 3.0 - 0.5 * ss(t / 4)]} rot={Math.PI} t={t} kind="giant" s={0.9} o={0.9} />}
-    {P(v, 'breath', 0) > 0 && <Mist t={t} n={3} area={[-0.4, 0.4, 0.9, 1.3]} y={1.2} o={0.25} c="#c8d0a0" size={1.2} speed={0.8} />}
-  </>);
-}, [[[0.6, 1.4, 3.6], [0, 1.4, -0.6]], [[0.2, 1.3, -0.9], [0, 1.25, 0.6], { fov: 52 }], [[0.4, 1.2, -2.6], [0, 2.0, 2.6], { fov: 60 }]]);
-// ---- feeding Ick
-export const rfeed = mk(({ t, v }: SetP) => {
-  const w = P(v, 'where', 'closet');
-  if (w === 'closet') return (<><DayIn t={t} /><Closet t={t} /><Person s={GIRL11} scale={1.2} at={[0.3, 0, 0.3]} rot={Math.PI} t={t} pose="reach" expr="determined" seed={3} /><group position={[0.9, 2.2, -0.95]}>{[0, 1, 2].map((i) => <ToothEnvelope key={i} at={[-0.1 + i * 0.08, 0.11 + i * 0.01, 0.05]} rot={[-1.2, 0, 0.2 * i]} s={0.9} />)}</group></>);
-  if (w === 'sister') return (<><NightIn t={t} amb={0.58} /><SisterRoom t={t} /><Person s={SISTER} scale={0.92} at={[-1.1, 0, -1.35]} rot={0} t={t} pose="sleep" expr="sleepy" seed={12} /><PatchQuilt at={[-1.1, 0, -0.9]} t={t} w={0.95} lump={0.6} fold={0} lz={0.2} ll={0.5} /><Person s={GIRL11_PJ} scale={1.2} at={[-0.2, 0, -0.9]} rot={-1.6} t={t} pose="reach" expr="determined" seed={3} /><ToothEnvelope at={[-1.0, 0.68, -1.75]} s={1.4} /></>);
-  return (<><Room6 t={t} v={{ m: 'night' }} /><PatchQuilt at={[-1.55, 0, -0.55]} rot={Math.PI / 2} t={t} w={1.15} lump={0} fold={0.3} /><IckAt t={t} v={v} at={[-1.6, 0.61, -0.65]} rot={Math.PI / 2 + 0.3} pose="sit" light={1} /><ToothTin at={[-1.25, 0.61, -0.45]} t={t} fill={0.15} /><Person s={GIRL11_PJ} scale={1.2} at={[-0.6, 0, -0.1]} rot={-1.6} t={t} pose="kneel" expr="determined" seed={3} /></>);
-}, (v) => { const w = P(v, 'where', 'closet'); return w === 'closet' ? [[[0.9, 1.5, 2.2], [0.45, 1.45, -0.6]], [[0.7, 1.9, 0.2], [0.9, 2.2, -0.95], { fov: 48 }]] : w === 'sister' ? [[[0.6, 1.3, 0.3], [-1.0, 0.75, -1.5]], [[-0.4, 1.0, -0.7], [-1.0, 0.72, -1.7], { fov: 46 }]] : [[[-0.2, 1.3, 0.9], [-1.3, 0.8, -0.6]], [[-0.95, 0.95, -0.2], [-1.5, 0.78, -0.6], { fov: 48, move: 'vertigo', amt: 0.25 }]]; });
-export const rnest = mk(({ t, v }: SetP) => (<>
-  <Room6 t={t} v={{ m: 'nest' }} />
-  <IckAt t={t} v={v} at={[-1.6, 0.61, -0.4]} rot={1.2} st="alive" pose="sit" light={1.2} />
-  {P(v, 'girl', 0) > 0 && <Person s={GIRL11} scale={1.2} at={[-0.75, 0, -0.1]} rot={-1.9} t={t} pose="reach" expr="fear" seed={3} />}
-</>), [[[0.4, 1.4, 1.0], [-1.4, 1.0, -1.2], { fov: 56 }], [[-0.95, 1.05, 0.35], [-1.5, 0.85, -0.4], { fov: 46 }], [[-0.8, 1.2, -1.2], [-1.3, 1.45, -2.6], { fov: 52, move: 'tilt', amt: 0.4 }]]);
-export const rtin = mk(({ t, v }: SetP) => (<>
-  <NightIn t={t} amb={0.6} />
-  <StudyDesk t={t} dorm={P(v, 'dorm', 0) > 0} fill={P(v, 'fill', 0.5)} />
-  {P(v, 'who2', 'none') === 'woman' && <Person s={WOMAN_HOME} at={[0, 0, -0.65]} rot={Math.PI} t={t} pose="sit" expr="sad" seed={5} look={[0.6, 0.1]} />}
-</>), [[[0.25, 1.2, -0.75], [0.25, 0.85, -1.4], { fov: 48 }], [[1.2, 1.5, 0.9], [-0.1, 0.95, -1.0]]]);
-// ---- twenty-two
-export const rapt = mk(({ t, v }: SetP) => (<>
-  <NightIn t={t} amb={0.6} />
-  <Apartment t={t} lamp={1} />
-  {P(v, 'woman', 1) > 0 && <Person s={WOMAN_HOME} at={[-1.6, 0, -1.6]} rot={-2.6} t={t} pose={P(v, 'pose', 'idle')} expr={P(v, 'expr', 'calm')} seed={5} />}
-</>), [[[-1.95, 1.2, -2.05], [-2.4, 1.0, -2.45], { fov: 44 }], [[-0.4, 1.5, 0.4], [-1.6, 1.2, -1.6]]]);
-withTags(rapt, (v) => (P(v, 'a', 0) === 0 ? [{ at: [-2.4, 1.0, -2.45], text: 'DENTURES', at2: 0.5, side: 1 }] : []));
-export const rgarage = mk(({ t, v }: SetP) => (<>
-  <GarageAir t={t} />
-  <Garage t={t} door={P(v, 'cdoor', 0)} keys={P(v, 'gone', 0) > 0} />
-  {P(v, 'woman', 1) > 0 && <Person s={WOMAN} at={[0.6, 0, P(v, 'walk', 1) ? 4.2 - 1.4 * ss(t / 4) : 1.6]} rot={Math.PI} t={t} pose={P(v, 'walk', 1) ? 'walk' : 'idle'} travel={false} expr="calm" seed={5} look={[P(v, 'wlook', 0), 0]} />}
-  {P(v, 'gone', 0) === 0 && <Person s={MAN} at={[-0.45, 0, -1.6]} rot={-0.3} t={t} pose="hold" expr="calm" seed={13} look={[0, 0.4]} />}
-  {P(v, 'keys', 0) > 0 && P(v, 'gone', 0) === 0 && <Keys at={[-0.27, 1.02, -1.38]} rot={t * 0.6} />}
-  {P(v, 'bag', 0) > 0 && <group position={[0.85, 0.62, 1.75]} rotation={[0, -0.4, 0]}><mesh><boxGeometry args={[0.32, 0.26, 0.12]} /><meshStandardMaterial color="#2a2420" /></mesh><Hammer at={[0.05, 0.05, 0]} rot={[0, 0, 0.12]} /></group>}
-</>), [[[1.6, 1.6, 7.0], [0.2, 1.2, 0.0], { fov: 54 }], [[0.3, 1.25, -0.6], [-0.35, 1.05, -1.45], { fov: 46 }], [[1.5, 1.0, 2.6], [0.85, 0.75, 1.75], { fov: 46, move: 'vertigo', amt: 0.25 }], [[1.4, 0.6, 0.2], [-0.4, 0.05, -1.4], { fov: 50 }]]);
-// ---- the closing card (credit + the question as the LAST on-screen text)
-export const rqcard = mk(({ t, v }: SetP) => (<>
-  <NightIn t={t} amb={0.5} />
-  <Apartment t={t} lamp={0.35} dark />
-  <IckAt t={t} v={v} at={CEIL} rot={0.75} st="fed" pose="cling" tilt={[0.25, 0, Math.PI]} light={1.6} />
-</>), [[[0.4, 1.0, 1.2], [-2.0, 1.8, -2.0], { move: 'push', amt: 0.12 }]]);
-rqcard.overlay = ({ t, W, H }: SetP) => {
-  const k = ss(t / 1.0); const q = (ST as any).question as string;
-  const lines: string[] = []; let cur = '';
-  q.split(' ').forEach((w) => { if ((cur + ' ' + w).trim().length > 16) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }); if (cur.trim()) lines.push(cur.trim());
+  KIT, MITCH, MITCH_BED, EDWIN, DOCTOR, MOM, JACK, OverlayTags,
+  MitchBedroom, KitchenMorning, HospitalExam, SuburbanHallway, MidnightWoods, ArchiveDesk,
+} from './EyelessJackKit';
+
+// =============================================================================================================
+//  REEL SETS (1080x1920, 9:16) — drawn natively for vertical framing (imports NOTHING from SetsL.tsx!).
+// =============================================================================================================
+const FR: Record<string, number> = { wide: 1.0, waist: 0.68, bust: 0.48, close: 0.36, detail: 0.26 };
+
+const rbedroom: Set3 = ({ t, len, v }: SetP) => {
+  const view = v?.view || 'bed';
+  const flash = v?.flash ? flashK(t, len * 0.45, 0.85) : 0;
+  const pose = v?.pose || (view === 'bed' ? 'sleep' : 'look');
+  const horiz = pose === 'sleep' || pose === 'lie' || pose === 'faint';
+  const heroAt: V3 = view === 'bed' ? [-1.05, horiz ? -0.34 : 0.14, horiz ? 0.5 : 0.35] : view === 'mantel' ? [2.1, 0, -0.15] : view === 'window' ? [-1.8, 0, -1.9] : [0.35, 0, 0.6];
   return (
-    <svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0 }}>
-      <g opacity={k} transform={`translate(${W * 0.08},${H * 0.64})`}>
-        {lines.map((l, i) => <text key={i} x={0} y={i * 92} fill="#f4e9d4" fontFamily="Lora, Georgia, serif" fontWeight={700} fontSize={76}>{l}</text>)}
-        <rect x={0} y={lines.length * 92 - 50} width={150} height={7} fill="#c8302a" />
-      </g>
-      <text x={W * 0.08} y={H * 0.15} fill="#e8dcc4" opacity={0.55 * k} fontFamily="Lora, Georgia, serif" fontStyle="italic" fontSize={34}>Inspired by Ickbarr Bigelsteine</text>
-      <text x={W * 0.08} y={H * 0.15 + 46} fill="#e8dcc4" opacity={0.55 * k} fontFamily="Lora, Georgia, serif" fontStyle="italic" fontSize={34}>by Stephan D. Harris</text>
-    </svg>
+    <>
+      <Night t={t} indoor density={0.028} amb={0.72} moonI={1.15} moonC="#8cb0e0" rim={0.55} fill={0.44} disc={null} stars={false} fog={KIT.fog} sky={KIT.night} />
+      <MitchBedroom t={t} lamp={v?.lamp ?? (view === 'mantel' ? 0.85 : 0)} winOpen={v?.winOpen !== false} bump={view === 'bed' ? 0.9 : 0.2} tar={!!v?.tar} flash={flash} />
+      {v?.hero !== false && (
+        <Person s={MITCH_BED} at={heroAt} rot={view === 'bed' ? 0 : view === 'mantel' ? 1.15 : -0.3} t={t + (v?.off || 0)} pose={pose} expr={v?.expr || (pose === 'sleep' ? 'sleepy' : 'fear')} tremble={v?.tremble} seed={3} />
+      )}
+      {v?.lurk && (
+        <>
+          <Creature c={JACK} at={view === 'window' ? [-2.0, 0, -3.1] : [1.25, 0, -2.0]} rot={view === 'window' ? 0.1 : -0.45} t={t + (v?.off || 0)} pose={v?.cpose || 'hide'} travel={false} seed={9} />
+          <pointLight position={view === 'window' ? [-1.8, 1.85, -2.1] : [0.85, 1.85, -0.95]} intensity={2.3} distance={5.5} color="#8ab4f2" />
+        </>
+      )}
+    </>
   );
 };
-export const SETS: Record<string, Set3> = { rceil, rkid, rwin, rparents, rsew, rick, rhug, rguard, rdream, rtalk, rtooth, rshelf, rnight, rbike, rmoon, rslam, rforest, rfeed, rnest, rtin, rapt, rgarage, rqcard };
+rbedroom.cam = (v): CamSpec => {
+  const view = v?.view || 'bed';
+  const k = FR[v?.fr as string] ?? 1;
+  const pose = v?.pose || (view === 'bed' ? 'sleep' : 'look');
+  if (view === 'window') return { p: [-0.8, 1.56, 0.1 - (1 - k) * 0.9], l: [-2.0, 1.5, -3.6], fov: 56, move: v?.cm || 'push', amt: 0.24, dir: v?.dir ?? 1 };
+  if (view === 'mantel') {
+    const ly = v?.hero === false ? 1.05 : 1.38;
+    const kz = v?.hero === false ? 1.25 * k + 0.15 : 1.75 * k + 0.45;
+    return { p: [0.6 + (1 - k) * 0.35, ly + 0.14, kz], l: [2.4, ly - 0.08, -0.28], fov: 56, move: v?.cm || 'push', amt: 0.22, dir: v?.dir ?? 1 };
+  }
+  if (view === 'tar') return { p: [0.55, 1.02, 1.85 * k], l: [-0.45, 0.12, 0.38], fov: 54, move: v?.cm || 'drop', amt: 0.2, dir: v?.dir ?? 1 };
+  if (view === 'bed') {
+    const ly = pose === 'sleep' ? 0.72 : 1.12;
+    return { p: [0.35 * k + 0.3, ly + 0.58, 1.95 * k + 0.45], l: [-1.05, ly, 0.25], fov: 56, move: v?.cm || 'orbit', amt: 0.28, dir: v?.dir ?? 1 };
+  }
+  const ly = pose === 'cower' ? 0.88 : pose === 'sit' ? 1.15 : 1.38;
+  return { p: [0.9 * k + 0.3, ly + 0.22, 3.0 * k + 0.5], l: [0.35, ly, -0.4], fov: 58, move: v?.cm || 'dolly', p2: [0.6 * k + 0.2, ly + 0.22, 2.35 * k + 0.2], l2: [0.25, ly, -1.2], dir: v?.dir ?? 1 };
+};
+rbedroom.overlay = ({ t, len, v, W, H }) => {
+  if (!v?.tag) return null;
+  const view = v?.view || 'bed';
+  const pt: V3 = view === 'mantel' ? [2.7, 1.15, -0.32] : view === 'window' ? [-2.0, 1.85, -3.5] : v?.lurk ? cAnchors(JACK, [1.25, 0, -2.0], -0.45).head : [-1.05, 1.15, 0.25];
+  return <OverlayTags cam={rbedroom.cam!(v, t, len)} W={W} H={H} t={t} len={len} vert items={[{ at: pt, text: String(v.tag), at2: 0.25, red: v.tag === '01:00 AM' || v.tag === 'BLACK TAR' }]} />;
+};
+
+const R_AT: V3 = [0.65, 0, -1.55];
+const R_ROT = 0.2;
+const rreveal: Set3 = ({ t, len, v }: SetP) => {
+  const beat: IntroBeat = v?.beat || 'loom';
+  const hit = beat === 'lunge' ? flashK(t, len * 0.76, 0.9) : 0;
+  const bedside = beat === 'over' || beat === 'sockets';
+  const at: V3 = bedside ? [0.15, 0, 0.25] : R_AT;
+  const rot = bedside ? -Math.PI / 2 : R_ROT;
+  return (
+    <>
+      <Night t={t} indoor density={0.032} amb={0.58} moonI={1.0} moonC="#8cb0e0" rim={0.55} fill={0.38} disc={null} stars={false} fog={KIT.fog} sky={KIT.night} />
+      <MitchBedroom t={t} lamp={0} winOpen bump={0.95} tar={beat === 'sockets' || beat === 'over' || beat === 'lunge'} flash={hit} />
+      <Person s={MITCH_BED} at={beat === 'lunge' ? [-1.05, 0.14, 0.4] : [-1.05, -0.34, 0.5]} rot={0} t={t} pose={beat === 'lunge' ? 'recoil' : 'sleep'} expr={beat === 'dark' ? 'sleepy' : 'fear'} tremble={beat === 'over' ? 1.5 : 0.4} seed={3} />
+      <MonsterIntro c={JACK} beat={beat} t={t} len={len} at={at} rot={rot} />
+      <pointLight position={[bedside ? -0.55 : 0.2, 1.65, bedside ? 0.85 : -0.5]} intensity={2.4} distance={6.5} color="#8ab4f2" />
+      {hit > 0 && <pointLight position={[0.1, 1.4, 1.4]} intensity={12 * hit} distance={10} decay={1.2} color="#eef6ff" />}
+    </>
+  );
+};
+rreveal.cam = (v): CamSpec => {
+  const beat: IntroBeat = v?.beat || 'loom';
+  const bedside = beat === 'over' || beat === 'sockets';
+  const at: V3 = bedside ? [0.15, 0, 0.25] : R_AT;
+  const rot = bedside ? -Math.PI / 2 : R_ROT;
+  const c = introCam(beat, at, JACK.height, rot);
+  return { ...c, fov: (c.fov ?? 44) + 12 };
+};
+rreveal.overlay = ({ t, len, v, W, H }) => {
+  if (!v?.tag) return null;
+  const beat: IntroBeat = v?.beat || 'loom';
+  const bedside = beat === 'over' || beat === 'sockets';
+  const at: V3 = bedside ? [0.15, 0, 0.25] : R_AT;
+  const rot = bedside ? -Math.PI / 2 : R_ROT;
+  return <OverlayTags cam={rreveal.cam!(v, t, len)} W={W} H={H} t={t} len={len} vert items={[{ at: cAnchors(JACK, at, rot).head, text: String(v.tag), at2: 0.3, red: true }]} />;
+};
+
+const rkitchen: Set3 = ({ t, v }: SetP) => {
+  const view = v?.view || 'table';
+  const mAt: V3 = view === 'mirror' ? [0.45, 0, -2.05] : [0.85, 0, 0.42];
+  return (
+    <>
+      <Night t={t} indoor density={0.015} amb={0.92} moonI={1.25} moonC="#d8e4f2" rim={0.5} fill={0.5} disc={null} stars={false} fog="#2b333e" sky="#1e2530" />
+      <KitchenMorning t={t} spill={v?.spill !== false} />
+      {v?.hero !== false && <Person s={MITCH} at={mAt} rot={view === 'mirror' ? Math.PI : -0.9} t={t + (v?.off || 0)} pose={v?.pose || (view === 'mirror' ? 'recoil' : 'sit')} expr={v?.expr || 'shock'} seed={3} />}
+      {view !== 'mirror' && <Person s={EDWIN} at={view === 'spill' ? [-0.9, 0, 0.5] : [-0.45, 0, -0.35]} rot={0.5} t={t + (v?.off || 0)} pose={v?.epose || 'recoil'} expr={v?.eexpr || 'shock'} seed={8} />}
+    </>
+  );
+};
+rkitchen.cam = (v): CamSpec => {
+  const view = v?.view || 'table';
+  const k = FR[v?.fr as string] ?? 1;
+  if (view === 'spill') return { p: [-0.25, 1.25, 2.45 * k + 0.3], l: [-0.75, 0.42, 0.68], fov: 56, move: v?.cm || 'drop', amt: 0.22, dir: v?.dir ?? 1 };
+  if (view === 'mirror') return { p: [0.9, 1.54, -0.1 - (1 - k) * 0.55], l: [0.48, 1.48, -2.5], fov: 56, move: v?.cm || 'push', amt: 0.22, dir: v?.dir ?? 1 };
+  const ly = (v?.pose === 'look' || v?.pose === 'recoil' || v?.pose === 'idle') ? 1.38 : 1.15;
+  return { p: [1.55 * k + 0.35, ly + 0.28, 2.6 * k + 0.4], l: [0.25, ly, 0.05], fov: 56, move: v?.cm || 'arc', amt: 0.26, dir: v?.dir ?? 1 };
+};
+rkitchen.overlay = ({ t, len, v, W, H }) => v?.tag ? <OverlayTags cam={rkitchen.cam!(v, t, len)} W={W} H={H} t={t} len={len} vert items={[{ at: v?.view === 'spill' ? [-0.65, 0.14, 0.85] : headTop(MITCH, [0.85, 0, 0.42]), text: String(v.tag), at2: 0.25, red: true }]} /> : null;
+
+const rhospital: Set3 = ({ t, v }: SetP) => {
+  const mPose = v?.pose || 'sit';
+  const horiz = mPose === 'lie' || mPose === 'sleep' || mPose === 'faint';
+  return (
+    <>
+      <Night t={t} indoor density={0.018} amb={0.86} moonI={1.0} moonC="#c8dff2" rim={0.48} fill={0.46} disc={null} stars={false} fog="#1d2b35" sky="#141e26" />
+      <HospitalExam t={t} />
+      {v?.hero !== false && <Person s={MITCH_BED} at={[-0.45, horiz ? -0.34 : 0.12, horiz ? 0.2 : 0.05]} rot={0.2} t={t + (v?.off || 0)} pose={mPose} expr={v?.expr || 'shock'} seed={3} />}
+      {v?.doc !== false && <Person s={DOCTOR} at={[0.95, 0, 0.35]} rot={-1.15} t={t + (v?.off || 0)} pose={v?.dpose || 'idle'} expr={v?.dexpr || 'sad'} seed={6} />}
+    </>
+  );
+};
+rhospital.cam = (v): CamSpec => {
+  const view = v?.view || 'exam';
+  const k = FR[v?.fr as string] ?? 1;
+  if (view === 'scan') return { p: [-0.55, 1.56, -0.15 - (1 - k) * 0.8], l: [-0.6, 1.5, -2.92], fov: 54, move: v?.cm || 'push', amt: 0.2, dir: v?.dir ?? 1 };
+  if (view === 'doc') return { p: [-0.1, 1.54, 1.65 * k + 0.55], l: [0.95, 1.35, 0.35], fov: 54, move: v?.cm || 'push', amt: 0.22, dir: v?.dir ?? 1 };
+  return { p: [1.15 * k + 0.35, 1.54, 3.0 * k + 0.5], l: [0.15, 1.18, 0.1], fov: 56, move: v?.cm || 'orbit', amt: 0.26, dir: v?.dir ?? 1 };
+};
+rhospital.overlay = ({ t, len, v, W, H }) => v?.tag ? <OverlayTags cam={rhospital.cam!(v, t, len)} W={W} H={H} t={t} len={len} vert items={[{ at: v?.view === 'scan' ? [-0.4, 1.6, -2.9] : headTop(MITCH_BED, [-0.45, 0.52, 0.05]), text: String(v.tag), at2: 0.25, red: true }]} /> : null;
+
+const rhallway: Set3 = ({ t, v }: SetP) => {
+  const mAt: V3 = v?.angle === 'floor' ? [-0.72, 0, -1.05] : [-0.25, 0, 0.55];
+  return (
+    <>
+      <Night t={t} indoor density={0.025} amb={0.76} moonI={0.95} moonC="#8cb0e0" rim={0.5} fill={0.42} disc={null} stars={false} fog={KIT.fog} sky={KIT.night} />
+      <SuburbanHallway t={t} blood={v?.blood !== false} />
+      {v?.hero !== false && <Person s={MITCH} at={mAt} rot={Math.PI - 0.15} t={t + (v?.off || 0)} pose={v?.pose || 'recoil'} expr={v?.expr || 'shock'} seed={3} tremble={1.2} />}
+      {v?.mom && <Person s={MOM} at={[0.35, 0, 1.65]} rot={Math.PI} t={t} pose="idle" expr="sad" seed={12} />}
+    </>
+  );
+};
+rhallway.cam = (v): CamSpec => {
+  const k = FR[v?.fr as string] ?? 1;
+  if (v?.angle === 'floor') return { p: [-0.15, 1.24, 0.7 + 0.9 * k], l: [0.35, 0.16, -2.15], fov: 56, move: v?.cm || 'push', amt: 0.24, dir: v?.dir ?? 1 };
+  if (v?.angle === 'face') return { p: [-0.55, 1.5, 0.55 + 1.75 * k], l: [-0.25, 1.38, 0.55], fov: 54, move: v?.cm || 'push', amt: 0.22, dir: v?.dir ?? 1 };
+  return { p: [0.35, 1.54, 3.0 * k + 0.6], l: [0.05, 1.08, -2.5], fov: 58, move: v?.cm || 'dolly', p2: [0.2, 1.5, 2.1 * k], l2: [0.15, 0.9, -3.2], dir: v?.dir ?? 1 };
+};
+rhallway.overlay = ({ t, len, v, W, H }) => v?.tag ? <OverlayTags cam={rhallway.cam!(v, t, len)} W={W} H={H} t={t} len={len} vert items={[{ at: v?.angle === 'floor' ? [0.45, 0.14, -2.15] : headTop(MITCH, [-0.25, 0, 0.55]), text: String(v.tag), at2: 0.25, red: true }]} /> : null;
+
+const rwoods: Set3 = ({ t, v }: SetP) => {
+  const view = v?.view || 'run';
+  return (
+    <>
+      <Night t={t} density={0.032} amb={0.62} moonI={1.35} moonC="#8cb4e6" rim={0.65} fill={0.45} disc={[-28, 22, -90]} stars fog={KIT.fog} sky={KIT.night} />
+      <MidnightWoods t={t} porch={v?.porch ?? 1} />
+      {v?.hero !== false && <Person s={MITCH} at={view === 'trip' ? [0.1, 0, 0.9] : [0, 0, 1.5]} rot={view === 'house' ? Math.PI : 0.2} t={t + (v?.off || 0)} pose={v?.pose || (view === 'trip' ? 'crouch' : 'run')} expr={v?.expr || 'fear'} travel={false} seed={3} />}
+      {v?.lurk && <Creature c={JACK} at={[-0.95, 0, -2.2]} rot={0.25} t={t} pose={v?.cpose || 'stalk'} travel={false} seed={9} />}
+    </>
+  );
+};
+rwoods.cam = (v): CamSpec => {
+  const view = v?.view || 'run';
+  const k = FR[v?.fr as string] ?? 1;
+  const ly = v?.pose === 'crouch' || v?.pose === 'kneel' ? 0.85 : 1.32;
+  if (view === 'house') return { p: [0.8, 1.75, 4.1 * k], l: [-0.4, 2.0, -8.5], fov: 58, move: v?.cm || 'pull', amt: 0.35, dir: v?.dir ?? 1 };
+  if (view === 'trip') return { p: [-1.1, 1.05, 2.75 * k + 0.7], l: [0.1, 0.55, 0.75], fov: 56, move: v?.cm || 'drop', amt: 0.26, dir: v?.dir ?? 1 };
+  return { p: [1.3 * k + 0.4, ly + 0.3, 3.9 * k + 1.1], l: [0, ly, 0.9], fov: 58, move: v?.cm || 'follow', l2: [0, ly, -0.2], dir: v?.dir ?? 1 };
+};
+rwoods.overlay = ({ t, len, v, W, H }) => v?.tag ? <OverlayTags cam={rwoods.cam!(v, t, len)} W={W} H={H} t={t} len={len} vert items={[{ at: headTop(MITCH, [0, 0, 1.5]), text: String(v.tag), at2: 0.25 }]} /> : null;
+
+const rarchive: Set3 = ({ t, v }: SetP) => (
+  <>
+    <Night t={t} indoor density={0.024} amb={0.76} moonI={0.95} rim={0.45} fill={0.44} disc={null} stars={false} fog="#121a28" sky="#0b101a" />
+    <ArchiveDesk t={t} mode={v?.mode || 'portrait'} />
+    {v?.hero && <Person s={MITCH} at={[-0.1, 0, 0.12]} rot={Math.PI} t={t} pose="sit" expr="calm" seed={5} />}
+  </>
+);
+rarchive.cam = (v): CamSpec => {
+  const k = FR[v?.fr as string] ?? 1;
+  return { p: [0.45 * k, 1.5, 2.05 * k], l: [0, 0.98, -0.82], fov: 56, move: v?.cm || 'arc', amt: 0.28, dir: v?.dir ?? 1 };
+};
+rarchive.overlay = ({ t, len, v, W, H }) => v?.tag ? <OverlayTags cam={rarchive.cam!(v, t, len)} W={W} H={H} t={t} len={len} vert items={[{ at: [0, 1.25, -0.82], text: String(v.tag), at2: 0.25 }]} /> : null;
+
+const rqcard: Set3 = ({ t }: SetP) => (
+  <>
+    <Night t={t} indoor density={0.03} amb={0.68} moonI={1.0} moonC="#8cb0e0" rim={0.5} fill={0.4} disc={null} stars={false} fog={KIT.fog} sky={KIT.night} />
+    <MitchBedroom t={t} lamp={0} winOpen bump={0.3} />
+    <Person s={MITCH} at={[0.1, 0, 1.4]} rot={Math.PI - 0.35} t={t} pose="look" expr="fear" seed={3} />
+    <Creature c={JACK} at={[0.45, 0, -2.2]} rot={0.08} t={t} pose="stand" seed={9} />
+    <pointLight position={[0.45, 1.85, -1.25]} intensity={2.4} distance={6} color="#8ab4f2" />
+  </>
+);
+rqcard.cam = (): CamSpec => ({ p: [0.4, 1.52, 4.3], l: [0.0, 1.15, -0.8], fov: 58, move: 'hold', breath: 0.7 });
+rqcard.overlay = ({ t }) => {
+  const a = Math.min(1, t / 0.6);
+  return (
+    <div style={{
+      position: 'absolute', left: 72, right: 72, top: 240, textAlign: 'center', opacity: a,
+      fontFamily: 'Lora, Georgia, serif', fontWeight: 700, fontSize: 64, lineHeight: 1.15, color: '#eef3fa',
+      textShadow: '0 6px 24px rgba(0,0,0,0.96)',
+    }}>
+      Would you open
+      <div style={{ color: '#e02424', marginTop: 10 }}>your eyes, or run?</div>
+    </div>
+  );
+};
+
+export const SETS: Record<string, Set3> = { rbedroom, rreveal, rkitchen, rhospital, rhallway, rwoods, rarchive, rqcard };
+export const _sr = { sway, M, G };

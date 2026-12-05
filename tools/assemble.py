@@ -3,8 +3,10 @@
 Usage (runs in the cloud assemble job; also runs on your computer to re-encode downloaded chunks):
     python3 tools/assemble.py <File_Prefix> [all|long|reel|long_pN|reel_pN]
 
-For EVERY video that tools/targets.py lists:
-  1. concat its 20 chunks  renders/<video>_part00.mp4 .. _part19.mp4   (stream copy, no re-encode)
+For every DELIVERED video (tools/targets.py decides what that is):
+  1. concat its chunks, in play order, with no re-encode. A long video was rendered in SEGMENTS to keep
+     each cloud job short, so its chunks come from every segment in turn - long_p1_part00 .. long_pN_part19 -
+     and they are joined back into ONE file here. The viewer never sees the segmentation.
   2. mux the matching sound: the master's audio, or the part's own slice from tools/split_media.py
   3. burn the vertical captions for a Reel (.ass), using that part's own cut captions
   4. encode x264 CRF from engine.json, +faststart, and copy the part's .srt files into final/
@@ -35,15 +37,17 @@ def cfg(key, dflt):
 
 
 def chunks(video: str) -> list[str]:
+    """Every chunk of a DELIVERED video, in play order - walking its render segments in turn."""
     got, missing = [], []
-    for i in range(JOBS):
-        f = 'renders/%s_part%02d.mp4' % (video, i)
-        if os.path.exists(f):
-            got.append(f)
-        elif not os.path.exists(f + '.skip'):
-            missing.append(os.path.basename(f))
+    for seg in targets.segments_of(video):
+        for i in range(JOBS):
+            f = 'renders/%s_part%02d.mp4' % (seg, i)
+            if os.path.exists(f):
+                got.append(f)
+            elif not os.path.exists(f + '.skip'):
+                missing.append(os.path.basename(f))
     if missing:
-        sys.exit('%s: missing %d of %d chunks: %s' % (video, len(missing), JOBS, ', '.join(missing)))
+        sys.exit('%s: missing %d chunk(s): %s' % (video, len(missing), ', '.join(missing)))
     if not got:
         sys.exit('%s: no chunks at all' % video)
     return got
@@ -128,7 +132,11 @@ if __name__ == '__main__':
     arg = sys.argv[2] if len(sys.argv) > 2 else 'all'
     if arg == 'thumbs':
         sys.exit(0)
-    vids = targets.resolve(arg)
-    print('assembling %d video(s): %s' % (len(vids), ', '.join(vids)))
+    vids = targets.deliverable_videos('all') if arg == 'all' else targets.deliverable_videos(arg)
+    print('assembling %d delivered video(s): %s' % (len(vids), ', '.join(vids)))
+    for v in vids:
+        segs = targets.segments_of(v)
+        if len(segs) > 1:
+            print('  %s is joined from %d render segments: %s' % (v, len(segs), ', '.join(segs)))
     for v in vids:
         encode(pre, v)

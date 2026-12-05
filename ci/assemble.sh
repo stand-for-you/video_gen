@@ -9,6 +9,12 @@ mkdir -p final renders
 STATUS=0
 
 if [ "$WHAT" != thumbs ]; then
+  # reassemble chunked final_safe.m4a when uploaded in <220KB parts for slow uplinks
+  for k in long reel; do
+    if [ ! -f "audio/$k/final_safe.m4a" ] && ls "audio/$k"/final_safe.m4a.part* >/dev/null 2>&1; then
+      cat "audio/$k"/final_safe.m4a.part* > "audio/$k/final_safe.m4a"
+    fi
+  done
   # the sound and the captions are cut at the same instants as the picture (no-op when nothing is split)
   python3 tools/split_media.py all
   python3 tools/assemble.py "$T" "$WHAT"

@@ -10,72 +10,59 @@ Style: Cap,Lora,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:02.39,Cap,,0,0,0,,There is something on\Nmy ceiling.
-Dialogue: 0,0:00:02.41,0:00:04.62,Cap,,0,0,0,,Two white button eyes,\Nand a
-Dialogue: 0,0:00:04.64,0:00:07.00,Cap,,0,0,0,,grin of sharp white\Nteeth.
-Dialogue: 0,0:00:07.02,0:00:10.61,Cap,,0,0,0,,Every night, it asks\Nme how much I love it.
-Dialogue: 0,0:00:10.63,0:00:12.82,Cap,,0,0,0,,Let us go back to the\Nbeginning.
-Dialogue: 0,0:00:12.84,0:00:16.52,Cap,,0,0,0,,When I was six, I was\Nterrified of the dark.
-Dialogue: 0,0:00:16.54,0:00:19.79,Cap,,0,0,0,,I saw shapes in the\Ncorners and faces
-Dialogue: 0,0:00:19.81,0:00:22.87,Cap,,0,0,0,,at my window, and some\Nnights I ran
-Dialogue: 0,0:00:22.89,0:00:26.15,Cap,,0,0,0,,screaming into my\Nparents' room.
-Dialogue: 0,0:00:26.17,0:00:29.57,Cap,,0,0,0,,So my mother sat down\Nat her sewing machine,
-Dialogue: 0,0:00:29.59,0:00:32.44,Cap,,0,0,0,,and stitched me a\Nbedtime friend.
-Dialogue: 0,0:00:32.46,0:00:33.85,Cap,,0,0,0,,A sock monster.
-Dialogue: 0,0:00:33.87,0:00:37.34,Cap,,0,0,0,,I named him Mister\NIckbarr Bigelsteine.
-Dialogue: 0,0:00:37.36,0:00:38.87,Cap,,0,0,0,,Ick, for short.
-Dialogue: 0,0:00:38.89,0:00:42.22,Cap,,0,0,0,,He had big white\Nbutton eyes, floppy
-Dialogue: 0,0:00:42.24,0:00:45.19,Cap,,0,0,0,,cat ears, arms and\Nlegs of black
-Dialogue: 0,0:00:45.21,0:00:48.08,Cap,,0,0,0,,and white striped\Nsocks, a face
-Dialogue: 0,0:00:48.10,0:00:51.15,Cap,,0,0,0,,that was half green,\Nand a zigzag
-Dialogue: 0,0:00:51.17,0:00:53.96,Cap,,0,0,0,,mouth of sharp cloth\Nteeth.
-Dialogue: 0,0:00:53.98,0:00:55.81,Cap,,0,0,0,,I loved him at once.
-Dialogue: 0,0:00:55.83,0:00:57.92,Cap,,0,0,0,,Every bedtime, Ick\Ntold me
-Dialogue: 0,0:00:57.94,0:01:00.43,Cap,,0,0,0,,where the monsters\Nwere hiding,
-Dialogue: 0,0:01:00.45,0:01:02.35,Cap,,0,0,0,,and I put him there.
-Dialogue: 0,0:01:02.37,0:01:04.10,Cap,,0,0,0,,In front of the\Ncloset.
-Dialogue: 0,0:01:04.12,0:01:05.57,Cap,,0,0,0,,Against the window.
-Dialogue: 0,0:01:05.59,0:01:06.92,Cap,,0,0,0,,Under the bed.
-Dialogue: 0,0:01:06.94,0:01:09.45,Cap,,0,0,0,,In my dreams, Ick\Ncould talk.
-Dialogue: 0,0:01:09.47,0:01:12.21,Cap,,0,0,0,,How much do you love\Nme, he would ask.
-Dialogue: 0,0:01:12.23,0:01:14.80,Cap,,0,0,0,,More than anything, I\Ntold him.
-Dialogue: 0,0:01:14.82,0:01:17.31,Cap,,0,0,0,,After I lost my first\Ntooth,
-Dialogue: 0,0:01:17.33,0:01:19.13,Cap,,0,0,0,,Ick asked for it.
-Dialogue: 0,0:01:19.15,0:01:22.38,Cap,,0,0,0,,To help me kill the\Nbad things, he said.
-Dialogue: 0,0:01:22.40,0:01:25.44,Cap,,0,0,0,,So every tooth I lost\Nwent to Ick.
-Dialogue: 0,0:01:25.46,0:01:27.96,Cap,,0,0,0,,Then I ran out of baby\Nteeth.
-Dialogue: 0,0:01:27.98,0:01:31.15,Cap,,0,0,0,,Ick sat on my shelf,\Ngathering dust.
-Dialogue: 0,0:01:31.17,0:01:32.76,Cap,,0,0,0,,And the nightmares\Ncame
-Dialogue: 0,0:01:32.78,0:01:34.75,Cap,,0,0,0,,back, worse than ever.
-Dialogue: 0,0:01:34.77,0:01:37.76,Cap,,0,0,0,,One night, I came home\Nand found Ick
-Dialogue: 0,0:01:37.78,0:01:41.06,Cap,,0,0,0,,standing on my bed in\Nthe moonlight.
-Dialogue: 0,0:01:41.08,0:01:43.23,Cap,,0,0,0,,The lights would not\Nturn on.
-Dialogue: 0,0:01:43.25,0:01:46.02,Cap,,0,0,0,,The door slammed shut\Nbehind me.
-Dialogue: 0,0:01:46.04,0:01:48.28,Cap,,0,0,0,,You stopped feeding\Nme, he said.
-Dialogue: 0,0:01:48.30,0:01:50.25,Cap,,0,0,0,,So why should I\Nprotect you?
-Dialogue: 0,0:01:50.27,0:01:52.68,Cap,,0,0,0,,I blinked, and I was\Nin a rotten
-Dialogue: 0,0:01:52.70,0:01:55.19,Cap,,0,0,0,,forest under green\Nlightning.
-Dialogue: 0,0:01:55.21,0:01:57.84,Cap,,0,0,0,,Something huge was\Nright behind
-Dialogue: 0,0:01:57.86,0:02:00.43,Cap,,0,0,0,,me, breathing on my\Nneck.
-Dialogue: 0,0:02:00.45,0:02:02.74,Cap,,0,0,0,,Bring me what I need,\NIck said.
-Dialogue: 0,0:02:02.76,0:02:03.88,Cap,,0,0,0,,So I did.
-Dialogue: 0,0:02:03.90,0:02:05.82,Cap,,0,0,0,,My brother's baby\Nteeth.
-Dialogue: 0,0:02:05.84,0:02:08.84,Cap,,0,0,0,,My sister's teeth,\Nfrom under her pillow.
-Dialogue: 0,0:02:08.86,0:02:11.45,Cap,,0,0,0,,Anything to make the\Nvisions stop.
-Dialogue: 0,0:02:11.47,0:02:13.28,Cap,,0,0,0,,Ick began to change.
-Dialogue: 0,0:02:13.30,0:02:15.48,Cap,,0,0,0,,He moved my things,\Nand hung
-Dialogue: 0,0:02:15.50,0:02:17.66,Cap,,0,0,0,,curtains over my\Nwindow.
-Dialogue: 0,0:02:17.68,0:02:20.00,Cap,,0,0,0,,His teeth began to\Nglisten.
-Dialogue: 0,0:02:20.02,0:02:22.08,Cap,,0,0,0,,I am twenty two now,\Nwith
-Dialogue: 0,0:02:22.10,0:02:23.87,Cap,,0,0,0,,a set of dentures.
-Dialogue: 0,0:02:23.89,0:02:26.76,Cap,,0,0,0,,Tonight, Ick had not\Neaten for a month.
-Dialogue: 0,0:02:26.78,0:02:29.03,Cap,,0,0,0,,In a parking garage, I\Nfound
-Dialogue: 0,0:02:29.05,0:02:31.27,Cap,,0,0,0,,a man with yellow\Nteeth.
-Dialogue: 0,0:02:31.29,0:02:32.80,Cap,,0,0,0,,I had brought a\Nhammer.
-Dialogue: 0,0:02:32.82,0:02:34.69,Cap,,0,0,0,,When I got home, Ick\Nwas
-Dialogue: 0,0:02:34.71,0:02:36.80,Cap,,0,0,0,,waiting on the\Nceiling.
-Dialogue: 0,0:02:36.82,0:02:39.27,Cap,,0,0,0,,How much do you love\Nme, he asked.
-Dialogue: 0,0:02:39.29,0:02:42.25,Cap,,0,0,0,,More than anything in\Nthe world, I said.
-Dialogue: 0,0:02:42.27,0:02:45.25,Cap,,0,0,0,,Inspired by Ickbarr\NBigelsteine,
-Dialogue: 0,0:02:45.27,0:02:47.51,Cap,,0,0,0,,by Stephan D. Harris.
-Dialogue: 0,0:02:47.53,0:02:49.16,Cap,,0,0,0,,Would you have kept\Nfeeding Ick?
+Dialogue: 0,0:00:00.00,0:00:02.25,Cap,,0,0,0,,You wake alone in the\Ndark to a
+Dialogue: 0,0:00:02.27,0:00:04.75,Cap,,0,0,0,,quiet rustle beside\Nyour bed.
+Dialogue: 0,0:00:04.77,0:00:07.70,Cap,,0,0,0,,Your eyes adjust, and\Nyou realize
+Dialogue: 0,0:00:07.72,0:00:10.47,Cap,,0,0,0,,that blackness is not\Nthe room,
+Dialogue: 0,0:00:10.49,0:00:13.69,Cap,,0,0,0,,but hollow empty eye\Nsockets leaning
+Dialogue: 0,0:00:13.71,0:00:16.31,Cap,,0,0,0,,inches above your\Npillow.
+Dialogue: 0,0:00:16.33,0:00:18.46,Cap,,0,0,0,,Let us go back to the\Nbeginning.
+Dialogue: 0,0:00:18.48,0:00:21.11,Cap,,0,0,0,,A week after Mitch\Nmoved in with
+Dialogue: 0,0:00:21.13,0:00:24.26,Cap,,0,0,0,,his brother Edwin,\Nmidnight scratching
+Dialogue: 0,0:00:24.28,0:00:26.49,Cap,,0,0,0,,brushed his bedroom\Nwindow,
+Dialogue: 0,0:00:26.51,0:00:28.39,Cap,,0,0,0,,followed the next\Nnight
+Dialogue: 0,0:00:28.41,0:00:31.26,Cap,,0,0,0,,by a heavy thump on\Nthe floor.
+Dialogue: 0,0:00:31.28,0:00:34.37,Cap,,0,0,0,,By morning, Edwin\Ndropped his coffee
+Dialogue: 0,0:00:34.39,0:00:36.97,Cap,,0,0,0,,cup in terror at a\Nfresh slash
+Dialogue: 0,0:00:36.99,0:00:39.60,Cap,,0,0,0,,across Mitch's left\Ncheek.
+Dialogue: 0,0:00:39.62,0:00:43.04,Cap,,0,0,0,,At the hospital, a\Nbaffled doctor pulled
+Dialogue: 0,0:00:43.06,0:00:45.54,Cap,,0,0,0,,back Mitch's shirt,\Nrevealing
+Dialogue: 0,0:00:45.56,0:00:48.56,Cap,,0,0,0,,neat stitches where\Nhis left kidney
+Dialogue: 0,0:00:48.58,0:00:51.61,Cap,,0,0,0,,had quietly vanished\Novernight.
+Dialogue: 0,0:00:51.63,0:00:54.48,Cap,,0,0,0,,Around midnight back\Nin that room,
+Dialogue: 0,0:00:54.50,0:00:57.01,Cap,,0,0,0,,Mitch woke\Nface-to-face with a
+Dialogue: 0,0:00:57.03,0:00:59.88,Cap,,0,0,0,,tall prowler in a\Nblack hoodie and
+Dialogue: 0,0:00:59.90,0:01:02.70,Cap,,0,0,0,,featureless cobalt\Nblue mask.
+Dialogue: 0,0:01:02.72,0:01:05.56,Cap,,0,0,0,,Two hollow black eye\Nholes wept
+Dialogue: 0,0:01:05.58,0:01:08.50,Cap,,0,0,0,,dark tar onto the\Nblankets until
+Dialogue: 0,0:01:08.52,0:01:11.08,Cap,,0,0,0,,Mitch grabbed his\Ncamera and
+Dialogue: 0,0:01:11.10,0:01:13.86,Cap,,0,0,0,,flashed the bedroom\Nwhite.
+Dialogue: 0,0:01:13.88,0:01:17.38,Cap,,0,0,0,,As the creature lunged\Nfor his chest, Mitch
+Dialogue: 0,0:01:17.40,0:01:20.49,Cap,,0,0,0,,kicked it back, seized\Nhis wallet, and
+Dialogue: 0,0:01:20.51,0:01:24.06,Cap,,0,0,0,,bolted blindly into\Nthe midnight woods.
+Dialogue: 0,0:01:24.08,0:01:27.30,Cap,,0,0,0,,Tripping hard over a\Nburied rock, he
+Dialogue: 0,0:01:27.32,0:01:30.17,Cap,,0,0,0,,woke once more in a\Nhospital bed
+Dialogue: 0,0:01:30.19,0:01:33.41,Cap,,0,0,0,,to devastating news\Nthat his brother
+Dialogue: 0,0:01:33.43,0:01:36.66,Cap,,0,0,0,,Edwin had been killed\Nback home.
+Dialogue: 0,0:01:36.68,0:01:40.37,Cap,,0,0,0,,Returning quietly with\Nhis parents to fetch
+Dialogue: 0,0:01:40.39,0:01:43.38,Cap,,0,0,0,,his camera, Mitch\Nfroze beside dark
+Dialogue: 0,0:01:43.40,0:01:47.08,Cap,,0,0,0,,stains in the hall and\Nfound his half-eaten
+Dialogue: 0,0:01:47.10,0:01:49.87,Cap,,0,0,0,,kidney smeared in\Nblack tar.
+Dialogue: 0,0:01:49.89,0:01:52.63,Cap,,0,0,0,,Eyeless Jack began not\Nwith
+Dialogue: 0,0:01:52.65,0:01:55.90,Cap,,0,0,0,,fiction, but with a\Nblank-masked
+Dialogue: 0,0:01:55.92,0:01:57.74,Cap,,0,0,0,,photograph created
+Dialogue: 0,0:01:57.76,0:02:00.30,Cap,,0,0,0,,on DeviantArt in\NNovember
+Dialogue: 0,0:02:00.32,0:02:03.78,Cap,,0,0,0,,two thousand nine by\NPirate-Cashoo
+Dialogue: 0,0:02:03.80,0:02:05.89,Cap,,0,0,0,,and nickteezy408.
+Dialogue: 0,0:02:05.91,0:02:09.16,Cap,,0,0,0,,Posted to 4chan in two\Nthousand
+Dialogue: 0,0:02:09.18,0:02:12.54,Cap,,0,0,0,,ten, it gained its\Norgan-hunting
+Dialogue: 0,0:02:12.56,0:02:15.81,Cap,,0,0,0,,legend from writer\NAzelf5000 in
+Dialogue: 0,0:02:15.83,0:02:19.24,Cap,,0,0,0,,February two thousand\Ntwelve.
+Dialogue: 0,0:02:19.26,0:02:22.73,Cap,,0,0,0,,That nightmare blends\Nhooded El Cucoy
+Dialogue: 0,0:02:22.75,0:02:26.88,Cap,,0,0,0,,bogeymen, organ-theft\Nurban legends, Silence
+Dialogue: 0,0:02:26.90,0:02:29.99,Cap,,0,0,0,,of the Lambs, and\NX-Files monster
+Dialogue: 0,0:02:30.01,0:02:33.49,Cap,,0,0,0,,lore into modern\Ninternet horror.
+Dialogue: 0,0:02:33.51,0:02:36.38,Cap,,0,0,0,,Inspired by the\NEyeless Jack
+Dialogue: 0,0:02:36.40,0:02:39.88,Cap,,0,0,0,,legend and Azelf5000's\Ncreepypasta
+Dialogue: 0,0:02:39.90,0:02:42.33,Cap,,0,0,0,,as published online.
+Dialogue: 0,0:02:42.35,0:02:44.74,Cap,,0,0,0,,Would you open your\Neyes, or run?

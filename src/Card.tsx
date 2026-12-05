@@ -1,32 +1,76 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-// STORY SLOT: the chapter title card (kit u, "Ickbarr Bigelsteine"). Ornament: a small TOOTH-FAIRY ENVELOPE on cream felt,
-// "TOOTH No. n" written on the flap, a red running stitch along its seam (the kit's one red), a little tooth drawn on the front.
-// Contract: ChapterCard({ W, H, t, n, title, vertical }) where t = SECONDS since the card started; visible 0..3 s, SMOOTH fades.
+
+// KIT p CHAPTER CARD: Dark cobalt 35 mm darkroom contact slide ("SLIDE 0n") with sprocket holes & red darkroom line.
+// Differs completely from o (Backrooms olive directory plaque), n (lock screen), m (playing card), l (embroidery hoop).
 export const ChapterCard: React.FC<{ W: number; H: number; t: number; n: number; title: string; vertical?: boolean }> = ({ W, H, t, n, title, vertical = false }) => {
   if (t < 0 || t > 3) return null;
   const e = (x: number) => { const c = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - c, 3); };
-  const a = Math.min(e(t / 0.5), 1 - e((t - 2.4) / 0.6));
-  const sz = vertical ? W * 0.82 : H * 0.6, w = sz * 1.3, h = sz * 0.82;
-  const fs = h * 0.14 * (title.length > 16 ? 0.82 : 1);
-  const sway = Math.sin(t * 1.4) * 0.8;
+  const a = Math.min(e(t / 0.42), 1 - e((t - 2.48) / 0.52));
+  const sz = vertical ? W * 0.84 : H * 0.62;
+  const w = sz * 1.28;
+  const h = sz * 0.78;
+  const fs = h * 0.16 * (title.length > 13 ? 0.8 : 1);
   return (
-    <AbsoluteFill style={{ background: `rgba(8,10,24,${0.55 * a})` }}>
-      <div style={{ position: 'absolute', left: (W - w) / 2, top: (H - h) / 2 + (1 - a) * 50, width: w, height: h, opacity: a, transform: `rotate(${-1.5 + sway + (1 - a) * 4}deg)` }}>
-        <svg viewBox="0 0 520 330" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', filter: 'drop-shadow(10px 14px 0 rgba(0,0,0,0.5))' }}>
-          {/* the envelope body */}
-          <rect x={20} y={40} width={480} height={270} rx={6} fill="#efe6cf" stroke="#2a2030" strokeWidth={4} />
-          <path d="M20,310 L260,170 L500,310" fill="none" stroke="#c9bb9a" strokeWidth={3} />
-          {/* the flap, slightly open */}
-          <path d="M20,40 L260,150 L500,40 Z" fill="#e3d6b8" stroke="#2a2030" strokeWidth={4} strokeLinejoin="round" />
-          {/* red running stitch along the seam */}
-          <path d="M36,58 L260,160 L484,58" fill="none" stroke="#c8302a" strokeWidth={4} strokeDasharray="12 9" strokeLinecap="round" />
-          <path d="M34,294 H486" fill="none" stroke="#c8302a" strokeWidth={4} strokeDasharray="12 9" strokeLinecap="round" />
-          {/* a small drawn tooth */}
-          <path d="M408,212 q14,-14 28,0 q14,-14 28,0 q2,26 -8,46 q-6,10 -10,-6 q-4,-12 -10,-12 q-6,0 -10,12 q-4,16 -10,6 q-10,-20 -8,-46z" fill="#fbf7ee" stroke="#2a2030" strokeWidth={3} strokeLinejoin="round" />
+    <AbsoluteFill style={{ background: `rgba(6, 9, 16, ${0.58 * a})` }}>
+      <div style={{
+        position: 'absolute',
+        left: (W - w) / 2,
+        top: (H - h) / 2 + (1 - a) * 44,
+        width: w,
+        height: h,
+        opacity: a,
+        transform: `rotate(${(1 - a) * -1.8}deg)`,
+      }}>
+        <svg viewBox="0 0 520 320" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', filter: 'drop-shadow(0 18px 28px rgba(0,0,0,0.72))' }}>
+          {/* Outer 35mm darkroom slide mount */}
+          <rect x={14} y={14} width={492} height={292} rx={8} fill="#101826" stroke="#465b76" strokeWidth={3} />
+          {/* Top & bottom film sprocket perforations */}
+          {Array.from({ length: 12 }, (_, i) => (
+            <g key={i}>
+              <rect x={34 + i * 38} y={24} width={20} height={14} rx={2} fill="#060910" stroke="#2c3c52" strokeWidth={1.2} />
+              <rect x={34 + i * 38} y={282} width={20} height={14} rx={2} fill="#060910" stroke="#2c3c52" strokeWidth={1.2} />
+            </g>
+          ))}
+          {/* Inner matte darkroom frame */}
+          <rect x={34} y={50} width={452} height={220} rx={4} fill="#162134" stroke="#314663" strokeWidth={1.8} />
+          {/* Crimson darkroom safelight accent line */}
+          <rect x={60} y={88} width={110} height={4} rx={2} fill="#e02424" />
+          {/* Right corner exposure mark */}
+          <circle cx={456} cy={80} r={5} fill="#e02424" opacity={0.85} />
         </svg>
-        <div style={{ position: 'absolute', left: '22%', right: '22%', top: '11%', height: '13%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Lora', fontStyle: 'italic', fontWeight: 700, fontSize: fs * 0.46, letterSpacing: fs * 0.06, color: '#3a2a3a' }}>TOOTH No. {n}</div>
-        <div style={{ position: 'absolute', left: '8%', right: '24%', top: '52%', height: '34%', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: 'Lora', fontWeight: 700, fontSize: fs, lineHeight: 1.05, color: '#1c1828' }}>{title}</div>
+        <div style={{
+          position: 'absolute',
+          left: '12%',
+          right: '18%',
+          top: '20%',
+          fontFamily: 'Lora, Georgia, serif',
+          fontWeight: 700,
+          fontSize: fs * 0.36,
+          letterSpacing: fs * 0.14,
+          color: '#8fb2d8',
+        }}>
+          SLIDE {String(n).padStart(2, '0')} · NIGHTMARE ARCHIVE
+        </div>
+        <div style={{
+          position: 'absolute',
+          left: '12%',
+          right: '12%',
+          top: '34%',
+          height: '44%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          fontFamily: 'Lora, Georgia, serif',
+          fontStyle: 'italic',
+          fontWeight: 700,
+          fontSize: fs,
+          lineHeight: 1.08,
+          color: '#eef3fa',
+        }}>
+          {title}
+        </div>
       </div>
     </AbsoluteFill>
   );
